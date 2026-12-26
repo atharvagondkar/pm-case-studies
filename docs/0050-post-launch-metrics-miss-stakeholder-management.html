@@ -78,73 +78,71 @@
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
 <main><article><h1 id="post-launch-metrics-miss-stakeholder-management">Post-launch metrics miss: stakeholder management</h1>
-<blockquote>Company numbers are hypothetical teaching data, not internal or leaked figures.</blockquote>
-<h2 id="prompt">Prompt</h2>
-<p>You are the product management lead facing this situation: <strong>Post-launch metrics miss: stakeholder management</strong>. The interviewer wants a decision, not a survey: clarify, structure, quantify with labelled hypothetical numbers, recommend, and defend the trade-off under follow-ups.</p>
-<h2 id="clarifying-questions-to-ask-first">Clarifying questions to ask first</h2>
-<ul>
-<li>Who is affected, how many, and what does success look like in one metric plus one guardrail?</li>
-<li>What is the time horizon and what is explicitly out of scope?</li>
-<li>What data exists today, and where is it known to lie?</li>
-<li>What constraints are hard: budget, latency, regulation, team size, existing contracts?</li>
-</ul>
-<h2 id="structure">Structure</h2>
-<ol>
-<li><strong>Frame</strong> — restate the problem as an outcome gap with a measurable baseline.</li>
-<li><strong>Segment</strong> — split users/requests by value and risk; the average hides the decision.</li>
-<li><strong>Options</strong> — at least three: do nothing/minimal, the recommended path, and the aggressive path.</li>
-<li><strong>Economics</strong> — cost per successful outcome, not cost per attempt; include human review and failure cost.</li>
-<li><strong>Risk and guardrails</strong> — worst credible failure, detection, rollback, owner.</li>
-<li><strong>Rollout</strong> — smallest measurable launch, eval gate, expansion criteria, kill criterion.</li>
-</ol>
-<h2 id="model-solution-outline">Model solution outline</h2>
-<p>Start from the metric tree: primary outcome, input metrics you control, guardrails you must not break. Hypothetical sizing example (labelled teaching numbers): if 100,000 monthly users hit this flow and 8% fail today, that is 8,000 failures; halving failure at a fully-loaded cost of 2 units per attempt costs 200,000 units to save 4,000 failures — 50 units per saved failure. Compare that with the value of a saved failure before recommending anything. Sensitivity-check the two numbers that flip the decision and say so out loud.</p>
-<p>Then design the intervention in layers: deterministic rules for the known-safe slice, model/AI for the ambiguous middle, human review for the high-stakes tail. Each layer needs an eval set, a quality bar, and monitoring that would catch silent degradation — acceptance rate alone lies, so pair it with outcome and complaint metrics.</p>
-<h2 id="alternate-solutions">Alternate solutions</h2>
-<ul>
-<li><strong>Minimal / rules-first</strong> — wins when volume is low, stakes are high, or data is thin; loses on coverage and maintenance.</li>
-<li><strong>Platform / build-for-reuse</strong> — wins when three or more teams share the problem; loses on time-to-first-value.</li>
-<li><strong>Buy / partner</strong> — wins when the capability is undifferentiated and time matters; loses on unit cost at scale and roadmap control.</li>
-</ul>
-<p>State the evidence that would switch you between these.</p>
-<h2 id="scaling">Scaling</h2>
-<p>At 10x: unit cost, latency tail, and review-queue capacity break first — automate triage, cache, and tier by risk. At 100x: data freshness, abuse, and organisational ownership break — you need platform guardrails, budgets per team, and evals in CI, not heroics.</p>
-<h2 id="deployment-aws-google-cloud-azure">Deployment — AWS / Google Cloud / Azure</h2>
-<div class='table-wrap'><table><thead><tr><th>Layer</th><th>AWS</th><th>Google Cloud</th><th>Azure</th></tr></thead><tbody>
-<tr><td>Model serving</td><td>Bedrock / SageMaker</td><td>Vertex AI / Gemini Enterprise</td><td>Microsoft Foundry / Azure OpenAI</td></tr>
-<tr><td>Retrieval</td><td>OpenSearch / Kendra</td><td>Vertex AI Search</td><td>Azure AI Search</td></tr>
-<tr><td>Orchestration</td><td>Step Functions / Lambda</td><td>Cloud Run / Workflows</td><td>Container Apps / Functions</td></tr>
-<tr><td>Observability</td><td>CloudWatch / X-Ray</td><td>Cloud Monitoring / Trace</td><td>Azure Monitor / App Insights</td></tr>
-<tr><td>Identity &amp; policy</td><td>IAM / SCPs</td><td>IAM / VPC-SC</td><td>Entra ID / Azure Policy</td></tr>
+<blockquote>All figures below are hypothetical teaching data, invented for this case.</blockquote>
+<h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
+<p>You launched a subscription tier for a consumer app. Forecast: 500k subscribers in 90 days. Actual at day 90: 210k. Leadership review is next week; the team is demoralised; a stakeholder wants the tier killed, another wants double marketing spend. Diagnose the miss and manage the room. Objective: honest decomposition, revised forecast, decision with criteria. Constraints: no hiding behind vanity metrics; marketing budget is finite; churn data is still young.</p>
+<h2 id="clarifying-questions-and-assumed-answers">Clarifying questions — and assumed answers</h2>
+<p>Which funnel stage missed: reach, conversion, or retention? Was forecast built on tested or assumed rates? What changed externally? Assumed: forecast assumed trial-start rate 6% of MAU and trial-to-paid 45%; actual 3.8% and 38%; a competitor launched a free tier in week 3.</p>
+<h2 id="exhibit-1-forecast-vs-actual-decomposition-hypothetical">Exhibit 1: forecast vs actual decomposition (hypothetical)</h2>
+<p>MAU 10M. Funnel per month at steady state:</p>
+<div class='table-wrap'><table><thead><tr><th>Stage</th><th>Forecast</th><th>Actual</th><th>Ratio</th></tr></thead><tbody>
+<tr><td>Trial starts/month</td><td>600k (6.0% MAU)</td><td>380k (3.8%)</td><td>0.63</td></tr>
+<tr><td>Trial-to-paid</td><td>45%</td><td>38%</td><td>0.84</td></tr>
+<tr><td>New subs/month</td><td>270k</td><td>144k</td><td>0.53</td></tr>
+<tr><td>Monthly churn</td><td>5%</td><td>7.5%</td><td>1.5x worse</td></tr>
+<tr><td>Subs at day 90</td><td>500k</td><td>210k</td><td>0.42</td></tr>
 </tbody></table></div>
-<p>Pick based on data gravity and existing identity, not feature checklists; keep the eval and prompt layer portable.</p>
+<p>Note the day-90 totals reflect the launch ramp (month-3 run-rates were not achieved in months 1–2; cumulative adds were ~560k forecast vs ~245k actual before churn). Decomposition: trial-start miss explains ~55% of the gap, conversion ~20%, churn ~25% (compounding). Root causes with evidence: (1) paywall placement — trial prompt shown after core action completion, but 40% of MAU never reach that screen weekly (instrumentation shows prompt seen by 5.2M, not assumed 8M); (2) price ₹299 vs competitor free tier anchoring willingness-to-pay; (3) churn concentrated in users who never used the flagship feature (68% of churners used it zero times) — onboarding failure, not value failure for engaged users: subscribers using flagship feature 3+ times/week churn at 3.1%.</p>
+<p>Unit economics at actuals: price ₹299, gross margin 78% → ₹233/month contribution. CAC via marketing ₹650; organic CAC ~₹90 (prompt-driven). Blended CAC at current mix (70% organic) ≈ ₹258. LTV at 7.5% churn = ₹233/0.075 ≈ ₹3,107. LTV/CAC ≈ 12 — the business is healthy; the forecast was fantasy. At forecast churn 5%, LTV would be ₹4,660; the miss is scale and speed, not viability. That distinction drives the recommendation.</p>
+<h2 id="step-by-step-plan">Step-by-step plan</h2>
+<p><strong>Fix reach (weeks 1–3):</strong> move trial prompt to two additional high-traffic surfaces; prompt-seen target 5.2M → 7.5M MAU. Expected trial starts +35% if rate holds: 380k → 513k/month.</p>
+<p><strong>Fix activation (weeks 2–6):</strong> onboarding checklist driving flagship-feature first use within 48 hours; target zero-use share of new subs 45% → 25%. Modelled churn 7.5% → 6.0%.</p>
+<p><strong>Price test (weeks 4–8):</strong> ₹249 vs ₹299 vs ₹299 with annual anchor; measure revenue per trial start at day 60, not conversion alone. Competitor-free anchoring may make ₹249 win on volume.</p>
+<p><strong>Revised forecast:</strong> trial starts 513k × conversion 40% (activation lift) = 205k new subs/month, churn 6% → steady state ≈ 3.4M subs long-run; day-180 subs (three more months at 205k adds and 6% churn) ≈ <strong>750k</strong>. Present forecast as range (650k–850k) with assumptions listed — the original sin was a point forecast on untested rates.</p>
+<p><strong>Kill/pivot criteria, pre-agreed:</strong> if by day 180 subs &lt;600k or churn stays &gt;7% despite activation fix, tier folds into main product as feature, team redeploys. Criteria agreed now, while heads are cool.</p>
+<p>Stakeholder management: lead with decomposition, not excuses; own the forecast error explicitly ("we assumed prompt reach we had not instrumented"); separate what we learned (engaged-user churn 3.1% proves value) from what we got wrong; give the kill criteria to the sceptic and the revised plan to the spender, with marketing spend gated on activation fix landing first — pouring CAC into a leaky bucket at 7.5% churn is the one option maths forbids. Doubling marketing now: +₹20M spend buys ~31k subs at ₹650 CAC, worth LTV ₹3,107 each — actually positive, but same spend after churn fix buys subs worth ₹3,883. Sequence matters; spend after the fix.</p>
+<h2 id="recommendation">Recommendation</h2>
+<p>Do not kill; do not double spend yet. Fix reach and activation, test price, reforecast as a range, pre-agree kill criteria for day 180. Report weekly on funnel stages, not just subscriber count.</p>
+<h2 id="diagram">Diagram</h2>
+<pre><code>[Forecast 500k subs day 90] vs [actual 210k]
+      |
+      v
+[Decompose: reach 0.63x, conversion 0.84x, churn 1.5x worse]
+      |
+      +-- Fix reach (wks 1-3): prompt on high-traffic surfaces
+      +-- Fix activation (wks 2-6): flagship first use in 48 hrs
+      +-- Price test (wks 4-8): Rs249 vs Rs299 vs annual anchor
+      |
+      v
+[Revised forecast as range + kill criteria agreed now]
+      |
+      v
+[Marketing spend gated on activation fix]</code></pre>
+<h2 id="two-alternates-and-when-each-wins">Two alternates, and when each wins</h2>
+<div class='table-wrap'><table><thead><tr><th>Option</th><th>Maths</th><th>Wins when</th></tr></thead><tbody>
+<tr><td>Kill tier now</td><td>Saves team cost ~₹8M/quarter; forfeits LTV/CAC 12 business</td><td>Engaged-user churn were also high — value itself absent</td></tr>
+<tr><td>Double marketing immediately</td><td>Subs grow faster; CAC-heavy cohort churns 7.5%, payback still fine but wasteful vs sequenced spend</td><td>Competitor land-grab makes speed decisive and activation is already fixed</td></tr>
+</tbody></table></div>
+<h2 id="scaling">Scaling</h2>
+<p>Forecast discipline scales: every launch forecast must show funnel rates with sources (tested vs assumed) and ranges. Instrumentation of prompt reach before launch would have caught the biggest error for near-zero cost. As subs scale, churn composition (never-activated vs value-churned) remains the metric that tells you whether to fix onboarding or product.</p>
 <h2 id="traps">Traps</h2>
 <ul>
-<li>Solving the stated symptom without checking the baseline or segment mix.</li>
-<li>Quoting model quality without cost per successful outcome.</li>
-<li>No guardrail metric, no rollback, no owner for silent degradation.</li>
-<li>Treating hypothetical numbers as facts instead of labelled assumptions.</li>
+<li>Defending the forecast instead of decomposing it.</li>
+<li>Vanity metrics (trial starts) while churn compounds quietly.</li>
+<li>Spending marketing into un-fixed activation.</li>
+<li>Point forecasts on untested assumptions, presented as commitments.</li>
 </ul>
-<h2 id="follow-up-questions">Follow-up questions</h2>
-<ul>
-<li>What metric would make you kill this after launch?</li>
-<li>Where does a human stay in the loop, and what does that cost at 10x?</li>
-<li>How do you eval this before launch and monitor it after?</li>
-<li>What breaks first at 10x and 100x?</li>
-<li>Build, buy, or partner — and what flips the answer?</li>
-</ul>
+<h2 id="follow-ups-with-answers">Follow-ups, with answers</h2>
+<p><strong>Leadership: "Why should we trust the new forecast?"</strong> Because each rate now has 90 days of observed data or a named test to measure it, and it is a range with kill criteria. Trust the process, verify weekly.</p>
+<p><strong>Team morale after a public miss.</strong> Credit the engaged-churn finding — the team built something users who try it keep. The miss was reach and onboarding, both fixable, both now owned.</p>
+<p><strong>Competitor free tier — match it?</strong> No: our paid tier's engaged churn 3.1% shows differentiated value. Compete on flagship feature depth; use price test to find the point free-anchoring stops binding.</p>
+<p><strong>What if activation fix does not move churn?</strong> Then value communication or feature-market fit is the issue; day-180 criteria trigger the fold-in decision without another debate cycle.</p>
 <h2 id="rubric">Rubric</h2>
-<ul>
-<li><strong>Structure and framing</strong> — 20 pts</li>
-<li><strong>Quantification and economics</strong> — 25 pts</li>
-<li><strong>Solution depth and trade-offs</strong> — 25 pts</li>
-<li><strong>Risk, evals and guardrails</strong> — 15 pts</li>
-<li><strong>Communication and recommendation</strong> — 15 pts</li>
-</ul>
-<h2 id="60-90-second-closing">60-90 second closing</h2>
-<p>"My recommendation is the layered path: rules for the safe slice, AI for the ambiguous middle, humans for the high-stakes tail, launched behind an eval gate with [primary metric] and [guardrail] reviewed weekly. The decision flips if [flip condition]. The first thing I would validate this week is [cheapest falsifying experiment]."</p></article><nav class='pager'><a href='0049-migrate-banking-users-to-a-new-app.html'>&larr; Migrate banking users to a new app</a><a class='next' href='index.html'>Home &rarr;</a></nav>
+<p>Funnel decomposition 30 · unit economics at actuals 25 · sequenced fix plan 25 · stakeholder/kill-criteria handling 20.</p>
+<h2 id="closing-60-90-seconds">Closing (60–90 seconds)</h2>
+<p>"We forecast 500,000 subscribers and got 210,000, and the decomposition matters more than the headline: prompt reach was 5.2 million users, not the 8 million we assumed, and churn is concentrated in subscribers who never used the flagship feature — those who do churn at 3.1%. At actuals, LTV to CAC is still about twelve, so this is a scale miss, not a dead product. I would fix reach and activation, test price, reforecast as a range to roughly 750,000 by day 180, and agree kill criteria now. Killing it wastes a working business; doubling marketing before fixing churn wastes the money."</p></article><nav class='pager'><a href='0049-migrate-banking-users-to-a-new-app.html'>&larr; Migrate banking users to a new app</a><a class='next' href='index.html'>Home &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt'>Prompt</a><a class='toc-2' href='#clarifying-questions-to-ask-first'>Clarifying questions to ask first</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution-outline'>Model solution outline</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#deployment-aws-google-cloud-azure'>Deployment — AWS / Google Cloud / Azure</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-up-questions'>Follow-up questions</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#60-90-second-closing'>60-90 second closing</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions-and-assumed-answers'>Clarifying questions — and assumed answers</a><a class='toc-2' href='#exhibit-1-forecast-vs-actual-decomposition-hypothetical'>Exhibit 1: forecast vs actual decomposition (hypothetical)</a><a class='toc-2' href='#step-by-step-plan'>Step-by-step plan</a><a class='toc-2' href='#recommendation'>Recommendation</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#two-alternates-and-when-each-wins'>Two alternates, and when each wins</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-ups-with-answers'>Follow-ups, with answers</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#closing-60-90-seconds'>Closing (60–90 seconds)</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

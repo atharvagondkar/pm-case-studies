@@ -78,73 +78,62 @@
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
 <main><article><h1 id="duolingo-for-shift-workers">Duolingo for shift workers</h1>
-<blockquote>Company numbers are hypothetical teaching data, not internal or leaked figures.</blockquote>
-<h2 id="prompt">Prompt</h2>
-<p>You are the product management lead facing this situation: <strong>Duolingo for shift workers</strong>. The interviewer wants a decision, not a survey: clarify, structure, quantify with labelled hypothetical numbers, recommend, and defend the trade-off under follow-ups.</p>
-<h2 id="clarifying-questions-to-ask-first">Clarifying questions to ask first</h2>
+<blockquote>All figures below are hypothetical teaching numbers, not internal data.</blockquote>
+<h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
+<p>Design Duolingo for shift workers — nurses, factory staff, drivers, retail and hospitality workers on rotating rosters. Objective: sustain a learning habit when "daily" is meaningless because sleep and work rotate. Constraints: sessions happen in break rooms and commutes, often offline and one-handed; streak mechanics currently punish exactly this user; no employer integration assumed in v1. Success is weekly learning consistency and D30/D90 retention, not an unbroken calendar streak.</p>
+<h2 id="clarifying-questions">Clarifying questions</h2>
 <ul>
-<li>Who is affected, how many, and what does success look like in one metric plus one guardrail?</li>
-<li>What is the time horizon and what is explicitly out of scope?</li>
-<li>What data exists today, and where is it known to lie?</li>
-<li>What constraints are hard: budget, latency, regulation, team size, existing contracts?</li>
+<li>Which shift pattern dominates: fixed nights, rotating 12-hour shifts, or gig/variable hours? Design for rotating first.</li>
+<li>Goal: retention of existing users who churn after streak loss, or acquisition of a new segment?</li>
+<li>Session length available: 3-minute micro-breaks or 15-minute commutes?</li>
+<li>Can notifications use roster/sleep windows the user sets, without calendar access?</li>
+<li>Is speaking practice viable in shared break rooms, or must listening/typing lead?</li>
 </ul>
 <h2 id="structure">Structure</h2>
-<ol>
-<li><strong>Frame</strong> — restate the problem as an outcome gap with a measurable baseline.</li>
-<li><strong>Segment</strong> — split users/requests by value and risk; the average hides the decision.</li>
-<li><strong>Options</strong> — at least three: do nothing/minimal, the recommended path, and the aggressive path.</li>
-<li><strong>Economics</strong> — cost per successful outcome, not cost per attempt; include human review and failure cost.</li>
-<li><strong>Risk and guardrails</strong> — worst credible failure, detection, rollback, owner.</li>
-<li><strong>Rollout</strong> — smallest measurable launch, eval gate, expansion criteria, kill criterion.</li>
-</ol>
-<h2 id="model-solution-outline">Model solution outline</h2>
-<p>Start from the metric tree: primary outcome, input metrics you control, guardrails you must not break. Hypothetical sizing example (labelled teaching numbers): if 100,000 monthly users hit this flow and 8% fail today, that is 8,000 failures; halving failure at a fully-loaded cost of 2 units per attempt costs 200,000 units to save 4,000 failures — 50 units per saved failure. Compare that with the value of a saved failure before recommending anything. Sensitivity-check the two numbers that flip the decision and say so out loud.</p>
-<p>Then design the intervention in layers: deterministic rules for the known-safe slice, model/AI for the ambiguous middle, human review for the high-stakes tail. Each layer needs an eval set, a quality bar, and monitoring that would catch silent degradation — acceptance rate alone lies, so pair it with outcome and complaint metrics.</p>
+<p>Identify why the habit loop breaks (streak loss → shame → churn; reminders firing during sleep; lessons too long for breaks), then redesign the unit of consistency from calendar day to wake cycle, and the session from fixed lesson to resumable micro-unit.</p>
+<h2 id="model-solution">Model solution</h2>
+<p><strong>Wake-cycle streaks.</strong> Replace the midnight deadline with a personal day anchored to the user's wake time: a "day" runs wake-to-wake, set once and adjustable, or inferred from first app open after 4+ hours inactive. Streak freezes become "rest days" earned by completing a weekly goal, framed as planned recovery — language shift workers already respect from fitness. Weekly goal (e.g. 5 sessions of any length) replaces daily perfection; the home screen shows a week ring, not a flame about to die.</p>
+<p><strong>Roster-aware reminders.</strong> Onboarding asks shift pattern in plain terms ("I work nights", "My hours rotate") and sleep window; notifications fire only in the two hours after waking and before a shift, never during declared sleep. If the user opens the app at 3 a.m. on break, that becomes a learned practice window. One notification maximum per wake cycle; nagging a nurse post-night-shift is a churn and reputation event.</p>
+<p><strong>Micro-sessions.</strong> Break lessons into 90-second units that save mid-exercise and resume exactly; a "break mode" queue pre-downloads the next three units for offline, low-data use, with listening and tapping exercises first and speaking exercises deferred to a "later, somewhere private" list. Progress counts by XP and units, so a 90-second session still advances the week ring.</p>
+<p><strong>Quantification (hypothetical).</strong> Suppose 4M monthly users self-identify irregular schedules and their D30 retention is 18% versus 27% for regular-schedule users. If wake-cycle streaks plus roster reminders lift D30 by 4 points for the 50% who enable them, that retains 4M × 0.5 × 0.04 = 80,000 extra users at D30 per cohort month. At a hypothetical 6% Super conversion and $7/month, that is roughly 4,800 subscribers and ~$400k annual revenue per monthly cohort, compounding as cohorts stack. Sensitivity: if lift is only 1.5 points, still 30,000 retained — the feature is cheap (scheduling logic, not content), so even small lifts clear the bar. Experiment: randomise among irregular-schedule users; primary metric D30 retention; guardrails notification opt-out rate and sleep-window violations (target zero).</p>
+<p><strong>Motivation design.</strong> Leagues currently reward daily grinders; add opt-in "shift leagues" ranked by weekly XP with rest days neutral, and celebrate "4 weeks consistent" milestones. Copy acknowledges reality: "Night shift done. Two minutes before sleep?" beats "Don't break your streak!"</p>
+<h2 id="diagram">Diagram</h2>
+<pre><code>[Shift roster / wake time] -&gt; wake-cycle day boundary (not midnight)
+      |
+      v
+[Roster-aware reminder] -&gt; 2-5 min micro-session at break / commute
+      |
+      v
+[Streak counts wake cycles] -&gt; freeze for roster flips, no guilt copy
+      |
+      v
+[Measure D30 by schedule type] -&gt; employer cohorts only if habit holds</code></pre>
 <h2 id="alternate-solutions">Alternate solutions</h2>
 <ul>
-<li><strong>Minimal / rules-first</strong> — wins when volume is low, stakes are high, or data is thin; loses on coverage and maintenance.</li>
-<li><strong>Platform / build-for-reuse</strong> — wins when three or more teams share the problem; loses on time-to-first-value.</li>
-<li><strong>Buy / partner</strong> — wins when the capability is undifferentiated and time matters; loses on unit cost at scale and roadmap control.</li>
+<li><strong>Employer-sponsored cohorts (hospital/factory teams):</strong> wins on distribution and social accountability; loses on sales cycles, privacy concerns about employer visibility, and excludes gig workers.</li>
+<li><strong>Simply more streak freezes for everyone:</strong> wins on build cost; loses because reminders still fire during sleep and lessons still exceed break length — it treats one symptom.</li>
 </ul>
-<p>State the evidence that would switch you between these.</p>
-<h2 id="scaling">Scaling</h2>
-<p>At 10x: unit cost, latency tail, and review-queue capacity break first — automate triage, cache, and tier by risk. At 100x: data freshness, abuse, and organisational ownership break — you need platform guardrails, budgets per team, and evals in CI, not heroics.</p>
-<h2 id="deployment-aws-google-cloud-azure">Deployment — AWS / Google Cloud / Azure</h2>
-<div class='table-wrap'><table><thead><tr><th>Layer</th><th>AWS</th><th>Google Cloud</th><th>Azure</th></tr></thead><tbody>
-<tr><td>Model serving</td><td>Bedrock / SageMaker</td><td>Vertex AI / Gemini Enterprise</td><td>Microsoft Foundry / Azure OpenAI</td></tr>
-<tr><td>Retrieval</td><td>OpenSearch / Kendra</td><td>Vertex AI Search</td><td>Azure AI Search</td></tr>
-<tr><td>Orchestration</td><td>Step Functions / Lambda</td><td>Cloud Run / Workflows</td><td>Container Apps / Functions</td></tr>
-<tr><td>Observability</td><td>CloudWatch / X-Ray</td><td>Cloud Monitoring / Trace</td><td>Azure Monitor / App Insights</td></tr>
-<tr><td>Identity &amp; policy</td><td>IAM / SCPs</td><td>IAM / VPC-SC</td><td>Entra ID / Azure Policy</td></tr>
-</tbody></table></div>
-<p>Pick based on data gravity and existing identity, not feature checklists; keep the eval and prompt layer portable.</p>
+<h2 id="scaling-and-deployment">Scaling and deployment</h2>
+<p>Wake-cycle logic is a per-user timezone-like offset in the streak service; reminder scheduling moves from fixed local times to per-user windows, a modest backend change. Offline packs reuse existing download infrastructure. Cloud-agnostic: AWS (EventBridge Scheduler, DynamoDB user prefs), Google Cloud (Cloud Scheduler, Firestore), Azure (Functions timer triggers, Cosmos DB) all suffice; the risk is notification correctness, so add a pre-send check that suppresses any push inside a declared sleep window and logs violations. Localise shift vocabulary carefully — "rotating roster" and "swing shift" do not translate literally everywhere.</p>
 <h2 id="traps">Traps</h2>
 <ul>
-<li>Solving the stated symptom without checking the baseline or segment mix.</li>
-<li>Quoting model quality without cost per successful outcome.</li>
-<li>No guardrail metric, no rollback, no owner for silent degradation.</li>
-<li>Treating hypothetical numbers as facts instead of labelled assumptions.</li>
+<li>Assuming a 9-to-5 day and midnight deadlines; that assumption is the bug.</li>
+<li>Sending motivational pushes during daytime sleep after night shifts.</li>
+<li>Requiring speaking exercises in shared, quiet break rooms.</li>
+<li>Framing rest days as failure or selling freezes to people whose roster, not motivation, broke the streak.</li>
+<li>Measuring daily active users for a cohort whose healthy pattern is five days a week.</li>
 </ul>
-<h2 id="follow-up-questions">Follow-up questions</h2>
-<ul>
-<li>What metric would make you kill this after launch?</li>
-<li>Where does a human stay in the loop, and what does that cost at 10x?</li>
-<li>How do you eval this before launch and monitor it after?</li>
-<li>What breaks first at 10x and 100x?</li>
-<li>Build, buy, or partner — and what flips the answer?</li>
-</ul>
-<h2 id="rubric">Rubric</h2>
-<ul>
-<li><strong>Structure and framing</strong> — 20 pts</li>
-<li><strong>Quantification and economics</strong> — 25 pts</li>
-<li><strong>Solution depth and trade-offs</strong> — 25 pts</li>
-<li><strong>Risk, evals and guardrails</strong> — 15 pts</li>
-<li><strong>Communication and recommendation</strong> — 15 pts</li>
-</ul>
-<h2 id="60-90-second-closing">60-90 second closing</h2>
-<p>"My recommendation is the layered path: rules for the safe slice, AI for the ambiguous middle, humans for the high-stakes tail, launched behind an eval gate with [primary metric] and [guardrail] reviewed weekly. The decision flips if [flip condition]. The first thing I would validate this week is [cheapest falsifying experiment]."</p></article><nav class='pager'><a href='0003-google-maps-for-wheelchair-users.html'>&larr; Google Maps for wheelchair users</a><a class='next' href='0005-airbnb-for-30-night-remote-workers.html'>Airbnb for 30+ night remote workers &rarr;</a></nav>
+<h2 id="interview-follow-ups">Interview follow-ups</h2>
+<p><strong>Q: How do you detect shift workers without asking?</strong> Ask once at onboarding with a non-judgmental option, plus infer from erratic session times and offer the mode; never silently change streak rules.</p>
+<p><strong>Q: Won't wake-cycle streaks be gamed?</strong> Anchor changes limited to once per week; XP caps per wake cycle already limit farming, and gaming a language streak harms only the gamer.</p>
+<p><strong>Q: What about content relevance?</strong> Later, occupational vocabulary packs (healthcare, hospitality) — but habit mechanics first, since content cannot help churned users.</p>
+<p><strong>Q: Success metric if DAU falls?</strong> Weekly active learners and D90 retention; DAU can dip as rest days legitimise days off while retention rises — agree this with leadership before launch.</p>
+<h2 id="scoring-rubric">Scoring rubric</h2>
+<p>Strong answers redefine "day", fix notifications around sleep, shrink session units, and quantify retention lift. Weak answers add a night-mode theme and more freezes.</p>
+<h2 id="60-90-second-closing">60–90 second closing</h2>
+<p>"Shift workers do not lack motivation; Duolingo's calendar does. A streak that dies at midnight and a reminder that fires during post-night-shift sleep punish exactly the users with the least predictable days. I would anchor the streak to the wake cycle, replace daily perfection with a weekly goal and earned rest days, send at most one reminder per wake cycle outside declared sleep, and break lessons into 90-second resumable offline units. Hypothetically, lifting D30 retention four points for half of a 4M irregular-schedule cohort retains 80,000 extra learners per monthly cohort. Measure weekly consistency and D90 retention, and accept that healthy rest days may soften DAU while the habit survives."</p></article><nav class='pager'><a href='0003-google-maps-for-wheelchair-users.html'>&larr; Google Maps for wheelchair users</a><a class='next' href='0005-airbnb-for-30-night-remote-workers.html'>Airbnb for 30+ night remote workers &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt'>Prompt</a><a class='toc-2' href='#clarifying-questions-to-ask-first'>Clarifying questions to ask first</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution-outline'>Model solution outline</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#deployment-aws-google-cloud-azure'>Deployment — AWS / Google Cloud / Azure</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-up-questions'>Follow-up questions</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#60-90-second-closing'>60-90 second closing</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

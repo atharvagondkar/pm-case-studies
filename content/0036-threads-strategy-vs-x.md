@@ -5,81 +5,92 @@ order: 36
 ---
 # Threads strategy vs X
 
-> Company numbers are hypothetical teaching data, not internal or leaked figures.
+> All figures below are hypothetical teaching data, invented for this case.
 
+## Prompt, objective, constraints
 
-## Prompt
+Threads launched off Instagram's graph and grew fast, but daily engagement trails X, which owns real-time news, sports and politics conversation. Decide Threads' strategy: chase X's use case or differentiate? Objective: DAU/MAU ratio and creator retention up within 18 months, ad revenue started without wrecking the product. Constraints: brand safety for advertisers is non-negotiable; moderation at scale is expensive; Instagram cross-promotion cannot be the only growth engine forever.
 
-You are the product management lead facing this situation: **Threads strategy vs X**. The interviewer wants a decision, not a survey: clarify, structure, quantify with labelled hypothetical numbers, recommend, and defend the trade-off under follow-ups.
+## Clarifying questions — and assumed answers
 
-## Clarifying questions to ask first
+What do retained Threads users actually do — follow friends, creators, or topics? Where does session time go? Which creators earn money on X but not Threads? Assumed: retained users follow creators/interests, not news; news/politics is 8% of Threads time vs 35% on X; creators cite no revenue share and weak discovery as top complaints.
 
-- Who is affected, how many, and what does success look like in one metric plus one guardrail?
-- What is the time horizon and what is explicitly out of scope?
-- What data exists today, and where is it known to lie?
-- What constraints are hard: budget, latency, regulation, team size, existing contracts?
+## Exhibit 1: the two products in numbers (hypothetical)
 
-## Structure
+| Metric | Threads | X |
+| --- | ---: | ---: |
+| MAU | 300M | 550M |
+| DAU/MAU | 28% | 42% |
+| Sessions/day per DAU | 3.1 | 5.4 |
+| Time: creators/interests | 62% | 40% |
+| Time: news/politics/sport live | 8% | 35% |
+| Ad CPM (brand-safe inventory) | $14 (test) | $6 |
+| Moderation cost per 1k posts | $0.90 | $0.45 |
 
-1. **Frame** — restate the problem as an outcome gap with a measurable baseline.
-2. **Segment** — split users/requests by value and risk; the average hides the decision.
-3. **Options** — at least three: do nothing/minimal, the recommended path, and the aggressive path.
-4. **Economics** — cost per successful outcome, not cost per attempt; include human review and failure cost.
-5. **Risk and guardrails** — worst credible failure, detection, rollback, owner.
-6. **Rollout** — smallest measurable launch, eval gate, expansion criteria, kill criterion.
+The exhibit says Threads is not a smaller X; it is a different product with weaker habit. Chasing live news means competing where X's network of journalists, teams and officials already lives, with higher moderation cost per post and lower advertiser CPMs. The CPM line is the tell: brand-safe, interest-based inventory monetises at more than double.
 
-## Model solution outline
+## Step-by-step strategy and maths
 
-Start from the metric tree: primary outcome, input metrics you control, guardrails you must not break. Hypothetical sizing example (labelled teaching numbers): if 100,000 monthly users hit this flow and 8% fail today, that is 8,000 failures; halving failure at a fully-loaded cost of 2 units per attempt costs 200,000 units to save 4,000 failures — 50 units per saved failure. Compare that with the value of a saved failure before recommending anything. Sensitivity-check the two numbers that flip the decision and say so out loud.
+**Bet 1 — interest graph, not follower graph.** Default feed ranked by topic affinity with explicit topic follows and "not interested" training. Modelled effect from similar ranking shifts: DAU/MAU 28% → 34% over 12 months = DAU 84M → 102M at flat MAU. Ad inventory at 8 impressions/DAU/day, 60% fill, $14 CPM: 102M × 8 × 0.6 × $14/1000 ≈ **$6.9M/day ≈ $2.5B/year** run-rate. Every DAU/MAU point is worth roughly $74M/year at these assumptions (3M DAU × 8 × 0.6 × $14/1000 × 365) — habit, not MAU, is the revenue lever.
 
-Then design the intervention in layers: deterministic rules for the known-safe slice, model/AI for the ambiguous middle, human review for the high-stakes tail. Each layer needs an eval set, a quality bar, and monitoring that would catch silent degradation — acceptance rate alone lies, so pair it with outcome and complaint metrics.
+**Bet 2 — creator economics.** Revenue share: 55% of ad revenue on a creator's posts to creators with 10k+ followers, plus subscription tools. Cost at full run-rate: if creator posts carry 40% of impressions, payout = 0.55 × 0.4 × $2.5B = **$550M/year**. Return: creator churn is the supply constraint; assume top-10k creator weekly posting rate 61% → 78%, which feeds Bet 1's feed quality. X pays creators from subscriptions; Threads paying from ads aligns creator income with brand-safe content — deliberately.
 
-## Alternate solutions
+**Bet 3 — live moments, selectively.** Do not build a newsroom product. Do build live scores, watch-party threads and event pages for sports/entertainment, where conversation is brand-safe and Instagram's audience already cares. Cost: data licensing ~$40M/year assumed; return: session frequency on event days, the weakest DAU/MAU driver.
 
-- **Minimal / rules-first** — wins when volume is low, stakes are high, or data is thin; loses on coverage and maintenance.
-- **Platform / build-for-reuse** — wins when three or more teams share the problem; loses on time-to-first-value.
-- **Buy / partner** — wins when the capability is undifferentiated and time matters; loses on unit cost at scale and roadmap control.
-State the evidence that would switch you between these.
+**Explicitly not doing:** politics-first ranking, anonymous accounts, paying for viral outrage. Each raises moderation cost per 1k posts toward X levels and cuts CPM toward $6 — at $6 CPM the Bet 1 revenue line falls from $2.5B to $1.07B. Differentiation is worth ~$1.4B/year in this model; that is the strategy in one number.
+
+## Recommendation
+
+Position Threads as "the interest conversation app": topic graph, creator revenue share, entertainment/sport live moments, brand-safe by design. Success metrics: DAU/MAU ≥34%, top-creator weekly posting ≥75%, CPM held ≥$12 as ad load rises, moderation cost per 1k posts flat. Report MAU last; it is the vanity metric that got us here.
+
+## Diagram
+
+```text
+[Threads: interest conversation, $14 CPM] vs [X: news/live, $6 CPM]
+      |
+      +-- Bet 1: interest graph ranking -> DAU/MAU 28% -> 34%
+      +-- Bet 2: creator revenue share 55% on creator-post ads
+      +-- Bet 3: live moments selectively (licensed, brand-safe)
+      |
+      v
+[Explicitly not cloning news/politics ranking]
+      |
+      v
+[Guardrails: CPM >=$12, moderation cost flat, creator posting >=75%]
+```
+
+## Two alternates, and when each wins
+
+| Option | Maths | Wins when |
+| --- | --- | --- |
+| Clone X: news, politics, real-time ranking | DAU/MAU maybe 38%, CPM → $6–8, moderation cost doubles; revenue ≈ 114M DAU × 8 × 0.6 × $7/1000 ≈ $1.4B/yr | X collapses or is banned in major markets and its graph is suddenly contestable |
+| Fold Threads into Instagram as a tab | Saves ~$600M/yr standalone costs; loses text-native creators to rivals | DAU/MAU stalls under 25% despite ranking work — the habit is not forming |
 
 ## Scaling
 
-At 10x: unit cost, latency tail, and review-queue capacity break first — automate triage, cache, and tier by risk. At 100x: data freshness, abuse, and organisational ownership break — you need platform guardrails, budgets per team, and evals in CI, not heroics.
-
-## Deployment — AWS / Google Cloud / Azure
-
-| Layer | AWS | Google Cloud | Azure |
-| --- | --- | --- | --- |
-| Model serving | Bedrock / SageMaker | Vertex AI / Gemini Enterprise | Microsoft Foundry / Azure OpenAI |
-| Retrieval | OpenSearch / Kendra | Vertex AI Search | Azure AI Search |
-| Orchestration | Step Functions / Lambda | Cloud Run / Workflows | Container Apps / Functions |
-| Observability | CloudWatch / X-Ray | Cloud Monitoring / Trace | Azure Monitor / App Insights |
-| Identity & policy | IAM / SCPs | IAM / VPC-SC | Entra ID / Azure Policy |
-
-Pick based on data gravity and existing identity, not feature checklists; keep the eval and prompt layer portable.
+At 1B MAU, moderation and recommendation quality in 40+ languages decide retention; topic graph models must be local, not translated US interests. Fediverse interoperability is a scaling hedge: creators can take their audience, which paradoxically makes them invest more. Ad load scaling must be gradual — each extra impression/DAU/day at $14 CPM is ~$310M/year, tempting enough to wreck the feed; cap load increases to one per quarter with DAU/MAU guardrail.
 
 ## Traps
 
-- Solving the stated symptom without checking the baseline or segment mix.
-- Quoting model quality without cost per successful outcome.
-- No guardrail metric, no rollback, no owner for silent degradation.
-- Treating hypothetical numbers as facts instead of labelled assumptions.
+- Optimising MAU via Instagram prompts while DAU/MAU rots.
+- Importing X's conflict dynamics for engagement, then wondering why CPMs fell.
+- Paying creators for raw impressions, incentivising clickbait over retention.
+- Launching ads at full load before habit forms.
 
-## Follow-up questions
+## Follow-ups, with answers
 
-- What metric would make you kill this after launch?
-- Where does a human stay in the loop, and what does that cost at 10x?
-- How do you eval this before launch and monitor it after?
-- What breaks first at 10x and 100x?
-- Build, buy, or partner — and what flips the answer?
+**Users demand a chronological following feed.** Ship it as a tab; default stays ranked. Assumed 15% use it daily and retain better — choice is cheap, default is strategy.
+
+**Breaking news happens and Threads looks slow.** Accept it. Link out, show verified sources in topic pages, win the reaction conversation an hour later. Being second on news and first on interests is the position.
+
+**Advertisers ask for X-style reach.** Sell incremental reach over Instagram plus brand safety; price on CPM premium, not volume.
+
+**What kills the creator share?** If payout concentrates in the top 100 creators (>50% of pool), broaden eligibility and weight by retained viewers, not impressions.
 
 ## Rubric
 
-- **Structure and framing** — 20 pts
-- **Quantification and economics** — 25 pts
-- **Solution depth and trade-offs** — 25 pts
-- **Risk, evals and guardrails** — 15 pts
-- **Communication and recommendation** — 15 pts
+Exhibit contrasting habit/CPM/moderation 25 · DAU/MAU revenue maths 30 · creator economics 20 · explicit non-goals 15 · alternates 10.
 
-## 60-90 second closing
+## Closing (60–90 seconds)
 
-"My recommendation is the layered path: rules for the safe slice, AI for the ambiguous middle, humans for the high-stakes tail, launched behind an eval gate with [primary metric] and [guardrail] reviewed weekly. The decision flips if [flip condition]. The first thing I would validate this week is [cheapest falsifying experiment]."
+"Threads will not out-X X: news and politics are 35% of their time and 8% of ours, and their graph already owns that habit. Our asset is brand-safe interest conversation monetising at $14 CPM against their $6. So I would build the topic graph, pay creators 55% of ad revenue on their posts, add live sport and entertainment moments, and refuse the outrage economy on purpose. Moving DAU/MAU from 28 to 34% is worth roughly $440M a year in ad run-rate. MAU got us the headline; habit is the business."

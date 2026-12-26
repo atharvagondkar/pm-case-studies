@@ -5,81 +5,93 @@ order: 35
 ---
 # Apple services bundling strategy
 
-> Company numbers are hypothetical teaching data, not internal or leaked figures.
+> All figures below are hypothetical teaching data, invented for this case.
 
+## Prompt, objective, constraints
 
-## Prompt
+Apple sells Music, TV+, Arcade, News+, Fitness+ and iCloud+ separately and as bundles. Decide the bundling strategy: push bundles harder, add tiers, or unbundle? Objective: services revenue per active device up 10% in 2 years, churn down. Constraints: content costs are largely fixed (originals) or per-stream (music); regulators scrutinise tying; hardware margins must not subsidise services invisibly.
 
-You are the product management lead facing this situation: **Apple services bundling strategy**. The interviewer wants a decision, not a survey: clarify, structure, quantify with labelled hypothetical numbers, recommend, and defend the trade-off under follow-ups.
+## Clarifying questions — and assumed answers
 
-## Clarifying questions to ask first
+Who holds multiple standalone subs today? What is churn by bundle vs standalone? Which service is the anchor and which is filler? Assumed: 1B active devices in scope; 220M paid service subscriptions across 150M paying accounts; iCloud+ is the anchor (storage pain is monthly), News+/Arcade are filler.
 
-- Who is affected, how many, and what does success look like in one metric plus one guardrail?
-- What is the time horizon and what is explicitly out of scope?
-- What data exists today, and where is it known to lie?
-- What constraints are hard: budget, latency, regulation, team size, existing contracts?
+## Exhibit 1: services today (hypothetical)
 
-## Structure
+| Service | Subs | Price/mo | Revenue/mo | Monthly churn | Variable cost ratio |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| iCloud+ | 90M | $2.99 | $269M | 1.2% | 25% |
+| Music | 70M | $10.99 | $769M | 2.8% | 70% |
+| TV+ | 40M | $9.99 | $400M | 4.5% | 85%* |
+| Arcade | 12M | $6.99 | $84M | 5.0% | 60% |
+| News+ | 8M | $12.99 | $104M | 4.0% | 70% |
+| **Total** | **220M** | — | **$1.63B/mo** | — | — |
 
-1. **Frame** — restate the problem as an outcome gap with a measurable baseline.
-2. **Segment** — split users/requests by value and risk; the average hides the decision.
-3. **Options** — at least three: do nothing/minimal, the recommended path, and the aggressive path.
-4. **Economics** — cost per successful outcome, not cost per attempt; include human review and failure cost.
-5. **Risk and guardrails** — worst credible failure, detection, rollback, owner.
-6. **Rollout** — smallest measurable launch, eval gate, expansion criteria, kill criterion.
+*TV+ content is mostly fixed cost; ratio shown at current scale. Bundle (all five + Fitness+) at $37.95 vs $43.95 for the five priced parts alone (Fitness+ excluded from that sum) is held by 18M accounts inside these numbers, churning at 1.6%/month.
 
-## Model solution outline
+Key insight: a Music-only account churns 2.8%/month → expected life 36 months, LTV revenue ≈ $396. A bundle account at $37.95 churns 1.6% → life 63 months, LTV ≈ $2,391. Even after discount, bundle LTV per account dwarfs standalone — if the account genuinely values 3+ services. The danger is discounting accounts who would have paid full price for 3 services anyway.
 
-Start from the metric tree: primary outcome, input metrics you control, guardrails you must not break. Hypothetical sizing example (labelled teaching numbers): if 100,000 monthly users hit this flow and 8% fail today, that is 8,000 failures; halving failure at a fully-loaded cost of 2 units per attempt costs 200,000 units to save 4,000 failures — 50 units per saved failure. Compare that with the value of a saved failure before recommending anything. Sensitivity-check the two numbers that flip the decision and say so out loud.
+## Step-by-step: three moves, costed
 
-Then design the intervention in layers: deterministic rules for the known-safe slice, model/AI for the ambiguous middle, human review for the high-stakes tail. Each layer needs an eval set, a quality bar, and monitoring that would catch silent degradation — acceptance rate alone lies, so pair it with outcome and complaint metrics.
+**Move 1 — "Pick-3" bundle at $24.95** (any three of Music/TV+/Arcade/News+/Fitness+, iCloud+ 200GB included). Target: 30M accounts currently holding exactly 2 standalone subs averaging $18.40/mo combined. If 40% (12M) upgrade to Pick-3: revenue +12M × ($24.95 − $18.40) = **+$79M/month**. Cannibalisation: 3M existing 3-service full-price payers ($32 avg) downgrade: −3M × $7 = −$21M. Net **+$58M/month**, churn on upgraded cohort assumed 2.8% → 1.9%, extending life ~17 months. Content cost: extra TV+/Arcade usage is mostly fixed-cost, so incremental margin ~80%.
 
-## Alternate solutions
+**Move 2 — iCloud+ storage ladder as the funnel.** "Storage full" prompts convert at high intent. Raise free tier messaging, offer 200GB included in any bundle. 90M iCloud+ subs, 55M on 50GB $0.99 tier (inside the $2.99 average). Moving 10M of them into bundles via storage need: even at Pick-3 economics above, each converted account is worth ~$6.55/mo more. Storage cost per GB falls yearly; price holds. This is the highest-margin lever because storage variable cost is 25%.
 
-- **Minimal / rules-first** — wins when volume is low, stakes are high, or data is thin; loses on coverage and maintenance.
-- **Platform / build-for-reuse** — wins when three or more teams share the problem; loses on time-to-first-value.
-- **Buy / partner** — wins when the capability is undifferentiated and time matters; loses on unit cost at scale and roadmap control.
-State the evidence that would switch you between these.
+**Move 3 — family sharing expansion.** Bundle accounts with 3+ family members churn at 1.1% vs 1.9% solo (assumed). Prompting family setup at bundle signup: if 5M solo bundle accounts add members, churn 1.9% → 1.1% implies expected life ~53 → ~91 months; initially that is ~40k fewer cancellations/month (5M × 0.8pts), retaining ~$1.5M/month of revenue in the first month and compounding thereafter. Cost: support and shared-storage consumption, minor.
+
+Combined: +$58M/mo from Pick-3, storage-led conversion feeding it, family churn reduction. Services revenue/device: $1.63B/mo over 1B devices = $1.63; adding ~$70M/mo run-rate by year two ≈ +4.3%, plus price rises on standalone Music/TV+ (+$1 each on 110M subs = +$110M/mo if churn response stays under 0.3pts) gets past the +10% objective. Sequence price rise after bundle value is established, so the bundle looks better by comparison — the classic decoy, used honestly.
+
+## Recommendation
+
+Launch Pick-3, make iCloud+ the included anchor in every bundle, push family setup, then raise standalone prices $1. Market the bundle on per-person family cost, not discount percentage. Guardrails: bundle downgrade rate, TV+ content cost per viewing hour, regulator complaints on tying (keep every service available standalone at a fair price — that is both legal cover and pricing architecture).
+
+## Diagram
+
+```text
+[Standalone churn 2.8-5.0%/mo] vs [bundle churn 1.6%/mo]
+      |
+      +-- Move 1: Pick-3 bundle $24.95 (iCloud+ always included)
+      +-- Move 2: iCloud+ storage ladder as the funnel
+      +-- Move 3: family sharing setup at signup
+      |
+      v
+[Net +$58M/mo after cannibalisation] -> then +$1 standalone price rises
+      |
+      v
+[Every service stays honestly available standalone]
+```
+
+## Two alternates, and when each wins
+
+| Option | Maths | Wins when |
+| --- | --- | --- |
+| One mega-bundle only, kill standalone | Forces $37.95; modelled account loss 25% of 150M, revenue falls despite higher ARPU | Content slate is so strong that must-have status holds — it is not, for News+/Arcade |
+| Unbundle and cut prices to grow subs | Music $8.99: volume +15% assumed, revenue −3%, royalty cost up | Objective is subscriber count for hardware lock-in, not services profit |
 
 ## Scaling
 
-At 10x: unit cost, latency tail, and review-queue capacity break first — automate triage, cache, and tier by risk. At 100x: data freshness, abuse, and organisational ownership break — you need platform guardrails, budgets per team, and evals in CI, not heroics.
-
-## Deployment — AWS / Google Cloud / Azure
-
-| Layer | AWS | Google Cloud | Azure |
-| --- | --- | --- | --- |
-| Model serving | Bedrock / SageMaker | Vertex AI / Gemini Enterprise | Microsoft Foundry / Azure OpenAI |
-| Retrieval | OpenSearch / Kendra | Vertex AI Search | Azure AI Search |
-| Orchestration | Step Functions / Lambda | Cloud Run / Workflows | Container Apps / Functions |
-| Observability | CloudWatch / X-Ray | Cloud Monitoring / Trace | Azure Monitor / App Insights |
-| Identity & policy | IAM / SCPs | IAM / VPC-SC | Entra ID / Azure Policy |
-
-Pick based on data gravity and existing identity, not feature checklists; keep the eval and prompt layer portable.
+At 2B devices, content fixed costs amortise beautifully but music royalties scale linearly — bundle mix shifting toward Music erodes margin. Regional pricing matters: $24.95 is trivial in the US, a month of discretionary income elsewhere; localised bundles with fewer services (Music + iCloud only) win in price-sensitive markets. Watch storage cost curves: if AI features make users store far more, iCloud+ margin compresses.
 
 ## Traps
 
-- Solving the stated symptom without checking the baseline or segment mix.
-- Quoting model quality without cost per successful outcome.
-- No guardrail metric, no rollback, no owner for silent degradation.
-- Treating hypothetical numbers as facts instead of labelled assumptions.
+- Discounting customers who would pay full price; measure downgrade cannibalisation explicitly.
+- Counting bundle subs as growth when accounts are flat — report paying accounts and revenue/device.
+- Filler services (Arcade/News+) hiding weak engagement until renewal shock.
+- Tying so aggressively that regulators or users revolt; standalone must stay genuinely available.
 
-## Follow-up questions
+## Follow-ups, with answers
 
-- What metric would make you kill this after launch?
-- Where does a human stay in the loop, and what does that cost at 10x?
-- How do you eval this before launch and monitor it after?
-- What breaks first at 10x and 100x?
-- Build, buy, or partner — and what flips the answer?
+**Why include iCloud+ in every bundle?** It is the anchor with 1.2% churn and 75% margin; including it converts a content bundle (easy to cancel) into infrastructure (painful to cancel). Storage need is also the top-of-funnel prompt.
+
+**TV+ churn 4.5% — fix or fold into bundle?** Fold: TV+ standalone economics need a hit every quarter. Inside Pick-3 its fixed content cost spreads over retained accounts. Keep standalone for prestige/awards marketing.
+
+**Competitor bundles music+video cheaper.** Compete on family per-person cost, privacy, and device integration, not headline price. Matching price cuts royalty-margin services first.
+
+**How do you prove Pick-3 incrementality?** Geo-holdout launch; compare revenue/account and churn vs control regions for two quarters, including downgraders.
 
 ## Rubric
 
-- **Structure and framing** — 20 pts
-- **Quantification and economics** — 25 pts
-- **Solution depth and trade-offs** — 25 pts
-- **Risk, evals and guardrails** — 15 pts
-- **Communication and recommendation** — 15 pts
+Exhibit with churn/LTV by service 25 · Pick-3 maths incl. cannibalisation 30 · anchor/family logic 20 · alternates 10 · regulatory and measurement guardrails 15.
 
-## 60-90 second closing
+## Closing (60–90 seconds)
 
-"My recommendation is the layered path: rules for the safe slice, AI for the ambiguous middle, humans for the high-stakes tail, launched behind an eval gate with [primary metric] and [guardrail] reviewed weekly. The decision flips if [flip condition]. The first thing I would validate this week is [cheapest falsifying experiment]."
+"Standalone churn is 2.8 to 5% a month; bundle churn is 1.6%, and that difference is worth more than any discount. I would launch a Pick-3 bundle at $24.95 with iCloud+ always included, because storage is the anchor people cannot cancel, push family sharing, and only then raise standalone prices a dollar. Net of cannibalisation that is about $58M a month from Pick-3 alone, with revenue per device up double digits over two years — provided we keep every service honestly available on its own."

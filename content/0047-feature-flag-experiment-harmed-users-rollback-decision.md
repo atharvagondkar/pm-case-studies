@@ -5,81 +5,96 @@ order: 47
 ---
 # Feature flag experiment harmed users: rollback decision
 
-> Company numbers are hypothetical teaching data, not internal or leaked figures.
+> All figures below are hypothetical teaching data, invented for this case.
 
+## Prompt, objective, constraints
 
-## Prompt
+An experiment behind a feature flag — new ranking for a marketplace feed — shows +4% clicks overall after 6 days. But a segment analysis shows new sellers' impressions down 31% and complaints rising; one region shows conversion down 9%. The team wants to ship; a stakeholder says the segment harm is noise. Decide: ship, roll back, or modify. Objective: capture genuine gains without silently harming a supply segment the marketplace needs. Constraints: flag allows instant rollback and segment-level targeting; peak season in 6 weeks.
 
-You are the product management lead facing this situation: **Feature flag experiment harmed users: rollback decision**. The interviewer wants a decision, not a survey: clarify, structure, quantify with labelled hypothetical numbers, recommend, and defend the trade-off under follow-ups.
+## Clarifying questions — and assumed answers
 
-## Clarifying questions to ask first
+Are segment results statistically sound or slicing noise? Is click lift translating to orders? How concentrated is harm? Assumed: experiment 10% of traffic, 2.1M users/arm; new-seller segment pre-registered as guardrail; orders +0.8% overall (not significant), clicks +4.1% (significant).
 
-- Who is affected, how many, and what does success look like in one metric plus one guardrail?
-- What is the time horizon and what is explicitly out of scope?
-- What data exists today, and where is it known to lie?
-- What constraints are hard: budget, latency, regulation, team size, existing contracts?
+## Exhibit 1: results by segment (hypothetical)
 
-## Structure
+| Segment | Share of traffic | Clicks | Orders | Impressions to new sellers |
+| --- | ---: | ---: | ---: | ---: |
+| Overall | 100% | +4.1% | +0.8% (n.s.) | −31% |
+| Established sellers' listings | 78% of impressions | +5.6% | +1.9% | — |
+| New sellers (<90 days) | 22% of impressions | −18% | −14% | −31% |
+| Region: South | 18% of users | −2% | −9% (p<0.01) | −38% |
 
-1. **Frame** — restate the problem as an outcome gap with a measurable baseline.
-2. **Segment** — split users/requests by value and risk; the average hides the decision.
-3. **Options** — at least three: do nothing/minimal, the recommended path, and the aggressive path.
-4. **Economics** — cost per successful outcome, not cost per attempt; include human review and failure cost.
-5. **Risk and guardrails** — worst credible failure, detection, rollback, owner.
-6. **Rollout** — smallest measurable launch, eval gate, expansion criteria, kill criterion.
+Mechanism hypothesis: new ranking weights historical click-through rate heavily; new sellers have no history, so they are buried — a cold-start feedback loop. South region has the highest share of new sellers, hence conversion down there. Clicks up overall because established listings are safer bets; orders barely move because variety and price competitiveness fall.
 
-## Model solution outline
+Sizing harm: new sellers = 40k active, assumed monthly GMV ₹900M through feed. Orders −14% on exposed traffic (new sellers are 22% of impressions but only ~3% of GMV, which is why overall orders can still print +0.8%); if shipped to 100%, new-seller GMV loss ≈ ₹126M/month, and new-seller churn (already 9%/month) rises — modelled +3pts → 1,200 extra seller exits/month, each worth ₹180k lifetime GMV. Supply diversity is next quarter's conversion. Gain side: orders +0.8% overall, not significant; even taken at face value on ₹30B monthly GMV = ₹240M GMV, ₹43M contribution — against new-seller losses and concentration risk. And the +0.8% may decay as assortment thins.
 
-Start from the metric tree: primary outcome, input metrics you control, guardrails you must not break. Hypothetical sizing example (labelled teaching numbers): if 100,000 monthly users hit this flow and 8% fail today, that is 8,000 failures; halving failure at a fully-loaded cost of 2 units per attempt costs 200,000 units to save 4,000 failures — 50 units per saved failure. Compare that with the value of a saved failure before recommending anything. Sensitivity-check the two numbers that flip the decision and say so out loud.
+Statistical check: new-seller impression drop −31% with millions of impressions is not noise (standard error <0.5pt). The stakeholder's "noise" claim fails arithmetic. South conversion −9% at p<0.01 with 380k users/arm also stands.
 
-Then design the intervention in layers: deterministic rules for the known-safe slice, model/AI for the ambiguous middle, human review for the high-stakes tail. Each layer needs an eval set, a quality bar, and monitoring that would catch silent degradation — acceptance rate alone lies, so pair it with outcome and complaint metrics.
+## Recommendation: rollback decision, step by step
 
-## Alternate solutions
+**Roll back the flag to 0% today.** Not because the idea is dead — ranking quality for established listings genuinely improved — but because the current model has a cold-start flaw that compounds. Shipping now and fixing later means 6 weeks of buried new sellers before peak, exactly when they should be building history.
 
-- **Minimal / rules-first** — wins when volume is low, stakes are high, or data is thin; loses on coverage and maintenance.
-- **Platform / build-for-reuse** — wins when three or more teams share the problem; loses on time-to-first-value.
-- **Buy / partner** — wins when the capability is undifferentiated and time matters; loses on unit cost at scale and roadmap control.
-State the evidence that would switch you between these.
+**Fix and re-test (2–3 weeks):**
+1. Exploration quota: reserve 10% of feed slots for new/low-history listings, ranked among themselves. Cost: modelled clicks −0.6pts of the +4.1; benefit: new-seller impressions restored to ~95% of baseline.
+2. History features with decay and category-relative normalisation, so new sellers compete within category, not against platform-wide incumbents.
+3. Guardrails pre-registered for re-test: new-seller impressions ≥ −5%, South conversion ≥ −2%, orders (not clicks) as primary metric, minimum 14 days to capture seller-side adaptation.
+4. Ramp: 5% → 25% → 100% with guardrail checks at each step; auto-rollback if guardrail breaches for 2 consecutive days.
+
+**Communicate:** tell the team the experiment succeeded at finding both a gain and a flaw — that is what flags are for. Tell affected new sellers nothing proactive (10% exposure, 6 days, no action needed), but do not repeat the exposure. Stakeholder gets the segment maths in writing.
+
+## Diagram
+
+```text
+[Experiment: clicks +4.1%, orders +0.8% n.s.]
+      |
+      +-- new sellers: impressions -31%, orders -14%
+      +-- South region: conversion -9% (p<0.01)
+      |
+      v
+[Decision: roll flag back to 0% today]
+      |
+      v
+[Fix cold-start: exploration quota for new sellers]
+      |
+      v
+[Re-test 14+ days, orders primary, guardrails pre-registered]
+      |
+      v
+[Ramp 5% -> 25% -> 100% with auto-rollback]
+```
+
+## Two alternates, and when each wins
+
+| Option | Maths | Wins when |
+| --- | --- | --- |
+| Ship to 100%, fix cold-start next quarter | +₹43M/mo contribution if +0.8% real; −₹126M/mo new-seller GMV, churn spiral | Harm segment is small, replaceable, and gain is large and proven on orders |
+| Ship excluding South region | Keeps most gain; new sellers elsewhere still buried −31% impressions | Harm is truly regional (localisation bug), not structural — here it is structural |
 
 ## Scaling
 
-At 10x: unit cost, latency tail, and review-queue capacity break first — automate triage, cache, and tier by risk. At 100x: data freshness, abuse, and organisational ownership break — you need platform guardrails, budgets per team, and evals in CI, not heroics.
-
-## Deployment — AWS / Google Cloud / Azure
-
-| Layer | AWS | Google Cloud | Azure |
-| --- | --- | --- | --- |
-| Model serving | Bedrock / SageMaker | Vertex AI / Gemini Enterprise | Microsoft Foundry / Azure OpenAI |
-| Retrieval | OpenSearch / Kendra | Vertex AI Search | Azure AI Search |
-| Orchestration | Step Functions / Lambda | Cloud Run / Workflows | Container Apps / Functions |
-| Observability | CloudWatch / X-Ray | Cloud Monitoring / Trace | Azure Monitor / App Insights |
-| Identity & policy | IAM / SCPs | IAM / VPC-SC | Entra ID / Azure Policy |
-
-Pick based on data gravity and existing identity, not feature checklists; keep the eval and prompt layer portable.
+Feedback loops scale with the platform: ranking that rewards history concentrates impressions, which creates more history. Every ranking system needs an exploration budget and segment guardrails as permanent infrastructure, not experiment-by-experiment heroics. At 10x sellers, cold-start handling decides whether the marketplace stays open or becomes an incumbents' mall.
 
 ## Traps
 
-- Solving the stated symptom without checking the baseline or segment mix.
-- Quoting model quality without cost per successful outcome.
-- No guardrail metric, no rollback, no owner for silent degradation.
-- Treating hypothetical numbers as facts instead of labelled assumptions.
+- Primary metric = clicks while orders (money) are flat.
+- Averaging away segment harm; overall +4% hid −31% where it matters.
+- Calling significant segment results "noise" without checking standard errors.
+- Shipping before peak with a known supply-side flaw.
 
-## Follow-up questions
+## Follow-ups, with answers
 
-- What metric would make you kill this after launch?
-- Where does a human stay in the loop, and what does that cost at 10x?
-- How do you eval this before launch and monitor it after?
-- What breaks first at 10x and 100x?
-- Build, buy, or partner — and what flips the answer?
+**Team morale: rollback feels like failure.** Reframe with numbers: the experiment bought information for 6 days at 10% traffic instead of a peak-season supply crisis. Reward the guardrail catch publicly.
+
+**What if exploration quota kills the click gain?** Then the gain was borrowed from new sellers, not created. Orders decide: if orders hold +0.8% with quota, ship; if orders go negative, the ranking change is not ready.
+
+**New sellers complain publicly.** Acknowledge ranking tests, state new-seller visibility is a measured guardrail, share the fix timeline. Do not disclose experiment mechanics beyond that.
+
+**How long to re-test?** 14 days minimum, covering two weekly seller cycles; segment guardrails checked daily with auto-rollback.
 
 ## Rubric
 
-- **Structure and framing** — 20 pts
-- **Quantification and economics** — 25 pts
-- **Solution depth and trade-offs** — 25 pts
-- **Risk, evals and guardrails** — 15 pts
-- **Communication and recommendation** — 15 pts
+Segment exhibit and significance check 30 · harm vs gain sizing 25 · rollback + fix + re-test plan 30 · alternates 15.
 
-## 60-90 second closing
+## Closing (60–90 seconds)
 
-"My recommendation is the layered path: rules for the safe slice, AI for the ambiguous middle, humans for the high-stakes tail, launched behind an eval gate with [primary metric] and [guardrail] reviewed weekly. The decision flips if [flip condition]. The first thing I would validate this week is [cheapest falsifying experiment]."
+"Overall clicks are up 4%, but orders are flat and new sellers lost 31% of impressions — with millions of observations, that is not noise, it is the model burying anyone without history. Shipping would trade maybe ₹43M a month of unproven contribution for ₹126M of new-seller GMV and a churn spiral right before peak. So the flag goes to zero today, we add a 10% exploration quota and category-relative features, and we re-test with orders as the primary metric and new-seller visibility as a hard guardrail. The experiment did its job; ignoring it would waste it."

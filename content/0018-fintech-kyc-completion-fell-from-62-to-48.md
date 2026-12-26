@@ -5,81 +5,85 @@ order: 18
 ---
 # Fintech KYC completion fell from 62% to 48%
 
-> Company numbers are hypothetical teaching data, not internal or leaked figures.
+> All figures below are hypothetical teaching numbers, not internal data.
 
+## Prompt, objective, constraints
 
-## Prompt
+Fintech KYC completion fell from 62% to 48%. Diagnose and recover it. Objective: restore completion without weakening compliance — every point of completion is acquired users, but a compliance failure can end the company. Constraints: regulator-mandated checks (identity, liveness, address), vendor APIs (OCR, PAN/Aadhaar verification, video KYC), and users on low-end phones with poor cameras and connectivity. Success: completion back above 60% with fraud and audit pass rates unchanged.
 
-You are the product management lead facing this situation: **Fintech KYC completion fell from 62% to 48%**. The interviewer wants a decision, not a survey: clarify, structure, quantify with labelled hypothetical numbers, recommend, and defend the trade-off under follow-ups.
+## Clarifying questions
 
-## Clarifying questions to ask first
-
-- Who is affected, how many, and what does success look like in one metric plus one guardrail?
-- What is the time horizon and what is explicitly out of scope?
-- What data exists today, and where is it known to lie?
-- What constraints are hard: budget, latency, regulation, team size, existing contracts?
+- Definition: completion among starters, or among all signups? Which step defines "complete"?
+- Onset: sudden cliff or gradual slide? Any vendor, policy, or app release change?
+- Which step lost users: document upload, selfie/liveness, OTP, video call, or address proof?
+- Segments: device tier, geography, language, new versus returning, channel of acquisition?
+- Did fraud attempts or rejection rates change alongside completion?
 
 ## Structure
 
-1. **Frame** — restate the problem as an outcome gap with a measurable baseline.
-2. **Segment** — split users/requests by value and risk; the average hides the decision.
-3. **Options** — at least three: do nothing/minimal, the recommended path, and the aggressive path.
-4. **Economics** — cost per successful outcome, not cost per attempt; include human review and failure cost.
-5. **Risk and guardrails** — worst credible failure, detection, rollback, owner.
-6. **Rollout** — smallest measurable launch, eval gate, expansion criteria, kill criterion.
+Funnel-step decomposition first, then segment by device/vendor/step, align onset with changes, and separate user abandonment from system rejection — they need opposite fixes.
 
-## Model solution outline
+## Model solution
 
-Start from the metric tree: primary outcome, input metrics you control, guardrails you must not break. Hypothetical sizing example (labelled teaching numbers): if 100,000 monthly users hit this flow and 8% fail today, that is 8,000 failures; halving failure at a fully-loaded cost of 2 units per attempt costs 200,000 units to save 4,000 failures — 50 units per saved failure. Compare that with the value of a saved failure before recommending anything. Sensitivity-check the two numbers that flip the decision and say so out loud.
+**Sizing (hypothetical).** 500,000 KYC starters/month; 62% → 48% is 70,000 fewer verified users monthly. At a hypothetical ₹900 customer acquisition cost already spent and ₹2,400 first-year gross profit per verified user, lost value ≈ 70,000 × ₹2,400 = ₹16.8 crore in future profit per monthly cohort. That justifies urgent, careful work — and forbids "just approve everyone" shortcuts.
 
-Then design the intervention in layers: deterministic rules for the known-safe slice, model/AI for the ambiguous middle, human review for the high-stakes tail. Each layer needs an eval set, a quality bar, and monitoring that would catch silent degradation — acceptance rate alone lies, so pair it with outcome and complaint metrics.
+**Step decomposition.** Hypothetical funnel: document upload completion 92% → 90%, OCR success 95% → 93%, liveness pass 85% → 71%, video-KYC connect 84% → 81% (step products ≈ 62% → 48%). The liveness step explains most of the drop. Slice liveness failures: error codes (face not detected, multiple faces, timeout), device tier, lighting, app version, vendor model version. A vendor model update tightening thresholds, or a new app version breaking camera permissions on specific Android OEMs, are prime suspects. Check vendor change logs and your own release calendar against onset hour.
+
+**Abandonment versus rejection.** If users abandon at liveness instructions, fix UX: vernacular guidance, example animation, lighting tips, retry without restarting the whole flow, and save-and-resume with a deep link. If the system rejects genuine users, fix thresholds with the vendor, add fallback paths (video KYC, assisted KYC at partner outlets), and review false-reject samples manually with compliance present. Never tune thresholds on completion alone; track fraud catch rate on the same cohort.
+
+**Recovery design.** Progressive KYC where regulation permits: basic account with limits on partial verification, upgrade later — converts dead-end abandonment into a relationship. Pre-fill from DigiLocker/consent-based sources to cut typing. Real-time document quality checks (blur/glare detection on-device) before upload, so users fix photos instantly instead of failing server-side minutes later. Queue management for video KYC: show wait time, offer callback slots, staff to peak hours.
+
+**Quantification of fix (hypothetical).** Restoring liveness pass from 71% to 83% (near baseline) on 500,000 starters, holding other steps constant, recovers roughly 500,000 × 0.90 × 0.93 × 0.12 × 0.81 ≈ 41,000 verified users/month — well over half the loss; the rest needs upload/OCR and video-connect improvements. Experiment: A/B new liveness guidance, primary metric step pass rate, guardrails fraud rate and manual-review overturn rate.
+
+**Compliance partnership.** Bring compliance into diagnosis early; every threshold or fallback change needs their sign-off and audit trail. Document decisions for the regulator: what changed, why, and how fraud monitoring responded.
+
+**Vendor and release discipline.** Contractually require advance notice of model/threshold changes, version identifiers on every verification response, and shadow-mode evaluation of new models against live traffic before enforcement. Your own releases touching camera, permissions, or upload paths pass a KYC funnel gate on low-end devices before full rollout. Maintain a labelled sample of genuine-user failures reviewed weekly with compliance, so false-reject patterns (skin tone, age, disability, lighting) are caught as fairness issues, not just conversion issues. Completion recovery that discriminates is not recovery.
+
+## Diagram
+
+```text
+[500k KYC starters] -> upload -> OCR -> liveness -> video-KYC -> verified
+     62% -> 48%          |        |         | 85%->71%      |
+                         +--------+---- slice by device/vendor/error
+      |
+      +-- abandonment --> vernacular guidance, save-and-resume
+      +-- false reject -> threshold review + fallback (video/assisted)
+      |
+      v
+[Guardrail: fraud catch rate] -> compliance sign-off before tuning
+```
 
 ## Alternate solutions
 
-- **Minimal / rules-first** — wins when volume is low, stakes are high, or data is thin; loses on coverage and maintenance.
-- **Platform / build-for-reuse** — wins when three or more teams share the problem; loses on time-to-first-value.
-- **Buy / partner** — wins when the capability is undifferentiated and time matters; loses on unit cost at scale and roadmap control.
-State the evidence that would switch you between these.
+- **Outsource entire KYC to a vendor SDK:** wins on speed and vendor-tuned models; loses on control, per-verification cost at scale, and debugging visibility when completion drops.
+- **Assisted/offline KYC network:** wins for low-digital-confidence users and high-value segments; loses on cost per verification and geographic coverage.
 
-## Scaling
+## Scaling and deployment
 
-At 10x: unit cost, latency tail, and review-queue capacity break first — automate triage, cache, and tier by risk. At 100x: data freshness, abuse, and organisational ownership break — you need platform guardrails, budgets per team, and evals in CI, not heroics.
-
-## Deployment — AWS / Google Cloud / Azure
-
-| Layer | AWS | Google Cloud | Azure |
-| --- | --- | --- | --- |
-| Model serving | Bedrock / SageMaker | Vertex AI / Gemini Enterprise | Microsoft Foundry / Azure OpenAI |
-| Retrieval | OpenSearch / Kendra | Vertex AI Search | Azure AI Search |
-| Orchestration | Step Functions / Lambda | Cloud Run / Workflows | Container Apps / Functions |
-| Observability | CloudWatch / X-Ray | Cloud Monitoring / Trace | Azure Monitor / App Insights |
-| Identity & policy | IAM / SCPs | IAM / VPC-SC | Entra ID / Azure Policy |
-
-Pick based on data gravity and existing identity, not feature checklists; keep the eval and prompt layer portable.
+Document OCR, liveness, and video KYC as orchestrated services with vendor failover, queueing for agent-led video, and strict PII handling. Cloud: AWS (Rekognition-style face checks, Textract OCR, Connect for video queues, KMS encryption), Google Cloud (Vision/Document AI, Vertex AI), Azure (AI Vision, Document Intelligence, Communication Services). Data residency in-region, encryption at rest/in transit, retention per regulation, and access logging for every PII view. Vendor abstraction layer so a model change can be A/B tested, not blindly accepted.
 
 ## Traps
 
-- Solving the stated symptom without checking the baseline or segment mix.
-- Quoting model quality without cost per successful outcome.
-- No guardrail metric, no rollback, no owner for silent degradation.
-- Treating hypothetical numbers as facts instead of labelled assumptions.
+- Loosening thresholds to hit completion targets and importing fraud.
+- Blaming users ("bad photos") when a vendor model or app version changed.
+- Restarting the whole flow after one step fails.
+- Ignoring low-end device cameras and poor lighting in test labs.
+- Measuring completion without fraud and audit guardrails.
 
-## Follow-up questions
+## Interview follow-ups
 
-- What metric would make you kill this after launch?
-- Where does a human stay in the loop, and what does that cost at 10x?
-- How do you eval this before launch and monitor it after?
-- What breaks first at 10x and 100x?
-- Build, buy, or partner — and what flips the answer?
+**Q: Vendor denies changing anything?** Compare error-code distributions and pass rates by vendor model version; your telemetry outranks their assurance. Contract for change notification.
 
-## Rubric
+**Q: Completion up, fraud up — trade?** Quantify both in rupees per cohort with compliance; usually fraud and regulatory risk dominate.
 
-- **Structure and framing** — 20 pts
-- **Quantification and economics** — 25 pts
-- **Solution depth and trade-offs** — 25 pts
-- **Risk, evals and guardrails** — 15 pts
-- **Communication and recommendation** — 15 pts
+**Q: Users abandoning at address proof?** Offer DigiLocker/utility-bill options, explain why it is needed, allow resume later.
 
-## 60-90 second closing
+**Q: Prevent recurrence?** Step-level alerts by device/vendor, canary vendor model updates, and release gates on KYC funnel.
 
-"My recommendation is the layered path: rules for the safe slice, AI for the ambiguous middle, humans for the high-stakes tail, launched behind an eval gate with [primary metric] and [guardrail] reviewed weekly. The decision flips if [flip condition]. The first thing I would validate this week is [cheapest falsifying experiment]."
+## Scoring rubric
+
+Strong answers decompose by step, separate abandonment from rejection, protect compliance, and quantify recovered users. Weak answers propose removing KYC steps.
+
+## 60–90 second closing
+
+"A fall from 62% to 48% on a hypothetical 500,000 monthly starters is 70,000 verified users lost per cohort, so I would decompose the funnel before touching thresholds. If liveness pass fell from 85% to 71% while other steps barely moved, I would slice failures by error code, device, app version, and vendor model version, and align onset with releases. Fix guidance and retry UX for abandonment, vendor thresholds and fallbacks for false rejects — always with compliance in the room and fraud as a guardrail. Add save-and-resume, on-device document quality checks, and progressive KYC where allowed. Restore completion without importing fraud."

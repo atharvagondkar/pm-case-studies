@@ -5,81 +5,84 @@ order: 13
 ---
 # Swiggy checkout conversion dropped 6 points
 
-> Company numbers are hypothetical teaching data, not internal or leaked figures.
+> All figures below are hypothetical teaching numbers, not internal data.
 
+## Prompt, objective, constraints
 
-## Prompt
+Swiggy checkout conversion dropped 6 percentage points. Diagnose and fix. Objective: find which funnel step, segment, and trigger explain the drop, quantify lost orders, and restore conversion without masking the cause with discounts. Constraints: checkout touches payments, pricing display, address, and restaurant availability; releases and payment-gateway issues are frequent culprits. Success: conversion back within 0.5 points of baseline with payment success and refund rates healthy.
 
-You are the product management lead facing this situation: **Swiggy checkout conversion dropped 6 points**. The interviewer wants a decision, not a survey: clarify, structure, quantify with labelled hypothetical numbers, recommend, and defend the trade-off under follow-ups.
+## Clarifying questions
 
-## Clarifying questions to ask first
-
-- Who is affected, how many, and what does success look like in one metric plus one guardrail?
-- What is the time horizon and what is explicitly out of scope?
-- What data exists today, and where is it known to lie?
-- What constraints are hard: budget, latency, regulation, team size, existing contracts?
+- Definition: cart-to-order-placed, or session-to-order? Denominator changes can fake a drop.
+- Time window and onset: cliff or slope? Any app release, fee change, or gateway incident?
+- Segments: new versus repeat, prepaid versus COD, city tiers, platform/version?
+- Did average order value, delivery fee display, or minimum-order rules change?
+- Are restaurant closures or delivery-slot unavailability up?
 
 ## Structure
 
-1. **Frame** — restate the problem as an outcome gap with a measurable baseline.
-2. **Segment** — split users/requests by value and risk; the average hides the decision.
-3. **Options** — at least three: do nothing/minimal, the recommended path, and the aggressive path.
-4. **Economics** — cost per successful outcome, not cost per attempt; include human review and failure cost.
-5. **Risk and guardrails** — worst credible failure, detection, rollback, owner.
-6. **Rollout** — smallest measurable launch, eval gate, expansion criteria, kill criterion.
+Verify measurement, walk the funnel step by step (cart → checkout view → payment → order placed), slice by segment and version, align onset with releases and external payment events, then quantify and fix the binding step.
 
-## Model solution outline
+## Model solution
 
-Start from the metric tree: primary outcome, input metrics you control, guardrails you must not break. Hypothetical sizing example (labelled teaching numbers): if 100,000 monthly users hit this flow and 8% fail today, that is 8,000 failures; halving failure at a fully-loaded cost of 2 units per attempt costs 200,000 units to save 4,000 failures — 50 units per saved failure. Compare that with the value of a saved failure before recommending anything. Sensitivity-check the two numbers that flip the decision and say so out loud.
+**Funnel decomposition (hypothetical).** Baseline: 1M daily carts, checkout conversion 42% → 420,000 orders. A 6-point drop to 36% = 60,000 lost orders/day. At ₹450 average order value and 18% take, revenue at risk ≈ 60,000 × ₹450 × 0.18 = ₹48.6L/day. Now find the step: suppose cart→checkout-view is stable, checkout-view→payment-attempt fell 2 points, and payment-attempt→success fell 4 points. That points at payments, not pricing display. Slice payment success by method: UPI down 7 points, cards flat, COD flat → UPI gateway/bank issue or a broken UPI intent flow in the new app version. Check version mix: if the drop concentrates in Android vX.Y released two days ago, roll back or hotfix; if across versions, suspect gateway/bank.
 
-Then design the intervention in layers: deterministic rules for the known-safe slice, model/AI for the ambiguous middle, human review for the high-stakes tail. Each layer needs an eval set, a quality bar, and monitoring that would catch silent degradation — acceptance rate alone lies, so pair it with outcome and complaint metrics.
+**Alternative patterns.** If checkout-view→payment fell most after a delivery-fee display change, users are balking at total price — test fee transparency earlier in funnel (show estimated total on cart) rather than hiding fees, which trades conversion today for trust tomorrow. If drop is new-user only, suspect address entry or first-order coupon failure. If one city, suspect restaurant availability or delivery partner shortage causing slot unavailability at checkout.
+
+**Diagnosis toolkit.** Error-code distribution from payment gateway, latency p95 on checkout APIs, crash rate on checkout screen, A/B test allocations accidentally overlapping, and feature-flag changes. Reproduce on real devices with real UPI apps; staging rarely catches intent-flow breakage. Compare with peer metrics: search-to-cart conversion stable means demand is fine.
+
+**Fix and verification.** Payment issue: failover to secondary gateway, retry with alternate method prompt ("UPI seems down, try card/COD"), and proactive banner only if failure is widespread. Version bug: staged rollback, force-upgrade prompt for broken version. Pricing balk: experiment fee presentation, measure conversion and repeat rate, not just immediate orders. Verify recovery by segment, not just global average, for 48 hours.
+
+**Customer recovery.** Users whose checkout failed during the incident window should not need to complain to be made whole: restore carts, honour coupons and prices from the failed attempt, and send a short apology with a working reorder link. Track how many failed-checkout users order within 24 hours; that recovery rate is the true customer-impact metric, more honest than conversion alone. Support teams get the incident timeline and refund authority in advance, so frontline answers match reality. Post-incident, publish internally the step-level funnel with the failure annotated — the next on-call engineer should recognise this pattern in minutes.
+
+**Release discipline.** Checkout and payment code changes ship behind flags with conversion guardrails that auto-halt rollout on step-level regression. Festival and sale peaks get change freezes on payment paths. Every incident ends with an alert added for the exact failure signature, so the same break pages the team in minutes next time instead of surfacing through social media complaints.
+
+## Diagram
+
+```text
+[1M carts/day] -> checkout 42% -> 36%  (= 60k lost orders/day)
+      |
+      v
+[Funnel by step: address / payment / OTP / fees] x platform x version
+      |
+      +-- payment step --> gateway/bank failover first
+      +-- UI step -------> rollback / hotfix, redesign last
+      |
+      v
+[Verify conversion recovery] -> customer recovery for failed orders
+```
 
 ## Alternate solutions
 
-- **Minimal / rules-first** — wins when volume is low, stakes are high, or data is thin; loses on coverage and maintenance.
-- **Platform / build-for-reuse** — wins when three or more teams share the problem; loses on time-to-first-value.
-- **Buy / partner** — wins when the capability is undifferentiated and time matters; loses on unit cost at scale and roadmap control.
-State the evidence that would switch you between these.
+- **Blanket free-delivery offer to restore orders:** wins short-term volume; loses money, masks the root cause, and trains users to wait for offers.
+- **Full checkout redesign:** wins if funnel data shows diffuse friction across steps; loses if one broken step explains the drop — redesign then delays the actual fix by weeks.
 
-## Scaling
+## Scaling and deployment
 
-At 10x: unit cost, latency tail, and review-queue capacity break first — automate triage, cache, and tier by risk. At 100x: data freshness, abuse, and organisational ownership break — you need platform guardrails, budgets per team, and evals in CI, not heroics.
-
-## Deployment — AWS / Google Cloud / Azure
-
-| Layer | AWS | Google Cloud | Azure |
-| --- | --- | --- | --- |
-| Model serving | Bedrock / SageMaker | Vertex AI / Gemini Enterprise | Microsoft Foundry / Azure OpenAI |
-| Retrieval | OpenSearch / Kendra | Vertex AI Search | Azure AI Search |
-| Orchestration | Step Functions / Lambda | Cloud Run / Workflows | Container Apps / Functions |
-| Observability | CloudWatch / X-Ray | Cloud Monitoring / Trace | Azure Monitor / App Insights |
-| Identity & policy | IAM / SCPs | IAM / VPC-SC | Entra ID / Azure Policy |
-
-Pick based on data gravity and existing identity, not feature checklists; keep the eval and prompt layer portable.
+Checkout needs payment-gateway redundancy, idempotent order creation, and real-time funnel alerting by step/method/version. Cloud: AWS (API Gateway, Lambda/ECS checkout services, DynamoDB order state, CloudWatch alarms), Google Cloud (Cloud Run, Firestore, Cloud Monitoring), Azure (Container Apps, Cosmos DB, Azure Monitor). Multi-gateway routing with automatic failover on error-rate thresholds; chaos-test payment paths before peak festivals. Logging: every checkout step event with version, method, and error code, retained for incident forensics.
 
 ## Traps
 
-- Solving the stated symptom without checking the baseline or segment mix.
-- Quoting model quality without cost per successful outcome.
-- No guardrail metric, no rollback, no owner for silent degradation.
-- Treating hypothetical numbers as facts instead of labelled assumptions.
+- Calling it a demand problem and launching discounts before checking payments.
+- Watching global conversion while one version or payment method bleeds.
+- Hiding fees to recover conversion, creating refund and trust problems.
+- Forgetting denominator changes from a new cart entry point.
+- Declaring victory on one day's data with weekend/weekday mix differences.
 
-## Follow-up questions
+## Interview follow-ups
 
-- What metric would make you kill this after launch?
-- Where does a human stay in the loop, and what does that cost at 10x?
-- How do you eval this before launch and monitor it after?
-- What breaks first at 10x and 100x?
-- Build, buy, or partner — and what flips the answer?
+**Q: Conversion down, orders flat — possible?** Yes if carts grew (new entry point, marketing push) with lower intent; segment by source before panicking.
 
-## Rubric
+**Q: UPI success down across all apps that day?** External bank/NPCI issue; communicate, promote alternate methods, do not roll back your release.
 
-- **Structure and framing** — 20 pts
-- **Quantification and economics** — 25 pts
-- **Solution depth and trade-offs** — 25 pts
-- **Risk, evals and guardrails** — 15 pts
-- **Communication and recommendation** — 15 pts
+**Q: How do you prioritise fixes?** Lost orders per day by step × fix time; payment failover first, redesign last.
 
-## 60-90 second closing
+**Q: Prevent recurrence?** Step-level anomaly alerts, gateway health dashboards, canary releases with checkout conversion as a release gate.
 
-"My recommendation is the layered path: rules for the safe slice, AI for the ambiguous middle, humans for the high-stakes tail, launched behind an eval gate with [primary metric] and [guardrail] reviewed weekly. The decision flips if [flip condition]. The first thing I would validate this week is [cheapest falsifying experiment]."
+## Scoring rubric
+
+Strong answers define the funnel, decompose by step/method/version, quantify lost orders, and match fix to mechanism. Weak answers suggest coupons and UI tweaks.
+
+## 60–90 second closing
+
+"A six-point checkout drop on a hypothetical million daily carts is 60,000 lost orders and roughly ₹49 lakh daily revenue at risk, so I would move fast but diagnose before discounting. Walk the funnel: if cart-to-checkout is stable but payment success fell four points, concentrated in UPI on a new Android version, that is a broken payment flow, not a demand problem. Fail over gateways, prompt alternate payment methods, roll back or hotfix the version, and verify recovery by segment for 48 hours. If instead users balk at a newly displayed fee, fix price transparency earlier in the funnel. The fix must match the step that broke."

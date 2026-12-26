@@ -78,73 +78,67 @@
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
 <main><article><h1 id="improve-women-s-retention-on-bumble">Improve women's retention on Bumble</h1>
-<blockquote>Company numbers are hypothetical teaching data, not internal or leaked figures.</blockquote>
-<h2 id="prompt">Prompt</h2>
-<p>You are the product management lead facing this situation: <strong>Improve women's retention on Bumble</strong>. The interviewer wants a decision, not a survey: clarify, structure, quantify with labelled hypothetical numbers, recommend, and defend the trade-off under follow-ups.</p>
-<h2 id="clarifying-questions-to-ask-first">Clarifying questions to ask first</h2>
+<blockquote>All figures below are hypothetical teaching numbers, not internal data.</blockquote>
+<h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
+<p>Improve women's retention on Bumble. Objective: retain women users by improving match quality, safety, and conversation burden — because in heterosexual dating markets, women's retention determines everyone's experience and the business. Constraints: Bumble's women-make-the-first-move positioning creates both differentiation and burden; safety failures are existential; growth tactics that flood women with low-quality attention backfire. Success: women's 30/90-day retention and quality conversations, with safety incident rates falling.</p>
+<h2 id="clarifying-questions">Clarifying questions</h2>
 <ul>
-<li>Who is affected, how many, and what does success look like in one metric plus one guardrail?</li>
-<li>What is the time horizon and what is explicitly out of scope?</li>
-<li>What data exists today, and where is it known to lie?</li>
-<li>What constraints are hard: budget, latency, regulation, team size, existing contracts?</li>
+<li>Which segment churns: new users after first matches, experienced users after bad dates, paying subscribers?</li>
+<li>Reasons from exit surveys: harassment, low-quality matches, conversation burden, no suitable matches, safety fears?</li>
+<li>Geography and cultural context: norms vary sharply by market.</li>
+<li>Metrics today: match rate, conversation rate, report/block rate, time to first quality conversation?</li>
+<li>Business model tension: paid boosts/superswipes versus women's experience?</li>
 </ul>
 <h2 id="structure">Structure</h2>
-<ol>
-<li><strong>Frame</strong> — restate the problem as an outcome gap with a measurable baseline.</li>
-<li><strong>Segment</strong> — split users/requests by value and risk; the average hides the decision.</li>
-<li><strong>Options</strong> — at least three: do nothing/minimal, the recommended path, and the aggressive path.</li>
-<li><strong>Economics</strong> — cost per successful outcome, not cost per attempt; include human review and failure cost.</li>
-<li><strong>Risk and guardrails</strong> — worst credible failure, detection, rollback, owner.</li>
-<li><strong>Rollout</strong> — smallest measurable launch, eval gate, expansion criteria, kill criterion.</li>
-</ol>
-<h2 id="model-solution-outline">Model solution outline</h2>
-<p>Start from the metric tree: primary outcome, input metrics you control, guardrails you must not break. Hypothetical sizing example (labelled teaching numbers): if 100,000 monthly users hit this flow and 8% fail today, that is 8,000 failures; halving failure at a fully-loaded cost of 2 units per attempt costs 200,000 units to save 4,000 failures — 50 units per saved failure. Compare that with the value of a saved failure before recommending anything. Sensitivity-check the two numbers that flip the decision and say so out loud.</p>
-<p>Then design the intervention in layers: deterministic rules for the known-safe slice, model/AI for the ambiguous middle, human review for the high-stakes tail. Each layer needs an eval set, a quality bar, and monitoring that would catch silent degradation — acceptance rate alone lies, so pair it with outcome and complaint metrics.</p>
+<p>Diagnose churn moments, segment by experience, then intervene on match quality, first-move burden, safety tooling, and date-transition safety — in that order of trust impact.</p>
+<h2 id="model-solution">Model solution</h2>
+<p><strong>Match quality over quantity.</strong> Women churn when matches are plentiful but poor: incompatible intent (serious versus casual), distance, lifestyle mismatch. Intent-first matching: clear relationship-goal filters enforced in ranking, not just profile badges; compatibility prompts beyond photos; limit daily match volume to a curated set ("quality queue") so choice overload and low-effort likes fall. Penalise profiles with high report/block rates in distribution before banning thresholds.</p>
+<p><strong>First-move burden.</strong> Women-first-move differentiates but taxes women with opening every conversation. Options: opening-move prompts (photo comment, question starters), interest-based icebreakers both sides pre-answer, and — carefully tested — allowing men a respectful opening move from a constrained format (e.g. answering her prompt) while she retains control to accept. Any change must be tested for safety and brand impact, not just conversation rate.</p>
+<p><strong>Safety system.</strong> Photo verification, AI detection of inappropriate images/messages with warnings and bans, in-chat safety prompts when conversation moves off-platform or personal details are shared, block/report with fast human review and feedback to reporter, and date safety features: share date details with a friend, check-in timer, venue suggestions. Publish safety transparency data; trust is marketing in this category.</p>
+<p><strong>Quantification (hypothetical).</strong> 4M monthly active women in target markets; D30 retention 28%. Lifting to 34% retains 240,000 more women per cohort month. Each retained woman sustains match liquidity for multiple men; if paying conversion among retained women is 8% at $15/month, direct revenue ≈ 240,000 × 0.08 × $15 ≈ $288k/month per cohort, plus male retention/subscription effects several times larger. Sensitivity: if churn is driven by successful relationships (good churn), retention ceiling is lower — measure exit reason and celebrate success exits while fixing bad-experience exits. Experiment: quality-queue ranking A/B, primary metric women's D30 retention, guardrails report rate, conversation quality ratings, and male match rate.</p>
+<p><strong>Onboarding expectations.</strong> Set honest expectations on match pace, teach filter use, and surface safety tools before first match, not after first incident. Profile guidance that reduces unwanted attention (photo choices, prompts) without victim-blaming framing.</p>
+<p><strong>Measurement with care.</strong> Retention analysis must respect privacy and safety: aggregate reporting, no individual-level inference about dating behaviour shared beyond product need, and survey research conducted with consent and trauma-informed design. Segment by market and age band, because safety risks and norms differ; a global average can hide a market where harassment drives churn. Review safety metrics — report rate, repeat-offender removal time, verification adoption — alongside retention in the same forum, so growth decisions never trade against safety invisibly.</p>
+<p><strong>Product details that signal respect.</strong> Profile prompts that surface values and intent, photo guidelines that reduce unwanted attention, and controls over who can see distance or online status all shape daily experience. Small frictions for low-intent behaviour — rate limits on likes, prompts to personalise messages, warnings after reports — raise conversation quality without burdening genuine users. Test each change on women's retention and report rates first; male engagement is a guardrail, not the objective, in this programme.</p>
+<h2 id="diagram">Diagram</h2>
+<pre><code>[Women D30 retention 28% -&gt; 34%] on 4M monthly actives
+      |
+      v
+[Match quality over quantity] + [lower first-move burden]
+      |
+      v
+[Safety system: verification, reporting, fast enforcement]
+      |
+      v
+[Onboarding expectations + respect-signalling details]
+      |
+      v
+[Measure retention + safety together] -&gt; match liquidity for all</code></pre>
 <h2 id="alternate-solutions">Alternate solutions</h2>
 <ul>
-<li><strong>Minimal / rules-first</strong> — wins when volume is low, stakes are high, or data is thin; loses on coverage and maintenance.</li>
-<li><strong>Platform / build-for-reuse</strong> — wins when three or more teams share the problem; loses on time-to-first-value.</li>
-<li><strong>Buy / partner</strong> — wins when the capability is undifferentiated and time matters; loses on unit cost at scale and roadmap control.</li>
+<li><strong>Women-only events/community features:</strong> wins belonging and brand; loses if core match quality and safety remain broken.</li>
+<li><strong>Stricter male paywalls to reduce low-effort likes:</strong> wins attention quality; loses male growth and may select for wealth over compatibility.</li>
 </ul>
-<p>State the evidence that would switch you between these.</p>
-<h2 id="scaling">Scaling</h2>
-<p>At 10x: unit cost, latency tail, and review-queue capacity break first — automate triage, cache, and tier by risk. At 100x: data freshness, abuse, and organisational ownership break — you need platform guardrails, budgets per team, and evals in CI, not heroics.</p>
-<h2 id="deployment-aws-google-cloud-azure">Deployment — AWS / Google Cloud / Azure</h2>
-<div class='table-wrap'><table><thead><tr><th>Layer</th><th>AWS</th><th>Google Cloud</th><th>Azure</th></tr></thead><tbody>
-<tr><td>Model serving</td><td>Bedrock / SageMaker</td><td>Vertex AI / Gemini Enterprise</td><td>Microsoft Foundry / Azure OpenAI</td></tr>
-<tr><td>Retrieval</td><td>OpenSearch / Kendra</td><td>Vertex AI Search</td><td>Azure AI Search</td></tr>
-<tr><td>Orchestration</td><td>Step Functions / Lambda</td><td>Cloud Run / Workflows</td><td>Container Apps / Functions</td></tr>
-<tr><td>Observability</td><td>CloudWatch / X-Ray</td><td>Cloud Monitoring / Trace</td><td>Azure Monitor / App Insights</td></tr>
-<tr><td>Identity &amp; policy</td><td>IAM / SCPs</td><td>IAM / VPC-SC</td><td>Entra ID / Azure Policy</td></tr>
-</tbody></table></div>
-<p>Pick based on data gravity and existing identity, not feature checklists; keep the eval and prompt layer portable.</p>
+<h2 id="scaling-and-deployment">Scaling and deployment</h2>
+<p>Safety classifiers for images/messages, verification systems, ranking with intent compatibility, and human moderation queues by language/market. Cloud: AWS (Rekognition-style image screening, Comprehend-style text screening), Google Cloud (Vision AI, Vertex AI), Azure (AI Content Safety, Azure ML). Privacy: safety data minimisation, strict access controls, and regional compliance for dating regulation. Moderation quality scales with local-language reviewers; automation triages, humans decide bans.</p>
 <h2 id="traps">Traps</h2>
 <ul>
-<li>Solving the stated symptom without checking the baseline or segment mix.</li>
-<li>Quoting model quality without cost per successful outcome.</li>
-<li>No guardrail metric, no rollback, no owner for silent degradation.</li>
-<li>Treating hypothetical numbers as facts instead of labelled assumptions.</li>
+<li>Optimising women's engagement via more matches when quality is the complaint.</li>
+<li>Safety features hidden in settings; protection must be visible before harm.</li>
+<li>First-move changes that quietly recreate harassment dynamics.</li>
+<li>Treating successful-relationship churn as failure to fix.</li>
+<li>Growth campaigns flooding women with low-intent male users.</li>
 </ul>
-<h2 id="follow-up-questions">Follow-up questions</h2>
-<ul>
-<li>What metric would make you kill this after launch?</li>
-<li>Where does a human stay in the loop, and what does that cost at 10x?</li>
-<li>How do you eval this before launch and monitor it after?</li>
-<li>What breaks first at 10x and 100x?</li>
-<li>Build, buy, or partner — and what flips the answer?</li>
-</ul>
-<h2 id="rubric">Rubric</h2>
-<ul>
-<li><strong>Structure and framing</strong> — 20 pts</li>
-<li><strong>Quantification and economics</strong> — 25 pts</li>
-<li><strong>Solution depth and trade-offs</strong> — 25 pts</li>
-<li><strong>Risk, evals and guardrails</strong> — 15 pts</li>
-<li><strong>Communication and recommendation</strong> — 15 pts</li>
-</ul>
-<h2 id="60-90-second-closing">60-90 second closing</h2>
-<p>"My recommendation is the layered path: rules for the safe slice, AI for the ambiguous middle, humans for the high-stakes tail, launched behind an eval gate with [primary metric] and [guardrail] reviewed weekly. The decision flips if [flip condition]. The first thing I would validate this week is [cheapest falsifying experiment]."</p></article><nav class='pager'><a href='0025-increase-blinkit-order-frequency-without-discounts.html'>&larr; Increase Blinkit order frequency without discounts</a><a class='next' href='0027-netflix-pricing-tiers-for-india.html'>Netflix pricing tiers for India &rarr;</a></nav>
+<h2 id="interview-follow-ups">Interview follow-ups</h2>
+<p><strong>Q: Men churn if match volume falls?</strong> Quality conversations retain men better than empty matches; monitor male retention as guardrail, not veto.</p>
+<p><strong>Q: How do you measure conversation quality?</strong> Reply rate, conversation length, mutual rating prompts, and report rate — triangulated, privacy-respecting.</p>
+<p><strong>Q: Safety incident goes viral?</strong> Fast action on the account, support for the user, transparent communication, and systemic fix — not minimisation.</p>
+<p><strong>Q: Paid features harming women's experience?</strong> Audit boosts/superswipes impact on women's report and churn rates; cap or redesign if harmful.</p>
+<h2 id="scoring-rubric">Scoring rubric</h2>
+<p>Strong answers prioritise match quality, safety visibility, and first-move burden, quantify liquidity value, and distinguish good churn. Weak answers propose notifications and profile tips.</p>
+<h2 id="60-90-second-closing">60–90 second closing</h2>
+<p>"Women's retention is the dating marketplace: if women leave, liquidity and revenue follow. I would diagnose churn moments, then fix match quality with intent-enforced ranking and a curated quality queue, reduce first-move burden with prompts and constrained opening formats she controls, and make safety visible — verification, inappropriate-content detection, fast report handling, and date check-in tools. Hypothetically, lifting women's D30 retention from 28% to 34% on 4M monthly actives retains 240,000 more women per cohort, with male retention multiplying the value. Distinguish bad-experience churn from successful-relationship exits, and never buy growth by flooding women with low-quality attention."</p></article><nav class='pager'><a href='0025-increase-blinkit-order-frequency-without-discounts.html'>&larr; Increase Blinkit order frequency without discounts</a><a class='next' href='0027-netflix-pricing-tiers-for-india.html'>Netflix pricing tiers for India &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt'>Prompt</a><a class='toc-2' href='#clarifying-questions-to-ask-first'>Clarifying questions to ask first</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution-outline'>Model solution outline</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#deployment-aws-google-cloud-azure'>Deployment — AWS / Google Cloud / Azure</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-up-questions'>Follow-up questions</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#60-90-second-closing'>60-90 second closing</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

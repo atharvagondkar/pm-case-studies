@@ -78,73 +78,63 @@
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
 <main><article><h1 id="google-s-response-to-ai-search-entrants">Google's response to AI search entrants</h1>
-<blockquote>Company numbers are hypothetical teaching data, not internal or leaked figures.</blockquote>
-<h2 id="prompt">Prompt</h2>
-<p>You are the product management lead facing this situation: <strong>Google's response to AI search entrants</strong>. The interviewer wants a decision, not a survey: clarify, structure, quantify with labelled hypothetical numbers, recommend, and defend the trade-off under follow-ups.</p>
-<h2 id="clarifying-questions-to-ask-first">Clarifying questions to ask first</h2>
-<ul>
-<li>Who is affected, how many, and what does success look like in one metric plus one guardrail?</li>
-<li>What is the time horizon and what is explicitly out of scope?</li>
-<li>What data exists today, and where is it known to lie?</li>
-<li>What constraints are hard: budget, latency, regulation, team size, existing contracts?</li>
-</ul>
-<h2 id="structure">Structure</h2>
-<ol>
-<li><strong>Frame</strong> — restate the problem as an outcome gap with a measurable baseline.</li>
-<li><strong>Segment</strong> — split users/requests by value and risk; the average hides the decision.</li>
-<li><strong>Options</strong> — at least three: do nothing/minimal, the recommended path, and the aggressive path.</li>
-<li><strong>Economics</strong> — cost per successful outcome, not cost per attempt; include human review and failure cost.</li>
-<li><strong>Risk and guardrails</strong> — worst credible failure, detection, rollback, owner.</li>
-<li><strong>Rollout</strong> — smallest measurable launch, eval gate, expansion criteria, kill criterion.</li>
-</ol>
-<h2 id="model-solution-outline">Model solution outline</h2>
-<p>Start from the metric tree: primary outcome, input metrics you control, guardrails you must not break. Hypothetical sizing example (labelled teaching numbers): if 100,000 monthly users hit this flow and 8% fail today, that is 8,000 failures; halving failure at a fully-loaded cost of 2 units per attempt costs 200,000 units to save 4,000 failures — 50 units per saved failure. Compare that with the value of a saved failure before recommending anything. Sensitivity-check the two numbers that flip the decision and say so out loud.</p>
-<p>Then design the intervention in layers: deterministic rules for the known-safe slice, model/AI for the ambiguous middle, human review for the high-stakes tail. Each layer needs an eval set, a quality bar, and monitoring that would catch silent degradation — acceptance rate alone lies, so pair it with outcome and complaint metrics.</p>
-<h2 id="alternate-solutions">Alternate solutions</h2>
-<ul>
-<li><strong>Minimal / rules-first</strong> — wins when volume is low, stakes are high, or data is thin; loses on coverage and maintenance.</li>
-<li><strong>Platform / build-for-reuse</strong> — wins when three or more teams share the problem; loses on time-to-first-value.</li>
-<li><strong>Buy / partner</strong> — wins when the capability is undifferentiated and time matters; loses on unit cost at scale and roadmap control.</li>
-</ul>
-<p>State the evidence that would switch you between these.</p>
-<h2 id="scaling">Scaling</h2>
-<p>At 10x: unit cost, latency tail, and review-queue capacity break first — automate triage, cache, and tier by risk. At 100x: data freshness, abuse, and organisational ownership break — you need platform guardrails, budgets per team, and evals in CI, not heroics.</p>
-<h2 id="deployment-aws-google-cloud-azure">Deployment — AWS / Google Cloud / Azure</h2>
-<div class='table-wrap'><table><thead><tr><th>Layer</th><th>AWS</th><th>Google Cloud</th><th>Azure</th></tr></thead><tbody>
-<tr><td>Model serving</td><td>Bedrock / SageMaker</td><td>Vertex AI / Gemini Enterprise</td><td>Microsoft Foundry / Azure OpenAI</td></tr>
-<tr><td>Retrieval</td><td>OpenSearch / Kendra</td><td>Vertex AI Search</td><td>Azure AI Search</td></tr>
-<tr><td>Orchestration</td><td>Step Functions / Lambda</td><td>Cloud Run / Workflows</td><td>Container Apps / Functions</td></tr>
-<tr><td>Observability</td><td>CloudWatch / X-Ray</td><td>Cloud Monitoring / Trace</td><td>Azure Monitor / App Insights</td></tr>
-<tr><td>Identity &amp; policy</td><td>IAM / SCPs</td><td>IAM / VPC-SC</td><td>Entra ID / Azure Policy</td></tr>
+<blockquote>All figures below are hypothetical teaching data, invented for this case.</blockquote>
+<h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
+<p>AI answer engines are taking informational queries, especially from younger users. Search advertising funds the company. Decide the response: how aggressively to put AI answers on the results page. Objective: defend query share and user trust over 3 years without collapsing ad revenue per query. Constraints: answer quality must cite sources; latency budget for the results page is tight; publishers depend on referral traffic.</p>
+<h2 id="clarifying-questions-and-assumed-answers">Clarifying questions — and assumed answers</h2>
+<p>Which query classes are actually migrating? What does an AI answer cost to serve vs a classic results page? Where do ads attach in an AI answer? Assumed: informational queries are 45% of volume but 15% of ad revenue; commercial/transactional queries are 20% of volume and 70% of revenue; navigational 35%/15%.</p>
+<h2 id="exhibit-1-economics-per-1-000-queries-hypothetical">Exhibit 1: economics per 1,000 queries (hypothetical)</h2>
+<div class='table-wrap'><table><thead><tr><th>Query class</th><th>Share</th><th>Ad revenue /1k</th><th>Serving cost /1k (classic)</th><th>Serving cost /1k (AI answer)</th><th>Click-through to web</th></tr></thead><tbody>
+<tr><td>Navigational</td><td>35%</td><td>$18</td><td>$0.40</td><td>$6.00</td><td>85%</td></tr>
+<tr><td>Informational</td><td>45%</td><td>$14</td><td>$0.40</td><td>$6.00</td><td>45%</td></tr>
+<tr><td>Commercial</td><td>20%</td><td>$150</td><td>$0.40</td><td>$6.00</td><td>60%</td></tr>
 </tbody></table></div>
-<p>Pick based on data gravity and existing identity, not feature checklists; keep the eval and prompt layer portable.</p>
+<p>Blended ad revenue per 1k queries = 0.35×18 + 0.45×14 + 0.20×150 = 6.3 + 6.3 + 30 = <strong>$42.60</strong>. AI answers cost 15x classic serving. If every query got an AI answer and ads inside answers monetise at 50% of classic rates, revenue per 1k falls toward ~$21 (50% of the $42.60 weighted classic rate) while cost rises $5.60 — a margin collapse. If AI answers go only on informational queries: cost +0.45 × $5.60 = +$2.52/1k, revenue at risk 0.45 × $14 × 50% = $3.15/1k. Manageable — if it stops share loss.</p>
+<p>Share-loss maths: assume entrants take 10% of informational queries in year one, growing to 25% by year three, and 5% of commercial by year three (shopping research). Revenue at risk by year three per 1k original queries: informational 0.45×0.25×$14 = $1.58; commercial 0.20×0.05×$150 = $1.50. Total ~$3.08/1k, about 7% of search revenue — before the habit effect: users who start informational queries elsewhere eventually start commercial ones there too. That second-order effect is the real threat and justifies spending $2.52/1k on informational AI answers now.</p>
+<h2 id="recommendation-step-by-step">Recommendation: step-by-step</h2>
+<ol>
+<li><strong>AI answers on informational queries by default</strong>, with citations and links prominent. Route by complexity: 70% of informational queries are simple facts — small model at $1.50/1k; 30% need synthesis — large model at $12/1k. Blended cost = 0.7×1.5 + 0.3×12 = <strong>$4.65/1k</strong> informational, saving $1.35 vs uniform large model.</li>
+<li><strong>Commercial queries: classic results plus AI comparison module below ads.</strong> Protect the $150/1k class; test ads inside the module only where intent is explicit ("best X under $500"). Target: module ads reach 70% of classic monetisation within a year.</li>
+<li><strong>Navigational: no AI answer.</strong> Users want the site; an answer adds cost and latency for zero benefit. This alone saves 0.35 × $5.60 ≈ $1.96/1k vs blanket deployment.</li>
+<li><strong>Publisher deal:</strong> citation links with measurable referral; share a slice of answer-ad revenue with cited publishers. If referral traffic falls 20%+, publishers block crawling and answer quality dies — supply side matters.</li>
+<li><strong>Latency:</strong> stream the answer, show classic results instantly beneath. p95 time-to-first-result must not regress; assumed abandonment rises 3% per extra 500ms.</li>
+</ol>
+<p>Net year-one P&amp;L per 1k queries: cost +0.45×(4.65−0.40) ≈ +$1.91; informational ad dilution −$2.50 (assuming answer ads recover 60%); share defence worth +$1.20 in retained queries. Net ≈ <strong>−$3.2/1k (−7.5% of search revenue per query)</strong> in year one, narrowing as model costs fall ~30%/year and answer ads improve. That is the price of keeping the habit; present it as such, with the alternative — losing the informational front door — costed above at 7% by year three and compounding.</p>
+<h2 id="diagram">Diagram</h2>
+<pre><code>[Queries: navigational 35% / informational 45% / commercial 20%]
+      |                  |                         |
+      v                  v                         v
+[No AI answer:    [AI answer by default:    [Classic + AI module
+ speed + trust]    routed small/large        below ads: protect
+                   model, $4.65/1k]          $150/1k class]
+      |
+      v
+[Publisher deal + latency guardrail] -&gt; net -~$3.2/1k yr1, share defended</code></pre>
+<h2 id="two-alternates-and-when-each-wins">Two alternates, and when each wins</h2>
+<div class='table-wrap'><table><thead><tr><th>Option</th><th>Maths</th><th>Wins when</th></tr></thead><tbody>
+<tr><td>Full AI answers everywhere, ads inside</td><td>Revenue/1k → ~$21, cost +$5.60; margin collapse year one</td><td>Entrants are taking commercial queries fast and habit defence outweighs margin</td></tr>
+<tr><td>Hold classic, add AI tab only</td><td>Cost ~zero, revenue protected near-term; informational share bleeds 10%/yr</td><td>AI answer quality is unreliable in your languages/markets, or regulators restrict answer ads</td></tr>
+</tbody></table></div>
+<h2 id="scaling">Scaling</h2>
+<p>At full query volume, inference capacity is a power and capex planning problem: caching answers for head queries (top 1% of informational queries = 30% of volume, cacheable for hours) cuts cost roughly 25%. Freshness tiers matter: news queries need retrieval every minutes, "how tall is Everest" monthly. Abuse scales too — prompt-injection via indexed pages trying to hijack answers needs the same adversarial investment as spam once did.</p>
 <h2 id="traps">Traps</h2>
 <ul>
-<li>Solving the stated symptom without checking the baseline or segment mix.</li>
-<li>Quoting model quality without cost per successful outcome.</li>
-<li>No guardrail metric, no rollback, no owner for silent degradation.</li>
-<li>Treating hypothetical numbers as facts instead of labelled assumptions.</li>
+<li>Treating all queries alike; navigational AI answers burn money and annoy users.</li>
+<li>Measuring answer engagement without measuring downstream commercial query share — the habit metric.</li>
+<li>Starving publishers of referral traffic until they block you.</li>
+<li>Reporting cost per query without routing/caching mix; the blended number hides the lever.</li>
 </ul>
-<h2 id="follow-up-questions">Follow-up questions</h2>
-<ul>
-<li>What metric would make you kill this after launch?</li>
-<li>Where does a human stay in the loop, and what does that cost at 10x?</li>
-<li>How do you eval this before launch and monitor it after?</li>
-<li>What breaks first at 10x and 100x?</li>
-<li>Build, buy, or partner — and what flips the answer?</li>
-</ul>
+<h2 id="follow-ups-with-answers">Follow-ups, with answers</h2>
+<p><strong>What if answer ads never monetise above 50%?</strong> Then informational search becomes a retention cost centre, justified only by commercial habit defence. Cap informational answer spend at the measured value of retained commercial queries; if that ratio breaks, shrink answers to simple-fact queries.</p>
+<p><strong>Regulators ask about self-preferencing in answers.</strong> Citations ranked by relevance signals auditable by third parties; keep shopping module ads labelled and separable. Prepare the audit trail before launch, not after inquiry.</p>
+<p><strong>Entrant launches free, ad-free, better answers.</strong> Match on quality for informational, differentiate on commercial trust, local, and real-time data. Do not match ad-free — the model funds the index.</p>
+<p><strong>How do you know share defence is working?</strong> Cohort tracking: users exposed to AI answers vs holdout regions; measure 90-day query retention and commercial query share, not clicks on answers.</p>
 <h2 id="rubric">Rubric</h2>
-<ul>
-<li><strong>Structure and framing</strong> — 20 pts</li>
-<li><strong>Quantification and economics</strong> — 25 pts</li>
-<li><strong>Solution depth and trade-offs</strong> — 25 pts</li>
-<li><strong>Risk, evals and guardrails</strong> — 15 pts</li>
-<li><strong>Communication and recommendation</strong> — 15 pts</li>
-</ul>
-<h2 id="60-90-second-closing">60-90 second closing</h2>
-<p>"My recommendation is the layered path: rules for the safe slice, AI for the ambiguous middle, humans for the high-stakes tail, launched behind an eval gate with [primary metric] and [guardrail] reviewed weekly. The decision flips if [flip condition]. The first thing I would validate this week is [cheapest falsifying experiment]."</p></article><nav class='pager'><a href='0033-food-delivery-fees-and-free-delivery-thresholds.html'>&larr; Food delivery fees and free-delivery thresholds</a><a class='next' href='0035-apple-services-bundling-strategy.html'>Apple services bundling strategy &rarr;</a></nav>
+<p>Query-class exhibit 25 · cost/routing maths 25 · phased recommendation protecting commercial revenue 25 · publisher/latency risks 15 · alternates 10.</p>
+<h2 id="closing-60-90-seconds">Closing (60–90 seconds)</h2>
+<p>"Informational queries are 45% of volume and 15% of revenue; commercial queries are the reverse. So I would put AI answers where the entrants are winning — informational — route simple facts to a small model, keep navigational clean, and protect commercial results while testing ads in an AI module below them. That costs about 7% of revenue per query in year one and buys the habit that commercial revenue depends on. Blanket AI answers collapse margin; doing nothing loses the front door. The middle path is expensive, and it is still the cheapest option on the table."</p></article><nav class='pager'><a href='0033-food-delivery-fees-and-free-delivery-thresholds.html'>&larr; Food delivery fees and free-delivery thresholds</a><a class='next' href='0035-apple-services-bundling-strategy.html'>Apple services bundling strategy &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt'>Prompt</a><a class='toc-2' href='#clarifying-questions-to-ask-first'>Clarifying questions to ask first</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution-outline'>Model solution outline</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#deployment-aws-google-cloud-azure'>Deployment — AWS / Google Cloud / Azure</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-up-questions'>Follow-up questions</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#60-90-second-closing'>60-90 second closing</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions-and-assumed-answers'>Clarifying questions — and assumed answers</a><a class='toc-2' href='#exhibit-1-economics-per-1-000-queries-hypothetical'>Exhibit 1: economics per 1,000 queries (hypothetical)</a><a class='toc-2' href='#recommendation-step-by-step'>Recommendation: step-by-step</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#two-alternates-and-when-each-wins'>Two alternates, and when each wins</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-ups-with-answers'>Follow-ups, with answers</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#closing-60-90-seconds'>Closing (60–90 seconds)</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

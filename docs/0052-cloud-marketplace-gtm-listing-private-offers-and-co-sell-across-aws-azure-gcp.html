@@ -78,73 +78,81 @@
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
 <main><article><h1 id="cloud-marketplace-gtm-listing-private-offers-and-co-sell-across-aws-azure-gcp">Cloud marketplace GTM: listing, private offers and co-sell across AWS, Azure, GCP</h1>
-<blockquote>Company numbers are hypothetical teaching data, not internal or leaked figures.</blockquote>
-<h2 id="prompt">Prompt</h2>
-<p>You are the product management lead facing this situation: <strong>Cloud marketplace GTM: listing, private offers and co-sell across AWS, Azure, GCP</strong>. The interviewer wants a decision, not a survey: clarify, structure, quantify with labelled hypothetical numbers, recommend, and defend the trade-off under follow-ups.</p>
-<h2 id="clarifying-questions-to-ask-first">Clarifying questions to ask first</h2>
-<ul>
-<li>Who is affected, how many, and what does success look like in one metric plus one guardrail?</li>
-<li>What is the time horizon and what is explicitly out of scope?</li>
-<li>What data exists today, and where is it known to lie?</li>
-<li>What constraints are hard: budget, latency, regulation, team size, existing contracts?</li>
-</ul>
-<h2 id="structure">Structure</h2>
-<ol>
-<li><strong>Frame</strong> — restate the problem as an outcome gap with a measurable baseline.</li>
-<li><strong>Segment</strong> — split users/requests by value and risk; the average hides the decision.</li>
-<li><strong>Options</strong> — at least three: do nothing/minimal, the recommended path, and the aggressive path.</li>
-<li><strong>Economics</strong> — cost per successful outcome, not cost per attempt; include human review and failure cost.</li>
-<li><strong>Risk and guardrails</strong> — worst credible failure, detection, rollback, owner.</li>
-<li><strong>Rollout</strong> — smallest measurable launch, eval gate, expansion criteria, kill criterion.</li>
-</ol>
-<h2 id="model-solution-outline">Model solution outline</h2>
-<p>Start from the metric tree: primary outcome, input metrics you control, guardrails you must not break. Hypothetical sizing example (labelled teaching numbers): if 100,000 monthly users hit this flow and 8% fail today, that is 8,000 failures; halving failure at a fully-loaded cost of 2 units per attempt costs 200,000 units to save 4,000 failures — 50 units per saved failure. Compare that with the value of a saved failure before recommending anything. Sensitivity-check the two numbers that flip the decision and say so out loud.</p>
-<p>Then design the intervention in layers: deterministic rules for the known-safe slice, model/AI for the ambiguous middle, human review for the high-stakes tail. Each layer needs an eval set, a quality bar, and monitoring that would catch silent degradation — acceptance rate alone lies, so pair it with outcome and complaint metrics.</p>
-<h2 id="alternate-solutions">Alternate solutions</h2>
-<ul>
-<li><strong>Minimal / rules-first</strong> — wins when volume is low, stakes are high, or data is thin; loses on coverage and maintenance.</li>
-<li><strong>Platform / build-for-reuse</strong> — wins when three or more teams share the problem; loses on time-to-first-value.</li>
-<li><strong>Buy / partner</strong> — wins when the capability is undifferentiated and time matters; loses on unit cost at scale and roadmap control.</li>
-</ul>
-<p>State the evidence that would switch you between these.</p>
-<h2 id="scaling">Scaling</h2>
-<p>At 10x: unit cost, latency tail, and review-queue capacity break first — automate triage, cache, and tier by risk. At 100x: data freshness, abuse, and organisational ownership break — you need platform guardrails, budgets per team, and evals in CI, not heroics.</p>
-<h2 id="deployment-aws-google-cloud-azure">Deployment — AWS / Google Cloud / Azure</h2>
-<div class='table-wrap'><table><thead><tr><th>Layer</th><th>AWS</th><th>Google Cloud</th><th>Azure</th></tr></thead><tbody>
-<tr><td>Model serving</td><td>Bedrock / SageMaker</td><td>Vertex AI / Gemini Enterprise</td><td>Microsoft Foundry / Azure OpenAI</td></tr>
-<tr><td>Retrieval</td><td>OpenSearch / Kendra</td><td>Vertex AI Search</td><td>Azure AI Search</td></tr>
-<tr><td>Orchestration</td><td>Step Functions / Lambda</td><td>Cloud Run / Workflows</td><td>Container Apps / Functions</td></tr>
-<tr><td>Observability</td><td>CloudWatch / X-Ray</td><td>Cloud Monitoring / Trace</td><td>Azure Monitor / App Insights</td></tr>
-<tr><td>Identity &amp; policy</td><td>IAM / SCPs</td><td>IAM / VPC-SC</td><td>Entra ID / Azure Policy</td></tr>
+<blockquote>All figures below are hypothetical teaching data, invented for this case.</blockquote>
+<h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
+<p>Your B2B SaaS ($18M ARR, enterprise-leaning) is not listed on cloud marketplaces. Customers ask to buy through AWS/Azure/GCP marketplaces to burn down cloud commitments. Decide the marketplace GTM: which clouds, public listing vs private offers, co-sell investment. Objective: marketplace-sourced or marketplace-transacted revenue ≥25% of new ARR in 18 months without margin collapse. Constraints: marketplace fees 3–5% (assumed range); small partnerships team (2 people); product deploys on all three clouds already.</p>
+<h2 id="clarifying-questions-and-assumed-answers">Clarifying questions — and assumed answers</h2>
+<p>Where do customers hold commitments? Are deals marketplace-sourced (discovery) or marketplace-transacted (procurement route for deals we sourced)? What do cloud sellers need to co-sell? Assumed: 55% of enterprise customers on AWS, 30% Azure, 15% GCP; most value is transacted (commit burn-down), discovery is minor for our category.</p>
+<h2 id="exhibit-1-marketplace-economics-hypothetical">Exhibit 1: marketplace economics (hypothetical)</h2>
+<p>New ARR target next 12 months: $7M, of which enterprise (&gt;$100k) = $4.5M across ~30 deals.</p>
+<div class='table-wrap'><table><thead><tr><th>Line</th><th>Direct sale</th><th>Via marketplace private offer</th></tr></thead><tbody>
+<tr><td>Average enterprise deal</td><td>$150k</td><td>$150k</td></tr>
+<tr><td>Marketplace fee (3% assumed)</td><td>—</td><td>−$4.5k</td></tr>
+<tr><td>Sales cycle</td><td>6.5 months</td><td>5.0 months (procurement pre-approved)</td></tr>
+<tr><td>Discount given</td><td>18% avg</td><td>12% avg (commit burn-down value)</td></tr>
+<tr><td>Win rate</td><td>24%</td><td>31% (budget already committed)</td></tr>
+<tr><td>Net revenue per deal</td><td>$123k</td><td>$150k×0.88×0.97 = $128k</td></tr>
 </tbody></table></div>
-<p>Pick based on data gravity and existing identity, not feature checklists; keep the eval and prompt layer portable.</p>
+<p>Private-offer maths: despite the 3% fee, lower discounting makes net revenue per deal higher, and win rate +7pts on 30-deal pipeline ≈ +2 deals ≈ <strong>+$256k net ARR</strong>, plus cycle shortening pulls revenue forward a quarter. Public listing (self-serve) assumed to generate small deals: 200 trials → 25 subs × $12k = $300k ARR at 5% fee — useful funnel, not the main event.</p>
+<p>Co-sell: cloud sellers register deals (ACE/partner portals) and bring account access. Assumed: 10 co-sell-sourced enterprise opportunities/year at 20% win rate × $150k = <strong>$300k ARR</strong>, cost = 1 partnerships FTE (~$180k loaded) plus seller enablement. Net positive year one, compounding as relationships mature. Requirement: listings live, competency/certification badges, and a product that actually runs on that cloud — sellers check.</p>
+<p>Sequencing by customer commitment gravity: AWS first (55%), Azure second (30%, plus Microsoft co-sell machinery is strong), GCP third (15%). Listing effort each: ~6 weeks engineering/compliance (billing integration, metering, security review) + ongoing. Doing all three at once with 2 partnerships staff dilutes co-sell quality; sequence quarterly.</p>
+<h2 id="step-by-step-plan">Step-by-step plan</h2>
+<p><strong>Quarter 1 — AWS:</strong> public listing (SaaS subscription + private offers), integrate metering/billing, train AEs: every enterprise deal gets a "buy via AWS?" check at procurement stage. Target: 40% of AWS-committed customers transact via marketplace.</p>
+<p><strong>Quarter 2 — Azure:</strong> listing + co-sell registration discipline; align with Microsoft sellers on 15 target accounts.</p>
+<p><strong>Quarter 3 — GCP:</strong> listing; lighter co-sell.</p>
+<p><strong>Ongoing:</strong> private-offer playbook (custom pricing, EULA, multi-year with commit drawdown schedule); marketplace fee treated as cost of sales, never passed visibly to customer; comp-neutral for AEs (same commission direct or marketplace) or AEs will steer deals away.</p>
+<p>Metrics: % enterprise ARR transacted via marketplace, win rate and discount by route, co-sell sourced pipeline, fee % of revenue (guardrail &lt;1.2% blended).</p>
+<h2 id="recommendation">Recommendation</h2>
+<p>List on all three sequentially, lead with private offers for enterprise commit burn-down, invest one FTE in co-sell, keep AE comp neutral. Marketplace is a procurement and distribution channel, not a pricing discount.</p>
+<h2 id="diagram">Diagram</h2>
+<pre><code>[Enterprise deals: direct net $123k] vs [private offer net ~$128k]
+      |
+      v
+[Q1 AWS listing + private offers + ACE co-sell]      (55% of customers)
+      |
+      v
+[Q2 Azure + MPO + co-sell]                          (30%)
+      |
+      v
+[Q3 GCP + private offers + Partner Advantage]       (15%)
+      |
+      v
+[Commit burn-down is the value; public listing is the funnel]
+      |
+      v
+[Target: &gt;=25% of new ARR marketplace-transacted in 18 months]</code></pre>
+<h2 id="two-alternates-and-when-each-wins">Two alternates, and when each wins</h2>
+<div class='table-wrap'><table><thead><tr><th>Option</th><th>Maths</th><th>Wins when</th></tr></thead><tbody>
+<tr><td>AWS only, skip Azure/GCP</td><td>Saves ~12 weeks effort; abandons 45% of committed customers' preferred route</td><td>Customer base is &gt;80% one cloud</td></tr>
+<tr><td>Public-listing-led, self-serve focus</td><td>$300k ARR funnel; enterprise commit value unaddressed</td><td>Product is PLG with small ACV and no enterprise sales motion</td></tr>
+</tbody></table></div>
+<h2 id="scaling">Scaling</h2>
+<p>At $100M ARR, marketplace operations (private-offer approvals, metering disputes, multi-currency) need dedicated ops. Co-sell scales via cloud-seller incentives: our deals must help sellers hit their cloud-consumption targets — position product usage as driving their cloud spend. Watch fee changes and listing-policy shifts per cloud; keep direct contracting as fallback always.</p>
+<h2 id="deployment-aws-google-cloud-azure">Deployment — AWS / Google Cloud / Azure</h2>
+<div class='table-wrap'><table><thead><tr><th>Motion</th><th>AWS</th><th>Google Cloud</th><th>Azure</th></tr></thead><tbody>
+<tr><td>Listing</td><td>AWS Marketplace SaaS</td><td>Google Cloud Marketplace</td><td>Microsoft commercial marketplace</td></tr>
+<tr><td>Private deals</td><td>Private offers</td><td>Private offers</td><td>Private offers / MPO</td></tr>
+<tr><td>Co-sell</td><td>ACE pipeline</td><td>Partner Advantage</td><td>Co-sell / IP co-sell</td></tr>
+<tr><td>Commit burn-down</td><td>EDP drawdown</td><td>Commit drawdown</td><td>MACC drawdown</td></tr>
+</tbody></table></div>
 <h2 id="traps">Traps</h2>
 <ul>
-<li>Solving the stated symptom without checking the baseline or segment mix.</li>
-<li>Quoting model quality without cost per successful outcome.</li>
-<li>No guardrail metric, no rollback, no owner for silent degradation.</li>
-<li>Treating hypothetical numbers as facts instead of labelled assumptions.</li>
+<li>AE comp penalising marketplace deals; reps quietly kill the channel.</li>
+<li>Passing marketplace fee to customers as line item; kills the commit value story.</li>
+<li>Listing without co-sell registration discipline; sellers cannot help deals they cannot see.</li>
+<li>Launching all three clouds simultaneously with a 2-person team.</li>
 </ul>
-<h2 id="follow-up-questions">Follow-up questions</h2>
-<ul>
-<li>What metric would make you kill this after launch?</li>
-<li>Where does a human stay in the loop, and what does that cost at 10x?</li>
-<li>How do you eval this before launch and monitor it after?</li>
-<li>What breaks first at 10x and 100x?</li>
-<li>Build, buy, or partner — and what flips the answer?</li>
-</ul>
+<h2 id="follow-ups-with-answers">Follow-ups, with answers</h2>
+<p><strong>Customer wants marketplace purchase but demands direct-sale discount too.</strong> Trade: commit-burn-down value is worth points of discount; hold discount at 12% and show procurement the total economics. If they insist, fee comes out of discount, not margin.</p>
+<p><strong>Cloud seller asks what is in it for them.</strong> Our workload drives consumption on their cloud; registered co-sell deals count toward their targets. Bring account intelligence, not just asks.</p>
+<p><strong>Marketplace fee rises to 5%.</strong> Private-offer maths still holds while discount saving is 6pts; renegotiate via volume tiers, shift mix to the cheaper cloud where customer commits allow.</p>
+<p><strong>Security review for listing stalls.</strong> Start reviews quarter-ahead; reuse SOC 2 evidence across clouds. Sequence listing work before co-sell promises.</p>
 <h2 id="rubric">Rubric</h2>
-<ul>
-<li><strong>Structure and framing</strong> — 20 pts</li>
-<li><strong>Quantification and economics</strong> — 25 pts</li>
-<li><strong>Solution depth and trade-offs</strong> — 25 pts</li>
-<li><strong>Risk, evals and guardrails</strong> — 15 pts</li>
-<li><strong>Communication and recommendation</strong> — 15 pts</li>
-</ul>
-<h2 id="60-90-second-closing">60-90 second closing</h2>
-<p>"My recommendation is the layered path: rules for the safe slice, AI for the ambiguous middle, humans for the high-stakes tail, launched behind an eval gate with [primary metric] and [guardrail] reviewed weekly. The decision flips if [flip condition]. The first thing I would validate this week is [cheapest falsifying experiment]."</p></article><nav class='pager'><a href='0051-saas-vs-customer-cloud-vs-on-prem-ai-document-platform-for-banks.html'>&larr; SaaS vs customer-cloud vs on-prem: AI document platform for banks</a><a class='next' href='0053-migrate-legacy-on-prem-customers-to-your-cloud-product-without-churn.html'>Migrate legacy on-prem customers to your cloud product without churn &rarr;</a></nav>
+<p>Private-offer economics vs direct 35 · sequencing by commitment gravity 20 · co-sell and comp neutrality 25 · alternates 20.</p>
+<h2 id="closing-60-90-seconds">Closing (60–90 seconds)</h2>
+<p>"Enterprise customers hold cloud commitments they must burn down; buying through marketplace turns our deal into pre-approved spend. At a 3% fee, private offers still net more per deal than direct because discounting falls from 18 to 12%, win rate rises seven points, and cycles shorten by six weeks. So list AWS first, Azure second, GCP third, lead with private offers, fund one co-sell FTE, and keep AE commission identical by route. The target is a quarter of new ARR transacted through marketplaces within eighteen months — as a procurement advantage, not a discount channel."</p></article><nav class='pager'><a href='0051-saas-vs-customer-cloud-vs-on-prem-ai-document-platform-for-banks.html'>&larr; SaaS vs customer-cloud vs on-prem: AI document platform for banks</a><a class='next' href='0053-migrate-legacy-on-prem-customers-to-your-cloud-product-without-churn.html'>Migrate legacy on-prem customers to your cloud product without churn &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt'>Prompt</a><a class='toc-2' href='#clarifying-questions-to-ask-first'>Clarifying questions to ask first</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution-outline'>Model solution outline</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#deployment-aws-google-cloud-azure'>Deployment — AWS / Google Cloud / Azure</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-up-questions'>Follow-up questions</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#60-90-second-closing'>60-90 second closing</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions-and-assumed-answers'>Clarifying questions — and assumed answers</a><a class='toc-2' href='#exhibit-1-marketplace-economics-hypothetical'>Exhibit 1: marketplace economics (hypothetical)</a><a class='toc-2' href='#step-by-step-plan'>Step-by-step plan</a><a class='toc-2' href='#recommendation'>Recommendation</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#two-alternates-and-when-each-wins'>Two alternates, and when each wins</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#deployment-aws-google-cloud-azure'>Deployment — AWS / Google Cloud / Azure</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-ups-with-answers'>Follow-ups, with answers</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#closing-60-90-seconds'>Closing (60–90 seconds)</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

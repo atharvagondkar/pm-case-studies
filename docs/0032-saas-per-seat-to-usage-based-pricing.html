@@ -78,73 +78,68 @@
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
 <main><article><h1 id="saas-per-seat-to-usage-based-pricing">SaaS: per-seat to usage-based pricing</h1>
-<blockquote>Company numbers are hypothetical teaching data, not internal or leaked figures.</blockquote>
-<h2 id="prompt">Prompt</h2>
-<p>You are the product management lead facing this situation: <strong>SaaS: per-seat to usage-based pricing</strong>. The interviewer wants a decision, not a survey: clarify, structure, quantify with labelled hypothetical numbers, recommend, and defend the trade-off under follow-ups.</p>
-<h2 id="clarifying-questions-to-ask-first">Clarifying questions to ask first</h2>
-<ul>
-<li>Who is affected, how many, and what does success look like in one metric plus one guardrail?</li>
-<li>What is the time horizon and what is explicitly out of scope?</li>
-<li>What data exists today, and where is it known to lie?</li>
-<li>What constraints are hard: budget, latency, regulation, team size, existing contracts?</li>
-</ul>
-<h2 id="structure">Structure</h2>
-<ol>
-<li><strong>Frame</strong> — restate the problem as an outcome gap with a measurable baseline.</li>
-<li><strong>Segment</strong> — split users/requests by value and risk; the average hides the decision.</li>
-<li><strong>Options</strong> — at least three: do nothing/minimal, the recommended path, and the aggressive path.</li>
-<li><strong>Economics</strong> — cost per successful outcome, not cost per attempt; include human review and failure cost.</li>
-<li><strong>Risk and guardrails</strong> — worst credible failure, detection, rollback, owner.</li>
-<li><strong>Rollout</strong> — smallest measurable launch, eval gate, expansion criteria, kill criterion.</li>
-</ol>
-<h2 id="model-solution-outline">Model solution outline</h2>
-<p>Start from the metric tree: primary outcome, input metrics you control, guardrails you must not break. Hypothetical sizing example (labelled teaching numbers): if 100,000 monthly users hit this flow and 8% fail today, that is 8,000 failures; halving failure at a fully-loaded cost of 2 units per attempt costs 200,000 units to save 4,000 failures — 50 units per saved failure. Compare that with the value of a saved failure before recommending anything. Sensitivity-check the two numbers that flip the decision and say so out loud.</p>
-<p>Then design the intervention in layers: deterministic rules for the known-safe slice, model/AI for the ambiguous middle, human review for the high-stakes tail. Each layer needs an eval set, a quality bar, and monitoring that would catch silent degradation — acceptance rate alone lies, so pair it with outcome and complaint metrics.</p>
-<h2 id="alternate-solutions">Alternate solutions</h2>
-<ul>
-<li><strong>Minimal / rules-first</strong> — wins when volume is low, stakes are high, or data is thin; loses on coverage and maintenance.</li>
-<li><strong>Platform / build-for-reuse</strong> — wins when three or more teams share the problem; loses on time-to-first-value.</li>
-<li><strong>Buy / partner</strong> — wins when the capability is undifferentiated and time matters; loses on unit cost at scale and roadmap control.</li>
-</ul>
-<p>State the evidence that would switch you between these.</p>
-<h2 id="scaling">Scaling</h2>
-<p>At 10x: unit cost, latency tail, and review-queue capacity break first — automate triage, cache, and tier by risk. At 100x: data freshness, abuse, and organisational ownership break — you need platform guardrails, budgets per team, and evals in CI, not heroics.</p>
-<h2 id="deployment-aws-google-cloud-azure">Deployment — AWS / Google Cloud / Azure</h2>
-<div class='table-wrap'><table><thead><tr><th>Layer</th><th>AWS</th><th>Google Cloud</th><th>Azure</th></tr></thead><tbody>
-<tr><td>Model serving</td><td>Bedrock / SageMaker</td><td>Vertex AI / Gemini Enterprise</td><td>Microsoft Foundry / Azure OpenAI</td></tr>
-<tr><td>Retrieval</td><td>OpenSearch / Kendra</td><td>Vertex AI Search</td><td>Azure AI Search</td></tr>
-<tr><td>Orchestration</td><td>Step Functions / Lambda</td><td>Cloud Run / Workflows</td><td>Container Apps / Functions</td></tr>
-<tr><td>Observability</td><td>CloudWatch / X-Ray</td><td>Cloud Monitoring / Trace</td><td>Azure Monitor / App Insights</td></tr>
-<tr><td>Identity &amp; policy</td><td>IAM / SCPs</td><td>IAM / VPC-SC</td><td>Entra ID / Azure Policy</td></tr>
+<blockquote>All figures below are hypothetical teaching data, invented for this case.</blockquote>
+<h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
+<p>Your B2B SaaS (document-automation workflow tool) charges $50/seat/month. AI features now do work that used to need seats, customers are cutting seat counts at renewal, and AI inference costs scale with usage, not seats. Move to usage-based pricing. Objective: net revenue retention (NRR) back above 110% within 4 quarters, gross margin ≥75%. Constraints: no customer bill may rise more than 20% in year one without an opt-in; enterprise contracts renew annually.</p>
+<h2 id="clarifying-questions-and-assumed-answers">Clarifying questions — and assumed answers</h2>
+<p>What is the usage unit customers understand? How skewed is usage across accounts? What does inference cost per unit? Assumed: unit = "documents processed"; top 10% of accounts drive 55% of volume; fully-loaded AI cost $0.08/document at current model mix.</p>
+<h2 id="exhibit-1-three-archetypes-today-hypothetical">Exhibit 1: three archetypes today (hypothetical)</h2>
+<div class='table-wrap'><table><thead><tr><th>Archetype</th><th>Accounts</th><th>Seats/acct</th><th>Docs/mo/acct</th><th>Seat revenue/mo</th><th>AI cost/mo</th><th>Gross margin</th></tr></thead><tbody>
+<tr><td>Light SMB</td><td>600</td><td>8</td><td>2,000</td><td>$400</td><td>$160</td><td>60%</td></tr>
+<tr><td>Core mid-market</td><td>300</td><td>40</td><td>25,000</td><td>$2,000</td><td>$2,000</td><td>0%</td></tr>
+<tr><td>Heavy enterprise</td><td>100</td><td>150</td><td>120,000</td><td>$7,500</td><td>$9,600</td><td>−28%</td></tr>
 </tbody></table></div>
-<p>Pick based on data gravity and existing identity, not feature checklists; keep the eval and prompt layer portable.</p>
+<p>Total ARR: (600×400 + 300×2,000 + 100×7,500) × 12 = (240k + 600k + 750k) × 12 = <strong>$19.1M</strong>. The exhibit exposes the disease: heavy accounts are margin-negative because price tracks seats while cost tracks documents. Seat cuts at renewal (assumed −15% seats/year as AI automates roles) shrink revenue exactly where usage grows.</p>
+<h2 id="step-by-step-pricing-design">Step-by-step pricing design</h2>
+<p>Price per document must cover $0.08 cost at 75% margin → $0.32. But a pure per-document price makes light SMBs pay 2,000 × $0.32 = $640 vs $400 today (+60%, violates the 20% cap and churns them), while heavy accounts pay 120,000 × $0.32 = $38,400 vs $7,500 — a 5x bill shock no enterprise signs.</p>
+<p>So: <strong>hybrid</strong>. Platform fee (includes seats, SSO, support, a document allowance) + overage per document, tiered by volume commitment.</p>
+<div class='table-wrap'><table><thead><tr><th>Plan</th><th>Platform/mo</th><th>Included docs</th><th>Overage/doc</th><th>Light pays</th><th>Core pays</th><th>Heavy pays</th></tr></thead><tbody>
+<tr><td>Starter</td><td>$299</td><td>3,000</td><td>$0.20</td><td>$299</td><td>—</td><td>—</td></tr>
+<tr><td>Growth</td><td>$1,499</td><td>20,000</td><td>$0.14</td><td>—</td><td>$1,499+5,000×0.14=$2,199</td><td>—</td></tr>
+<tr><td>Enterprise</td><td>$5,999</td><td>80,000</td><td>$0.10</td><td>—</td><td>—</td><td>$5,999+40,000×0.10=$9,999</td></tr>
+</tbody></table></div>
+<p>Check margins: Light revenue $299, cost $160 → 46% margin (thin; acceptable, they grow into Growth). Core $2,199 vs cost $2,000 → 9% — still bad. The overage price is too low relative to cost because I anchored on today's bills. Fix by cutting cost, not just repricing: route 70% of documents to a small model at $0.03, 30% to large at $0.15 → blended $0.066. Core cost falls to $1,650, margin 25%. Still short of 75% — that target is unreachable at current willingness-to-pay; renegotiate the objective to 60% blended by year two via cost curve plus annual 8% overage escalator. Honesty about this trade-off is the point of the case.</p>
+<p>Revenue effect at migration: Light 600×$299 = $179k (was $240k, −$61k); Core 300×$2,199 = $660k (was $600k, +$60k); Heavy 100×$9,999 = $1,000k (was $750k, +$250k, but +33% per account breaches the 20% cap — phase: year-one cap at $9,000, full rate year two). Net monthly revenue at full rate ≈ $1.84M vs $1.59M today (+15.7%); with the year-one heavy-account cap at $9,000 it is ≈ $1.74M (+9.4%), and revenue now grows with document volume (assumed +25%/year) instead of shrinking with seats (−15%). NRR path: usage growth 25% × ~70% of revenue usage-linked ≈ +17 points, minus logo churn 6% → <strong>NRR ≈ 111%</strong>. Objective met on retention; margin reaches ~55–60% blended, not 75%, and I would say so.</p>
+<p>Guardrails against bill shock: monthly spend alerts at 80%/100% of allowance, hard cap option at 120% of committed spend (queue non-urgent docs), and a true-up credit if usage falls below 70% of commitment two quarters running.</p>
+<h2 id="recommendation">Recommendation</h2>
+<p>Migrate at renewal, archetype by archetype, heavy accounts first with a named CSM and a 12-month price-protection cap. Grandfather light SMBs on Starter for 12 months. Publish a usage calculator; surprise bills are the top churn driver in usage pricing, ahead of price level.</p>
+<h2 id="diagram">Diagram</h2>
+<pre><code>[Per-seat $50] -&gt; heavy accounts pay $7,500, cost $9,600 (margin -28%)
+      |
+      v
+[Hybrid: platform fee + included docs + overage/doc]
+  Starter $299/3k   Growth $1,499/20k   Enterprise $5,999/80k
+      |
+      v
+[Model routing cuts cost $0.08 -&gt; $0.066/doc] -&gt; margin path to ~60%
+      |
+      v
+[Bill-shock guardrails: alerts, caps, true-up] -&gt; NRR ~111%</code></pre>
+<h2 id="two-alternates-and-when-each-wins">Two alternates, and when each wins</h2>
+<div class='table-wrap'><table><thead><tr><th>Option</th><th>Maths</th><th>Wins when</th></tr></thead><tbody>
+<tr><td>Stay per-seat, add AI add-on $20/seat</td><td>Heavy: 150×$70=$10.5k vs cost $9.6k, margin 9%; seat shrinkage still erodes base</td><td>AI is a feature, not the product, and seat counts are stable</td></tr>
+<tr><td>Pure usage, $0.25/doc, no platform fee</td><td>Light $500, Core $6,250, Heavy $30,000 — revenue explodes, churn explodes faster</td><td>Usage is the value metric customers already budget by (e.g., API calls) and competitors price the same way</td></tr>
+</tbody></table></div>
+<h2 id="scaling">Scaling</h2>
+<p>Metering becomes critical infrastructure: idempotent usage events, near-real-time dashboards, dispute tooling. At 10x volume, model routing and caching decide margin more than price does — a 1-cent cost reduction on 500M docs/year is $5M. Enterprise procurement will demand committed-use discounts (20–30% for annual commits); build that into list price from day one.</p>
 <h2 id="traps">Traps</h2>
 <ul>
-<li>Solving the stated symptom without checking the baseline or segment mix.</li>
-<li>Quoting model quality without cost per successful outcome.</li>
-<li>No guardrail metric, no rollback, no owner for silent degradation.</li>
-<li>Treating hypothetical numbers as facts instead of labelled assumptions.</li>
+<li>Pricing usage below inference cost to win the migration, then being unable to raise.</li>
+<li>Averaging margin across archetypes; heavy accounts subsidised by light ones is the current failure.</li>
+<li>No bill-shock guardrails — one $40k surprise invoice churns an enterprise logo.</li>
+<li>Migrating everyone on one date instead of at renewal with caps.</li>
 </ul>
-<h2 id="follow-up-questions">Follow-up questions</h2>
-<ul>
-<li>What metric would make you kill this after launch?</li>
-<li>Where does a human stay in the loop, and what does that cost at 10x?</li>
-<li>How do you eval this before launch and monitor it after?</li>
-<li>What breaks first at 10x and 100x?</li>
-<li>Build, buy, or partner — and what flips the answer?</li>
-</ul>
+<h2 id="follow-ups-with-answers">Follow-ups, with answers</h2>
+<p><strong>Heavy account threatens to churn over +33%.</strong> Offer the 20% cap year one ($9,000), committed-volume discount year two, and show their cost-per-document vs two FTEs doing the work manually (~$0.90/doc). If they still leave, they were margin-negative; losing them raises blended margin.</p>
+<p><strong>Usage drops 40% in a recession — revenue?</strong> Platform fees are ~67% of revenue at full rate, so total falls ~13% (the usage-linked third drops 40%), vs per-seat where seat cuts lag then cliff at renewal. Hybrid is more cyclical monthly, less cliff-prone annually.</p>
+<p><strong>Why not charge per outcome (approved document)?</strong> Attractive but attribution disputes ("your AI flagged it, our human approved") delay invoicing. Pilot outcome pricing with 5 design partners; keep documents as the meter meanwhile.</p>
+<p><strong>Sales comp?</strong> Pay on committed platform + 50% of first-year overage, else reps stuff allowances to close.</p>
 <h2 id="rubric">Rubric</h2>
-<ul>
-<li><strong>Structure and framing</strong> — 20 pts</li>
-<li><strong>Quantification and economics</strong> — 25 pts</li>
-<li><strong>Solution depth and trade-offs</strong> — 25 pts</li>
-<li><strong>Risk, evals and guardrails</strong> — 15 pts</li>
-<li><strong>Communication and recommendation</strong> — 15 pts</li>
-</ul>
-<h2 id="60-90-second-closing">60-90 second closing</h2>
-<p>"My recommendation is the layered path: rules for the safe slice, AI for the ambiguous middle, humans for the high-stakes tail, launched behind an eval gate with [primary metric] and [guardrail] reviewed weekly. The decision flips if [flip condition]. The first thing I would validate this week is [cheapest falsifying experiment]."</p></article><nav class='pager'><a href='0031-urban-company-take-rate-vs-pro-earnings.html'>&larr; Urban Company take rate vs pro earnings</a><a class='next' href='0033-food-delivery-fees-and-free-delivery-thresholds.html'>Food delivery fees and free-delivery thresholds &rarr;</a></nav>
+<p>Archetype exhibit exposing seat/cost mismatch 25 · hybrid design with margin maths 30 · migration caps and guardrails 20 · alternates 10 · honest margin-target renegotiation 15.</p>
+<h2 id="closing-60-90-seconds">Closing (60–90 seconds)</h2>
+<p>"Per-seat pricing now charges for the thing AI eliminates and gives away the thing that costs us money: heavy accounts pay $7,500 and cost $9,600. I would move to a platform fee plus tiered per-document overage, migrate at renewal with a 20% first-year cap, and cut inference cost by routing most documents to a small model. Revenue rises about 9% at migration and then grows with usage instead of shrinking with seats, taking NRR to roughly 111%. I will not promise 75% gross margin — 60% by year two is what the numbers support, and pretending otherwise sets the plan up to fail."</p></article><nav class='pager'><a href='0031-urban-company-take-rate-vs-pro-earnings.html'>&larr; Urban Company take rate vs pro earnings</a><a class='next' href='0033-food-delivery-fees-and-free-delivery-thresholds.html'>Food delivery fees and free-delivery thresholds &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt'>Prompt</a><a class='toc-2' href='#clarifying-questions-to-ask-first'>Clarifying questions to ask first</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution-outline'>Model solution outline</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#deployment-aws-google-cloud-azure'>Deployment — AWS / Google Cloud / Azure</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-up-questions'>Follow-up questions</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#60-90-second-closing'>60-90 second closing</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions-and-assumed-answers'>Clarifying questions — and assumed answers</a><a class='toc-2' href='#exhibit-1-three-archetypes-today-hypothetical'>Exhibit 1: three archetypes today (hypothetical)</a><a class='toc-2' href='#step-by-step-pricing-design'>Step-by-step pricing design</a><a class='toc-2' href='#recommendation'>Recommendation</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#two-alternates-and-when-each-wins'>Two alternates, and when each wins</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-ups-with-answers'>Follow-ups, with answers</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#closing-60-90-seconds'>Closing (60–90 seconds)</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

@@ -5,81 +5,100 @@ order: 51
 ---
 # SaaS vs customer-cloud vs on-prem: AI document platform for banks
 
-> Company numbers are hypothetical teaching data, not internal or leaked figures.
+> All figures below are hypothetical teaching data, invented for this case.
 
+## Prompt, objective, constraints
 
-## Prompt
+You sell an AI document-processing platform (KYC docs, loan files, statements) to banks. Prospects ask for three deployment modes: your SaaS, their cloud account (customer-cloud / BYOC), or on-premises. Decide what to offer and how to price it. Objective: win bank deals without fragmenting the product into three codebases; gross margin ≥70% blended. Constraints: bank regulators require data-residency, audit and exit plans; sales cycles already run 9–14 months; your team is 40 engineers.
 
-You are the product management lead facing this situation: **SaaS vs customer-cloud vs on-prem: AI document platform for banks**. The interviewer wants a decision, not a survey: clarify, structure, quantify with labelled hypothetical numbers, recommend, and defend the trade-off under follow-ups.
+## Clarifying questions — and assumed answers
 
-## Clarifying questions to ask first
+Which banks demand which mode, and is it regulation or preference? Document volumes and sensitivity? Who operates the system in each mode? Assumed: tier-1 banks demand customer-cloud or on-prem for core documents; mid-tier banks accept SaaS with residency guarantees; volumes 2–20M documents/year per bank.
 
-- Who is affected, how many, and what does success look like in one metric plus one guardrail?
-- What is the time horizon and what is explicitly out of scope?
-- What data exists today, and where is it known to lie?
-- What constraints are hard: budget, latency, regulation, team size, existing contracts?
+## Exhibit 1: deployment modes compared (hypothetical, per bank per year)
 
-## Structure
+| Dimension | SaaS (our cloud) | Customer-cloud (their AWS/Azure/GCP) | On-prem |
+| --- | ---: | ---: | ---: |
+| Typical deal size | $600k ARR | $900k ARR | $1.2M licence + $300k support |
+| Our COGS | $150k (infra+support) | $220k (support, remote ops) | $380k (field engineers, version sprawl) |
+| Gross margin | 75% | 76% | ~75% yr1 (licence-flattered); support alone loses money |
+| Sales cycle | 7 months | 11 months | 14 months |
+| Release cadence | Weekly | Monthly (customer-approved windows) | Quarterly, 3 versions live |
+| Data leaves bank | Yes (residency-pinned) | No | No |
+| Our operational control | Full | Shared (their IAM/network) | Minimal |
 
-1. **Frame** — restate the problem as an outcome gap with a measurable baseline.
-2. **Segment** — split users/requests by value and risk; the average hides the decision.
-3. **Options** — at least three: do nothing/minimal, the recommended path, and the aggressive path.
-4. **Economics** — cost per successful outcome, not cost per attempt; include human review and failure cost.
-5. **Risk and guardrails** — worst credible failure, detection, rollback, owner.
-6. **Rollout** — smallest measurable launch, eval gate, expansion criteria, kill criterion.
+Pipeline reality (assumed): 30 qualified bank prospects — 12 accept SaaS, 13 require customer-cloud, 5 insist on-prem. SaaS-only strategy addresses 40% of pipeline: expected wins at 25% close rate = 3 banks × $600k = $1.8M ARR. Adding customer-cloud: 13 × 25% ≈ 3.25 banks × $900k ≈ $2.9M additional ARR at similar margin. On-prem: 5 × 20% = 1 bank, $1.5M first-year revenue at ~75% margin only because the licence flatters year one — recurring support ($300k) does not cover COGS ($380k) — and it consumes ~6 engineers permanently (15% of team) for version support and on-site work.
 
-## Model solution outline
+Engineering cost of modes: one containerised codebase with deployment adapters. SaaS = our Kubernetes. Customer-cloud = same containers deployed via Terraform/Helm into bank account, control plane phones home for licensing/telemetry (metadata only, no document data). On-prem = same containers on bank Kubernetes/OpenShift, air-gapped update bundles. Build cost: customer-cloud adapter ~2 engineers × 2 quarters; on-prem air-gap tooling ~3 engineers × 3 quarters plus ongoing. The codebase stays one; the operational surface triples.
 
-Start from the metric tree: primary outcome, input metrics you control, guardrails you must not break. Hypothetical sizing example (labelled teaching numbers): if 100,000 monthly users hit this flow and 8% fail today, that is 8,000 failures; halving failure at a fully-loaded cost of 2 units per attempt costs 200,000 units to save 4,000 failures — 50 units per saved failure. Compare that with the value of a saved failure before recommending anything. Sensitivity-check the two numbers that flip the decision and say so out loud.
+## Recommendation: step-by-step
 
-Then design the intervention in layers: deterministic rules for the known-safe slice, model/AI for the ambiguous middle, human review for the high-stakes tail. Each layer needs an eval set, a quality bar, and monitoring that would catch silent degradation — acceptance rate alone lies, so pair it with outcome and complaint metrics.
+**Offer SaaS + customer-cloud as standard; on-prem only as priced exception.**
+- SaaS for mid-tier and non-core document types; residency-pinned regions, customer-managed encryption keys, audit log export to bank SIEM.
+- Customer-cloud as the tier-1 wedge: data never leaves bank account; we operate via scoped cross-account roles with bank-approved change windows; price at 1.5x SaaS to reflect support load and longer cycle. Deployment parity across AWS (EKS), Azure (AKS), GCP (GKE) via Helm + Terraform modules; model serving inside bank account (Bedrock/Azure OpenAI/Vertex endpoints in their tenant where policy requires, or self-hosted models on their GPU nodes).
+- On-prem: quote honestly — licence + support at margin-covering price ($1.2M + $450k support), quarterly releases, customer operates. If they balk, customer-cloud usually satisfies the underlying concern (data control) at lower cost to both. Expected on-prem takers after honest pricing: 1–2, which the team can absorb.
+- Contractual: exit plan (data export formats, model-output logs), audit rights, sub-processor list, breach notification 24h. These clauses close bank deals as much as features do.
 
-## Alternate solutions
+Blended outcome: addressable pipeline 100%, expected ARR year 2 ≈ $1.8M + $2.9M + ~$1.5M ≈ $6.2M at ~75% blended margin in year one, falling as on-prem support renews below cost unless repriced, vs SaaS-only $1.8M at 75%. Margin points traded for 3.4x revenue — correct trade at this stage.
 
-- **Minimal / rules-first** — wins when volume is low, stakes are high, or data is thin; loses on coverage and maintenance.
-- **Platform / build-for-reuse** — wins when three or more teams share the problem; loses on time-to-first-value.
-- **Buy / partner** — wins when the capability is undifferentiated and time matters; loses on unit cost at scale and roadmap control.
-State the evidence that would switch you between these.
+## Diagram
+
+```text
+[One containerised codebase] -> three deployment adapters
+      |                    |                       |
+      v                    v                       v
+[SaaS: our cloud     [Customer-cloud:        [On-prem: bank
+ residency-pinned,    bank AWS/Azure/GCP,     Kubernetes,
+ weekly releases]     data stays, monthly]    quarterly, exception]
+      |
+      v
+[Control plane: licence/telemetry metadata only, no document data]
+      |
+      v
+[Price on-prem honestly] -> most banks choose customer-cloud
+```
+
+## Two alternates, and when each wins
+
+| Option | Maths | Wins when |
+| --- | --- | --- |
+| SaaS-only, refuse other modes | $1.8M ARR expected, 75% margin, fastest roadmap | Target segment is mid-tier/neobanks and tier-1 is a later phase |
+| All modes equal priority | On-prem consumes 15% of engineering; release cadence fragments | On-prem demand is majority (e.g. defence/public sector) and priced accordingly |
 
 ## Scaling
 
-At 10x: unit cost, latency tail, and review-queue capacity break first — automate triage, cache, and tier by risk. At 100x: data freshness, abuse, and organisational ownership break — you need platform guardrails, budgets per team, and evals in CI, not heroics.
+At 50 banks, customer-cloud operations need automation: fleet management across accounts, staged rollouts with bank approval gates, drift detection. Version sprawl is the scaling tax — contractually cap supported versions (current + 1) and price extended support. Model updates in customer-cloud need validation packs banks can run against their own document sets before approving promotion.
 
 ## Deployment — AWS / Google Cloud / Azure
 
 | Layer | AWS | Google Cloud | Azure |
 | --- | --- | --- | --- |
-| Model serving | Bedrock / SageMaker | Vertex AI / Gemini Enterprise | Microsoft Foundry / Azure OpenAI |
-| Retrieval | OpenSearch / Kendra | Vertex AI Search | Azure AI Search |
-| Orchestration | Step Functions / Lambda | Cloud Run / Workflows | Container Apps / Functions |
-| Observability | CloudWatch / X-Ray | Cloud Monitoring / Trace | Azure Monitor / App Insights |
-| Identity & policy | IAM / SCPs | IAM / VPC-SC | Entra ID / Azure Policy |
-
-Pick based on data gravity and existing identity, not feature checklists; keep the eval and prompt layer portable.
+| Customer-cloud runtime | EKS in bank account | GKE in bank project | AKS in bank subscription |
+| Model endpoint | Bedrock (bank account) | Vertex AI (bank project) | Azure OpenAI (bank tenant) |
+| Keys | KMS customer-managed | Cloud KMS | Key Vault Managed HSM |
+| Audit export | CloudTrail + S3 to bank SIEM | Cloud Audit Logs | Azure Monitor / Sentinel |
 
 ## Traps
 
-- Solving the stated symptom without checking the baseline or segment mix.
-- Quoting model quality without cost per successful outcome.
-- No guardrail metric, no rollback, no owner for silent degradation.
-- Treating hypothetical numbers as facts instead of labelled assumptions.
+- Three codebases by accident: adapters yes, forks no.
+- Pricing on-prem like SaaS and eating field-engineer costs.
+- Telemetry from customer-cloud that includes document content — metadata only, contractually.
+- Promising weekly releases into change-controlled bank environments.
 
-## Follow-up questions
+## Follow-ups, with answers
 
-- What metric would make you kill this after launch?
-- Where does a human stay in the loop, and what does that cost at 10x?
-- How do you eval this before launch and monitor it after?
-- What breaks first at 10x and 100x?
-- Build, buy, or partner — and what flips the answer?
+**Bank demands on-prem at SaaS price.** Show the COGS table; offer customer-cloud meeting the data-control need at 1.5x, or on-prem at honest price. Discounting on-prem to SaaS price destroys margin and sets precedent for every renewal.
+
+**Regulator asks who can access documents in customer-cloud.** Bank IAM controls access; our operators use just-in-time scoped roles, all actions logged to bank SIEM. Data plane never leaves their account — that sentence closes audits.
+
+**Model quality updates need bank validation each time.** Ship validation pack with golden document set and accuracy report; bank approves promotion in their window. Monthly cadence is the compromise.
+
+**Exit plan if we are acquired/fail.** Source-code escrow for on-prem/customer-cloud, data export in open formats, 12-month run-off support clause. Banks ask; having the answer wins deals.
 
 ## Rubric
 
-- **Structure and framing** — 20 pts
-- **Quantification and economics** — 25 pts
-- **Solution depth and trade-offs** — 25 pts
-- **Risk, evals and guardrails** — 15 pts
-- **Communication and recommendation** — 15 pts
+Mode economics exhibit 30 · SaaS+BYOC standard, on-prem exception 30 · one-codebase architecture 20 · alternates 20.
 
-## 60-90 second closing
+## Closing (60–90 seconds)
 
-"My recommendation is the layered path: rules for the safe slice, AI for the ambiguous middle, humans for the high-stakes tail, launched behind an eval gate with [primary metric] and [guardrail] reviewed weekly. The decision flips if [flip condition]. The first thing I would validate this week is [cheapest falsifying experiment]."
+"SaaS-only addresses 40% of our bank pipeline. Customer-cloud — our containers in the bank's AWS, Azure or GCP account, data never leaving their boundary — unlocks the tier-1 segment at 1.5 times SaaS price and similar margin. On-prem we offer only at honest prices that cover field-engineer costs, which usually steers banks to customer-cloud anyway. One codebase, three deployment adapters, metadata-only telemetry. That takes expected ARR from $1.8M to about $6M at roughly 75% blended margin in year one, instead of protecting 75% margin on a third of the market."

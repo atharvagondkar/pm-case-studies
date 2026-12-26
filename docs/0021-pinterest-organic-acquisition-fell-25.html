@@ -78,73 +78,66 @@
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
 <main><article><h1 id="pinterest-organic-acquisition-fell-25">Pinterest organic acquisition fell 25%</h1>
-<blockquote>Company numbers are hypothetical teaching data, not internal or leaked figures.</blockquote>
-<h2 id="prompt">Prompt</h2>
-<p>You are the product management lead facing this situation: <strong>Pinterest organic acquisition fell 25%</strong>. The interviewer wants a decision, not a survey: clarify, structure, quantify with labelled hypothetical numbers, recommend, and defend the trade-off under follow-ups.</p>
-<h2 id="clarifying-questions-to-ask-first">Clarifying questions to ask first</h2>
+<blockquote>All figures below are hypothetical teaching numbers, not internal data.</blockquote>
+<h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
+<p>Pinterest organic acquisition fell 25%. Diagnose and recover. Objective: determine whether the loss is search-engine visibility, content supply/indexation, landing-page experience, or measurement — and restore qualified signups, not just clicks. Constraints: Google algorithm updates are opaque; Pinterest pages are image-heavy and crawl-sensitive; logged-out SEO traffic converts differently from app traffic. Success: organic signups recovered with activation quality intact.</p>
+<h2 id="clarifying-questions">Clarifying questions</h2>
 <ul>
-<li>Who is affected, how many, and what does success look like in one metric plus one guardrail?</li>
-<li>What is the time horizon and what is explicitly out of scope?</li>
-<li>What data exists today, and where is it known to lie?</li>
-<li>What constraints are hard: budget, latency, regulation, team size, existing contracts?</li>
+<li>Definition: organic sessions, signups, or activated users? From Google, other search, or direct?</li>
+<li>Onset: cliff (algorithm/technical) or slope (content/competition)? Any site migration or robots/canonical changes?</li>
+<li>Which page types: pins, boards, topic pages, search pages? Which countries/languages?</li>
+<li>Rankings lost, impressions lost, or click-through rate lost?</li>
+<li>Any manual actions, indexing drops, or Core Web Vitals regressions?</li>
 </ul>
 <h2 id="structure">Structure</h2>
-<ol>
-<li><strong>Frame</strong> — restate the problem as an outcome gap with a measurable baseline.</li>
-<li><strong>Segment</strong> — split users/requests by value and risk; the average hides the decision.</li>
-<li><strong>Options</strong> — at least three: do nothing/minimal, the recommended path, and the aggressive path.</li>
-<li><strong>Economics</strong> — cost per successful outcome, not cost per attempt; include human review and failure cost.</li>
-<li><strong>Risk and guardrails</strong> — worst credible failure, detection, rollback, owner.</li>
-<li><strong>Rollout</strong> — smallest measurable launch, eval gate, expansion criteria, kill criterion.</li>
-</ol>
-<h2 id="model-solution-outline">Model solution outline</h2>
-<p>Start from the metric tree: primary outcome, input metrics you control, guardrails you must not break. Hypothetical sizing example (labelled teaching numbers): if 100,000 monthly users hit this flow and 8% fail today, that is 8,000 failures; halving failure at a fully-loaded cost of 2 units per attempt costs 200,000 units to save 4,000 failures — 50 units per saved failure. Compare that with the value of a saved failure before recommending anything. Sensitivity-check the two numbers that flip the decision and say so out loud.</p>
-<p>Then design the intervention in layers: deterministic rules for the known-safe slice, model/AI for the ambiguous middle, human review for the high-stakes tail. Each layer needs an eval set, a quality bar, and monitoring that would catch silent degradation — acceptance rate alone lies, so pair it with outcome and complaint metrics.</p>
+<p>Verify tracking, split impressions → clicks → signups funnel, segment by page type/query intent/geography, align onset with algorithm updates and site changes, then fix technical, content, or SERP-presentation causes.</p>
+<h2 id="model-solution">Model solution</h2>
+<p><strong>Funnel decomposition (hypothetical).</strong> Baseline: 100M organic sessions/month, signup conversion 3% = 3M signups. A 25% acquisition fall = 750,000 lost signups/month. Suppose impressions fell 10%, CTR fell 12% relatively, and landing conversion fell 6% relatively: combined ≈ 1 − (0.90 × 0.88 × 0.94) ≈ 25.6% — three smaller problems, not one catastrophe. Each has a different owner: impressions (indexation/rankings), CTR (SERP features, title/image presentation, AI overviews cannibalising clicks), conversion (landing page speed, signup wall aggressiveness, intent mismatch).</p>
+<p><strong>Technical audit.</strong> Index coverage in Search Console: indexed pages trend, crawl errors, canonicalisation mistakes, hreflang breaks, robots.txt accidents, sitemap freshness, and page-speed regressions on pin pages. A migration or template change that added login walls or blocked rendering can crater indexation within days — check deployment calendar against onset. Image SEO: alt text, image sitemaps, and structured data validity.</p>
+<p><strong>Content and intent.</strong> Which query clusters lost: recipes, home decor, fashion, DIY? Competitors or Google's own features (AI overviews, shopping units) may be absorbing clicks, especially for informational queries. Response is not more thin pages; it is richer landing experiences: original creator content, video pins, shopping integration, and pages that answer intent better than a snippet can. Prune or consolidate low-quality auto-generated pages that drag site-wide quality signals.</p>
+<p><strong>Quantification and prioritisation (hypothetical).</strong> At a hypothetical $12 first-year value per activated organic signup and 40% activation, each recovered signup ≈ $4.80; recovering half the loss (375,000 signups/month) ≈ $1.8M/month value. Technical fixes (indexation, speed) usually recover fastest — prioritise by lost signups per fix-week. Sensitivity: if CTR loss is from AI overviews permanently, recovery ceiling is lower and strategy shifts to brand/direct, app, and creator-led acquisition; do not promise full recovery against a structural SERP change.</p>
+<p><strong>Verification.</strong> Track impressions/CTR/conversion separately by page type weekly; use control page types untouched by fixes. Beware seasonality: Pinterest demand peaks around holidays, weddings, and home projects — compare year-over-year and against category search trends.</p>
+<p><strong>Recovery governance.</strong> Assign one owner for technical SEO, one for content quality, and one for SERP presentation, each with lost-signup estimates and weekly reporting against the funnel split. Freeze risky template and internal-linking changes during diagnosis so cause and effect stay readable. Communicate a realistic recovery range to leadership with scenarios — technical recovery, partial CTR recovery, structural loss — and the acquisition plan under each. Organic channels recover on search-engine time, not sprint time; pretending otherwise produces thin-page panic that deepens the hole.</p>
+<p><strong>Creator and supply angle.</strong> Organic acquisition also depends on fresh, save-worthy content being indexable quickly: creator uploads, Idea Pins/video, and product pins need crawl priority and rich metadata. Audit time-from-upload to indexation for quality content, and whether login walls block crawlers from seeing full pin context. Supply-side fixes compound with technical fixes: better content, indexed faster, presented richly in results, landing on pages that convert. Measure each link separately so investment follows the weakest one.</p>
+<h2 id="diagram">Diagram</h2>
+<pre><code>[Organic sessions] -&gt; impressions x CTR x landing conversion -&gt; signups
+        -10%              -12% rel.        -6% rel.        = -25.6% total
+      |
+      v
+[Technical audit: indexation, speed, structured data]
+[Content/intent audit: page type x query intent]
+      |
+      v
+[Fix fastest technical losses first] -&gt; verify by page cohort
+      |
+      v
+[Creator/supply angle] -&gt; recovery governance, no programmatic spam</code></pre>
 <h2 id="alternate-solutions">Alternate solutions</h2>
 <ul>
-<li><strong>Minimal / rules-first</strong> — wins when volume is low, stakes are high, or data is thin; loses on coverage and maintenance.</li>
-<li><strong>Platform / build-for-reuse</strong> — wins when three or more teams share the problem; loses on time-to-first-value.</li>
-<li><strong>Buy / partner</strong> — wins when the capability is undifferentiated and time matters; loses on unit cost at scale and roadmap control.</li>
+<li><strong>Paid acquisition to fill the gap:</strong> wins immediate volume; loses margin and masks SEO decay, and paid users may activate worse.</li>
+<li><strong>Mass programmatic page creation:</strong> wins impressions briefly; loses on quality signals and algorithm penalties — the likely cause, not cure, if thin pages proliferated.</li>
 </ul>
-<p>State the evidence that would switch you between these.</p>
-<h2 id="scaling">Scaling</h2>
-<p>At 10x: unit cost, latency tail, and review-queue capacity break first — automate triage, cache, and tier by risk. At 100x: data freshness, abuse, and organisational ownership break — you need platform guardrails, budgets per team, and evals in CI, not heroics.</p>
-<h2 id="deployment-aws-google-cloud-azure">Deployment — AWS / Google Cloud / Azure</h2>
-<div class='table-wrap'><table><thead><tr><th>Layer</th><th>AWS</th><th>Google Cloud</th><th>Azure</th></tr></thead><tbody>
-<tr><td>Model serving</td><td>Bedrock / SageMaker</td><td>Vertex AI / Gemini Enterprise</td><td>Microsoft Foundry / Azure OpenAI</td></tr>
-<tr><td>Retrieval</td><td>OpenSearch / Kendra</td><td>Vertex AI Search</td><td>Azure AI Search</td></tr>
-<tr><td>Orchestration</td><td>Step Functions / Lambda</td><td>Cloud Run / Workflows</td><td>Container Apps / Functions</td></tr>
-<tr><td>Observability</td><td>CloudWatch / X-Ray</td><td>Cloud Monitoring / Trace</td><td>Azure Monitor / App Insights</td></tr>
-<tr><td>Identity &amp; policy</td><td>IAM / SCPs</td><td>IAM / VPC-SC</td><td>Entra ID / Azure Policy</td></tr>
-</tbody></table></div>
-<p>Pick based on data gravity and existing identity, not feature checklists; keep the eval and prompt layer portable.</p>
+<h2 id="scaling-and-deployment">Scaling and deployment</h2>
+<p>Crawl budget management for billions of pin pages, rendering pipelines, image CDN optimisation, and structured-data generation. Cloud: AWS (CloudFront, Lambda@Edge-style rendering, S3 image storage), Google Cloud (Cloud CDN, Cloud Run rendering, BigQuery search analytics), Azure (Front Door, Container Apps, Blob storage). Log-file analysis of crawler behaviour at scale; alerting on index coverage and template-level CTR. International SEO with hreflang and localised content quality per market.</p>
 <h2 id="traps">Traps</h2>
 <ul>
-<li>Solving the stated symptom without checking the baseline or segment mix.</li>
-<li>Quoting model quality without cost per successful outcome.</li>
-<li>No guardrail metric, no rollback, no owner for silent degradation.</li>
-<li>Treating hypothetical numbers as facts instead of labelled assumptions.</li>
+<li>Reporting sessions while signups and activation tell a different story.</li>
+<li>Blaming "the algorithm" without checking your own robots/canonical/template changes.</li>
+<li>Creating more thin pages to chase lost impressions.</li>
+<li>Ignoring SERP feature changes (AI overviews) that permanently lower CTR.</li>
+<li>Seasonality misread as crisis, or crisis dismissed as seasonality.</li>
 </ul>
-<h2 id="follow-up-questions">Follow-up questions</h2>
-<ul>
-<li>What metric would make you kill this after launch?</li>
-<li>Where does a human stay in the loop, and what does that cost at 10x?</li>
-<li>How do you eval this before launch and monitor it after?</li>
-<li>What breaks first at 10x and 100x?</li>
-<li>Build, buy, or partner — and what flips the answer?</li>
-</ul>
-<h2 id="rubric">Rubric</h2>
-<ul>
-<li><strong>Structure and framing</strong> — 20 pts</li>
-<li><strong>Quantification and economics</strong> — 25 pts</li>
-<li><strong>Solution depth and trade-offs</strong> — 25 pts</li>
-<li><strong>Risk, evals and guardrails</strong> — 15 pts</li>
-<li><strong>Communication and recommendation</strong> — 15 pts</li>
-</ul>
-<h2 id="60-90-second-closing">60-90 second closing</h2>
-<p>"My recommendation is the layered path: rules for the safe slice, AI for the ambiguous middle, humans for the high-stakes tail, launched behind an eval gate with [primary metric] and [guardrail] reviewed weekly. The decision flips if [flip condition]. The first thing I would validate this week is [cheapest falsifying experiment]."</p></article><nav class='pager'><a href='0020-duolingo-d30-retention-is-flat-despite-more-content.html'>&larr; Duolingo D30 retention is flat despite more content</a><a class='next' href='0022-grow-airbnb-host-supply-in-a-new-city.html'>Grow Airbnb host supply in a new city &rarr;</a></nav>
+<h2 id="interview-follow-ups">Interview follow-ups</h2>
+<p><strong>Q: Impressions flat, CTR down 25%?</strong> SERP presentation or features changed; improve titles/images, structured data, and brand queries; accept some structural loss.</p>
+<p><strong>Q: One country down, others flat?</strong> Local algorithm rollout, hreflang/localisation break, or regional competitor/regulation.</p>
+<p><strong>Q: Signup wall: conversion up, SEO down?</strong> Walls can raise short-term conversion while hurting indexation and user trust; test softer walls with content preview.</p>
+<p><strong>Q: Recovery timeline?</strong> Technical fixes: weeks. Quality/content recovery: a quarter or more. Say so plainly.</p>
+<h2 id="scoring-rubric">Scoring rubric</h2>
+<p>Strong answers decompose impressions/CTR/conversion, audit technical causes first, segment by intent, and price recovery realistically. Weak answers propose more content and paid ads.</p>
+<h2 id="60-90-second-closing">60–90 second closing</h2>
+<p>"A 25% organic acquisition fall is rarely one problem. I would decompose it into impressions, click-through, and landing conversion by page type and query intent — hypothetically, three 6-to-12% losses compounding to 25%. Check technical causes first: index coverage, canonicals, robots, template or login-wall changes aligned to onset. Then content quality and SERP changes like AI overviews absorbing clicks. Recovering half the lost signups could be worth roughly $1.8M a month, with technical fixes fastest. If CTR loss is structural, I would say so and shift strategy rather than promising full recovery or flooding the index with thin pages."</p></article><nav class='pager'><a href='0020-duolingo-d30-retention-is-flat-despite-more-content.html'>&larr; Duolingo D30 retention is flat despite more content</a><a class='next' href='0022-grow-airbnb-host-supply-in-a-new-city.html'>Grow Airbnb host supply in a new city &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt'>Prompt</a><a class='toc-2' href='#clarifying-questions-to-ask-first'>Clarifying questions to ask first</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution-outline'>Model solution outline</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#deployment-aws-google-cloud-azure'>Deployment — AWS / Google Cloud / Azure</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-up-questions'>Follow-up questions</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#60-90-second-closing'>60-90 second closing</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

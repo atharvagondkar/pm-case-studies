@@ -78,73 +78,63 @@
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
 <main><article><h1 id="fintech-kyc-completion-fell-from-62-to-48">Fintech KYC completion fell from 62% to 48%</h1>
-<blockquote>Company numbers are hypothetical teaching data, not internal or leaked figures.</blockquote>
-<h2 id="prompt">Prompt</h2>
-<p>You are the product management lead facing this situation: <strong>Fintech KYC completion fell from 62% to 48%</strong>. The interviewer wants a decision, not a survey: clarify, structure, quantify with labelled hypothetical numbers, recommend, and defend the trade-off under follow-ups.</p>
-<h2 id="clarifying-questions-to-ask-first">Clarifying questions to ask first</h2>
+<blockquote>All figures below are hypothetical teaching numbers, not internal data.</blockquote>
+<h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
+<p>Fintech KYC completion fell from 62% to 48%. Diagnose and recover it. Objective: restore completion without weakening compliance — every point of completion is acquired users, but a compliance failure can end the company. Constraints: regulator-mandated checks (identity, liveness, address), vendor APIs (OCR, PAN/Aadhaar verification, video KYC), and users on low-end phones with poor cameras and connectivity. Success: completion back above 60% with fraud and audit pass rates unchanged.</p>
+<h2 id="clarifying-questions">Clarifying questions</h2>
 <ul>
-<li>Who is affected, how many, and what does success look like in one metric plus one guardrail?</li>
-<li>What is the time horizon and what is explicitly out of scope?</li>
-<li>What data exists today, and where is it known to lie?</li>
-<li>What constraints are hard: budget, latency, regulation, team size, existing contracts?</li>
+<li>Definition: completion among starters, or among all signups? Which step defines "complete"?</li>
+<li>Onset: sudden cliff or gradual slide? Any vendor, policy, or app release change?</li>
+<li>Which step lost users: document upload, selfie/liveness, OTP, video call, or address proof?</li>
+<li>Segments: device tier, geography, language, new versus returning, channel of acquisition?</li>
+<li>Did fraud attempts or rejection rates change alongside completion?</li>
 </ul>
 <h2 id="structure">Structure</h2>
-<ol>
-<li><strong>Frame</strong> — restate the problem as an outcome gap with a measurable baseline.</li>
-<li><strong>Segment</strong> — split users/requests by value and risk; the average hides the decision.</li>
-<li><strong>Options</strong> — at least three: do nothing/minimal, the recommended path, and the aggressive path.</li>
-<li><strong>Economics</strong> — cost per successful outcome, not cost per attempt; include human review and failure cost.</li>
-<li><strong>Risk and guardrails</strong> — worst credible failure, detection, rollback, owner.</li>
-<li><strong>Rollout</strong> — smallest measurable launch, eval gate, expansion criteria, kill criterion.</li>
-</ol>
-<h2 id="model-solution-outline">Model solution outline</h2>
-<p>Start from the metric tree: primary outcome, input metrics you control, guardrails you must not break. Hypothetical sizing example (labelled teaching numbers): if 100,000 monthly users hit this flow and 8% fail today, that is 8,000 failures; halving failure at a fully-loaded cost of 2 units per attempt costs 200,000 units to save 4,000 failures — 50 units per saved failure. Compare that with the value of a saved failure before recommending anything. Sensitivity-check the two numbers that flip the decision and say so out loud.</p>
-<p>Then design the intervention in layers: deterministic rules for the known-safe slice, model/AI for the ambiguous middle, human review for the high-stakes tail. Each layer needs an eval set, a quality bar, and monitoring that would catch silent degradation — acceptance rate alone lies, so pair it with outcome and complaint metrics.</p>
+<p>Funnel-step decomposition first, then segment by device/vendor/step, align onset with changes, and separate user abandonment from system rejection — they need opposite fixes.</p>
+<h2 id="model-solution">Model solution</h2>
+<p><strong>Sizing (hypothetical).</strong> 500,000 KYC starters/month; 62% → 48% is 70,000 fewer verified users monthly. At a hypothetical ₹900 customer acquisition cost already spent and ₹2,400 first-year gross profit per verified user, lost value ≈ 70,000 × ₹2,400 = ₹16.8 crore in future profit per monthly cohort. That justifies urgent, careful work — and forbids "just approve everyone" shortcuts.</p>
+<p><strong>Step decomposition.</strong> Hypothetical funnel: document upload completion 92% → 90%, OCR success 95% → 93%, liveness pass 85% → 71%, video-KYC connect 84% → 81% (step products ≈ 62% → 48%). The liveness step explains most of the drop. Slice liveness failures: error codes (face not detected, multiple faces, timeout), device tier, lighting, app version, vendor model version. A vendor model update tightening thresholds, or a new app version breaking camera permissions on specific Android OEMs, are prime suspects. Check vendor change logs and your own release calendar against onset hour.</p>
+<p><strong>Abandonment versus rejection.</strong> If users abandon at liveness instructions, fix UX: vernacular guidance, example animation, lighting tips, retry without restarting the whole flow, and save-and-resume with a deep link. If the system rejects genuine users, fix thresholds with the vendor, add fallback paths (video KYC, assisted KYC at partner outlets), and review false-reject samples manually with compliance present. Never tune thresholds on completion alone; track fraud catch rate on the same cohort.</p>
+<p><strong>Recovery design.</strong> Progressive KYC where regulation permits: basic account with limits on partial verification, upgrade later — converts dead-end abandonment into a relationship. Pre-fill from DigiLocker/consent-based sources to cut typing. Real-time document quality checks (blur/glare detection on-device) before upload, so users fix photos instantly instead of failing server-side minutes later. Queue management for video KYC: show wait time, offer callback slots, staff to peak hours.</p>
+<p><strong>Quantification of fix (hypothetical).</strong> Restoring liveness pass from 71% to 83% (near baseline) on 500,000 starters, holding other steps constant, recovers roughly 500,000 × 0.90 × 0.93 × 0.12 × 0.81 ≈ 41,000 verified users/month — well over half the loss; the rest needs upload/OCR and video-connect improvements. Experiment: A/B new liveness guidance, primary metric step pass rate, guardrails fraud rate and manual-review overturn rate.</p>
+<p><strong>Compliance partnership.</strong> Bring compliance into diagnosis early; every threshold or fallback change needs their sign-off and audit trail. Document decisions for the regulator: what changed, why, and how fraud monitoring responded.</p>
+<p><strong>Vendor and release discipline.</strong> Contractually require advance notice of model/threshold changes, version identifiers on every verification response, and shadow-mode evaluation of new models against live traffic before enforcement. Your own releases touching camera, permissions, or upload paths pass a KYC funnel gate on low-end devices before full rollout. Maintain a labelled sample of genuine-user failures reviewed weekly with compliance, so false-reject patterns (skin tone, age, disability, lighting) are caught as fairness issues, not just conversion issues. Completion recovery that discriminates is not recovery.</p>
+<h2 id="diagram">Diagram</h2>
+<pre><code>[500k KYC starters] -&gt; upload -&gt; OCR -&gt; liveness -&gt; video-KYC -&gt; verified
+     62% -&gt; 48%          |        |         | 85%-&gt;71%      |
+                         +--------+---- slice by device/vendor/error
+      |
+      +-- abandonment --&gt; vernacular guidance, save-and-resume
+      +-- false reject -&gt; threshold review + fallback (video/assisted)
+      |
+      v
+[Guardrail: fraud catch rate] -&gt; compliance sign-off before tuning</code></pre>
 <h2 id="alternate-solutions">Alternate solutions</h2>
 <ul>
-<li><strong>Minimal / rules-first</strong> — wins when volume is low, stakes are high, or data is thin; loses on coverage and maintenance.</li>
-<li><strong>Platform / build-for-reuse</strong> — wins when three or more teams share the problem; loses on time-to-first-value.</li>
-<li><strong>Buy / partner</strong> — wins when the capability is undifferentiated and time matters; loses on unit cost at scale and roadmap control.</li>
+<li><strong>Outsource entire KYC to a vendor SDK:</strong> wins on speed and vendor-tuned models; loses on control, per-verification cost at scale, and debugging visibility when completion drops.</li>
+<li><strong>Assisted/offline KYC network:</strong> wins for low-digital-confidence users and high-value segments; loses on cost per verification and geographic coverage.</li>
 </ul>
-<p>State the evidence that would switch you between these.</p>
-<h2 id="scaling">Scaling</h2>
-<p>At 10x: unit cost, latency tail, and review-queue capacity break first — automate triage, cache, and tier by risk. At 100x: data freshness, abuse, and organisational ownership break — you need platform guardrails, budgets per team, and evals in CI, not heroics.</p>
-<h2 id="deployment-aws-google-cloud-azure">Deployment — AWS / Google Cloud / Azure</h2>
-<div class='table-wrap'><table><thead><tr><th>Layer</th><th>AWS</th><th>Google Cloud</th><th>Azure</th></tr></thead><tbody>
-<tr><td>Model serving</td><td>Bedrock / SageMaker</td><td>Vertex AI / Gemini Enterprise</td><td>Microsoft Foundry / Azure OpenAI</td></tr>
-<tr><td>Retrieval</td><td>OpenSearch / Kendra</td><td>Vertex AI Search</td><td>Azure AI Search</td></tr>
-<tr><td>Orchestration</td><td>Step Functions / Lambda</td><td>Cloud Run / Workflows</td><td>Container Apps / Functions</td></tr>
-<tr><td>Observability</td><td>CloudWatch / X-Ray</td><td>Cloud Monitoring / Trace</td><td>Azure Monitor / App Insights</td></tr>
-<tr><td>Identity &amp; policy</td><td>IAM / SCPs</td><td>IAM / VPC-SC</td><td>Entra ID / Azure Policy</td></tr>
-</tbody></table></div>
-<p>Pick based on data gravity and existing identity, not feature checklists; keep the eval and prompt layer portable.</p>
+<h2 id="scaling-and-deployment">Scaling and deployment</h2>
+<p>Document OCR, liveness, and video KYC as orchestrated services with vendor failover, queueing for agent-led video, and strict PII handling. Cloud: AWS (Rekognition-style face checks, Textract OCR, Connect for video queues, KMS encryption), Google Cloud (Vision/Document AI, Vertex AI), Azure (AI Vision, Document Intelligence, Communication Services). Data residency in-region, encryption at rest/in transit, retention per regulation, and access logging for every PII view. Vendor abstraction layer so a model change can be A/B tested, not blindly accepted.</p>
 <h2 id="traps">Traps</h2>
 <ul>
-<li>Solving the stated symptom without checking the baseline or segment mix.</li>
-<li>Quoting model quality without cost per successful outcome.</li>
-<li>No guardrail metric, no rollback, no owner for silent degradation.</li>
-<li>Treating hypothetical numbers as facts instead of labelled assumptions.</li>
+<li>Loosening thresholds to hit completion targets and importing fraud.</li>
+<li>Blaming users ("bad photos") when a vendor model or app version changed.</li>
+<li>Restarting the whole flow after one step fails.</li>
+<li>Ignoring low-end device cameras and poor lighting in test labs.</li>
+<li>Measuring completion without fraud and audit guardrails.</li>
 </ul>
-<h2 id="follow-up-questions">Follow-up questions</h2>
-<ul>
-<li>What metric would make you kill this after launch?</li>
-<li>Where does a human stay in the loop, and what does that cost at 10x?</li>
-<li>How do you eval this before launch and monitor it after?</li>
-<li>What breaks first at 10x and 100x?</li>
-<li>Build, buy, or partner — and what flips the answer?</li>
-</ul>
-<h2 id="rubric">Rubric</h2>
-<ul>
-<li><strong>Structure and framing</strong> — 20 pts</li>
-<li><strong>Quantification and economics</strong> — 25 pts</li>
-<li><strong>Solution depth and trade-offs</strong> — 25 pts</li>
-<li><strong>Risk, evals and guardrails</strong> — 15 pts</li>
-<li><strong>Communication and recommendation</strong> — 15 pts</li>
-</ul>
-<h2 id="60-90-second-closing">60-90 second closing</h2>
-<p>"My recommendation is the layered path: rules for the safe slice, AI for the ambiguous middle, humans for the high-stakes tail, launched behind an eval gate with [primary metric] and [guardrail] reviewed weekly. The decision flips if [flip condition]. The first thing I would validate this week is [cheapest falsifying experiment]."</p></article><nav class='pager'><a href='0017-watch-time-up-satisfaction-down-youtube.html'>&larr; Watch time up, satisfaction down — YouTube</a><a class='next' href='0019-cred-activation-signups-high-first-payment-low.html'>CRED activation: signups high, first payment low &rarr;</a></nav>
+<h2 id="interview-follow-ups">Interview follow-ups</h2>
+<p><strong>Q: Vendor denies changing anything?</strong> Compare error-code distributions and pass rates by vendor model version; your telemetry outranks their assurance. Contract for change notification.</p>
+<p><strong>Q: Completion up, fraud up — trade?</strong> Quantify both in rupees per cohort with compliance; usually fraud and regulatory risk dominate.</p>
+<p><strong>Q: Users abandoning at address proof?</strong> Offer DigiLocker/utility-bill options, explain why it is needed, allow resume later.</p>
+<p><strong>Q: Prevent recurrence?</strong> Step-level alerts by device/vendor, canary vendor model updates, and release gates on KYC funnel.</p>
+<h2 id="scoring-rubric">Scoring rubric</h2>
+<p>Strong answers decompose by step, separate abandonment from rejection, protect compliance, and quantify recovered users. Weak answers propose removing KYC steps.</p>
+<h2 id="60-90-second-closing">60–90 second closing</h2>
+<p>"A fall from 62% to 48% on a hypothetical 500,000 monthly starters is 70,000 verified users lost per cohort, so I would decompose the funnel before touching thresholds. If liveness pass fell from 85% to 71% while other steps barely moved, I would slice failures by error code, device, app version, and vendor model version, and align onset with releases. Fix guidance and retry UX for abandonment, vendor thresholds and fallbacks for false rejects — always with compliance in the room and fraud as a guardrail. Add save-and-resume, on-device document quality checks, and progressive KYC where allowed. Restore completion without importing fraud."</p></article><nav class='pager'><a href='0017-watch-time-up-satisfaction-down-youtube.html'>&larr; Watch time up, satisfaction down — YouTube</a><a class='next' href='0019-cred-activation-signups-high-first-payment-low.html'>CRED activation: signups high, first payment low &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt'>Prompt</a><a class='toc-2' href='#clarifying-questions-to-ask-first'>Clarifying questions to ask first</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution-outline'>Model solution outline</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#deployment-aws-google-cloud-azure'>Deployment — AWS / Google Cloud / Azure</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-up-questions'>Follow-up questions</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#60-90-second-closing'>60-90 second closing</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

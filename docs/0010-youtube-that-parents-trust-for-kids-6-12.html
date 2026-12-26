@@ -78,73 +78,63 @@
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
 <main><article><h1 id="youtube-that-parents-trust-for-kids-6-12">YouTube that parents trust for kids 6–12</h1>
-<blockquote>Company numbers are hypothetical teaching data, not internal or leaked figures.</blockquote>
-<h2 id="prompt">Prompt</h2>
-<p>You are the product management lead facing this situation: <strong>YouTube that parents trust for kids 6–12</strong>. The interviewer wants a decision, not a survey: clarify, structure, quantify with labelled hypothetical numbers, recommend, and defend the trade-off under follow-ups.</p>
-<h2 id="clarifying-questions-to-ask-first">Clarifying questions to ask first</h2>
+<blockquote>All figures below are hypothetical teaching numbers, not internal data.</blockquote>
+<h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
+<p>Design a YouTube experience parents trust for children aged 6–12. Objective: children get age-appropriate discovery and learning; parents get credible control without hovering; creators making genuinely good kids' content get sustainable economics. Constraints: child-safety regulation (COPPA and equivalents), no personalised ads to children, recommendation systems optimised for watch time conflict with parental trust, and children actively try to escape walled gardens. Success: parent-reported trust and weekly active families retained, with zero tolerance for safety incidents.</p>
+<h2 id="clarifying-questions">Clarifying questions</h2>
 <ul>
-<li>Who is affected, how many, and what does success look like in one metric plus one guardrail?</li>
-<li>What is the time horizon and what is explicitly out of scope?</li>
-<li>What data exists today, and where is it known to lie?</li>
-<li>What constraints are hard: budget, latency, regulation, team size, existing contracts?</li>
+<li>Age bands within 6–12: a 6-year-old and a 12-year-old need different catalogs and autonomy.</li>
+<li>Is this YouTube Kids improved, or a graduated mode inside main YouTube?</li>
+<li>Parent controls: allowlist-only, blocklist, or algorithmic with oversight?</li>
+<li>Creator economics: how do quality kids' creators earn without personalised ads?</li>
+<li>Devices: shared family TV, tablet, or child's own phone?</li>
 </ul>
 <h2 id="structure">Structure</h2>
-<ol>
-<li><strong>Frame</strong> — restate the problem as an outcome gap with a measurable baseline.</li>
-<li><strong>Segment</strong> — split users/requests by value and risk; the average hides the decision.</li>
-<li><strong>Options</strong> — at least three: do nothing/minimal, the recommended path, and the aggressive path.</li>
-<li><strong>Economics</strong> — cost per successful outcome, not cost per attempt; include human review and failure cost.</li>
-<li><strong>Risk and guardrails</strong> — worst credible failure, detection, rollback, owner.</li>
-<li><strong>Rollout</strong> — smallest measurable launch, eval gate, expansion criteria, kill criterion.</li>
-</ol>
-<h2 id="model-solution-outline">Model solution outline</h2>
-<p>Start from the metric tree: primary outcome, input metrics you control, guardrails you must not break. Hypothetical sizing example (labelled teaching numbers): if 100,000 monthly users hit this flow and 8% fail today, that is 8,000 failures; halving failure at a fully-loaded cost of 2 units per attempt costs 200,000 units to save 4,000 failures — 50 units per saved failure. Compare that with the value of a saved failure before recommending anything. Sensitivity-check the two numbers that flip the decision and say so out loud.</p>
-<p>Then design the intervention in layers: deterministic rules for the known-safe slice, model/AI for the ambiguous middle, human review for the high-stakes tail. Each layer needs an eval set, a quality bar, and monitoring that would catch silent degradation — acceptance rate alone lies, so pair it with outcome and complaint metrics.</p>
+<p>Define trust as three promises — nothing harmful gets in, parents can see and shape what happens, and the system does not manipulate the child into endless watching. Then design catalog curation, recommendation objectives, parent tools, and creator incentives to keep those promises measurably.</p>
+<h2 id="model-solution">Model solution</h2>
+<p><strong>Curated-plus-algorithmic catalog.</strong> Human-reviewed channel allowlist as the base, expanded by classifier screening plus spot human audit for new channels; every video carries age-band rating (6–8, 9–12) from creator declaration verified by sampling. Content failing audit loses kids' eligibility, with appeal. Parents choose mode: "Only channels I approve", "Curated catalog", or "Curated plus parent-approved additions" — defaulting to curated, with allowlist one tap away.</p>
+<p><strong>Recommendation objective change.</strong> Rank for session satisfaction and variety, not watch time: cap autoplay chains, insert natural stopping points ("You watched 3 science videos — try drawing one?"), diversify topics within a session, and never recommend based on a child's inferred vulnerabilities. Search is filtered to the catalog with safe completion; external links, comments, and live chat are off by default, with moderated, parent-visible comment options for 9–12 only if parents enable.</p>
+<p><strong>Parent dashboard that respects time.</strong> Weekly 2-minute digest: top channels, topics explored, total time, anything blocked, and one-tap actions (approve channel, set bedtime, adjust age band). Time limits with graceful wind-down warnings to the child, not abrupt cutoffs that create conflict. Parent PIN protects settings; child profile switching on shared TV is fast but cannot escalate privileges.</p>
+<p><strong>Creator economics.</strong> Since personalised ads are out, fund quality via contextual ads with strict category bans, a family subscription bundle, and a quality bonus pool tied to parent trust ratings and educational value review — not raw views. This rewards the slow, well-made science channel over loud toy-unboxing churn. Transparent eligibility criteria and revenue reporting keep serious creators in the ecosystem.</p>
+<p><strong>Quantification (hypothetical).</strong> Suppose 20M monthly active families in target markets, parent trust score 62/100, and family subscription conversion 4% at $8/month attributable partly to kids' trust. If trust rises to 75 and conversion to 5.5%, incremental subscribers = 20M × 1.5% = 300,000, revenue ≈ $28.8M/year. Safety operations cost: human review of, say, 50,000 new channels/year at a hypothetical $40/channel fully loaded = $2M, plus classifier infrastructure — cheap relative to regulatory and reputational downside of one viral safety failure. Sensitivity: if curation shrinks catalog too much, children migrate to main YouTube unsupervised; catalog breadth per age band is a safety feature, not a nice-to-have. Experiment carefully: A/B parent dashboard and stopping points on trust score and session length; never experiment with safety thresholds.</p>
+<p><strong>Age graduation.</strong> At 12–13, a parent-guided transition to a teen account: history and subscriptions carry over selectively, controls loosen in stages, and the child sees why. A cliff-edge birthday switch invites fake ages; gradual graduation reduces lying about age, which is itself a safety win.</p>
+<h2 id="diagram">Diagram</h2>
+<pre><code>[Child 6-12] -&gt; curated + algorithmic catalog (human-reviewed channels)
+      |
+      v
+[Ranking objective: satisfaction + safety, not watch time alone]
+      |                         |
+      v                         v
+[Age-graduated surfaces]   [Parent dashboard: time, topics, controls]
+      |
+      v
+[Creator economics for safe content] -&gt; trust -&gt; family subscription</code></pre>
 <h2 id="alternate-solutions">Alternate solutions</h2>
 <ul>
-<li><strong>Minimal / rules-first</strong> — wins when volume is low, stakes are high, or data is thin; loses on coverage and maintenance.</li>
-<li><strong>Platform / build-for-reuse</strong> — wins when three or more teams share the problem; loses on time-to-first-value.</li>
-<li><strong>Buy / partner</strong> — wins when the capability is undifferentiated and time matters; loses on unit cost at scale and roadmap control.</li>
+<li><strong>Allowlist-only walled garden:</strong> wins on maximum safety and clear parent promise; loses on catalog breadth, discovery, and older kids escaping to unsupervised alternatives.</li>
+<li><strong>Main YouTube with stronger filters:</strong> wins on catalog and creator economics; loses because recommendation and comment systems were not built for children, and one failure breaks trust entirely.</li>
 </ul>
-<p>State the evidence that would switch you between these.</p>
-<h2 id="scaling">Scaling</h2>
-<p>At 10x: unit cost, latency tail, and review-queue capacity break first — automate triage, cache, and tier by risk. At 100x: data freshness, abuse, and organisational ownership break — you need platform guardrails, budgets per team, and evals in CI, not heroics.</p>
-<h2 id="deployment-aws-google-cloud-azure">Deployment — AWS / Google Cloud / Azure</h2>
-<div class='table-wrap'><table><thead><tr><th>Layer</th><th>AWS</th><th>Google Cloud</th><th>Azure</th></tr></thead><tbody>
-<tr><td>Model serving</td><td>Bedrock / SageMaker</td><td>Vertex AI / Gemini Enterprise</td><td>Microsoft Foundry / Azure OpenAI</td></tr>
-<tr><td>Retrieval</td><td>OpenSearch / Kendra</td><td>Vertex AI Search</td><td>Azure AI Search</td></tr>
-<tr><td>Orchestration</td><td>Step Functions / Lambda</td><td>Cloud Run / Workflows</td><td>Container Apps / Functions</td></tr>
-<tr><td>Observability</td><td>CloudWatch / X-Ray</td><td>Cloud Monitoring / Trace</td><td>Azure Monitor / App Insights</td></tr>
-<tr><td>Identity &amp; policy</td><td>IAM / SCPs</td><td>IAM / VPC-SC</td><td>Entra ID / Azure Policy</td></tr>
-</tbody></table></div>
-<p>Pick based on data gravity and existing identity, not feature checklists; keep the eval and prompt layer portable.</p>
+<h2 id="scaling-and-deployment">Scaling and deployment</h2>
+<p>Classifier screening of uploads for kids' eligibility, human review queues prioritised by reach, and age-band metadata across the catalog. Cloud: AWS (Rekognition/Comprehend-style screening, Step Functions review workflows), Google Cloud (native YouTube stack, Vertex AI vision/language), Azure (AI Content Safety, Video Indexer). Realistically inside Google's stack; transferable principles are defence-in-depth, audit sampling, and appeal paths. Data minimisation: collect the least child data possible, retain briefly, never build ad profiles.</p>
 <h2 id="traps">Traps</h2>
 <ul>
-<li>Solving the stated symptom without checking the baseline or segment mix.</li>
-<li>Quoting model quality without cost per successful outcome.</li>
-<li>No guardrail metric, no rollback, no owner for silent degradation.</li>
-<li>Treating hypothetical numbers as facts instead of labelled assumptions.</li>
+<li>Optimising watch time for children and calling it engagement; parents eventually notice and churn the whole family.</li>
+<li>Trust theatre: controls buried five menus deep that parents never find.</li>
+<li>A catalog so narrow that 11-year-olds fake their age to escape.</li>
+<li>Letting creator revenue depend on shock/loudness because contextual ads reward raw views.</li>
+<li>Treating safety as a classifier accuracy number without human audit and incident response.</li>
 </ul>
-<h2 id="follow-up-questions">Follow-up questions</h2>
-<ul>
-<li>What metric would make you kill this after launch?</li>
-<li>Where does a human stay in the loop, and what does that cost at 10x?</li>
-<li>How do you eval this before launch and monitor it after?</li>
-<li>What breaks first at 10x and 100x?</li>
-<li>Build, buy, or partner — and what flips the answer?</li>
-</ul>
-<h2 id="rubric">Rubric</h2>
-<ul>
-<li><strong>Structure and framing</strong> — 20 pts</li>
-<li><strong>Quantification and economics</strong> — 25 pts</li>
-<li><strong>Solution depth and trade-offs</strong> — 25 pts</li>
-<li><strong>Risk, evals and guardrails</strong> — 15 pts</li>
-<li><strong>Communication and recommendation</strong> — 15 pts</li>
-</ul>
-<h2 id="60-90-second-closing">60-90 second closing</h2>
-<p>"My recommendation is the layered path: rules for the safe slice, AI for the ambiguous middle, humans for the high-stakes tail, launched behind an eval gate with [primary metric] and [guardrail] reviewed weekly. The decision flips if [flip condition]. The first thing I would validate this week is [cheapest falsifying experiment]."</p></article><nav class='pager'><a href='0009-linkedin-for-blue-collar-workers-in-india.html'>&larr; LinkedIn for blue-collar workers in India</a><a class='next' href='0011-facebook-dau-dropped-4-in-a-week-diagnose.html'>Facebook DAU dropped 4% in a week — diagnose &rarr;</a></nav>
+<h2 id="interview-follow-ups">Interview follow-ups</h2>
+<p><strong>Q: A harmful video slips through — response?</strong> Immediate removal from kids' catalog, parent notification for affected viewers, root-cause review, and published transparency reporting.</p>
+<p><strong>Q: How do you measure trust?</strong> Quarterly parent survey, dashboard engagement, allowlist adoption, and churn interviews; triangulate, never rely on one score.</p>
+<p><strong>Q: Shared TV with siblings of different ages?</strong> Per-child profiles with PIN-free switching downward (to younger) and PIN required upward.</p>
+<p><strong>Q: Educational value — who decides?</strong> Advisory standards with educators, creator self-declaration plus audit; label topics rather than preaching curriculum.</p>
+<h2 id="scoring-rubric">Scoring rubric</h2>
+<p>Strong answers change the ranking objective, fund creators without personalised ads, design parent tools for two minutes a week, and handle age graduation. Weak answers list filters and a parent PIN.</p>
+<h2 id="60-90-second-closing">60–90 second closing</h2>
+<p>"Parents trust a kids' product when three promises hold: nothing harmful gets in, they can see and shape what happens in two minutes a week, and the system does not manipulate their child into endless watching. I would combine a human-audited curated catalog with age bands, ranking for satisfaction and variety with natural stopping points, a weekly parent digest with one-tap controls, and creator funding from contextual ads, subscriptions, and trust-based bonuses instead of personalised ads. Hypothetically, lifting family subscription conversion from 4% to 5.5% on 20M families is about $28.8M a year, dwarfing review costs. Graduate children gradually at 12–13 so they do not fake their age to escape."</p></article><nav class='pager'><a href='0009-linkedin-for-blue-collar-workers-in-india.html'>&larr; LinkedIn for blue-collar workers in India</a><a class='next' href='0011-facebook-dau-dropped-4-in-a-week-diagnose.html'>Facebook DAU dropped 4% in a week — diagnose &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt'>Prompt</a><a class='toc-2' href='#clarifying-questions-to-ask-first'>Clarifying questions to ask first</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution-outline'>Model solution outline</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#deployment-aws-google-cloud-azure'>Deployment — AWS / Google Cloud / Azure</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-up-questions'>Follow-up questions</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#60-90-second-closing'>60-90 second closing</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

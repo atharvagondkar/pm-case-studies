@@ -78,73 +78,68 @@
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
 <main><article><h1 id="food-delivery-fees-and-free-delivery-thresholds">Food delivery fees and free-delivery thresholds</h1>
-<blockquote>Company numbers are hypothetical teaching data, not internal or leaked figures.</blockquote>
-<h2 id="prompt">Prompt</h2>
-<p>You are the product management lead facing this situation: <strong>Food delivery fees and free-delivery thresholds</strong>. The interviewer wants a decision, not a survey: clarify, structure, quantify with labelled hypothetical numbers, recommend, and defend the trade-off under follow-ups.</p>
-<h2 id="clarifying-questions-to-ask-first">Clarifying questions to ask first</h2>
-<ul>
-<li>Who is affected, how many, and what does success look like in one metric plus one guardrail?</li>
-<li>What is the time horizon and what is explicitly out of scope?</li>
-<li>What data exists today, and where is it known to lie?</li>
-<li>What constraints are hard: budget, latency, regulation, team size, existing contracts?</li>
-</ul>
-<h2 id="structure">Structure</h2>
-<ol>
-<li><strong>Frame</strong> — restate the problem as an outcome gap with a measurable baseline.</li>
-<li><strong>Segment</strong> — split users/requests by value and risk; the average hides the decision.</li>
-<li><strong>Options</strong> — at least three: do nothing/minimal, the recommended path, and the aggressive path.</li>
-<li><strong>Economics</strong> — cost per successful outcome, not cost per attempt; include human review and failure cost.</li>
-<li><strong>Risk and guardrails</strong> — worst credible failure, detection, rollback, owner.</li>
-<li><strong>Rollout</strong> — smallest measurable launch, eval gate, expansion criteria, kill criterion.</li>
-</ol>
-<h2 id="model-solution-outline">Model solution outline</h2>
-<p>Start from the metric tree: primary outcome, input metrics you control, guardrails you must not break. Hypothetical sizing example (labelled teaching numbers): if 100,000 monthly users hit this flow and 8% fail today, that is 8,000 failures; halving failure at a fully-loaded cost of 2 units per attempt costs 200,000 units to save 4,000 failures — 50 units per saved failure. Compare that with the value of a saved failure before recommending anything. Sensitivity-check the two numbers that flip the decision and say so out loud.</p>
-<p>Then design the intervention in layers: deterministic rules for the known-safe slice, model/AI for the ambiguous middle, human review for the high-stakes tail. Each layer needs an eval set, a quality bar, and monitoring that would catch silent degradation — acceptance rate alone lies, so pair it with outcome and complaint metrics.</p>
-<h2 id="alternate-solutions">Alternate solutions</h2>
-<ul>
-<li><strong>Minimal / rules-first</strong> — wins when volume is low, stakes are high, or data is thin; loses on coverage and maintenance.</li>
-<li><strong>Platform / build-for-reuse</strong> — wins when three or more teams share the problem; loses on time-to-first-value.</li>
-<li><strong>Buy / partner</strong> — wins when the capability is undifferentiated and time matters; loses on unit cost at scale and roadmap control.</li>
-</ul>
-<p>State the evidence that would switch you between these.</p>
-<h2 id="scaling">Scaling</h2>
-<p>At 10x: unit cost, latency tail, and review-queue capacity break first — automate triage, cache, and tier by risk. At 100x: data freshness, abuse, and organisational ownership break — you need platform guardrails, budgets per team, and evals in CI, not heroics.</p>
-<h2 id="deployment-aws-google-cloud-azure">Deployment — AWS / Google Cloud / Azure</h2>
-<div class='table-wrap'><table><thead><tr><th>Layer</th><th>AWS</th><th>Google Cloud</th><th>Azure</th></tr></thead><tbody>
-<tr><td>Model serving</td><td>Bedrock / SageMaker</td><td>Vertex AI / Gemini Enterprise</td><td>Microsoft Foundry / Azure OpenAI</td></tr>
-<tr><td>Retrieval</td><td>OpenSearch / Kendra</td><td>Vertex AI Search</td><td>Azure AI Search</td></tr>
-<tr><td>Orchestration</td><td>Step Functions / Lambda</td><td>Cloud Run / Workflows</td><td>Container Apps / Functions</td></tr>
-<tr><td>Observability</td><td>CloudWatch / X-Ray</td><td>Cloud Monitoring / Trace</td><td>Azure Monitor / App Insights</td></tr>
-<tr><td>Identity &amp; policy</td><td>IAM / SCPs</td><td>IAM / VPC-SC</td><td>Entra ID / Azure Policy</td></tr>
+<blockquote>All figures below are hypothetical teaching data, invented for this case.</blockquote>
+<h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
+<p>Your food-delivery platform charges ₹40 delivery fee, free above ₹499. Contribution per order is thin, competitors advertise "free delivery", and riders cost more at peak. Redesign fees and thresholds. Objective: contribution per order up ₹15 within two quarters, order volume down no more than 3%. Constraints: restaurant commission is fixed by contract this year; no surge pricing on food prices.</p>
+<h2 id="clarifying-questions-and-assumed-answers">Clarifying questions — and assumed answers</h2>
+<p>What is basket distribution around ₹499? How does conversion respond to delivery fee by distance? What share of orders are subscription members? Assumed: median basket ₹420; 38% of orders already exceed ₹499; members are 25% of orders and get free delivery above ₹199 today.</p>
+<h2 id="exhibit-1-per-order-economics-today-hypothetical">Exhibit 1: per-order economics today (hypothetical)</h2>
+<div class='table-wrap'><table><thead><tr><th>Line</th><th>Per order</th></tr></thead><tbody>
+<tr><td>Average order value (AOV)</td><td>₹420</td></tr>
+<tr><td>Restaurant commission (20%)</td><td>+₹84</td></tr>
+<tr><td>Delivery fee collected (avg, after free orders)</td><td>+₹22</td></tr>
+<tr><td>Rider payout</td><td>−₹65</td></tr>
+<tr><td>Payment, support, refunds</td><td>−₹18</td></tr>
+<tr><td>Discounts funded by platform</td><td>−₹25</td></tr>
+<tr><td><strong>Contribution</strong></td><td><strong>−₹2</strong></td></tr>
 </tbody></table></div>
-<p>Pick based on data gravity and existing identity, not feature checklists; keep the eval and prompt layer portable.</p>
+<p>10M orders/month at −₹2 = −₹20M/month. The business is a basket-size problem disguised as a fee problem: at AOV ₹550, commission is ₹110 and contribution ≈ +₹2 even with free delivery (110 − 65 rider − 18 payment/support − 25 discounts) — still thin, which is why basket size alone does not fix it.</p>
+<h2 id="step-by-step-three-threshold-scenarios">Step-by-step: three threshold scenarios</h2>
+<p>Basket distribution (hypothetical): &lt;₹299: 30% of orders, ₹300–498: 32%, ₹499–699: 24%, ₹700+: 14%.</p>
+<p><strong>Scenario A — lower threshold to ₹399.</strong> Orders ₹399–498 (about 16% of total) stop paying ₹40: fee loss 1.6M × ₹40 = −₹64M/month. Basket uplift: users at ₹320–398 add items to cross ₹399; assume 8% of all orders add ₹70 average → GMV +₹56M, commission +₹11M, and those orders' delivery fee was already partly waived... net ≈ <strong>−₹53M/month</strong>. Volume +2% from "free delivery" perception adds 200k orders × ~₹0 contribution = ~0. Scenario A buys volume with contribution we do not have.</p>
+<p><strong>Scenario B — raise threshold to ₹599.</strong> Orders ₹499–598 (~13%) now pay ₹40 or top up. Assume 60% top up by ₹80 (commission +₹16 each), 40% pay the fee. Gain: 1.3M × (0.6×16 + 0.4×40) = 1.3M × ₹25.6 ≈ <strong>+₹33M/month</strong>. Volume loss: fee-sensitive users churn some orders; assume −1.5% orders = 150k × ₹10 average contribution on those larger baskets ≈ −₹1.5M. Net ≈ <strong>+₹31.5M/month</strong>, contribution/order +₹3.2. Not yet the ₹15 target.</p>
+<p><strong>Scenario C — distance-tiered threshold + subscription push (recommended).</strong> Rider cost is distance-driven: &lt;2km ₹45, 2–5km ₹65, &gt;5km ₹95. Set free-delivery threshold by distance: ₹349 / ₹499 / ₹699, fee ₹30/₹45/₹70 below threshold. Short-distance orders (45% of volume) get a lower threshold — cheap to serve, high conversion lift. Long-distance small baskets (the worst contribution: ₹300 basket, ₹95 rider) now pay ₹70 or top up to ₹699. Modelled: fee collected +₹9/order average, AOV +₹28 from top-ups (commission +₹5.6), volume −1% net. Contribution gain ≈ 10M × (9 + 5.6) − volume drag ≈ <strong>+₹140M/month</strong>, i.e. +₹14/order — essentially the target. Add subscription repricing: ₹149/month membership with free delivery above ₹299 within 5km; if members rise 25% → 32% of orders and member frequency is 1.6x, incremental orders ≈ 700k/month at +₹12 contribution = +₹8.4M, minus fee forgone on existing member orders ~₹6M. Net small positive, retention gain is the real return.</p>
+<p>Peak rider cost: add ₹15 peak delivery fee 7–10pm on orders below threshold only (members exempt). 30% of orders are peak, half below threshold: 1.5M × ₹15 = <strong>+₹22.5M/month</strong>, and it nudges flexible users off-peak, cutting rider surge payouts.</p>
+<p>Combined C + peak fee: contribution/order from −₹2 to roughly <strong>+₹14</strong>, volume −1 to −2%. Objective met.</p>
+<h2 id="recommendation">Recommendation</h2>
+<p>Ship distance-tiered thresholds with the map shown at checkout ("Free above ₹349 — this restaurant is 1.4km away"), peak fee below threshold, and membership repriced as above. A/B test by city clusters, not users, because rider supply is shared. Guardrails: order volume, member churn, rider earnings/hour (must not fall), restaurant complaints.</p>
+<h2 id="diagram">Diagram</h2>
+<pre><code>[Contribution -Rs2/order]  AOV Rs420, fee Rs40 free above Rs499
+      |
+      +-- A: lower threshold Rs399 -&gt; -Rs53M/mo  (reject)
+      +-- B: raise threshold Rs599 -&gt; +Rs31.5M/mo (not enough)
+      +-- C: distance-tiered Rs349/499/699 + fees Rs30/45/70 (ship)
+      |
+      v
+[Peak fee below threshold + membership repricing]
+      |
+      v
+[Contribution -&gt; ~+Rs14/order, volume -1 to -2%]</code></pre>
+<h2 id="two-alternates-and-when-each-wins">Two alternates, and when each wins</h2>
+<div class='table-wrap'><table><thead><tr><th>Option</th><th>Maths</th><th>Wins when</th></tr></thead><tbody>
+<tr><td>Free delivery for everyone, commission +3pts at renewal</td><td>Fee loss ₹22/order avg; commission gain ₹12.6/order at AOV 420 — still short, restaurants revolt</td><td>A competitor makes free delivery table stakes and restaurant contracts are up for renewal</td></tr>
+<tr><td>Flat ₹25 fee, no threshold</td><td>Fee collected ₹25 vs ₹22 today (+₹3/order) but AOV top-up incentive dies; AOV −₹20 modelled, commission −₹4</td><td>Simplicity/marketing clarity outweighs basket engineering, e.g. a new-city launch</td></tr>
+</tbody></table></div>
+<h2 id="scaling">Scaling</h2>
+<p>At 3x orders, thresholds should vary by city tier and restaurant density, computed from rider-cost curves rather than set by hand. Basket top-up recommendations ("add ₹61 for free delivery") become a ranking problem: suggest high-margin, fast-prep items or kitchen delays erase the gain. Watch gaming: restaurants inflating menu prices to help users cross thresholds.</p>
 <h2 id="traps">Traps</h2>
 <ul>
-<li>Solving the stated symptom without checking the baseline or segment mix.</li>
-<li>Quoting model quality without cost per successful outcome.</li>
-<li>No guardrail metric, no rollback, no owner for silent degradation.</li>
-<li>Treating hypothetical numbers as facts instead of labelled assumptions.</li>
+<li>Judging thresholds on fee revenue alone; commission on topped-up baskets is half the prize.</li>
+<li>One threshold for all distances when rider cost varies 2x.</li>
+<li>Counting member orders as incremental without subtracting fees members would have paid.</li>
+<li>A/B testing by user while riders serve both arms — supply contamination.</li>
 </ul>
-<h2 id="follow-up-questions">Follow-up questions</h2>
-<ul>
-<li>What metric would make you kill this after launch?</li>
-<li>Where does a human stay in the loop, and what does that cost at 10x?</li>
-<li>How do you eval this before launch and monitor it after?</li>
-<li>What breaks first at 10x and 100x?</li>
-<li>Build, buy, or partner — and what flips the answer?</li>
-</ul>
+<h2 id="follow-ups-with-answers">Follow-ups, with answers</h2>
+<p><strong>Competitor launches free delivery above ₹199 — respond?</strong> Match only within 2km where rider cost is ₹45 and our threshold is already ₹349; matching everywhere costs ~₹90M/month. Compete on delivery time in dense zones instead.</p>
+<p><strong>Riders say peak fee cuts their orders.</strong> Peak fee applies below threshold; members exempt. Modelled peak volume −4%, but rider payout per hour rises because off-peak shifting smooths supply. Share the data with rider partners before launch.</p>
+<p><strong>What if AOV top-up does not materialise?</strong> Scenario C still gains ~₹9/order from fees alone; threshold tiers can be raised one notch. The A/B test reads top-up rate in week one.</p>
+<p><strong>Why not raise commission now?</strong> Contractually fixed this year, and restaurants would pass it into menu prices, shrinking baskets — the opposite of the goal.</p>
 <h2 id="rubric">Rubric</h2>
-<ul>
-<li><strong>Structure and framing</strong> — 20 pts</li>
-<li><strong>Quantification and economics</strong> — 25 pts</li>
-<li><strong>Solution depth and trade-offs</strong> — 25 pts</li>
-<li><strong>Risk, evals and guardrails</strong> — 15 pts</li>
-<li><strong>Communication and recommendation</strong> — 15 pts</li>
-</ul>
-<h2 id="60-90-second-closing">60-90 second closing</h2>
-<p>"My recommendation is the layered path: rules for the safe slice, AI for the ambiguous middle, humans for the high-stakes tail, launched behind an eval gate with [primary metric] and [guardrail] reviewed weekly. The decision flips if [flip condition]. The first thing I would validate this week is [cheapest falsifying experiment]."</p></article><nav class='pager'><a href='0032-saas-per-seat-to-usage-based-pricing.html'>&larr; SaaS: per-seat to usage-based pricing</a><a class='next' href='0034-google-s-response-to-ai-search-entrants.html'>Google's response to AI search entrants &rarr;</a></nav>
+<p>Per-order exhibit 20 · scenario maths incl. top-up commission 35 · distance logic and peak pricing 20 · alternates 10 · test design and guardrails 15.</p>
+<h2 id="closing-60-90-seconds">Closing (60–90 seconds)</h2>
+<p>"We lose ₹2 an order because a ₹300 basket five kilometres away costs ₹95 to deliver and pays the same fee as a ₹600 basket next door. I would tier the free-delivery threshold by distance — ₹349, ₹499, ₹699 — add a peak fee below threshold, and reprice membership around short-distance frequency. That is roughly ₹16 a order of swing, taking contribution to about +₹14 with volume down at most 2%. Lowering the threshold for everyone feels generous and costs ₹53M a month we do not have."</p></article><nav class='pager'><a href='0032-saas-per-seat-to-usage-based-pricing.html'>&larr; SaaS: per-seat to usage-based pricing</a><a class='next' href='0034-google-s-response-to-ai-search-entrants.html'>Google's response to AI search entrants &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt'>Prompt</a><a class='toc-2' href='#clarifying-questions-to-ask-first'>Clarifying questions to ask first</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution-outline'>Model solution outline</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#deployment-aws-google-cloud-azure'>Deployment — AWS / Google Cloud / Azure</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-up-questions'>Follow-up questions</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#60-90-second-closing'>60-90 second closing</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions-and-assumed-answers'>Clarifying questions — and assumed answers</a><a class='toc-2' href='#exhibit-1-per-order-economics-today-hypothetical'>Exhibit 1: per-order economics today (hypothetical)</a><a class='toc-2' href='#step-by-step-three-threshold-scenarios'>Step-by-step: three threshold scenarios</a><a class='toc-2' href='#recommendation'>Recommendation</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#two-alternates-and-when-each-wins'>Two alternates, and when each wins</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-ups-with-answers'>Follow-ups, with answers</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#closing-60-90-seconds'>Closing (60–90 seconds)</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

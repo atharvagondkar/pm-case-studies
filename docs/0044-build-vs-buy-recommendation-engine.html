@@ -78,73 +78,68 @@
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
 <main><article><h1 id="build-vs-buy-recommendation-engine">Build vs buy: recommendation engine</h1>
-<blockquote>Company numbers are hypothetical teaching data, not internal or leaked figures.</blockquote>
-<h2 id="prompt">Prompt</h2>
-<p>You are the product management lead facing this situation: <strong>Build vs buy: recommendation engine</strong>. The interviewer wants a decision, not a survey: clarify, structure, quantify with labelled hypothetical numbers, recommend, and defend the trade-off under follow-ups.</p>
-<h2 id="clarifying-questions-to-ask-first">Clarifying questions to ask first</h2>
-<ul>
-<li>Who is affected, how many, and what does success look like in one metric plus one guardrail?</li>
-<li>What is the time horizon and what is explicitly out of scope?</li>
-<li>What data exists today, and where is it known to lie?</li>
-<li>What constraints are hard: budget, latency, regulation, team size, existing contracts?</li>
-</ul>
-<h2 id="structure">Structure</h2>
-<ol>
-<li><strong>Frame</strong> — restate the problem as an outcome gap with a measurable baseline.</li>
-<li><strong>Segment</strong> — split users/requests by value and risk; the average hides the decision.</li>
-<li><strong>Options</strong> — at least three: do nothing/minimal, the recommended path, and the aggressive path.</li>
-<li><strong>Economics</strong> — cost per successful outcome, not cost per attempt; include human review and failure cost.</li>
-<li><strong>Risk and guardrails</strong> — worst credible failure, detection, rollback, owner.</li>
-<li><strong>Rollout</strong> — smallest measurable launch, eval gate, expansion criteria, kill criterion.</li>
-</ol>
-<h2 id="model-solution-outline">Model solution outline</h2>
-<p>Start from the metric tree: primary outcome, input metrics you control, guardrails you must not break. Hypothetical sizing example (labelled teaching numbers): if 100,000 monthly users hit this flow and 8% fail today, that is 8,000 failures; halving failure at a fully-loaded cost of 2 units per attempt costs 200,000 units to save 4,000 failures — 50 units per saved failure. Compare that with the value of a saved failure before recommending anything. Sensitivity-check the two numbers that flip the decision and say so out loud.</p>
-<p>Then design the intervention in layers: deterministic rules for the known-safe slice, model/AI for the ambiguous middle, human review for the high-stakes tail. Each layer needs an eval set, a quality bar, and monitoring that would catch silent degradation — acceptance rate alone lies, so pair it with outcome and complaint metrics.</p>
-<h2 id="alternate-solutions">Alternate solutions</h2>
-<ul>
-<li><strong>Minimal / rules-first</strong> — wins when volume is low, stakes are high, or data is thin; loses on coverage and maintenance.</li>
-<li><strong>Platform / build-for-reuse</strong> — wins when three or more teams share the problem; loses on time-to-first-value.</li>
-<li><strong>Buy / partner</strong> — wins when the capability is undifferentiated and time matters; loses on unit cost at scale and roadmap control.</li>
-</ul>
-<p>State the evidence that would switch you between these.</p>
-<h2 id="scaling">Scaling</h2>
-<p>At 10x: unit cost, latency tail, and review-queue capacity break first — automate triage, cache, and tier by risk. At 100x: data freshness, abuse, and organisational ownership break — you need platform guardrails, budgets per team, and evals in CI, not heroics.</p>
-<h2 id="deployment-aws-google-cloud-azure">Deployment — AWS / Google Cloud / Azure</h2>
-<div class='table-wrap'><table><thead><tr><th>Layer</th><th>AWS</th><th>Google Cloud</th><th>Azure</th></tr></thead><tbody>
-<tr><td>Model serving</td><td>Bedrock / SageMaker</td><td>Vertex AI / Gemini Enterprise</td><td>Microsoft Foundry / Azure OpenAI</td></tr>
-<tr><td>Retrieval</td><td>OpenSearch / Kendra</td><td>Vertex AI Search</td><td>Azure AI Search</td></tr>
-<tr><td>Orchestration</td><td>Step Functions / Lambda</td><td>Cloud Run / Workflows</td><td>Container Apps / Functions</td></tr>
-<tr><td>Observability</td><td>CloudWatch / X-Ray</td><td>Cloud Monitoring / Trace</td><td>Azure Monitor / App Insights</td></tr>
-<tr><td>Identity &amp; policy</td><td>IAM / SCPs</td><td>IAM / VPC-SC</td><td>Entra ID / Azure Policy</td></tr>
+<blockquote>All figures below are hypothetical teaching data, invented for this case.</blockquote>
+<h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
+<p>Your e-commerce platform's recommendations are rule-based ("customers also bought"). A vendor offers an AI recommendation engine; engineering proposes building in-house. Decide. Objective: maximise incremental contribution over 3 years, live before peak season in 5 months. Constraints: catalogue 2M SKUs, 40M sessions/month; data science team is 6 people with other commitments; latency budget 80ms for recommendation calls.</p>
+<h2 id="clarifying-questions-and-assumed-answers">Clarifying questions — and assumed answers</h2>
+<p>What lift is realistic, and how will we measure incrementality? What does the vendor charge at our scale? What data must leave our walls? Assumed: recommendations touch 30% of GMV; vendor claims +6% conversion on touched sessions, references suggest +3–4% real; vendor fee 1.2% of attributed GMV.</p>
+<h2 id="exhibit-1-three-year-economics-hypothetical">Exhibit 1: three-year economics (hypothetical)</h2>
+<p>GMV ₹52B/year growing 20%/year. Touched GMV = 30% ≈ ₹15.6B year 1. Contribution margin 18%.</p>
+<div class='table-wrap'><table><thead><tr><th>Line</th><th>Buy (vendor)</th><th>Build (in-house)</th></tr></thead><tbody>
+<tr><td>Time to live</td><td>6 weeks</td><td>7 months (misses peak)</td></tr>
+<tr><td>Conversion lift on touched sessions</td><td>+3.5%</td><td>+2.5% yr1, +4.5% by yr3</td></tr>
+<tr><td>Incremental GMV yr1</td><td>₹15.6B × 3.5% = ₹546M</td><td>₹0 for 7 months, then ~₹160M</td></tr>
+<tr><td>Incremental contribution yr1 (18%)</td><td>₹98M</td><td>₹29M</td></tr>
+<tr><td>Vendor fee yr1 (1.2% of attributed GMV*)</td><td>−₹187M</td><td>—</td></tr>
+<tr><td>Team cost yr1</td><td>1 engineer integration ≈ ₹4M</td><td>5 engineers + 2 DS ≈ ₹28M</td></tr>
+<tr><td>Infra yr1</td><td>included</td><td>₹9M</td></tr>
+<tr><td><strong>Net yr1</strong></td><td><strong>−₹93M</strong></td><td><strong>−₹8M</strong></td></tr>
 </tbody></table></div>
-<p>Pick based on data gravity and existing identity, not feature checklists; keep the eval and prompt layer portable.</p>
+<p>*Attributed GMV = all GMV through recommendation slots, not incremental — the vendor's pricing model is the trap. Fee = 1.2% × ₹15.6B = ₹187M against ₹98M incremental contribution. Even at claimed +6% lift, contribution ₹168M &lt; fee ₹187M. The vendor deal as priced cannot win; negotiate fee on incremental GMV (measured by holdout) or a flat SaaS fee.</p>
+<p>Renegotiated buy: flat ₹45M/year + success fee 10% of incremental contribution. Net yr1 = 98 − 45 − 10 − 4 = <strong>+₹39M</strong>, live before peak.</p>
+<p>Build 3-year view: lift matures to 4.5%, touched GMV grows with platform: yr3 touched ≈ ₹22.5B, incremental GMV ≈ ₹1.01B, contribution ₹182M, costs ~₹45M (team+infra) → net <strong>+₹137M/yr</strong> by yr3, plus the asset: models, data pipelines, team skill. Buy 3-year: contribution at 3.5% lift on ₹22.5B = ₹142M, fees ~₹60M → net +₹82M/yr, no asset, renewal leverage with vendor.</p>
+<p>Crossover: build overtakes buy around month 20–24. Peak season timing argues buy-now; long-run economics argue build.</p>
+<h2 id="recommendation-buy-with-an-exit-build-behind-it">Recommendation: buy with an exit, build behind it</h2>
+<p>Sign vendor for 18 months on renegotiated terms (flat + incremental success fee, holdout-based measurement, data-processing terms keeping raw user data in our cloud, termination for convenience at month 12). Simultaneously staff a 3-person build team (not 7) to reach parity on the top 3 surfaces by month 15, using vendor period to learn which placements actually drive lift. Decision gate at month 12: if in-house shadow model reaches 80% of vendor lift in offline/holdout tests, migrate; else renew vendor and redeploy team.</p>
+<p>Measurement discipline: permanent 5% holdout (rule-based) so lift claims are audited monthly. Without a holdout, attribution arguments will consume the relationship.</p>
+<h2 id="diagram">Diagram</h2>
+<pre><code>[Vendor: fee 1.2% of attributed GMV = Rs187M vs Rs98M contribution]
+      |
+      +-- Pure buy at list price -&gt; net -Rs93M yr1 (reject)
+      +-- Pure build -&gt; net -Rs8M yr1, misses peak
+      +-- Buy renegotiated (flat Rs45M + 10% success) + build behind it
+      |
+      v
+[Live before peak, net +Rs39M yr1] -&gt; in-house net +Rs137M/yr by yr3
+      |
+      v
+[Holdout-measured lift] -&gt; exit vendor from strength</code></pre>
+<h2 id="two-alternates-and-when-each-wins">Two alternates, and when each wins</h2>
+<div class='table-wrap'><table><thead><tr><th>Option</th><th>Maths</th><th>Wins when</th></tr></thead><tbody>
+<tr><td>Pure build, skip vendor</td><td>Yr1 net −₹8M, misses peak (peak month GMV 2.2x average — missing it costs ~₹30M contribution)</td><td>Peak is 9+ months away and DS team is uncommitted</td></tr>
+<tr><td>Pure buy, no build team</td><td>Net +₹39M yr1 → +₹82M yr3, but renewal pricing power sits with vendor</td><td>Recommendations are not core differentiation and catalogue/data are commodity</td></tr>
+</tbody></table></div>
+<h2 id="scaling">Scaling</h2>
+<p>At 5x sessions, inference latency and cost dominate: precompute embeddings, cache head-SKU recommendations, real-time only for session context. Vendor fees scaling with GMV become punitive exactly when you succeed — cap fee escalation in contract. In-house, the scaling asset is experimentation velocity: 20 ranking tests/quarter vs vendor's roadmap queue.</p>
 <h2 id="traps">Traps</h2>
 <ul>
-<li>Solving the stated symptom without checking the baseline or segment mix.</li>
-<li>Quoting model quality without cost per successful outcome.</li>
-<li>No guardrail metric, no rollback, no owner for silent degradation.</li>
-<li>Treating hypothetical numbers as facts instead of labelled assumptions.</li>
+<li>Paying % of attributed (not incremental) GMV — the single most expensive line in the exhibit.</li>
+<li>Comparing vendor's claimed lift with build's conservative lift.</li>
+<li>Ignoring peak timing; a better engine after peak is worth less than a good engine before it.</li>
+<li>No holdout, so nobody can prove anything at renewal.</li>
 </ul>
-<h2 id="follow-up-questions">Follow-up questions</h2>
-<ul>
-<li>What metric would make you kill this after launch?</li>
-<li>Where does a human stay in the loop, and what does that cost at 10x?</li>
-<li>How do you eval this before launch and monitor it after?</li>
-<li>What breaks first at 10x and 100x?</li>
-<li>Build, buy, or partner — and what flips the answer?</li>
-</ul>
+<h2 id="follow-ups-with-answers">Follow-ups, with answers</h2>
+<p><strong>Vendor refuses flat fee.</strong> Walk-away test: fee must be &lt; incremental contribution at independently measured lift. Offer 15% of incremental contribution with holdout measurement — if they believe +6%, they earn more. Refusal is information.</p>
+<p><strong>Engineering says build is 3 months.</strong> Their estimate excludes data pipeline hardening, experimentation framework and on-call. Reference-class: similar builds took 6–9 months. Plan on 7, celebrate 5.</p>
+<p><strong>Data privacy: vendor wants clickstream.</strong> Keep raw data in our VPC; vendor model runs via API on anonymised features or in our cloud tenant. Non-negotiable for a consumer platform.</p>
+<p><strong>What if lift is zero?</strong> Holdout shows it in 4 weeks; termination clause at month 3 for &lt;1% lift. Cap downside contractually before signing.</p>
 <h2 id="rubric">Rubric</h2>
-<ul>
-<li><strong>Structure and framing</strong> — 20 pts</li>
-<li><strong>Quantification and economics</strong> — 25 pts</li>
-<li><strong>Solution depth and trade-offs</strong> — 25 pts</li>
-<li><strong>Risk, evals and guardrails</strong> — 15 pts</li>
-<li><strong>Communication and recommendation</strong> — 15 pts</li>
-</ul>
-<h2 id="60-90-second-closing">60-90 second closing</h2>
-<p>"My recommendation is the layered path: rules for the safe slice, AI for the ambiguous middle, humans for the high-stakes tail, launched behind an eval gate with [primary metric] and [guardrail] reviewed weekly. The decision flips if [flip condition]. The first thing I would validate this week is [cheapest falsifying experiment]."</p></article><nav class='pager'><a href='0043-cut-scope-for-a-fixed-regulatory-launch-date.html'>&larr; Cut scope for a fixed regulatory launch date</a><a class='next' href='0045-payment-outage-during-peak-incident-leadership.html'>Payment outage during peak: incident leadership &rarr;</a></nav>
+<p>Attribution-fee trap identified 25 · 3-year crossover maths 30 · buy-with-exit recommendation 25 · measurement/holdout 10 · alternates 10.</p>
+<h2 id="closing-60-90-seconds">Closing (60–90 seconds)</h2>
+<p>"The vendor's pricing is the case: 1.2% of attributed GMV is ₹187M against ₹98M of incremental contribution — it loses money even if their lift claims are true. Renegotiated to flat plus a share of measured incremental contribution, buying wins year one and makes peak season. Building wins from about month twenty and leaves us an asset. So buy for 18 months with a holdout auditing every claim, build behind it with a small team, and decide at month twelve on evidence. We rent speed; we do not rent the margin forever."</p>
+<p>Finally, protect the negotiating position in writing: price caps on renewal, export of all interaction data and embeddings in open formats, and no vendor training on our clickstream for other retailers. A recommendation engine improves with data; the contract must ensure the improvement accrues to us, whether we ultimately build or keep buying.</p></article><nav class='pager'><a href='0043-cut-scope-for-a-fixed-regulatory-launch-date.html'>&larr; Cut scope for a fixed regulatory launch date</a><a class='next' href='0045-payment-outage-during-peak-incident-leadership.html'>Payment outage during peak: incident leadership &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt'>Prompt</a><a class='toc-2' href='#clarifying-questions-to-ask-first'>Clarifying questions to ask first</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution-outline'>Model solution outline</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#deployment-aws-google-cloud-azure'>Deployment — AWS / Google Cloud / Azure</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-up-questions'>Follow-up questions</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#60-90-second-closing'>60-90 second closing</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions-and-assumed-answers'>Clarifying questions — and assumed answers</a><a class='toc-2' href='#exhibit-1-three-year-economics-hypothetical'>Exhibit 1: three-year economics (hypothetical)</a><a class='toc-2' href='#recommendation-buy-with-an-exit-build-behind-it'>Recommendation: buy with an exit, build behind it</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#two-alternates-and-when-each-wins'>Two alternates, and when each wins</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-ups-with-answers'>Follow-ups, with answers</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#closing-60-90-seconds'>Closing (60–90 seconds)</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

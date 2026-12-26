@@ -78,73 +78,60 @@
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
 <main><article><h1 id="netflix-pricing-tiers-for-india">Netflix pricing tiers for India</h1>
-<blockquote>Company numbers are hypothetical teaching data, not internal or leaked figures.</blockquote>
-<h2 id="prompt">Prompt</h2>
-<p>You are the product management lead facing this situation: <strong>Netflix pricing tiers for India</strong>. The interviewer wants a decision, not a survey: clarify, structure, quantify with labelled hypothetical numbers, recommend, and defend the trade-off under follow-ups.</p>
-<h2 id="clarifying-questions-to-ask-first">Clarifying questions to ask first</h2>
+<blockquote>All figures below are hypothetical teaching numbers, not internal data.</blockquote>
+<h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
+<p>Design Netflix pricing tiers for India. Objective: grow subscribers and revenue in a price-sensitive market with strong local competitors, without destroying premium positioning or training users to wait for discounts. Constraints: willingness to pay varies hugely by city tier and household; mobile-first viewing; UPI payments; password sharing norms; content costs in dollars, revenue in rupees. Success: subscriber growth with ARPU and retention healthy by tier, not signups that churn in month two.</p>
+<h2 id="clarifying-questions">Clarifying questions</h2>
 <ul>
-<li>Who is affected, how many, and what does success look like in one metric plus one guardrail?</li>
-<li>What is the time horizon and what is explicitly out of scope?</li>
-<li>What data exists today, and where is it known to lie?</li>
-<li>What constraints are hard: budget, latency, regulation, team size, existing contracts?</li>
+<li>Goal: subscriber growth, revenue, or share versus Disney+ Hotstar/Prime Video/JioCinema?</li>
+<li>Current tier mix and price elasticity evidence from prior changes?</li>
+<li>Mobile-only versus TV viewing split; household size and sharing behaviour?</li>
+<li>Content strategy: Hindi/regional originals, international catalogue, sports absence?</li>
+<li>Payment methods: UPI autopay success rates, carrier billing, annual plans?</li>
 </ul>
 <h2 id="structure">Structure</h2>
-<ol>
-<li><strong>Frame</strong> — restate the problem as an outcome gap with a measurable baseline.</li>
-<li><strong>Segment</strong> — split users/requests by value and risk; the average hides the decision.</li>
-<li><strong>Options</strong> — at least three: do nothing/minimal, the recommended path, and the aggressive path.</li>
-<li><strong>Economics</strong> — cost per successful outcome, not cost per attempt; include human review and failure cost.</li>
-<li><strong>Risk and guardrails</strong> — worst credible failure, detection, rollback, owner.</li>
-<li><strong>Rollout</strong> — smallest measurable launch, eval gate, expansion criteria, kill criterion.</li>
-</ol>
-<h2 id="model-solution-outline">Model solution outline</h2>
-<p>Start from the metric tree: primary outcome, input metrics you control, guardrails you must not break. Hypothetical sizing example (labelled teaching numbers): if 100,000 monthly users hit this flow and 8% fail today, that is 8,000 failures; halving failure at a fully-loaded cost of 2 units per attempt costs 200,000 units to save 4,000 failures — 50 units per saved failure. Compare that with the value of a saved failure before recommending anything. Sensitivity-check the two numbers that flip the decision and say so out loud.</p>
-<p>Then design the intervention in layers: deterministic rules for the known-safe slice, model/AI for the ambiguous middle, human review for the high-stakes tail. Each layer needs an eval set, a quality bar, and monitoring that would catch silent degradation — acceptance rate alone lies, so pair it with outcome and complaint metrics.</p>
+<p>Segment by willingness to pay and viewing device, design tier ladder with clear fences (resolution, devices, ads, downloads), price against local alternatives, and test elasticity by cohort.</p>
+<h2 id="model-solution">Model solution</h2>
+<p><strong>Tier ladder (illustrative, hypothetical prices).</strong> Mobile (₹149/month): phone/tablet, 480p, 1 device, downloads — entry for price-sensitive, mobile-first users. Basic with ads (₹199): TV+mobile, 720p, ads — family trial tier. Standard (₹499): 1080p, 2 devices, no ads — core household. Premium (₹649): 4K, 4 devices, spatial audio — affluent families. Fences must be legible: each step up buys visible value (TV, quality, no ads, more screens), not artificial annoyance. Annual plans at ~15% discount for Standard/Premium to lock retention; monthly UPI autopay for entry tiers where annual upfront is a barrier.</p>
+<p><strong>Segment logic.</strong> Tier-2/3 mobile users compare against free YouTube and cheap local OTT; ₹149 mobile anchors against a movie ticket. Metro families compare against Prime Video bundle value; Netflix must win on content quality and kids/regional depth. Students/young professionals: mobile tier plus pause-friendly billing. Household sharing: paid extra-member slots priced below a separate subscription, converting sharing into revenue without punitive crackdowns that churn the payer.</p>
+<p><strong>Quantification (hypothetical).</strong> Suppose 8M subscribers, blended ARPU ₹380/month, monthly churn 3.5%. Mobile tier expansion adds 2M subscribers at ₹149 with 5% churn; ad tier adds 1M at ₹199 plus hypothetical ₹60/month ad revenue per user. Incremental monthly revenue ≈ 2M×149 + 1M×259 = ₹55.7 crore, but cannibalisation: if Standard is ~3.2M of the 8M base and 10% of them downgrade to the ad tier, lose 0.32M × (499−259) ≈ ₹7.7 crore — net still positive if downgrade fences hold. Sensitivity: if mobile churn is 8% monthly, acquisition cost payback fails; retention content (regional originals, weekly releases) matters more than entry price. Elasticity test: geo/cohort price experiments measuring 90-day retained revenue, not signup spikes.</p>
+<p><strong>Payments and retention.</strong> UPI autopay with retry logic and grace periods — involuntary churn from payment failure is silent and large in India. Pause option, win-back with content-led messaging (new season of a watched show), and annual-plan renewal reminders. Regional content investment tied to tier economics: Hindi and South-language originals drive acquisition beyond metros.</p>
+<p><strong>Content-tier fit.</strong> Each tier needs content reasons to stay: mobile users need Hindi/regional series with weekly drops and downloads for commutes; premium families need kids' profiles, 4K films, and simultaneous screens without conflict. Release cadence smooths churn better than one flagship a quarter. Track viewing hours and completion by tier; a cheap tier with low viewing is a churn queue, not a growth engine. Local originals should be judged on acquisition and retention in their language segment, not global viewing alone.</p>
+<p><strong>Household and device reality.</strong> Indian households share televisions and phones across generations; profiles, parental controls, and language preferences per profile determine whether one subscription serves the family or frustrates it. Download quality on low storage phones, data-saver modes, and casting reliability matter as much as headline resolution. Tier design that ignores device reality will misread churn as price sensitivity when the actual cause is a poor viewing experience on the family's only screen.</p>
+<h2 id="diagram">Diagram</h2>
+<pre><code>[Mobile Rs149] -&gt; [Basic+ads Rs199] -&gt; [Standard Rs499] -&gt; [Premium Rs649]
+ phone, 480p       TV+mobile, ads       1080p, 2 screens    4K, 4 screens
+      |                  |                    |                  |
+      +---- fences: device / quality / ads / screens prevent downgrade --+
+      |
+      v
+[Elasticity tests per tier] -&gt; ARPU + churn, not subscriber count alone</code></pre>
 <h2 id="alternate-solutions">Alternate solutions</h2>
 <ul>
-<li><strong>Minimal / rules-first</strong> — wins when volume is low, stakes are high, or data is thin; loses on coverage and maintenance.</li>
-<li><strong>Platform / build-for-reuse</strong> — wins when three or more teams share the problem; loses on time-to-first-value.</li>
-<li><strong>Buy / partner</strong> — wins when the capability is undifferentiated and time matters; loses on unit cost at scale and roadmap control.</li>
+<li><strong>Single low price for everyone:</strong> wins simplicity and growth; loses premium revenue from affluent households and content budget sustainability.</li>
+<li><strong>Free ad-supported tier:</strong> wins reach against YouTube/JioCinema; loses brand positioning, cannibalises paid, and ad revenue per user in India may not cover content costs.</li>
 </ul>
-<p>State the evidence that would switch you between these.</p>
-<h2 id="scaling">Scaling</h2>
-<p>At 10x: unit cost, latency tail, and review-queue capacity break first — automate triage, cache, and tier by risk. At 100x: data freshness, abuse, and organisational ownership break — you need platform guardrails, budgets per team, and evals in CI, not heroics.</p>
-<h2 id="deployment-aws-google-cloud-azure">Deployment — AWS / Google Cloud / Azure</h2>
-<div class='table-wrap'><table><thead><tr><th>Layer</th><th>AWS</th><th>Google Cloud</th><th>Azure</th></tr></thead><tbody>
-<tr><td>Model serving</td><td>Bedrock / SageMaker</td><td>Vertex AI / Gemini Enterprise</td><td>Microsoft Foundry / Azure OpenAI</td></tr>
-<tr><td>Retrieval</td><td>OpenSearch / Kendra</td><td>Vertex AI Search</td><td>Azure AI Search</td></tr>
-<tr><td>Orchestration</td><td>Step Functions / Lambda</td><td>Cloud Run / Workflows</td><td>Container Apps / Functions</td></tr>
-<tr><td>Observability</td><td>CloudWatch / X-Ray</td><td>Cloud Monitoring / Trace</td><td>Azure Monitor / App Insights</td></tr>
-<tr><td>Identity &amp; policy</td><td>IAM / SCPs</td><td>IAM / VPC-SC</td><td>Entra ID / Azure Policy</td></tr>
-</tbody></table></div>
-<p>Pick based on data gravity and existing identity, not feature checklists; keep the eval and prompt layer portable.</p>
+<h2 id="scaling-and-deployment">Scaling and deployment</h2>
+<p>Pricing/billing systems with UPI autopay, ad insertion for ad tier, device/resolution enforcement, and household management. Cloud: AWS (billing orchestration, DynamoDB entitlements, CloudFront CDN), Google Cloud (Cloud Run, Firestore, Media CDN), Azure (Container Apps, Cosmos DB, Front Door). Netflix-scale streaming is custom, but transferable principles are entitlement fences, payment retry systems, and cohort elasticity analytics. Piracy and account-sharing detection balanced against false-positive churn.</p>
 <h2 id="traps">Traps</h2>
 <ul>
-<li>Solving the stated symptom without checking the baseline or segment mix.</li>
-<li>Quoting model quality without cost per successful outcome.</li>
-<li>No guardrail metric, no rollback, no owner for silent degradation.</li>
-<li>Treating hypothetical numbers as facts instead of labelled assumptions.</li>
+<li>Pricing against US tiers converted to rupees, ignoring local alternatives.</li>
+<li>Downgrade cannibalisation with weak fences between tiers.</li>
+<li>Signup spikes from discounts with month-two churn.</li>
+<li>Ignoring involuntary churn from UPI autopay failures.</li>
+<li>Punitive sharing crackdowns that churn the paying household.</li>
 </ul>
-<h2 id="follow-up-questions">Follow-up questions</h2>
-<ul>
-<li>What metric would make you kill this after launch?</li>
-<li>Where does a human stay in the loop, and what does that cost at 10x?</li>
-<li>How do you eval this before launch and monitor it after?</li>
-<li>What breaks first at 10x and 100x?</li>
-<li>Build, buy, or partner — and what flips the answer?</li>
-</ul>
-<h2 id="rubric">Rubric</h2>
-<ul>
-<li><strong>Structure and framing</strong> — 20 pts</li>
-<li><strong>Quantification and economics</strong> — 25 pts</li>
-<li><strong>Solution depth and trade-offs</strong> — 25 pts</li>
-<li><strong>Risk, evals and guardrails</strong> — 15 pts</li>
-<li><strong>Communication and recommendation</strong> — 15 pts</li>
-</ul>
-<h2 id="60-90-second-closing">60-90 second closing</h2>
-<p>"My recommendation is the layered path: rules for the safe slice, AI for the ambiguous middle, humans for the high-stakes tail, launched behind an eval gate with [primary metric] and [guardrail] reviewed weekly. The decision flips if [flip condition]. The first thing I would validate this week is [cheapest falsifying experiment]."</p></article><nav class='pager'><a href='0026-improve-women-s-retention-on-bumble.html'>&larr; Improve women's retention on Bumble</a><a class='next' href='0028-uber-peak-hour-driver-incentives-design.html'>Uber peak-hour driver incentives design &rarr;</a></nav>
+<h2 id="interview-follow-ups">Interview follow-ups</h2>
+<p><strong>Q: Competitor bundles free with telecom plans?</strong> Compete on content and experience for paying segments; partner selectively rather than matching free.</p>
+<p><strong>Q: Ad tier brand damage?</strong> Clear labelling, limited ad load, premium tiers ad-free; monitor premium churn among exposed users.</p>
+<p><strong>Q: Price increase timing?</strong> After content-value moments, grandfather existing users briefly, communicate with added value.</p>
+<p><strong>Q: Measure tier health?</strong> Retained revenue per cohort at 90/180 days by tier, downgrade/upgrade flows, payment-failure churn share.</p>
+<h2 id="scoring-rubric">Scoring rubric</h2>
+<p>Strong answers build a fenced ladder by segment/device, model cannibalisation, fix payment churn, and test retained revenue. Weak answers pick prices by gut feel.</p>
+<h2 id="60-90-second-closing">60–90 second closing</h2>
+<p>"India needs a ladder, not a price cut: a ₹149 mobile tier for phone-first users, an ad-supported basic tier for family trial, and Standard and Premium tiers fenced by TV access, quality, ads, and screens — illustrative numbers, tested for elasticity. Hypothetically, adding 2M mobile and 1M ad-tier subscribers could add about ₹56 crore monthly revenue, even after allowing for downgrade cannibalisation if fences hold. Fix UPI autopay involuntary churn, convert sharing into paid extra members, and judge every tier on 90-day retained revenue. Compete with local bundles on content quality and regional depth, not by becoming the cheapest."</p></article><nav class='pager'><a href='0026-improve-women-s-retention-on-bumble.html'>&larr; Improve women's retention on Bumble</a><a class='next' href='0028-uber-peak-hour-driver-incentives-design.html'>Uber peak-hour driver incentives design &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt'>Prompt</a><a class='toc-2' href='#clarifying-questions-to-ask-first'>Clarifying questions to ask first</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution-outline'>Model solution outline</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#deployment-aws-google-cloud-azure'>Deployment — AWS / Google Cloud / Azure</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-up-questions'>Follow-up questions</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#60-90-second-closing'>60-90 second closing</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

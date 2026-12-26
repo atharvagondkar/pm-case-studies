@@ -78,73 +78,71 @@
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
 <main><article><h1 id="cut-scope-for-a-fixed-regulatory-launch-date">Cut scope for a fixed regulatory launch date</h1>
-<blockquote>Company numbers are hypothetical teaching data, not internal or leaked figures.</blockquote>
-<h2 id="prompt">Prompt</h2>
-<p>You are the product management lead facing this situation: <strong>Cut scope for a fixed regulatory launch date</strong>. The interviewer wants a decision, not a survey: clarify, structure, quantify with labelled hypothetical numbers, recommend, and defend the trade-off under follow-ups.</p>
-<h2 id="clarifying-questions-to-ask-first">Clarifying questions to ask first</h2>
-<ul>
-<li>Who is affected, how many, and what does success look like in one metric plus one guardrail?</li>
-<li>What is the time horizon and what is explicitly out of scope?</li>
-<li>What data exists today, and where is it known to lie?</li>
-<li>What constraints are hard: budget, latency, regulation, team size, existing contracts?</li>
-</ul>
-<h2 id="structure">Structure</h2>
-<ol>
-<li><strong>Frame</strong> — restate the problem as an outcome gap with a measurable baseline.</li>
-<li><strong>Segment</strong> — split users/requests by value and risk; the average hides the decision.</li>
-<li><strong>Options</strong> — at least three: do nothing/minimal, the recommended path, and the aggressive path.</li>
-<li><strong>Economics</strong> — cost per successful outcome, not cost per attempt; include human review and failure cost.</li>
-<li><strong>Risk and guardrails</strong> — worst credible failure, detection, rollback, owner.</li>
-<li><strong>Rollout</strong> — smallest measurable launch, eval gate, expansion criteria, kill criterion.</li>
-</ol>
-<h2 id="model-solution-outline">Model solution outline</h2>
-<p>Start from the metric tree: primary outcome, input metrics you control, guardrails you must not break. Hypothetical sizing example (labelled teaching numbers): if 100,000 monthly users hit this flow and 8% fail today, that is 8,000 failures; halving failure at a fully-loaded cost of 2 units per attempt costs 200,000 units to save 4,000 failures — 50 units per saved failure. Compare that with the value of a saved failure before recommending anything. Sensitivity-check the two numbers that flip the decision and say so out loud.</p>
-<p>Then design the intervention in layers: deterministic rules for the known-safe slice, model/AI for the ambiguous middle, human review for the high-stakes tail. Each layer needs an eval set, a quality bar, and monitoring that would catch silent degradation — acceptance rate alone lies, so pair it with outcome and complaint metrics.</p>
-<h2 id="alternate-solutions">Alternate solutions</h2>
-<ul>
-<li><strong>Minimal / rules-first</strong> — wins when volume is low, stakes are high, or data is thin; loses on coverage and maintenance.</li>
-<li><strong>Platform / build-for-reuse</strong> — wins when three or more teams share the problem; loses on time-to-first-value.</li>
-<li><strong>Buy / partner</strong> — wins when the capability is undifferentiated and time matters; loses on unit cost at scale and roadmap control.</li>
-</ul>
-<p>State the evidence that would switch you between these.</p>
-<h2 id="scaling">Scaling</h2>
-<p>At 10x: unit cost, latency tail, and review-queue capacity break first — automate triage, cache, and tier by risk. At 100x: data freshness, abuse, and organisational ownership break — you need platform guardrails, budgets per team, and evals in CI, not heroics.</p>
-<h2 id="deployment-aws-google-cloud-azure">Deployment — AWS / Google Cloud / Azure</h2>
-<div class='table-wrap'><table><thead><tr><th>Layer</th><th>AWS</th><th>Google Cloud</th><th>Azure</th></tr></thead><tbody>
-<tr><td>Model serving</td><td>Bedrock / SageMaker</td><td>Vertex AI / Gemini Enterprise</td><td>Microsoft Foundry / Azure OpenAI</td></tr>
-<tr><td>Retrieval</td><td>OpenSearch / Kendra</td><td>Vertex AI Search</td><td>Azure AI Search</td></tr>
-<tr><td>Orchestration</td><td>Step Functions / Lambda</td><td>Cloud Run / Workflows</td><td>Container Apps / Functions</td></tr>
-<tr><td>Observability</td><td>CloudWatch / X-Ray</td><td>Cloud Monitoring / Trace</td><td>Azure Monitor / App Insights</td></tr>
-<tr><td>Identity &amp; policy</td><td>IAM / SCPs</td><td>IAM / VPC-SC</td><td>Entra ID / Azure Policy</td></tr>
+<blockquote>All figures below are hypothetical teaching data, invented for this case.</blockquote>
+<h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
+<p>A regulator mandates new consent, reporting and data-retention behaviour for your fintech app in 10 weeks. The full spec as written needs 16 weeks. The date cannot move. Cut scope and still launch compliantly. Objective: pass regulatory inspection on day one, keep core user journeys working, defer everything deferrable with a dated plan. Constraints: penalties for non-compliance include fines and onboarding freeze; 2 squads available; legacy reporting system is fragile.</p>
+<h2 id="clarifying-questions-and-assumed-answers">Clarifying questions — and assumed answers</h2>
+<p>What exactly does the regulation require vs what have we gold-plated? Is there a phased-compliance or waiver path? What breaks if reporting is manual for a month? Assumed: legal confirms 11 hard requirements; 6 of our 17 spec items are internal gold-plating; manual reporting is acceptable if accurate and auditable.</p>
+<h2 id="exhibit-1-scope-inventory-hypothetical">Exhibit 1: scope inventory (hypothetical)</h2>
+<div class='table-wrap'><table><thead><tr><th>Item</th><th>Type</th><th>Effort (eng-wks)</th><th>If cut</th></tr></thead><tbody>
+<tr><td>Consent capture + audit trail</td><td>Hard requirement</td><td>12</td><td>Non-compliant</td></tr>
+<tr><td>Consent revocation flow</td><td>Hard requirement</td><td>8</td><td>Non-compliant</td></tr>
+<tr><td>Regulatory reporting API</td><td>Hard requirement</td><td>20</td><td>Non-compliant</td></tr>
+<tr><td>Data retention/deletion jobs</td><td>Hard requirement</td><td>10</td><td>Non-compliant</td></tr>
+<tr><td>Breach notification workflow</td><td>Hard requirement</td><td>6</td><td>Non-compliant</td></tr>
+<tr><td>Admin console for compliance team</td><td>Gold-plated</td><td>14</td><td>Manual queries, slower audits</td></tr>
+<tr><td>Real-time reporting dashboard</td><td>Gold-plated</td><td>12</td><td>Daily batch reports instead</td></tr>
+<tr><td>User-facing privacy centre redesign</td><td>Gold-plated</td><td>16</td><td>Functional but plain consent screens</td></tr>
+<tr><td>Historical data backfill (5 yrs)</td><td>Partially required*</td><td>18</td><td>Backfill 2 yrs now, rest later</td></tr>
+<tr><td>Multi-language consent (6 languages)</td><td>Partially required*</td><td>10</td><td>Launch 2 languages, add 4 in month 2</td></tr>
+<tr><td>Partner API consent sync</td><td>Gold-plated</td><td>12</td><td>Partners use CSV exchange initially</td></tr>
 </tbody></table></div>
-<p>Pick based on data gravity and existing identity, not feature checklists; keep the eval and prompt layer portable.</p>
+<p>*Required eventually; regulation allows phased completion with filed plan (assumed legal advice). Capacity: 2 squads × 10 weeks × 5 engineers × 75% usable (BAU, reviews) = <strong>75 eng-weeks</strong>. Full spec = 138. Hard requirements alone = 56. Remaining 19 weeks for partials and buffer.</p>
+<h2 id="step-by-step-cut-plan">Step-by-step cut plan</h2>
+<p><strong>Keep (56 wks):</strong> all five hard requirements. No negotiation; these are the licence to operate.</p>
+<p><strong>Partial (11 wks, plus the 4-week batch-reporting swap counted above):</strong> backfill 2 years (7 wks instead of 18) with filed plan for remaining 3 years within 2 quarters; consent in 2 languages covering 82% of users (4 wks), remaining languages month 2 — with support scripts for other-language users and no onboarding block; reporting via daily batch file using existing pipeline (4 wks) instead of real-time API dashboard, after legal confirms batch satisfies "timely reporting" for the first quarter. Wait — reporting API is listed hard at 20 wks; the batch alternative must still meet the requirement's letter. Assumed: requirement is accurate daily reporting to regulator portal; API is our chosen mechanism. Batch file upload meets it. That single re-read saves 16 weeks. Total kept: 56 − 20 + 4 = 40, plus partials 11 = <strong>51 eng-weeks</strong>, leaving 24 weeks buffer — deliberately large, because regulatory work expands when inspectors ask questions.</p>
+<p><strong>Cut/defer (dated):</strong> admin console (manual SQL + audited scripts, compliance team accepts 2 hrs/day manual work for one quarter ≈ 0.25 FTE), dashboard, privacy-centre redesign, partner sync. Each gets a named owner and a post-launch date; deferred does not mean forgotten, or the next audit finds it.</p>
+<p><strong>Protect:</strong> 2 weeks of the buffer reserved for inspection dry-run, penetration test fixes, and evidence pack preparation. Compliance is proven with evidence, not intentions.</p>
+<p>Risk maths: onboarding freeze penalty scenario — new users 40k/month × ₹450 LTV contribution = ₹18M/month at risk, plus fine exposure assumed ₹50M. Against that, gold-plating worth zero regulatory credit. The cut plan's residual risk is manual-process error: mitigate with dual-control checks on batch reports and reconciliation totals; assumed error rate with checks &lt;0.1% of reports.</p>
+<h2 id="recommendation">Recommendation</h2>
+<p>Launch the compliant core: hard requirements, batch reporting, partial backfill and languages with filed plans, manual compliance operations for one quarter. Communicate deferrals to stakeholders as a dated phase-2, and to the regulator proactively — regulators reward filed plans and punish surprises.</p>
+<h2 id="diagram">Diagram</h2>
+<pre><code>[Capacity 75 eng-weeks] vs [full spec 138]  deadline fixed by regulation
+      |
+      +-- Keep: hard requirements (56) with batch reporting swap (-16)
+      +-- Partial: 2-yr backfill + 2 languages (11)
+      +-- Cut/defer dated: console, dashboard, redesign, partner sync
+      |
+      v
+[Total kept 51 eng-weeks] -&gt; 24-week buffer for inspector questions
+      |
+      v
+[Legal confirms batch = timely reporting] -&gt; launch compliant, plain</code></pre>
+<h2 id="two-alternates-and-when-each-wins">Two alternates, and when each wins</h2>
+<div class='table-wrap'><table><thead><tr><th>Option</th><th>Maths</th><th>Wins when</th></tr></thead><tbody>
+<tr><td>Ask for extension/waiver, build full spec</td><td>16 wks vs 10; waiver odds assumed 30%, freeze risk if refused late</td><td>Regulation is new, industry-wide unreadiness is documented, peers also filing</td></tr>
+<tr><td>Launch everything, cut quality/testing</td><td>Saves ~15 wks; defect in consent audit trail = non-compliance anyway</td><td>Never for audit-trail items; acceptable only for cosmetic scope</td></tr>
+</tbody></table></div>
+<h2 id="scaling">Scaling</h2>
+<p>Phase 2 must be staffed before launch euphoria reallocates squads — ring-fence 1 squad for the following quarter. Manual operations that survive a quarter become permanent; put expiry dates on every manual workaround with an owner. The consent/audit architecture built here becomes the platform for the next regulation; build it as a service, not app-specific screens.</p>
 <h2 id="traps">Traps</h2>
 <ul>
-<li>Solving the stated symptom without checking the baseline or segment mix.</li>
-<li>Quoting model quality without cost per successful outcome.</li>
-<li>No guardrail metric, no rollback, no owner for silent degradation.</li>
-<li>Treating hypothetical numbers as facts instead of labelled assumptions.</li>
+<li>Gold-plating dressed as compliance; re-read the regulation, not the internal spec.</li>
+<li>Cutting testing/evidence instead of features.</li>
+<li>No buffer for inspector questions; the dry-run always finds something.</li>
+<li>Deferring without dates and owners — deferred becomes non-compliant later.</li>
 </ul>
-<h2 id="follow-up-questions">Follow-up questions</h2>
-<ul>
-<li>What metric would make you kill this after launch?</li>
-<li>Where does a human stay in the loop, and what does that cost at 10x?</li>
-<li>How do you eval this before launch and monitor it after?</li>
-<li>What breaks first at 10x and 100x?</li>
-<li>Build, buy, or partner — and what flips the answer?</li>
-</ul>
+<h2 id="follow-ups-with-answers">Follow-ups, with answers</h2>
+<p><strong>Legal and product disagree on "hard requirement".</strong> Legal owns the interpretation, product owns the mechanism. Batch-vs-API was a mechanism choice; consent audit trail is not negotiable. Escalate disagreements in writing before building.</p>
+<p><strong>Compliance team refuses manual operations.</strong> Price the alternative: admin console 14 wks means cutting backfill/languages and filing a weaker plan. Show the trade; usually manual-for-a-quarter wins.</p>
+<p><strong>Inspector asks for the dashboard you cut.</strong> Show the filed phase-2 plan and accurate batch reports. Inspectors test outcomes and honesty, not UI polish.</p>
+<p><strong>What if buffer is consumed by week 6?</strong> Pre-agreed cut order: languages to 1 (with support workaround), backfill to 1 year. Decide now, not under pressure.</p>
 <h2 id="rubric">Rubric</h2>
-<ul>
-<li><strong>Structure and framing</strong> — 20 pts</li>
-<li><strong>Quantification and economics</strong> — 25 pts</li>
-<li><strong>Solution depth and trade-offs</strong> — 25 pts</li>
-<li><strong>Risk, evals and guardrails</strong> — 15 pts</li>
-<li><strong>Communication and recommendation</strong> — 15 pts</li>
-</ul>
-<h2 id="60-90-second-closing">60-90 second closing</h2>
-<p>"My recommendation is the layered path: rules for the safe slice, AI for the ambiguous middle, humans for the high-stakes tail, launched behind an eval gate with [primary metric] and [guardrail] reviewed weekly. The decision flips if [flip condition]. The first thing I would validate this week is [cheapest falsifying experiment]."</p></article><nav class='pager'><a href='0042-enterprise-asks-vs-smb-roadmap.html'>&larr; Enterprise asks vs SMB roadmap</a><a class='next' href='0044-build-vs-buy-recommendation-engine.html'>Build vs buy: recommendation engine &rarr;</a></nav>
+<p>Hard vs gold-plated classification 30 · capacity maths and re-read saving 25 · manual-workaround costing 15 · buffer/evidence planning 20 · alternates 10.</p>
+<h2 id="closing-60-90-seconds">Closing (60–90 seconds)</h2>
+<p>"The spec needs 138 engineer-weeks and we have 75, so the question is what the regulation actually demands. Eleven items are hard requirements; six are our own gold-plating, and the reporting API turns out to be a mechanism choice — accurate daily batch files satisfy the rule and save 16 weeks. I would launch the compliant core with partial backfill and languages under a filed plan, run compliance operations manually for one quarter, and keep 24 weeks of buffer for the inspection dry-run. An onboarding freeze puts ₹18M a month at risk; a plain consent screen puts nothing at risk."</p></article><nav class='pager'><a href='0042-enterprise-asks-vs-smb-roadmap.html'>&larr; Enterprise asks vs SMB roadmap</a><a class='next' href='0044-build-vs-buy-recommendation-engine.html'>Build vs buy: recommendation engine &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt'>Prompt</a><a class='toc-2' href='#clarifying-questions-to-ask-first'>Clarifying questions to ask first</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution-outline'>Model solution outline</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#deployment-aws-google-cloud-azure'>Deployment — AWS / Google Cloud / Azure</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-up-questions'>Follow-up questions</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#60-90-second-closing'>60-90 second closing</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions-and-assumed-answers'>Clarifying questions — and assumed answers</a><a class='toc-2' href='#exhibit-1-scope-inventory-hypothetical'>Exhibit 1: scope inventory (hypothetical)</a><a class='toc-2' href='#step-by-step-cut-plan'>Step-by-step cut plan</a><a class='toc-2' href='#recommendation'>Recommendation</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#two-alternates-and-when-each-wins'>Two alternates, and when each wins</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-ups-with-answers'>Follow-ups, with answers</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#closing-60-90-seconds'>Closing (60–90 seconds)</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

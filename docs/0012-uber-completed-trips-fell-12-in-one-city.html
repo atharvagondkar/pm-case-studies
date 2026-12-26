@@ -78,73 +78,63 @@
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
 <main><article><h1 id="uber-completed-trips-fell-12-in-one-city">Uber completed trips fell 12% in one city</h1>
-<blockquote>Company numbers are hypothetical teaching data, not internal or leaked figures.</blockquote>
-<h2 id="prompt">Prompt</h2>
-<p>You are the product management lead facing this situation: <strong>Uber completed trips fell 12% in one city</strong>. The interviewer wants a decision, not a survey: clarify, structure, quantify with labelled hypothetical numbers, recommend, and defend the trade-off under follow-ups.</p>
-<h2 id="clarifying-questions-to-ask-first">Clarifying questions to ask first</h2>
+<blockquote>All figures below are hypothetical teaching numbers, not internal data.</blockquote>
+<h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
+<p>Completed Uber trips fell 12% in one city. Diagnose and act. Objective: determine whether demand, supply, matching, pricing, or an external shock caused the fall, then intervene on the binding constraint only. Constraints: marketplace metrics move together (fewer drivers → longer ETAs → fewer requests), competitors and weather confound, and incentives burn money fast if misaimed. Success: completed trips recovered with unit economics intact, not trips bought at any price.</p>
+<h2 id="clarifying-questions">Clarifying questions</h2>
 <ul>
-<li>Who is affected, how many, and what does success look like in one metric plus one guardrail?</li>
-<li>What is the time horizon and what is explicitly out of scope?</li>
-<li>What data exists today, and where is it known to lie?</li>
-<li>What constraints are hard: budget, latency, regulation, team size, existing contracts?</li>
+<li>Timeframe and comparison: week-over-week, year-over-year, or versus forecast and peer cities?</li>
+<li>Which product lines: UberX, Premier, Moto, rentals? Airport versus city trips?</li>
+<li>Any regulatory change, strike, fuel price move, road closure, or major event?</li>
+<li>Did requests fall, or did requests stay while completions fell? That fork decides everything.</li>
+<li>Driver online hours and earnings per hour trend?</li>
 </ul>
 <h2 id="structure">Structure</h2>
-<ol>
-<li><strong>Frame</strong> — restate the problem as an outcome gap with a measurable baseline.</li>
-<li><strong>Segment</strong> — split users/requests by value and risk; the average hides the decision.</li>
-<li><strong>Options</strong> — at least three: do nothing/minimal, the recommended path, and the aggressive path.</li>
-<li><strong>Economics</strong> — cost per successful outcome, not cost per attempt; include human review and failure cost.</li>
-<li><strong>Risk and guardrails</strong> — worst credible failure, detection, rollback, owner.</li>
-<li><strong>Rollout</strong> — smallest measurable launch, eval gate, expansion criteria, kill criterion.</li>
-</ol>
-<h2 id="model-solution-outline">Model solution outline</h2>
-<p>Start from the metric tree: primary outcome, input metrics you control, guardrails you must not break. Hypothetical sizing example (labelled teaching numbers): if 100,000 monthly users hit this flow and 8% fail today, that is 8,000 failures; halving failure at a fully-loaded cost of 2 units per attempt costs 200,000 units to save 4,000 failures — 50 units per saved failure. Compare that with the value of a saved failure before recommending anything. Sensitivity-check the two numbers that flip the decision and say so out loud.</p>
-<p>Then design the intervention in layers: deterministic rules for the known-safe slice, model/AI for the ambiguous middle, human review for the high-stakes tail. Each layer needs an eval set, a quality bar, and monitoring that would catch silent degradation — acceptance rate alone lies, so pair it with outcome and complaint metrics.</p>
+<p>Decompose completed trips into requests × match rate × completion rate, then examine supply (online hours, acceptance), demand (sessions, requests), price (surge, fare), and external factors, using peer cities as control.</p>
+<h2 id="model-solution">Model solution</h2>
+<p><strong>Decomposition (hypothetical).</strong> Baseline 500,000 completed trips/week; −12% = 60,000 lost trips. Suppose requests fell only 3% (say 620k → 601k) but completion rate fell from 80.6% to 73.2%. Then this is supply/matching, not demand. Check driver online hours: if down 15%, ask why — earnings per hour fell, a competitor incentive launched, fuel costs rose, or a document-verification purge removed drivers. Check ETA and surge: longer ETAs and higher surge confirm supply shortage; rider cancellations after long waits confirm the mechanism.</p>
+<p><strong>Supply diagnosis.</strong> Slice drivers by tenure, vehicle type, and zone. A purge of expired documents hits specific cohorts; a competitor bonus hits multi-apping drivers first; an earnings drop from a fare change hits full-time drivers. Check acceptance rate: if drivers online but rejecting, trip offers are unattractive — long pickups, low fares, or destination blindness. Check pickup distance distribution; matching radius changes can silently degrade completion.</p>
+<p><strong>Demand diagnosis.</strong> If requests fell proportionally, slice by use case: airport (flight schedules), nightlife (events/weather), commute (holidays, work-from-home shifts), and price sensitivity (fare increase, surge frequency). Compare peer cities: if peers are flat, cause is local; if peers fell similarly, cause is macro or platform-wide. Check app funnel: sessions → fare quote → request conversion; a payment failure spike or app crash on a new version shows up there.</p>
+<p><strong>Quantification and intervention.</strong> Hypothetical economics: average fare ₹320, take rate 22%, contribution per trip ~₹70 before incentives. 60,000 lost trips/week ≈ ₹42L weekly contribution at risk. If cause is driver supply down 15% due to competitor incentives, targeted retention bonuses for at-risk driver segments costing ₹25/trip on 150,000 trips (₹37.5L/week) only make sense if they recover most lost trips and expire when supply normalises. Blanket rider discounts would be wrong: demand is not the constraint, and cheaper fares worsen driver earnings. Decision rule: spend on the binding constraint, measure recovery per rupee, sunset incentives on a date, and watch driver earnings/hour and ETA as leading indicators.</p>
+<p><strong>Verification.</strong> Difference-in-differences versus peer cities for any intervention; pre-register recovery target (e.g. completion rate back within 1 point of baseline in 2 weeks).</p>
+<p><strong>First 48 hours.</strong> Freeze non-essential marketplace changes in the city, stand up hourly monitoring of requests, online hours, ETA, surge, and completion by zone, and assign one owner for supply and one for demand analysis. Interview a sample of drivers who reduced hours and riders who cancelled — telemetry shows what moved, conversations show why. Communicate internally what is known, ruled out, and next to check, so incentive money is not committed on the first plausible story. If an external shock (strike, weather, road closure) explains the fall, say so early and protect driver earnings through it rather than chasing trips that cannot happen.</p>
+<h2 id="diagram">Diagram</h2>
+<pre><code>[Completed trips -12%] = requests x match rate x completion rate
+      |                    |              |
+      v                    v              v
+[Demand: sessions]  [Supply: online hrs, acceptance]  [ETA/surge by zone]
+      |
+      v
+[Peer cities as control] -&gt; isolate supply vs demand vs external cause
+      |
+      v
+[Targeted fix only: e.g. driver retention] -&gt; completion-rate alerting</code></pre>
 <h2 id="alternate-solutions">Alternate solutions</h2>
 <ul>
-<li><strong>Minimal / rules-first</strong> — wins when volume is low, stakes are high, or data is thin; loses on coverage and maintenance.</li>
-<li><strong>Platform / build-for-reuse</strong> — wins when three or more teams share the problem; loses on time-to-first-value.</li>
-<li><strong>Buy / partner</strong> — wins when the capability is undifferentiated and time matters; loses on unit cost at scale and roadmap control.</li>
+<li><strong>Rider discount campaign:</strong> wins if diagnosis shows price-driven demand loss; loses — expensively — if supply is the constraint, since more requests chase fewer drivers and ETAs worsen.</li>
+<li><strong>Recruit new drivers at scale:</strong> wins for structural supply shortage; loses for a temporary shock, because onboarding takes weeks and oversupply later crushes earnings.</li>
 </ul>
-<p>State the evidence that would switch you between these.</p>
-<h2 id="scaling">Scaling</h2>
-<p>At 10x: unit cost, latency tail, and review-queue capacity break first — automate triage, cache, and tier by risk. At 100x: data freshness, abuse, and organisational ownership break — you need platform guardrails, budgets per team, and evals in CI, not heroics.</p>
-<h2 id="deployment-aws-google-cloud-azure">Deployment — AWS / Google Cloud / Azure</h2>
-<div class='table-wrap'><table><thead><tr><th>Layer</th><th>AWS</th><th>Google Cloud</th><th>Azure</th></tr></thead><tbody>
-<tr><td>Model serving</td><td>Bedrock / SageMaker</td><td>Vertex AI / Gemini Enterprise</td><td>Microsoft Foundry / Azure OpenAI</td></tr>
-<tr><td>Retrieval</td><td>OpenSearch / Kendra</td><td>Vertex AI Search</td><td>Azure AI Search</td></tr>
-<tr><td>Orchestration</td><td>Step Functions / Lambda</td><td>Cloud Run / Workflows</td><td>Container Apps / Functions</td></tr>
-<tr><td>Observability</td><td>CloudWatch / X-Ray</td><td>Cloud Monitoring / Trace</td><td>Azure Monitor / App Insights</td></tr>
-<tr><td>Identity &amp; policy</td><td>IAM / SCPs</td><td>IAM / VPC-SC</td><td>Entra ID / Azure Policy</td></tr>
-</tbody></table></div>
-<p>Pick based on data gravity and existing identity, not feature checklists; keep the eval and prompt layer portable.</p>
+<h2 id="scaling-and-deployment">Scaling and deployment</h2>
+<p>Marketplace diagnosis needs near-real-time supply/demand heatmaps by zone and hour, driver cohort earnings tracking, and experiment infrastructure by city. Cloud: AWS (Kinesis streams, Redshift, SageMaker forecasting), Google Cloud (Pub/Sub, BigQuery, Vertex AI), Azure (Event Hubs, Synapse, Azure ML). Geo-indexed aggregation (H3 cells) keeps zone analysis fast at city scale. Alerting: completion rate and ETA anomalies by city versus peer baseline, so a 12% fall is caught at 3%.</p>
 <h2 id="traps">Traps</h2>
 <ul>
-<li>Solving the stated symptom without checking the baseline or segment mix.</li>
-<li>Quoting model quality without cost per successful outcome.</li>
-<li>No guardrail metric, no rollback, no owner for silent degradation.</li>
-<li>Treating hypothetical numbers as facts instead of labelled assumptions.</li>
+<li>Treating completed trips as demand; it is demand filtered through supply and matching.</li>
+<li>Blanket incentives before identifying the binding constraint.</li>
+<li>Ignoring peer-city control and crediting/blaming local actions for macro moves.</li>
+<li>Averaging the whole city when one zone (airport, IT corridor) explains the drop.</li>
+<li>Buying trips with discounts that destroy contribution and train price sensitivity.</li>
 </ul>
-<h2 id="follow-up-questions">Follow-up questions</h2>
-<ul>
-<li>What metric would make you kill this after launch?</li>
-<li>Where does a human stay in the loop, and what does that cost at 10x?</li>
-<li>How do you eval this before launch and monitor it after?</li>
-<li>What breaks first at 10x and 100x?</li>
-<li>Build, buy, or partner — and what flips the answer?</li>
-</ul>
-<h2 id="rubric">Rubric</h2>
-<ul>
-<li><strong>Structure and framing</strong> — 20 pts</li>
-<li><strong>Quantification and economics</strong> — 25 pts</li>
-<li><strong>Solution depth and trade-offs</strong> — 25 pts</li>
-<li><strong>Risk, evals and guardrails</strong> — 15 pts</li>
-<li><strong>Communication and recommendation</strong> — 15 pts</li>
-</ul>
-<h2 id="60-90-second-closing">60-90 second closing</h2>
-<p>"My recommendation is the layered path: rules for the safe slice, AI for the ambiguous middle, humans for the high-stakes tail, launched behind an eval gate with [primary metric] and [guardrail] reviewed weekly. The decision flips if [flip condition]. The first thing I would validate this week is [cheapest falsifying experiment]."</p></article><nav class='pager'><a href='0011-facebook-dau-dropped-4-in-a-week-diagnose.html'>&larr; Facebook DAU dropped 4% in a week — diagnose</a><a class='next' href='0013-swiggy-checkout-conversion-dropped-6-points.html'>Swiggy checkout conversion dropped 6 points &rarr;</a></nav>
+<h2 id="interview-follow-ups">Interview follow-ups</h2>
+<p><strong>Q: Requests flat, driver hours flat, completions down?</strong> Matching or acceptance problem: pickup distances, offer quality, app bugs in driver app, or payment failures at trip end.</p>
+<p><strong>Q: Surge up and trips down — good or bad?</strong> Revenue per trip up but marketplace health down; check rider churn risk and driver earnings, not just gross bookings.</p>
+<p><strong>Q: Competitor launched with big discounts?</strong> Defend supply first (drivers multi-app), match rider offers selectively in contested zones, avoid citywide price war.</p>
+<p><strong>Q: How fast must you act?</strong> Leading indicators within 48 hours; incentive decisions within a week, with sunset clauses.</p>
+<h2 id="scoring-rubric">Scoring rubric</h2>
+<p>Strong answers decompose trips, use peer cities as control, identify the binding constraint, and price interventions against contribution. Weak answers propose discounts and marketing.</p>
+<h2 id="60-90-second-closing">60–90 second closing</h2>
+<p>"Completed trips are demand filtered through supply and matching, so I first decompose: requests times match rate times completion. Hypothetically, if requests fell 3% but completion fell from about 81% to 73%, this is a supply problem — check driver online hours, earnings per hour, acceptance, ETA, and surge, sliced by zone and driver cohort, with peer cities as control. Sixty thousand lost weekly trips at roughly ₹70 contribution is about ₹42 lakh a week at risk, which justifies targeted driver retention if supply is binding — and makes rider discounts exactly wrong. Spend only on the constraint, sunset incentives, and verify recovery against peer cities."</p></article><nav class='pager'><a href='0011-facebook-dau-dropped-4-in-a-week-diagnose.html'>&larr; Facebook DAU dropped 4% in a week — diagnose</a><a class='next' href='0013-swiggy-checkout-conversion-dropped-6-points.html'>Swiggy checkout conversion dropped 6 points &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt'>Prompt</a><a class='toc-2' href='#clarifying-questions-to-ask-first'>Clarifying questions to ask first</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution-outline'>Model solution outline</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#deployment-aws-google-cloud-azure'>Deployment — AWS / Google Cloud / Azure</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-up-questions'>Follow-up questions</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#60-90-second-closing'>60-90 second closing</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

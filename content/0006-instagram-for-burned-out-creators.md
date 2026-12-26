@@ -5,81 +5,84 @@ order: 6
 ---
 # Instagram for burned-out creators
 
-> Company numbers are hypothetical teaching data, not internal or leaked figures.
+> All figures below are hypothetical teaching numbers, not internal data.
 
+## Prompt, objective, constraints
 
-## Prompt
+Improve Instagram for creators who are burned out. Objective: retain mid-tier creators (10k–500k followers) who post less, dread opening analytics, and consider quitting — without reducing content supply quality for viewers. Constraints: ranking still rewards consistency; brands demand predictable posting; any "take a break" feature must not quietly punish reach on return, or creators will not trust it. Success: 6-month creator retention and sustainable posting cadence, not raw posts per week.
 
-You are the product management lead facing this situation: **Instagram for burned-out creators**. The interviewer wants a decision, not a survey: clarify, structure, quantify with labelled hypothetical numbers, recommend, and defend the trade-off under follow-ups.
+## Clarifying questions
 
-## Clarifying questions to ask first
-
-- Who is affected, how many, and what does success look like in one metric plus one guardrail?
-- What is the time horizon and what is explicitly out of scope?
-- What data exists today, and where is it known to lie?
-- What constraints are hard: budget, latency, regulation, team size, existing contracts?
+- Which creators: full-time income-dependent, or hobbyists growing? Burnout drivers differ.
+- Is the goal retention, reactivation of lapsed creators, or wellbeing as brand trust?
+- What do creators blame: algorithm volatility, comment toxicity, production burden, or income instability?
+- Can ranking guarantee no penalty for planned breaks? Engineering honesty required here.
+- Are brand-deal tools in scope, since income pressure drives over-posting?
 
 ## Structure
 
-1. **Frame** — restate the problem as an outcome gap with a measurable baseline.
-2. **Segment** — split users/requests by value and risk; the average hides the decision.
-3. **Options** — at least three: do nothing/minimal, the recommended path, and the aggressive path.
-4. **Economics** — cost per successful outcome, not cost per attempt; include human review and failure cost.
-5. **Risk and guardrails** — worst credible failure, detection, rollback, owner.
-6. **Rollout** — smallest measurable launch, eval gate, expansion criteria, kill criterion.
+Diagnose burnout as a system: volatile reach → compulsive checking → over-production → exhaustion → abrupt quit. Intervene at each link: predictability, production cost, comment load, and permission to rest with credible guarantees.
 
-## Model solution outline
+## Model solution
 
-Start from the metric tree: primary outcome, input metrics you control, guardrails you must not break. Hypothetical sizing example (labelled teaching numbers): if 100,000 monthly users hit this flow and 8% fail today, that is 8,000 failures; halving failure at a fully-loaded cost of 2 units per attempt costs 200,000 units to save 4,000 failures — 50 units per saved failure. Compare that with the value of a saved failure before recommending anything. Sensitivity-check the two numbers that flip the decision and say so out loud.
+**Predictability over virality.** Give creators a private "expected reach range" for a post based on their last 20 posts, and a weekly digest explaining reach changes in plain causes ("shares up, watch time down on reels over 45s") instead of hourly analytics that invite compulsive refreshing. Default analytics to weekly view; hide like counts optionally per post without stigma. Volatility is the stressor: a creator whose reach swings 20k–400k cannot plan income or rest.
 
-Then design the intervention in layers: deterministic rules for the known-safe slice, model/AI for the ambiguous middle, human review for the high-stakes tail. Each layer needs an eval set, a quality bar, and monitoring that would catch silent degradation — acceptance rate alone lies, so pair it with outcome and complaint metrics.
+**Planned break mode.** Creator schedules a break (1–4 weeks); followers see a pinned note, the account is labelled "on a break, back 12 May", scheduled posts can still publish, and — critically — the first three posts after return get distribution based on pre-break baseline, not decayed recency signals. Publish the guarantee in creator help pages and audit it; one viral story of punishment kills adoption.
+
+**Lower production cost.** Batch tools: shoot once, auto-cut into reel + carousel + story frames with captions; template library from the creator's own best posts; "good enough" posting flow that skips perfection prompts. AI assistance limited to captions, trimming silences, and comment summarisation — not generating the creator's persona, which audiences punish when detected.
+
+**Comment load.** Default filters for repeat low-effort negativity, bulk-hide by keyword, slow-mode for comment velocity spikes, and a "supportive comments first" creator view. Moderation is unpaid labour; quantify it and reduce it.
+
+**Quantification (hypothetical).** Suppose 1.2M creators in the 10k–500k band, 22% churn or go dormant yearly, and each active creator drives a hypothetical $180/year in attributable ad value. Retaining an extra 3 points of them (36,000 creators) preserves ~$6.5M annual value, before counting viewer retention from their content. If break mode is used by 15% and halves their dormancy rate, that alone retains 1.2M × 0.15 × 0.11 ≈ 19,800 creators. Sensitivity: if reach-guarantee auditing shows even a 10% post-break penalty, adoption collapses; the guarantee is the product. Experiment: randomise break-mode offer among creators showing burnout signals (posting gaps lengthening, analytics opens spiking), measure 90-day retained posting and self-reported exhaustion in a short survey, guardrail viewer watch time.
+
+**Sequencing and proof.** Ship predictability first (reach ranges, weekly digest) because it requires no ranking guarantee and helps immediately; then comment-load reduction; then break mode once distribution auditing exists. Recruit 200 mid-tier creators for a diary study before building, so interventions target reported stressors rather than assumed ones. Report results by creator size band: a feature that helps 400k-follower creators while burdening 15k-follower creators is not a retention win. Finally, brief brand-sales teams early — predictable creator absence and steadier cadence are sellable reliability, and sales resistance discovered late can quietly kill the programme.
+
+## Diagram
+
+```text
+[Creator signals: posting cadence, comment load, dormancy risk]
+      |
+      v
+[Predictable reach + planned break mode] -> audience told, ranking held
+      |
+      v
+[Lower production cost: templates, batching] + [comment filters/triage]
+      |
+      v
+[Return without penalty] -> measure dormancy/churn, not posts/week
+```
 
 ## Alternate solutions
 
-- **Minimal / rules-first** — wins when volume is low, stakes are high, or data is thin; loses on coverage and maintenance.
-- **Platform / build-for-reuse** — wins when three or more teams share the problem; loses on time-to-first-value.
-- **Buy / partner** — wins when the capability is undifferentiated and time matters; loses on unit cost at scale and roadmap control.
-State the evidence that would switch you between these.
+- **Creator wellness hub (resources, community, coaching):** wins on low engineering cost and PR; loses because it does not change the ranking and income incentives causing burnout.
+- **Pay creators for consistency (retainers/bonuses):** wins on income stability for top creators; loses on cost at mid-tier scale and creates dependence without fixing volatility.
 
-## Scaling
+## Scaling and deployment
 
-At 10x: unit cost, latency tail, and review-queue capacity break first — automate triage, cache, and tier by risk. At 100x: data freshness, abuse, and organisational ownership break — you need platform guardrails, budgets per team, and evals in CI, not heroics.
-
-## Deployment — AWS / Google Cloud / Azure
-
-| Layer | AWS | Google Cloud | Azure |
-| --- | --- | --- | --- |
-| Model serving | Bedrock / SageMaker | Vertex AI / Gemini Enterprise | Microsoft Foundry / Azure OpenAI |
-| Retrieval | OpenSearch / Kendra | Vertex AI Search | Azure AI Search |
-| Orchestration | Step Functions / Lambda | Cloud Run / Workflows | Container Apps / Functions |
-| Observability | CloudWatch / X-Ray | Cloud Monitoring / Trace | Azure Monitor / App Insights |
-| Identity & policy | IAM / SCPs | IAM / VPC-SC | Entra ID / Azure Policy |
-
-Pick based on data gravity and existing identity, not feature checklists; keep the eval and prompt layer portable.
+Reach-range forecasting reuses ranking features; break-mode distribution guarantees need ranking-side flags with expiry and audit logging. Comment filtering scales with existing moderation classifiers. Cloud: AWS (SageMaker for reach forecasting, Comprehend-style moderation), Google Cloud (Vertex AI, Perspective-style toxicity scoring), Azure (Azure OpenAI for caption/comment summaries, AI Content Safety) — any works; the hard part is ranking policy and trust auditing, not infrastructure. Privacy: burnout signals are sensitive; never use them for ad targeting or brand-deal ranking.
 
 ## Traps
 
-- Solving the stated symptom without checking the baseline or segment mix.
-- Quoting model quality without cost per successful outcome.
-- No guardrail metric, no rollback, no owner for silent degradation.
-- Treating hypothetical numbers as facts instead of labelled assumptions.
+- Telling creators to rest while the algorithm punishes absence; they will believe the algorithm.
+- Wellness copy from the platform causing the pressure, with no mechanical change.
+- Hiding analytics entirely; income-dependent creators need numbers, just at humane cadence.
+- AI-generated content in the creator's voice, which trades short-term output for audience trust.
+- Measuring success as more posts, when sustainable cadence may mean fewer, better posts.
 
-## Follow-up questions
+## Interview follow-ups
 
-- What metric would make you kill this after launch?
-- Where does a human stay in the loop, and what does that cost at 10x?
-- How do you eval this before launch and monitor it after?
-- What breaks first at 10x and 100x?
-- Build, buy, or partner — and what flips the answer?
+**Q: How do you prove the no-penalty guarantee?** Publish methodology, give creators a post-break reach report versus baseline, and let an internal audit sample verify distribution.
 
-## Rubric
+**Q: Brands want constant posting — conflict?** Break mode shows return date; brand tools can schedule around it. Predictable absence beats sudden disappearance mid-campaign.
 
-- **Structure and framing** — 20 pts
-- **Quantification and economics** — 25 pts
-- **Solution depth and trade-offs** — 25 pts
-- **Risk, evals and guardrails** — 15 pts
-- **Communication and recommendation** — 15 pts
+**Q: Who is "burned out" without surveillance creep?** Self-selection plus coarse signals (gap lengthening) used only to offer help, never to rank or monetise.
 
-## 60-90 second closing
+**Q: Viewer impact?** Guardrail watch time and follow-graph satisfaction; rested creators usually raise per-post quality.
 
-"My recommendation is the layered path: rules for the safe slice, AI for the ambiguous middle, humans for the high-stakes tail, launched behind an eval gate with [primary metric] and [guardrail] reviewed weekly. The decision flips if [flip condition]. The first thing I would validate this week is [cheapest falsifying experiment]."
+## Scoring rubric
+
+Strong answers attack volatility and production cost, make rest mechanically safe, and quantify creator retention value. Weak answers propose meditation content and inspirational notifications.
+
+## 60–90 second closing
+
+"Creator burnout is a system: volatile reach forces compulsive checking and over-posting until the creator quits suddenly. I would make reach predictable with expected ranges and weekly explanations, cut production cost with batch editing from their own templates, reduce comment moderation load, and offer a planned break mode with an audited guarantee that returning posts are judged on pre-break baseline. Hypothetically, retaining three extra points of 1.2M mid-tier creators preserves about $6.5M in annual value, and break mode alone could retain roughly 20,000 creators. Measure 90-day sustainable posting and self-reported exhaustion, not posts per week — fewer, sustainable posts beat a quit."

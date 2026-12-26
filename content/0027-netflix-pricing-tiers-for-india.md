@@ -5,81 +5,81 @@ order: 27
 ---
 # Netflix pricing tiers for India
 
-> Company numbers are hypothetical teaching data, not internal or leaked figures.
+> All figures below are hypothetical teaching numbers, not internal data.
 
+## Prompt, objective, constraints
 
-## Prompt
+Design Netflix pricing tiers for India. Objective: grow subscribers and revenue in a price-sensitive market with strong local competitors, without destroying premium positioning or training users to wait for discounts. Constraints: willingness to pay varies hugely by city tier and household; mobile-first viewing; UPI payments; password sharing norms; content costs in dollars, revenue in rupees. Success: subscriber growth with ARPU and retention healthy by tier, not signups that churn in month two.
 
-You are the product management lead facing this situation: **Netflix pricing tiers for India**. The interviewer wants a decision, not a survey: clarify, structure, quantify with labelled hypothetical numbers, recommend, and defend the trade-off under follow-ups.
+## Clarifying questions
 
-## Clarifying questions to ask first
-
-- Who is affected, how many, and what does success look like in one metric plus one guardrail?
-- What is the time horizon and what is explicitly out of scope?
-- What data exists today, and where is it known to lie?
-- What constraints are hard: budget, latency, regulation, team size, existing contracts?
+- Goal: subscriber growth, revenue, or share versus Disney+ Hotstar/Prime Video/JioCinema?
+- Current tier mix and price elasticity evidence from prior changes?
+- Mobile-only versus TV viewing split; household size and sharing behaviour?
+- Content strategy: Hindi/regional originals, international catalogue, sports absence?
+- Payment methods: UPI autopay success rates, carrier billing, annual plans?
 
 ## Structure
 
-1. **Frame** — restate the problem as an outcome gap with a measurable baseline.
-2. **Segment** — split users/requests by value and risk; the average hides the decision.
-3. **Options** — at least three: do nothing/minimal, the recommended path, and the aggressive path.
-4. **Economics** — cost per successful outcome, not cost per attempt; include human review and failure cost.
-5. **Risk and guardrails** — worst credible failure, detection, rollback, owner.
-6. **Rollout** — smallest measurable launch, eval gate, expansion criteria, kill criterion.
+Segment by willingness to pay and viewing device, design tier ladder with clear fences (resolution, devices, ads, downloads), price against local alternatives, and test elasticity by cohort.
 
-## Model solution outline
+## Model solution
 
-Start from the metric tree: primary outcome, input metrics you control, guardrails you must not break. Hypothetical sizing example (labelled teaching numbers): if 100,000 monthly users hit this flow and 8% fail today, that is 8,000 failures; halving failure at a fully-loaded cost of 2 units per attempt costs 200,000 units to save 4,000 failures — 50 units per saved failure. Compare that with the value of a saved failure before recommending anything. Sensitivity-check the two numbers that flip the decision and say so out loud.
+**Tier ladder (illustrative, hypothetical prices).** Mobile (₹149/month): phone/tablet, 480p, 1 device, downloads — entry for price-sensitive, mobile-first users. Basic with ads (₹199): TV+mobile, 720p, ads — family trial tier. Standard (₹499): 1080p, 2 devices, no ads — core household. Premium (₹649): 4K, 4 devices, spatial audio — affluent families. Fences must be legible: each step up buys visible value (TV, quality, no ads, more screens), not artificial annoyance. Annual plans at ~15% discount for Standard/Premium to lock retention; monthly UPI autopay for entry tiers where annual upfront is a barrier.
 
-Then design the intervention in layers: deterministic rules for the known-safe slice, model/AI for the ambiguous middle, human review for the high-stakes tail. Each layer needs an eval set, a quality bar, and monitoring that would catch silent degradation — acceptance rate alone lies, so pair it with outcome and complaint metrics.
+**Segment logic.** Tier-2/3 mobile users compare against free YouTube and cheap local OTT; ₹149 mobile anchors against a movie ticket. Metro families compare against Prime Video bundle value; Netflix must win on content quality and kids/regional depth. Students/young professionals: mobile tier plus pause-friendly billing. Household sharing: paid extra-member slots priced below a separate subscription, converting sharing into revenue without punitive crackdowns that churn the payer.
+
+**Quantification (hypothetical).** Suppose 8M subscribers, blended ARPU ₹380/month, monthly churn 3.5%. Mobile tier expansion adds 2M subscribers at ₹149 with 5% churn; ad tier adds 1M at ₹199 plus hypothetical ₹60/month ad revenue per user. Incremental monthly revenue ≈ 2M×149 + 1M×259 = ₹55.7 crore, but cannibalisation: if Standard is ~3.2M of the 8M base and 10% of them downgrade to the ad tier, lose 0.32M × (499−259) ≈ ₹7.7 crore — net still positive if downgrade fences hold. Sensitivity: if mobile churn is 8% monthly, acquisition cost payback fails; retention content (regional originals, weekly releases) matters more than entry price. Elasticity test: geo/cohort price experiments measuring 90-day retained revenue, not signup spikes.
+
+**Payments and retention.** UPI autopay with retry logic and grace periods — involuntary churn from payment failure is silent and large in India. Pause option, win-back with content-led messaging (new season of a watched show), and annual-plan renewal reminders. Regional content investment tied to tier economics: Hindi and South-language originals drive acquisition beyond metros.
+
+**Content-tier fit.** Each tier needs content reasons to stay: mobile users need Hindi/regional series with weekly drops and downloads for commutes; premium families need kids' profiles, 4K films, and simultaneous screens without conflict. Release cadence smooths churn better than one flagship a quarter. Track viewing hours and completion by tier; a cheap tier with low viewing is a churn queue, not a growth engine. Local originals should be judged on acquisition and retention in their language segment, not global viewing alone.
+
+**Household and device reality.** Indian households share televisions and phones across generations; profiles, parental controls, and language preferences per profile determine whether one subscription serves the family or frustrates it. Download quality on low storage phones, data-saver modes, and casting reliability matter as much as headline resolution. Tier design that ignores device reality will misread churn as price sensitivity when the actual cause is a poor viewing experience on the family's only screen.
+
+## Diagram
+
+```text
+[Mobile Rs149] -> [Basic+ads Rs199] -> [Standard Rs499] -> [Premium Rs649]
+ phone, 480p       TV+mobile, ads       1080p, 2 screens    4K, 4 screens
+      |                  |                    |                  |
+      +---- fences: device / quality / ads / screens prevent downgrade --+
+      |
+      v
+[Elasticity tests per tier] -> ARPU + churn, not subscriber count alone
+```
 
 ## Alternate solutions
 
-- **Minimal / rules-first** — wins when volume is low, stakes are high, or data is thin; loses on coverage and maintenance.
-- **Platform / build-for-reuse** — wins when three or more teams share the problem; loses on time-to-first-value.
-- **Buy / partner** — wins when the capability is undifferentiated and time matters; loses on unit cost at scale and roadmap control.
-State the evidence that would switch you between these.
+- **Single low price for everyone:** wins simplicity and growth; loses premium revenue from affluent households and content budget sustainability.
+- **Free ad-supported tier:** wins reach against YouTube/JioCinema; loses brand positioning, cannibalises paid, and ad revenue per user in India may not cover content costs.
 
-## Scaling
+## Scaling and deployment
 
-At 10x: unit cost, latency tail, and review-queue capacity break first — automate triage, cache, and tier by risk. At 100x: data freshness, abuse, and organisational ownership break — you need platform guardrails, budgets per team, and evals in CI, not heroics.
-
-## Deployment — AWS / Google Cloud / Azure
-
-| Layer | AWS | Google Cloud | Azure |
-| --- | --- | --- | --- |
-| Model serving | Bedrock / SageMaker | Vertex AI / Gemini Enterprise | Microsoft Foundry / Azure OpenAI |
-| Retrieval | OpenSearch / Kendra | Vertex AI Search | Azure AI Search |
-| Orchestration | Step Functions / Lambda | Cloud Run / Workflows | Container Apps / Functions |
-| Observability | CloudWatch / X-Ray | Cloud Monitoring / Trace | Azure Monitor / App Insights |
-| Identity & policy | IAM / SCPs | IAM / VPC-SC | Entra ID / Azure Policy |
-
-Pick based on data gravity and existing identity, not feature checklists; keep the eval and prompt layer portable.
+Pricing/billing systems with UPI autopay, ad insertion for ad tier, device/resolution enforcement, and household management. Cloud: AWS (billing orchestration, DynamoDB entitlements, CloudFront CDN), Google Cloud (Cloud Run, Firestore, Media CDN), Azure (Container Apps, Cosmos DB, Front Door). Netflix-scale streaming is custom, but transferable principles are entitlement fences, payment retry systems, and cohort elasticity analytics. Piracy and account-sharing detection balanced against false-positive churn.
 
 ## Traps
 
-- Solving the stated symptom without checking the baseline or segment mix.
-- Quoting model quality without cost per successful outcome.
-- No guardrail metric, no rollback, no owner for silent degradation.
-- Treating hypothetical numbers as facts instead of labelled assumptions.
+- Pricing against US tiers converted to rupees, ignoring local alternatives.
+- Downgrade cannibalisation with weak fences between tiers.
+- Signup spikes from discounts with month-two churn.
+- Ignoring involuntary churn from UPI autopay failures.
+- Punitive sharing crackdowns that churn the paying household.
 
-## Follow-up questions
+## Interview follow-ups
 
-- What metric would make you kill this after launch?
-- Where does a human stay in the loop, and what does that cost at 10x?
-- How do you eval this before launch and monitor it after?
-- What breaks first at 10x and 100x?
-- Build, buy, or partner — and what flips the answer?
+**Q: Competitor bundles free with telecom plans?** Compete on content and experience for paying segments; partner selectively rather than matching free.
 
-## Rubric
+**Q: Ad tier brand damage?** Clear labelling, limited ad load, premium tiers ad-free; monitor premium churn among exposed users.
 
-- **Structure and framing** — 20 pts
-- **Quantification and economics** — 25 pts
-- **Solution depth and trade-offs** — 25 pts
-- **Risk, evals and guardrails** — 15 pts
-- **Communication and recommendation** — 15 pts
+**Q: Price increase timing?** After content-value moments, grandfather existing users briefly, communicate with added value.
 
-## 60-90 second closing
+**Q: Measure tier health?** Retained revenue per cohort at 90/180 days by tier, downgrade/upgrade flows, payment-failure churn share.
 
-"My recommendation is the layered path: rules for the safe slice, AI for the ambiguous middle, humans for the high-stakes tail, launched behind an eval gate with [primary metric] and [guardrail] reviewed weekly. The decision flips if [flip condition]. The first thing I would validate this week is [cheapest falsifying experiment]."
+## Scoring rubric
+
+Strong answers build a fenced ladder by segment/device, model cannibalisation, fix payment churn, and test retained revenue. Weak answers pick prices by gut feel.
+
+## 60–90 second closing
+
+"India needs a ladder, not a price cut: a ₹149 mobile tier for phone-first users, an ad-supported basic tier for family trial, and Standard and Premium tiers fenced by TV access, quality, ads, and screens — illustrative numbers, tested for elasticity. Hypothetically, adding 2M mobile and 1M ad-tier subscribers could add about ₹56 crore monthly revenue, even after allowing for downgrade cannibalisation if fences hold. Fix UPI autopay involuntary churn, convert sharing into paid extra members, and judge every tier on 90-day retained revenue. Compete with local bundles on content quality and regional depth, not by becoming the cheapest."

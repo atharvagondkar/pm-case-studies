@@ -78,73 +78,65 @@
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
 <main><article><h1 id="enterprise-asks-vs-smb-roadmap">Enterprise asks vs SMB roadmap</h1>
-<blockquote>Company numbers are hypothetical teaching data, not internal or leaked figures.</blockquote>
-<h2 id="prompt">Prompt</h2>
-<p>You are the product management lead facing this situation: <strong>Enterprise asks vs SMB roadmap</strong>. The interviewer wants a decision, not a survey: clarify, structure, quantify with labelled hypothetical numbers, recommend, and defend the trade-off under follow-ups.</p>
-<h2 id="clarifying-questions-to-ask-first">Clarifying questions to ask first</h2>
-<ul>
-<li>Who is affected, how many, and what does success look like in one metric plus one guardrail?</li>
-<li>What is the time horizon and what is explicitly out of scope?</li>
-<li>What data exists today, and where is it known to lie?</li>
-<li>What constraints are hard: budget, latency, regulation, team size, existing contracts?</li>
-</ul>
-<h2 id="structure">Structure</h2>
-<ol>
-<li><strong>Frame</strong> — restate the problem as an outcome gap with a measurable baseline.</li>
-<li><strong>Segment</strong> — split users/requests by value and risk; the average hides the decision.</li>
-<li><strong>Options</strong> — at least three: do nothing/minimal, the recommended path, and the aggressive path.</li>
-<li><strong>Economics</strong> — cost per successful outcome, not cost per attempt; include human review and failure cost.</li>
-<li><strong>Risk and guardrails</strong> — worst credible failure, detection, rollback, owner.</li>
-<li><strong>Rollout</strong> — smallest measurable launch, eval gate, expansion criteria, kill criterion.</li>
-</ol>
-<h2 id="model-solution-outline">Model solution outline</h2>
-<p>Start from the metric tree: primary outcome, input metrics you control, guardrails you must not break. Hypothetical sizing example (labelled teaching numbers): if 100,000 monthly users hit this flow and 8% fail today, that is 8,000 failures; halving failure at a fully-loaded cost of 2 units per attempt costs 200,000 units to save 4,000 failures — 50 units per saved failure. Compare that with the value of a saved failure before recommending anything. Sensitivity-check the two numbers that flip the decision and say so out loud.</p>
-<p>Then design the intervention in layers: deterministic rules for the known-safe slice, model/AI for the ambiguous middle, human review for the high-stakes tail. Each layer needs an eval set, a quality bar, and monitoring that would catch silent degradation — acceptance rate alone lies, so pair it with outcome and complaint metrics.</p>
-<h2 id="alternate-solutions">Alternate solutions</h2>
-<ul>
-<li><strong>Minimal / rules-first</strong> — wins when volume is low, stakes are high, or data is thin; loses on coverage and maintenance.</li>
-<li><strong>Platform / build-for-reuse</strong> — wins when three or more teams share the problem; loses on time-to-first-value.</li>
-<li><strong>Buy / partner</strong> — wins when the capability is undifferentiated and time matters; loses on unit cost at scale and roadmap control.</li>
-</ul>
-<p>State the evidence that would switch you between these.</p>
-<h2 id="scaling">Scaling</h2>
-<p>At 10x: unit cost, latency tail, and review-queue capacity break first — automate triage, cache, and tier by risk. At 100x: data freshness, abuse, and organisational ownership break — you need platform guardrails, budgets per team, and evals in CI, not heroics.</p>
-<h2 id="deployment-aws-google-cloud-azure">Deployment — AWS / Google Cloud / Azure</h2>
-<div class='table-wrap'><table><thead><tr><th>Layer</th><th>AWS</th><th>Google Cloud</th><th>Azure</th></tr></thead><tbody>
-<tr><td>Model serving</td><td>Bedrock / SageMaker</td><td>Vertex AI / Gemini Enterprise</td><td>Microsoft Foundry / Azure OpenAI</td></tr>
-<tr><td>Retrieval</td><td>OpenSearch / Kendra</td><td>Vertex AI Search</td><td>Azure AI Search</td></tr>
-<tr><td>Orchestration</td><td>Step Functions / Lambda</td><td>Cloud Run / Workflows</td><td>Container Apps / Functions</td></tr>
-<tr><td>Observability</td><td>CloudWatch / X-Ray</td><td>Cloud Monitoring / Trace</td><td>Azure Monitor / App Insights</td></tr>
-<tr><td>Identity &amp; policy</td><td>IAM / SCPs</td><td>IAM / VPC-SC</td><td>Entra ID / Azure Policy</td></tr>
+<blockquote>All figures below are hypothetical teaching data, invented for this case.</blockquote>
+<h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
+<p>Your B2B SaaS serves 20,000 SMB customers and 120 enterprise accounts. Enterprise asks (custom SSO, audit logs, dedicated environments, bespoke integrations) consume the roadmap; SMB churn is creeping up from neglect. Decide the roadmap allocation. Objective: ARR growth with gross margin ≥78% and no segment's churn rising. Constraints: 4 squads; enterprise contracts include roadmap commitments already made; SMB acquisition is self-serve and cheap.</p>
+<h2 id="clarifying-questions-and-assumed-answers">Clarifying questions — and assumed answers</h2>
+<p>ARR and margin by segment? Which enterprise asks are deal-blockers vs nice-to-have? What drives SMB churn? Assumed: enterprise = 47% of ARR ($28M of $60M); SMB churn driven by onboarding failure and missing basics (bulk import, templates), not enterprise features.</p>
+<h2 id="exhibit-1-segment-economics-hypothetical">Exhibit 1: segment economics (hypothetical)</h2>
+<div class='table-wrap'><table><thead><tr><th>Segment</th><th>Customers</th><th>ARR</th><th>ARR/customer</th><th>Gross margin</th><th>Logo churn/yr</th><th>Support cost/customer/yr</th></tr></thead><tbody>
+<tr><td>SMB</td><td>20,000</td><td>$18M</td><td>$900</td><td>82%</td><td>24%</td><td>$60</td></tr>
+<tr><td>Mid-market</td><td>1,500</td><td>$14M</td><td>$9,300</td><td>80%</td><td>12%</td><td>$700</td></tr>
+<tr><td>Enterprise</td><td>120</td><td>$28M</td><td>$233,000</td><td>68%</td><td>6%</td><td>$18,000</td></tr>
 </tbody></table></div>
-<p>Pick based on data gravity and existing identity, not feature checklists; keep the eval and prompt layer portable.</p>
+<p>Total ARR $60M. Enterprise margin is 14 points below SMB because of dedicated environments, custom work and support. Top-10 enterprise accounts = $9M ARR (15% of company) — concentration risk. SMB: 24% churn on 20,000 logos = 4,800 lost/year; acquiring replacements at assumed $180 CAC = $864k/year just to stand still. Cutting SMB churn 24% → 19% retains 1,000 logos ≈ $900k ARR and saves ~$180k CAC annually, compounding.</p>
+<p>Enterprise ask backlog: 34 items, estimated 90 engineer-weeks. Classified: 8 are platform-grade (audit logs, granular roles, data residency, API rate-limit tiers) benefiting all segments; 26 are single-customer bespoke (custom integration, unique workflow) benefiting one account each. Bespoke items average 3 eng-weeks to build plus ~20% annual maintenance — 26 items ≈ 78 eng-weeks build, ~16 eng-weeks/year forever. That maintenance tail is the hidden roadmap tax.</p>
+<h2 id="step-by-step-allocation">Step-by-step allocation</h2>
+<p>Capacity: 4 squads × 13 weeks × 5 engineers × 80% usable ≈ <strong>208 eng-weeks/quarter</strong>.</p>
+<ul>
+<li><strong>Platform squad (52 wks):</strong> the 8 platform-grade enterprise asks. Audit logs and roles also unlock mid-market deals; residency unlocks EU SMB. Value: unblocks an assumed $4M enterprise pipeline and $1.5M mid-market.</li>
+<li><strong>SMB squad (52 wks):</strong> onboarding revamp, templates, bulk import. Target churn 24% → 19% over 2 quarters: +$900k retained ARR/year, plus activation lift (trial-to-paid 18% → 23% on 8,000 trials/quarter = +400 customers/quarter ≈ +$360k ARR/quarter cohort).</li>
+<li><strong>Core product squad (52 wks):</strong> shared workflow improvements both segments use; the anti-fork squad.</li>
+<li><strong>Enterprise squad (52 wks):</strong> bespoke asks — but gated: customer pays professional-services fees covering build + 2 years maintenance, or commits to multi-year term with uplift. Price bespoke at $2,500/eng-week fully loaded: a 3-week ask = $7,500 fee or equivalent contract value. Assumed half the askers decline when priced — revealing which asks were real.</li>
+</ul>
+<p>Expected outcome: enterprise ARR growth protected (pipeline unblocked, churn held 6%), SMB churn down 5 points, margin recovers as bespoke work is paid or refused. Roadmap share by segment: enterprise-specific ~25% (one squad, gated), platform/shared 50%, SMB 25% — against enterprise being 47% of ARR, justified because platform work serves enterprise too.</p>
+<h2 id="recommendation">Recommendation</h2>
+<p>Fund platform-grade enterprise needs generously, price bespoke work, and ring-fence one squad for SMB basics. Publish the classification criteria so sales can set expectations before signing commitments. Review concentration quarterly: no single account's asks may exceed 10% of quarterly capacity.</p>
+<h2 id="diagram">Diagram</h2>
+<pre><code>[ARR: SMB $18M / mid $14M / enterprise $28M = $60M total]
+      |
+      +-- Platform squad: 8 platform-grade enterprise asks
+      +-- SMB squad: onboarding + basics (churn 24% -&gt; 19%)
+      +-- Core squad: shared product
+      +-- Enterprise squad: gated, bespoke priced at $2,500/eng-week
+      |
+      v
+[Enterprise 47% of ARR, ~25% of roadmap] -&gt; margin + churn both improve</code></pre>
+<h2 id="two-alternates-and-when-each-wins">Two alternates, and when each wins</h2>
+<div class='table-wrap'><table><thead><tr><th>Option</th><th>Maths</th><th>Wins when</th></tr></thead><tbody>
+<tr><td>Enterprise-first (3 squads)</td><td>Protects $28M ARR short-term; SMB churn 24% → 28% modelled, margin → 74%</td><td>Enterprise pipeline is the only growth path and SMB CAC has exploded</td></tr>
+<tr><td>SMB-only, freeze enterprise asks</td><td>Enterprise churn 6% → 15% modelled = −$2.5M ARR/yr, top-10 concentration detonates</td><td>Enterprise asks are truly bespoke with no platform value and contracts allow refusal</td></tr>
+</tbody></table></div>
+<h2 id="scaling">Scaling</h2>
+<p>At 500 enterprise accounts, bespoke gating must become productised tiers (Enterprise Plus with residency, dedicated tenancy as priced SKUs) rather than negotiated one-offs. SMB at 200k customers needs onboarding automation, not humans. The platform squad's output (roles, audit, APIs) is what lets both segments scale without forking the codebase — forking is the failure mode to refuse at every size.</p>
 <h2 id="traps">Traps</h2>
 <ul>
-<li>Solving the stated symptom without checking the baseline or segment mix.</li>
-<li>Quoting model quality without cost per successful outcome.</li>
-<li>No guardrail metric, no rollback, no owner for silent degradation.</li>
-<li>Treating hypothetical numbers as facts instead of labelled assumptions.</li>
+<li>Counting enterprise ARR without its margin and maintenance tail.</li>
+<li>Letting sales commit bespoke work free in contracts, then discovering it in the roadmap.</li>
+<li>Averaging churn across segments; SMB logo churn and enterprise revenue churn are different animals.</li>
+<li>Building enterprise features SMB users then trip over (complexity tax on onboarding).</li>
 </ul>
-<h2 id="follow-up-questions">Follow-up questions</h2>
-<ul>
-<li>What metric would make you kill this after launch?</li>
-<li>Where does a human stay in the loop, and what does that cost at 10x?</li>
-<li>How do you eval this before launch and monitor it after?</li>
-<li>What breaks first at 10x and 100x?</li>
-<li>Build, buy, or partner — and what flips the answer?</li>
-</ul>
+<h2 id="follow-ups-with-answers">Follow-ups, with answers</h2>
+<p><strong>Top account threatens to churn without a bespoke integration.</strong> Price it: build cost 4 eng-weeks ≈ $10k fee or 2-year term at +10%. If they refuse both, the ask was worth less than $10k to them — do not spend $10k of roadmap on it. Escalate with the maths, not adjectives.</p>
+<p><strong>Sales says gating kills deals.</strong> Gating kills unpriced commitments. Platform-grade asks (the real deal-blockers) are funded first; show win-rate data by ask type.</p>
+<p><strong>SMB churn is 24% — is SMB even worth it?</strong> LTV: $900 ARR × 82% margin ÷ 24% churn ≈ $3,075 gross-profit LTV vs $180 CAC. Extremely worth it; churn reduction is the cheapest growth available.</p>
+<p><strong>When does enterprise deserve 2 squads?</strong> When platform-grade backlog exceeds a quarter and pipeline at risk exceeds $8M — measured, not lobbied.</p>
 <h2 id="rubric">Rubric</h2>
-<ul>
-<li><strong>Structure and framing</strong> — 20 pts</li>
-<li><strong>Quantification and economics</strong> — 25 pts</li>
-<li><strong>Solution depth and trade-offs</strong> — 25 pts</li>
-<li><strong>Risk, evals and guardrails</strong> — 15 pts</li>
-<li><strong>Communication and recommendation</strong> — 15 pts</li>
-</ul>
-<h2 id="60-90-second-closing">60-90 second closing</h2>
-<p>"My recommendation is the layered path: rules for the safe slice, AI for the ambiguous middle, humans for the high-stakes tail, launched behind an eval gate with [primary metric] and [guardrail] reviewed weekly. The decision flips if [flip condition]. The first thing I would validate this week is [cheapest falsifying experiment]."</p></article><nav class='pager'><a href='0041-technical-debt-vs-features-e-commerce-platform.html'>&larr; Technical debt vs features: e-commerce platform</a><a class='next' href='0043-cut-scope-for-a-fixed-regulatory-launch-date.html'>Cut scope for a fixed regulatory launch date &rarr;</a></nav>
+<p>Segment exhibit with margin/concentration 25 · platform vs bespoke classification 25 · gated allocation maths 30 · alternates 10 · scaling/fork refusal 10.</p>
+<h2 id="closing-60-90-seconds">Closing (60–90 seconds)</h2>
+<p>"Enterprise is 47% of ARR at 68% margin; SMB is 20,000 customers at 82% margin churning 24% for want of basics. The mistake is treating all enterprise asks alike: eight are platform-grade and unlock every segment, twenty-six are bespoke with a maintenance tail. So one squad builds the platform asks, one fixes SMB onboarding, one serves the shared core, and bespoke work gets priced — half of it will evaporate when it costs money, which tells us what it was worth. That protects enterprise revenue, cuts SMB churn five points, and stops the roadmap being auctioned account by account."</p></article><nav class='pager'><a href='0041-technical-debt-vs-features-e-commerce-platform.html'>&larr; Technical debt vs features: e-commerce platform</a><a class='next' href='0043-cut-scope-for-a-fixed-regulatory-launch-date.html'>Cut scope for a fixed regulatory launch date &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt'>Prompt</a><a class='toc-2' href='#clarifying-questions-to-ask-first'>Clarifying questions to ask first</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution-outline'>Model solution outline</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#deployment-aws-google-cloud-azure'>Deployment — AWS / Google Cloud / Azure</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-up-questions'>Follow-up questions</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#60-90-second-closing'>60-90 second closing</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions-and-assumed-answers'>Clarifying questions — and assumed answers</a><a class='toc-2' href='#exhibit-1-segment-economics-hypothetical'>Exhibit 1: segment economics (hypothetical)</a><a class='toc-2' href='#step-by-step-allocation'>Step-by-step allocation</a><a class='toc-2' href='#recommendation'>Recommendation</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#two-alternates-and-when-each-wins'>Two alternates, and when each wins</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-ups-with-answers'>Follow-ups, with answers</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#closing-60-90-seconds'>Closing (60–90 seconds)</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

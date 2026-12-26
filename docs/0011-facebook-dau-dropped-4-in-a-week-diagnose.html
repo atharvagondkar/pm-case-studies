@@ -78,73 +78,65 @@
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
 <main><article><h1 id="facebook-dau-dropped-4-in-a-week-diagnose">Facebook DAU dropped 4% in a week — diagnose</h1>
-<blockquote>Company numbers are hypothetical teaching data, not internal or leaked figures.</blockquote>
-<h2 id="prompt">Prompt</h2>
-<p>You are the product management lead facing this situation: <strong>Facebook DAU dropped 4% in a week — diagnose</strong>. The interviewer wants a decision, not a survey: clarify, structure, quantify with labelled hypothetical numbers, recommend, and defend the trade-off under follow-ups.</p>
-<h2 id="clarifying-questions-to-ask-first">Clarifying questions to ask first</h2>
+<blockquote>All figures below are hypothetical teaching numbers, not internal data.</blockquote>
+<h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
+<p>Facebook daily active users dropped 4% in one week. Diagnose the cause and recommend action. Objective: separate measurement artefact from real user loss, find the segment and trigger, and quantify impact before proposing fixes. Constraints: DAU is a lagging, aggregated metric; seasonality, holidays, and news cycles move it; engineering changes ship daily. Success: a ranked hypothesis list with evidence, an owner, and a decision — fix, roll back, or monitor.</p>
+<h2 id="clarifying-questions">Clarifying questions</h2>
 <ul>
-<li>Who is affected, how many, and what does success look like in one metric plus one guardrail?</li>
-<li>What is the time horizon and what is explicitly out of scope?</li>
-<li>What data exists today, and where is it known to lie?</li>
-<li>What constraints are hard: budget, latency, regulation, team size, existing contracts?</li>
+<li>Is the drop versus last week, forecast, or same week last year? Week-over-week alone misleads.</li>
+<li>Any known launches, outages, app version releases, or policy changes in the window?</li>
+<li>Is logging healthy — did DAU drop or did counting drop?</li>
+<li>Which surfaces: app, web, lite? Which geographies and age cohorts?</li>
+<li>Did sessions per user, time spent, and notifications move with DAU?</li>
 </ul>
 <h2 id="structure">Structure</h2>
-<ol>
-<li><strong>Frame</strong> — restate the problem as an outcome gap with a measurable baseline.</li>
-<li><strong>Segment</strong> — split users/requests by value and risk; the average hides the decision.</li>
-<li><strong>Options</strong> — at least three: do nothing/minimal, the recommended path, and the aggressive path.</li>
-<li><strong>Economics</strong> — cost per successful outcome, not cost per attempt; include human review and failure cost.</li>
-<li><strong>Risk and guardrails</strong> — worst credible failure, detection, rollback, owner.</li>
-<li><strong>Rollout</strong> — smallest measurable launch, eval gate, expansion criteria, kill criterion.</li>
-</ol>
-<h2 id="model-solution-outline">Model solution outline</h2>
-<p>Start from the metric tree: primary outcome, input metrics you control, guardrails you must not break. Hypothetical sizing example (labelled teaching numbers): if 100,000 monthly users hit this flow and 8% fail today, that is 8,000 failures; halving failure at a fully-loaded cost of 2 units per attempt costs 200,000 units to save 4,000 failures — 50 units per saved failure. Compare that with the value of a saved failure before recommending anything. Sensitivity-check the two numbers that flip the decision and say so out loud.</p>
-<p>Then design the intervention in layers: deterministic rules for the known-safe slice, model/AI for the ambiguous middle, human review for the high-stakes tail. Each layer needs an eval set, a quality bar, and monitoring that would catch silent degradation — acceptance rate alone lies, so pair it with outcome and complaint metrics.</p>
+<p>Verify the metric, decompose DAU (new + retained + resurrected − churned), slice by geography/platform/version/cohort, align the drop's start hour with launches and external events, then test hypotheses against funnel data.</p>
+<h2 id="model-solution">Model solution</h2>
+<p><strong>Step 1 — Is it real?</strong> Check instrumentation: logging pipeline delays, deduplication changes, bot-filter updates, timezone/DST shifts, and app version adoption. A 4% DAU drop with flat sessions-per-user and flat time-spent among counted users smells like measurement; a drop with falling sessions and notification opens is behavioural. Compare independent signals: ad impressions, push delivery, server request volume. If requests are flat while DAU falls, counting broke.</p>
+<p><strong>Step 2 — Decompose.</strong> Hypothetical baseline: 2.0B DAU, so 4% = 80M users — enormous, which itself suggests artefact or a huge market event. Decompose: retained users from yesterday, resurrected (inactive 7+ days), new signups. If resurrection fell 25% while retention is flat, suspect notification deliverability or email/push policy. If new signups fell, suspect acquisition channels or signup friction. If retained fell, core experience or outage.</p>
+<p><strong>Step 3 — Slice.</strong> By country, platform (Android/iOS/web), app version, age, and acquisition cohort. Patterns diagnose: one country → regulation, ban, outage, or competitor event; one app version → crash or login bug; Android only in low-end devices → performance regression or storage; all segments evenly → external event (holiday, major sports, natural disaster) or measurement. Align onset: a cliff at a specific hour points to a launch/outage; a slope over days points to behaviour or seasonality.</p>
+<p><strong>Step 4 — Funnel and triggers.</strong> DAU is driven by triggers: push notifications, email, direct opens. Check push send volume, delivery rate (FCM/APNs errors), open rate, and any notification policy or ranking change. Check login success rate, crash-free sessions, feed load latency p95, and empty-feed rate. A hypothetical finding pattern: DAU −4%, push opens −18%, delivery rate down in one region after a provider change — fix is deliverability, not product redesign.</p>
+<p><strong>Quantification (hypothetical).</strong> If real and sustained, 80M DAU at a hypothetical $0.15 revenue per DAU per day in affected markets (blended lower outside US/EU) is ~$12M/day at risk — escalate accordingly, but do not panic-roll-back unrelated launches. Estimate recovery: if cause is a bad app version at 30% adoption with login failure up 6 points, forced upgrade or server-side fix recovers most within 48 hours as version mix shifts. Decision rule: roll back if a launch correlates in time, segment, and mechanism; otherwise fix forward with a named owner and hourly monitoring until DAU returns within 0.5% of forecast.</p>
+<p><strong>Communication.</strong> One incident doc, updated hourly: what we know, what we ruled out, current best hypothesis, next check. Executives get impact and ETA ranges, not speculation.</p>
+<h2 id="diagram">Diagram</h2>
+<pre><code>[DAU -4% alert] -&gt; Step 1: is it real? (logging, timezone, dedupe, bots)
+      |
+      +-- artefact --&gt; fix pipeline, restate, no product rollback
+      |
+      v real
+[Step 2 decompose] -&gt; [Step 3 slice: geo/platform/version/cohort]
+      |
+      v
+[Step 4 funnel + triggers: push, login, sessions] -&gt; targeted fix
+      |
+      v
+[Communicate with magnitude] -&gt; verify recovery vs peer segments</code></pre>
 <h2 id="alternate-solutions">Alternate solutions</h2>
 <ul>
-<li><strong>Minimal / rules-first</strong> — wins when volume is low, stakes are high, or data is thin; loses on coverage and maintenance.</li>
-<li><strong>Platform / build-for-reuse</strong> — wins when three or more teams share the problem; loses on time-to-first-value.</li>
-<li><strong>Buy / partner</strong> — wins when the capability is undifferentiated and time matters; loses on unit cost at scale and roadmap control.</li>
+<li><strong>Immediate rollback of all recent launches:</strong> wins if a launch is guilty and harm is ongoing; loses by destroying unrelated improvements and masking the true cause.</li>
+<li><strong>Wait for seasonality to pass:</strong> wins if the drop matches holiday patterns in prior years; loses badly if a bug compounds churn daily. Justify waiting with year-ago and forecast comparisons, not hope.</li>
 </ul>
-<p>State the evidence that would switch you between these.</p>
-<h2 id="scaling">Scaling</h2>
-<p>At 10x: unit cost, latency tail, and review-queue capacity break first — automate triage, cache, and tier by risk. At 100x: data freshness, abuse, and organisational ownership break — you need platform guardrails, budgets per team, and evals in CI, not heroics.</p>
-<h2 id="deployment-aws-google-cloud-azure">Deployment — AWS / Google Cloud / Azure</h2>
-<div class='table-wrap'><table><thead><tr><th>Layer</th><th>AWS</th><th>Google Cloud</th><th>Azure</th></tr></thead><tbody>
-<tr><td>Model serving</td><td>Bedrock / SageMaker</td><td>Vertex AI / Gemini Enterprise</td><td>Microsoft Foundry / Azure OpenAI</td></tr>
-<tr><td>Retrieval</td><td>OpenSearch / Kendra</td><td>Vertex AI Search</td><td>Azure AI Search</td></tr>
-<tr><td>Orchestration</td><td>Step Functions / Lambda</td><td>Cloud Run / Workflows</td><td>Container Apps / Functions</td></tr>
-<tr><td>Observability</td><td>CloudWatch / X-Ray</td><td>Cloud Monitoring / Trace</td><td>Azure Monitor / App Insights</td></tr>
-<tr><td>Identity &amp; policy</td><td>IAM / SCPs</td><td>IAM / VPC-SC</td><td>Entra ID / Azure Policy</td></tr>
-</tbody></table></div>
-<p>Pick based on data gravity and existing identity, not feature checklists; keep the eval and prompt layer portable.</p>
+<h2 id="scaling-and-deployment">Scaling and deployment</h2>
+<p>Diagnosis depends on pre-built slicing: DAU decomposition dashboards, version/cohort cuts, and launch markers on every metric graph. Cloud analytics: AWS (Kinesis ingestion, Redshift/Athena queries), Google Cloud (Pub/Sub, BigQuery), Azure (Event Hubs, Synapse/Fabric) — any works if event schemas are consistent and logging changes are versioned. Add automated anomaly alerts by segment so a one-country drop pages before the global number moves. Keep a launch calendar joined to metrics; correlation hunting without it wastes the first day.</p>
 <h2 id="traps">Traps</h2>
 <ul>
-<li>Solving the stated symptom without checking the baseline or segment mix.</li>
-<li>Quoting model quality without cost per successful outcome.</li>
-<li>No guardrail metric, no rollback, no owner for silent degradation.</li>
-<li>Treating hypothetical numbers as facts instead of labelled assumptions.</li>
+<li>Jumping to product explanations before verifying logging.</li>
+<li>Averaging globally and missing that one market or version explains everything.</li>
+<li>Comparing to last week during holidays, exams, or major events.</li>
+<li>Rolling back everything, then learning nothing.</li>
+<li>Confusing DAU drop with engagement drop; check depth metrics per remaining user.</li>
 </ul>
-<h2 id="follow-up-questions">Follow-up questions</h2>
-<ul>
-<li>What metric would make you kill this after launch?</li>
-<li>Where does a human stay in the loop, and what does that cost at 10x?</li>
-<li>How do you eval this before launch and monitor it after?</li>
-<li>What breaks first at 10x and 100x?</li>
-<li>Build, buy, or partner — and what flips the answer?</li>
-</ul>
-<h2 id="rubric">Rubric</h2>
-<ul>
-<li><strong>Structure and framing</strong> — 20 pts</li>
-<li><strong>Quantification and economics</strong> — 25 pts</li>
-<li><strong>Solution depth and trade-offs</strong> — 25 pts</li>
-<li><strong>Risk, evals and guardrails</strong> — 15 pts</li>
-<li><strong>Communication and recommendation</strong> — 15 pts</li>
-</ul>
-<h2 id="60-90-second-closing">60-90 second closing</h2>
-<p>"My recommendation is the layered path: rules for the safe slice, AI for the ambiguous middle, humans for the high-stakes tail, launched behind an eval gate with [primary metric] and [guardrail] reviewed weekly. The decision flips if [flip condition]. The first thing I would validate this week is [cheapest falsifying experiment]."</p></article><nav class='pager'><a href='0010-youtube-that-parents-trust-for-kids-6-12.html'>&larr; YouTube that parents trust for kids 6–12</a><a class='next' href='0012-uber-completed-trips-fell-12-in-one-city.html'>Uber completed trips fell 12% in one city &rarr;</a></nav>
+<h2 id="interview-follow-ups">Interview follow-ups</h2>
+<p><strong>Q: DAU down but time spent per user up — interpretation?</strong> Light users left or were not counted; core users fine. Look at resurrection and notification triggers, not feed quality.</p>
+<p><strong>Q: Drop concentrated in India Android?</strong> Check app size/storage, data costs, regional outage, competitor or regulatory news, and lite-app migration.</p>
+<p><strong>Q: How long before escalating?</strong> If unexplained after metric verification and slicing (hours, not days) at 4% scale, escalate with hypotheses ranked.</p>
+<p><strong>Q: Prevent recurrence?</strong> Segment anomaly alerts, launch markers, logging change reviews, and canary analysis by version before full rollout.</p>
+<h2 id="scoring-rubric">Scoring rubric</h2>
+<p>Strong answers verify measurement first, decompose DAU, slice to a segment, align onset with events, and quantify impact with a decision rule. Weak answers brainstorm feature ideas.</p>
+<h2 id="60-90-second-closing">60–90 second closing</h2>
+<p>"A 4% DAU drop — hypothetically 80M users on a 2B base — is either a measurement break, a segment-specific failure, or a huge external event, and I would not guess which. First verify logging against independent signals like requests and ad impressions. Then decompose DAU into retained, resurrected, and new, and slice by country, platform, and app version, aligning the onset hour with launches and outages. Each pattern points to a different fix: push deliverability, a bad version's login bug, or seasonality. Roll back only when time, segment, and mechanism align; otherwise fix forward with hourly updates. The deliverable is a ranked, evidenced hypothesis — not a feature list."</p></article><nav class='pager'><a href='0010-youtube-that-parents-trust-for-kids-6-12.html'>&larr; YouTube that parents trust for kids 6–12</a><a class='next' href='0012-uber-completed-trips-fell-12-in-one-city.html'>Uber completed trips fell 12% in one city &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt'>Prompt</a><a class='toc-2' href='#clarifying-questions-to-ask-first'>Clarifying questions to ask first</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution-outline'>Model solution outline</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#deployment-aws-google-cloud-azure'>Deployment — AWS / Google Cloud / Azure</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-up-questions'>Follow-up questions</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#60-90-second-closing'>60-90 second closing</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

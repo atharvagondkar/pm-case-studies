@@ -5,81 +5,95 @@ order: 49
 ---
 # Migrate banking users to a new app
 
-> Company numbers are hypothetical teaching data, not internal or leaked figures.
+> All figures below are hypothetical teaching data, invented for this case.
 
+## Prompt, objective, constraints
 
-## Prompt
+Your bank has built a new mobile app; the old app must shut down in 9 months (vendor contract ends). 12M registered users, 5M monthly active. Migrate users without losing them to competitors or flooding support. Objective: ≥92% of monthly active users migrated and transacting on the new app by month 9, support contacts per migrated user under 0.15. Constraints: many users are elderly or low-digital-confidence; login credentials and payees must carry over; regulatory requirement for uninterrupted access to banking.
 
-You are the product management lead facing this situation: **Migrate banking users to a new app**. The interviewer wants a decision, not a survey: clarify, structure, quantify with labelled hypothetical numbers, recommend, and defend the trade-off under follow-ups.
+## Clarifying questions — and assumed answers
 
-## Clarifying questions to ask first
+What segments exist by digital confidence and activity? What breaks in migration: login, payees, standing instructions? What is support capacity? Assumed: 20% of MAU are low-confidence (1.0M of 5.0M) (branch-assisted onboarding originally); credentials carry over but device binding must be re-done; support can handle 250k contacts/month surge.
 
-- Who is affected, how many, and what does success look like in one metric plus one guardrail?
-- What is the time horizon and what is explicitly out of scope?
-- What data exists today, and where is it known to lie?
-- What constraints are hard: budget, latency, regulation, team size, existing contracts?
+## Exhibit 1: segments and migration risk (hypothetical)
 
-## Structure
+| Segment | MAU | Digital confidence | Migration failure risk | Value (deposits + fees) |
+| --- | ---: | --- | --- | --- |
+| Power users | 1.5M | High | Low (self-serve) | High |
+| Mainstream | 2.0M | Medium | Medium | Medium |
+| Low-confidence / elderly | 1.0M | Low | High (login, OTP, fear of fraud) | High deposits, low fees |
+| Dormant-but-registered | 7M registered, 0.5M occasional | Mixed | N/A until active | Low |
 
-1. **Frame** — restate the problem as an outcome gap with a measurable baseline.
-2. **Segment** — split users/requests by value and risk; the average hides the decision.
-3. **Options** — at least three: do nothing/minimal, the recommended path, and the aggressive path.
-4. **Economics** — cost per successful outcome, not cost per attempt; include human review and failure cost.
-5. **Risk and guardrails** — worst credible failure, detection, rollback, owner.
-6. **Rollout** — smallest measurable launch, eval gate, expansion criteria, kill criterion.
+Support maths: if all 5M MAU migrate in one month and 20% contact support, that is 1M contacts vs 250k capacity — queues collapse and failure compounds. Phasing is not caution; it is arithmetic. Low-confidence segment holds disproportionate deposits: losing 5% of them (50k customers × assumed ₹400k average deposits) = ₹20B deposits at risk. This segment decides whether migration is a product event or a balance-sheet event.
 
-## Model solution outline
+## Step-by-step phased migration
 
-Start from the metric tree: primary outcome, input metrics you control, guardrails you must not break. Hypothetical sizing example (labelled teaching numbers): if 100,000 monthly users hit this flow and 8% fail today, that is 8,000 failures; halving failure at a fully-loaded cost of 2 units per attempt costs 200,000 units to save 4,000 failures — 50 units per saved failure. Compare that with the value of a saved failure before recommending anything. Sensitivity-check the two numbers that flip the decision and say so out loud.
+**Phase 0 (months 1–2): readiness.** Feature parity checklist signed off (top 20 journeys = 94% of transactions); payee/standing-instruction migration tested on 50k staff/pilot users; in-old-app education (what is changing, what is not: account number, money, payees stay). Fraud-safety messaging: "We will never call you to migrate" — migration is a phishing magnet.
 
-Then design the intervention in layers: deterministic rules for the known-safe slice, model/AI for the ambiguous middle, human review for the high-stakes tail. Each layer needs an eval set, a quality bar, and monitoring that would catch silent degradation — acceptance rate alone lies, so pair it with outcome and complaint metrics.
+**Phase 1 (months 2–4): power + mainstream volunteers.** In-app prompts, one-tap deep link to new app, credentials pre-filled, device binding guided. Target 2.5M migrated. Measure: migration completion rate (target ≥85% of starters), support contacts/user, transaction success in first week. Fix top failure reasons before scaling: assumed login OTP failures 6% of attempts — add voice-OTP and branch-assisted reset.
 
-## Alternate solutions
+**Phase 2 (months 4–7): low-confidence segment, assisted.** Branch migration desks (assumed 800 branches × 25 migrations/day = 20k/day → 1M users in 50 working days), video-call assistance, family-member helper mode with consent, large-font guided flow. Old app shows persistent but non-blocking prompts. Target: 85% of segment migrated with assistance; support contacts/user budget 0.4 for this segment (planned, staffed).
 
-- **Minimal / rules-first** — wins when volume is low, stakes are high, or data is thin; loses on coverage and maintenance.
-- **Platform / build-for-reuse** — wins when three or more teams share the problem; loses on time-to-first-value.
-- **Buy / partner** — wins when the capability is undifferentiated and time matters; loses on unit cost at scale and roadmap control.
-State the evidence that would switch you between these.
+**Phase 3 (months 7–9): enforcement with safety net.** Old app becomes view-only month 8, transactions redirect to new app; month 9 old app shuts down but branch/phone banking remain for stragglers, and new-app onboarding stays assisted indefinitely. No customer loses access to money at any point — regulatory and ethical floor.
+
+Incentives: avoid cash bribes (attract fraud, teach waiting). Use convenience: migrated users get instant virtual debit card, cheque-deposit feature first. Assumed incentive cost ₹30M in feature operations vs ₹150M+ for cashback at ₹30/user — and cashback does not help an elderly user who fears the login screen.
+
+Success metrics per phase gate: completion rate, 7-day transaction rate of migrated cohort vs their old baseline (target ≥95%), support contacts/user, deposit attrition in low-confidence segment (alarm at >0.5% monthly).
+
+## Recommendation
+
+Phase by confidence segment over 9 months, assisted migration for low-confidence users through branches and video, hard safety net so nobody loses access. Gate each phase on completion and transaction-recovery metrics, not calendar alone.
+
+## Diagram
+
+```text
+[5M MAU: power 1.5M / mainstream 2M / low-confidence 1M / occasional 0.5M]
+      |
+      v
+[Phase 0 readiness: parity, payee migration, education]
+      |
+      v
+[Phase 1 power + mainstream volunteers] -> proof + support load data
+      |
+      v
+[Phase 2 low-confidence assisted: branch desks, video, family helper]
+      |
+      v
+[Phase 3 enforcement with safety net] gate: >=92% migrated by month 9
+```
+
+## Two alternates, and when each wins
+
+| Option | Maths | Wins when |
+| --- | --- | --- |
+| Big-bang forced migration month 3 | Support demand ~1M contacts vs 250k capacity; failure cascade | Old app has a critical security flaw — safety overrides smoothness |
+| Run both apps indefinitely | Vendor extension assumed ₹180M/year + dual maintenance; migration never completes | Contract allows and new app parity is genuinely not ready |
 
 ## Scaling
 
-At 10x: unit cost, latency tail, and review-queue capacity break first — automate triage, cache, and tier by risk. At 100x: data freshness, abuse, and organisational ownership break — you need platform guardrails, budgets per team, and evals in CI, not heroics.
-
-## Deployment — AWS / Google Cloud / Azure
-
-| Layer | AWS | Google Cloud | Azure |
-| --- | --- | --- | --- |
-| Model serving | Bedrock / SageMaker | Vertex AI / Gemini Enterprise | Microsoft Foundry / Azure OpenAI |
-| Retrieval | OpenSearch / Kendra | Vertex AI Search | Azure AI Search |
-| Orchestration | Step Functions / Lambda | Cloud Run / Workflows | Container Apps / Functions |
-| Observability | CloudWatch / X-Ray | Cloud Monitoring / Trace | Azure Monitor / App Insights |
-| Identity & policy | IAM / SCPs | IAM / VPC-SC | Entra ID / Azure Policy |
-
-Pick based on data gravity and existing identity, not feature checklists; keep the eval and prompt layer portable.
+Migration machinery — cohort targeting, assisted flows, completion analytics — becomes the template for future platform changes. At larger scale, device fragmentation (old Android versions) is the long tail: assumed 8% of users on unsupported OS need a lightweight PWA or USSD/IVR fallback so shutdown does not exclude them.
 
 ## Traps
 
-- Solving the stated symptom without checking the baseline or segment mix.
-- Quoting model quality without cost per successful outcome.
-- No guardrail metric, no rollback, no owner for silent degradation.
-- Treating hypothetical numbers as facts instead of labelled assumptions.
+- Treating migration as an app-store update; device binding and fear are the real friction.
+- One deadline for all segments; support capacity maths forbids it.
+- Cash incentives that attract fraudsters to elderly users.
+- Measuring downloads instead of transacting users recovered.
 
-## Follow-up questions
+## Follow-ups, with answers
 
-- What metric would make you kill this after launch?
-- Where does a human stay in the loop, and what does that cost at 10x?
-- How do you eval this before launch and monitor it after?
-- What breaks first at 10x and 100x?
-- Build, buy, or partner — and what flips the answer?
+**Low-confidence segment migration stalls at 60%.** Extend assisted phase, add home-visit pilot via banking correspondents in top districts, delay view-only enforcement for this segment. Deposits at risk dwarf schedule pride.
+
+**Phishing spike using migration as lure.** Pre-emptive messaging in old app and SMS from verified sender ID, branch posters, fraud team monitoring; migration only ever starts inside the old app or branch.
+
+**New app rating tanks from forced users.** Expected; separate rating cohorts, fix top complaints weekly, respond to reviews with support paths. Rating recovers when transactions succeed.
+
+**Vendor offers 6-month extension at ₹90M.** Buy it as insurance if Phase 2 gates are missed; cheaper than deposit attrition. Decide at month 6 gate, not month 8 panic.
 
 ## Rubric
 
-- **Structure and framing** — 20 pts
-- **Quantification and economics** — 25 pts
-- **Solution depth and trade-offs** — 25 pts
-- **Risk, evals and guardrails** — 15 pts
-- **Communication and recommendation** — 15 pts
+Segment/support-capacity maths 30 · phased assisted plan 30 · safety-net and fraud handling 20 · alternates 20.
 
-## 60-90 second closing
+## Closing (60–90 seconds)
 
-"My recommendation is the layered path: rules for the safe slice, AI for the ambiguous middle, humans for the high-stakes tail, launched behind an eval gate with [primary metric] and [guardrail] reviewed weekly. The decision flips if [flip condition]. The first thing I would validate this week is [cheapest falsifying experiment]."
+"Five million monthly users cannot migrate at once: at a 20% contact rate that is a million support calls against 250,000 capacity. And the million low-confidence users hold outsized deposits — losing 5% of them risks ₹20B. So we phase by confidence: volunteers first, then branch- and video-assisted migration for elderly users, view-only enforcement only in month eight, and nobody ever loses access to their money. Each phase gates on completion and transaction recovery, not just the calendar. The deadline is fixed; the path is segmented."

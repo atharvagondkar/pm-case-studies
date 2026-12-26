@@ -78,73 +78,66 @@
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
 <main><article><h1 id="threads-strategy-vs-x">Threads strategy vs X</h1>
-<blockquote>Company numbers are hypothetical teaching data, not internal or leaked figures.</blockquote>
-<h2 id="prompt">Prompt</h2>
-<p>You are the product management lead facing this situation: <strong>Threads strategy vs X</strong>. The interviewer wants a decision, not a survey: clarify, structure, quantify with labelled hypothetical numbers, recommend, and defend the trade-off under follow-ups.</p>
-<h2 id="clarifying-questions-to-ask-first">Clarifying questions to ask first</h2>
-<ul>
-<li>Who is affected, how many, and what does success look like in one metric plus one guardrail?</li>
-<li>What is the time horizon and what is explicitly out of scope?</li>
-<li>What data exists today, and where is it known to lie?</li>
-<li>What constraints are hard: budget, latency, regulation, team size, existing contracts?</li>
-</ul>
-<h2 id="structure">Structure</h2>
-<ol>
-<li><strong>Frame</strong> — restate the problem as an outcome gap with a measurable baseline.</li>
-<li><strong>Segment</strong> — split users/requests by value and risk; the average hides the decision.</li>
-<li><strong>Options</strong> — at least three: do nothing/minimal, the recommended path, and the aggressive path.</li>
-<li><strong>Economics</strong> — cost per successful outcome, not cost per attempt; include human review and failure cost.</li>
-<li><strong>Risk and guardrails</strong> — worst credible failure, detection, rollback, owner.</li>
-<li><strong>Rollout</strong> — smallest measurable launch, eval gate, expansion criteria, kill criterion.</li>
-</ol>
-<h2 id="model-solution-outline">Model solution outline</h2>
-<p>Start from the metric tree: primary outcome, input metrics you control, guardrails you must not break. Hypothetical sizing example (labelled teaching numbers): if 100,000 monthly users hit this flow and 8% fail today, that is 8,000 failures; halving failure at a fully-loaded cost of 2 units per attempt costs 200,000 units to save 4,000 failures — 50 units per saved failure. Compare that with the value of a saved failure before recommending anything. Sensitivity-check the two numbers that flip the decision and say so out loud.</p>
-<p>Then design the intervention in layers: deterministic rules for the known-safe slice, model/AI for the ambiguous middle, human review for the high-stakes tail. Each layer needs an eval set, a quality bar, and monitoring that would catch silent degradation — acceptance rate alone lies, so pair it with outcome and complaint metrics.</p>
-<h2 id="alternate-solutions">Alternate solutions</h2>
-<ul>
-<li><strong>Minimal / rules-first</strong> — wins when volume is low, stakes are high, or data is thin; loses on coverage and maintenance.</li>
-<li><strong>Platform / build-for-reuse</strong> — wins when three or more teams share the problem; loses on time-to-first-value.</li>
-<li><strong>Buy / partner</strong> — wins when the capability is undifferentiated and time matters; loses on unit cost at scale and roadmap control.</li>
-</ul>
-<p>State the evidence that would switch you between these.</p>
-<h2 id="scaling">Scaling</h2>
-<p>At 10x: unit cost, latency tail, and review-queue capacity break first — automate triage, cache, and tier by risk. At 100x: data freshness, abuse, and organisational ownership break — you need platform guardrails, budgets per team, and evals in CI, not heroics.</p>
-<h2 id="deployment-aws-google-cloud-azure">Deployment — AWS / Google Cloud / Azure</h2>
-<div class='table-wrap'><table><thead><tr><th>Layer</th><th>AWS</th><th>Google Cloud</th><th>Azure</th></tr></thead><tbody>
-<tr><td>Model serving</td><td>Bedrock / SageMaker</td><td>Vertex AI / Gemini Enterprise</td><td>Microsoft Foundry / Azure OpenAI</td></tr>
-<tr><td>Retrieval</td><td>OpenSearch / Kendra</td><td>Vertex AI Search</td><td>Azure AI Search</td></tr>
-<tr><td>Orchestration</td><td>Step Functions / Lambda</td><td>Cloud Run / Workflows</td><td>Container Apps / Functions</td></tr>
-<tr><td>Observability</td><td>CloudWatch / X-Ray</td><td>Cloud Monitoring / Trace</td><td>Azure Monitor / App Insights</td></tr>
-<tr><td>Identity &amp; policy</td><td>IAM / SCPs</td><td>IAM / VPC-SC</td><td>Entra ID / Azure Policy</td></tr>
+<blockquote>All figures below are hypothetical teaching data, invented for this case.</blockquote>
+<h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
+<p>Threads launched off Instagram's graph and grew fast, but daily engagement trails X, which owns real-time news, sports and politics conversation. Decide Threads' strategy: chase X's use case or differentiate? Objective: DAU/MAU ratio and creator retention up within 18 months, ad revenue started without wrecking the product. Constraints: brand safety for advertisers is non-negotiable; moderation at scale is expensive; Instagram cross-promotion cannot be the only growth engine forever.</p>
+<h2 id="clarifying-questions-and-assumed-answers">Clarifying questions — and assumed answers</h2>
+<p>What do retained Threads users actually do — follow friends, creators, or topics? Where does session time go? Which creators earn money on X but not Threads? Assumed: retained users follow creators/interests, not news; news/politics is 8% of Threads time vs 35% on X; creators cite no revenue share and weak discovery as top complaints.</p>
+<h2 id="exhibit-1-the-two-products-in-numbers-hypothetical">Exhibit 1: the two products in numbers (hypothetical)</h2>
+<div class='table-wrap'><table><thead><tr><th>Metric</th><th>Threads</th><th>X</th></tr></thead><tbody>
+<tr><td>MAU</td><td>300M</td><td>550M</td></tr>
+<tr><td>DAU/MAU</td><td>28%</td><td>42%</td></tr>
+<tr><td>Sessions/day per DAU</td><td>3.1</td><td>5.4</td></tr>
+<tr><td>Time: creators/interests</td><td>62%</td><td>40%</td></tr>
+<tr><td>Time: news/politics/sport live</td><td>8%</td><td>35%</td></tr>
+<tr><td>Ad CPM (brand-safe inventory)</td><td>$14 (test)</td><td>$6</td></tr>
+<tr><td>Moderation cost per 1k posts</td><td>$0.90</td><td>$0.45</td></tr>
 </tbody></table></div>
-<p>Pick based on data gravity and existing identity, not feature checklists; keep the eval and prompt layer portable.</p>
+<p>The exhibit says Threads is not a smaller X; it is a different product with weaker habit. Chasing live news means competing where X's network of journalists, teams and officials already lives, with higher moderation cost per post and lower advertiser CPMs. The CPM line is the tell: brand-safe, interest-based inventory monetises at more than double.</p>
+<h2 id="step-by-step-strategy-and-maths">Step-by-step strategy and maths</h2>
+<p><strong>Bet 1 — interest graph, not follower graph.</strong> Default feed ranked by topic affinity with explicit topic follows and "not interested" training. Modelled effect from similar ranking shifts: DAU/MAU 28% → 34% over 12 months = DAU 84M → 102M at flat MAU. Ad inventory at 8 impressions/DAU/day, 60% fill, $14 CPM: 102M × 8 × 0.6 × $14/1000 ≈ <strong>$6.9M/day ≈ $2.5B/year</strong> run-rate. Every DAU/MAU point is worth roughly $74M/year at these assumptions (3M DAU × 8 × 0.6 × $14/1000 × 365) — habit, not MAU, is the revenue lever.</p>
+<p><strong>Bet 2 — creator economics.</strong> Revenue share: 55% of ad revenue on a creator's posts to creators with 10k+ followers, plus subscription tools. Cost at full run-rate: if creator posts carry 40% of impressions, payout = 0.55 × 0.4 × $2.5B = <strong>$550M/year</strong>. Return: creator churn is the supply constraint; assume top-10k creator weekly posting rate 61% → 78%, which feeds Bet 1's feed quality. X pays creators from subscriptions; Threads paying from ads aligns creator income with brand-safe content — deliberately.</p>
+<p><strong>Bet 3 — live moments, selectively.</strong> Do not build a newsroom product. Do build live scores, watch-party threads and event pages for sports/entertainment, where conversation is brand-safe and Instagram's audience already cares. Cost: data licensing ~$40M/year assumed; return: session frequency on event days, the weakest DAU/MAU driver.</p>
+<p><strong>Explicitly not doing:</strong> politics-first ranking, anonymous accounts, paying for viral outrage. Each raises moderation cost per 1k posts toward X levels and cuts CPM toward $6 — at $6 CPM the Bet 1 revenue line falls from $2.5B to $1.07B. Differentiation is worth ~$1.4B/year in this model; that is the strategy in one number.</p>
+<h2 id="recommendation">Recommendation</h2>
+<p>Position Threads as "the interest conversation app": topic graph, creator revenue share, entertainment/sport live moments, brand-safe by design. Success metrics: DAU/MAU ≥34%, top-creator weekly posting ≥75%, CPM held ≥$12 as ad load rises, moderation cost per 1k posts flat. Report MAU last; it is the vanity metric that got us here.</p>
+<h2 id="diagram">Diagram</h2>
+<pre><code>[Threads: interest conversation, $14 CPM] vs [X: news/live, $6 CPM]
+      |
+      +-- Bet 1: interest graph ranking -&gt; DAU/MAU 28% -&gt; 34%
+      +-- Bet 2: creator revenue share 55% on creator-post ads
+      +-- Bet 3: live moments selectively (licensed, brand-safe)
+      |
+      v
+[Explicitly not cloning news/politics ranking]
+      |
+      v
+[Guardrails: CPM &gt;=$12, moderation cost flat, creator posting &gt;=75%]</code></pre>
+<h2 id="two-alternates-and-when-each-wins">Two alternates, and when each wins</h2>
+<div class='table-wrap'><table><thead><tr><th>Option</th><th>Maths</th><th>Wins when</th></tr></thead><tbody>
+<tr><td>Clone X: news, politics, real-time ranking</td><td>DAU/MAU maybe 38%, CPM → $6–8, moderation cost doubles; revenue ≈ 114M DAU × 8 × 0.6 × $7/1000 ≈ $1.4B/yr</td><td>X collapses or is banned in major markets and its graph is suddenly contestable</td></tr>
+<tr><td>Fold Threads into Instagram as a tab</td><td>Saves ~$600M/yr standalone costs; loses text-native creators to rivals</td><td>DAU/MAU stalls under 25% despite ranking work — the habit is not forming</td></tr>
+</tbody></table></div>
+<h2 id="scaling">Scaling</h2>
+<p>At 1B MAU, moderation and recommendation quality in 40+ languages decide retention; topic graph models must be local, not translated US interests. Fediverse interoperability is a scaling hedge: creators can take their audience, which paradoxically makes them invest more. Ad load scaling must be gradual — each extra impression/DAU/day at $14 CPM is ~$310M/year, tempting enough to wreck the feed; cap load increases to one per quarter with DAU/MAU guardrail.</p>
 <h2 id="traps">Traps</h2>
 <ul>
-<li>Solving the stated symptom without checking the baseline or segment mix.</li>
-<li>Quoting model quality without cost per successful outcome.</li>
-<li>No guardrail metric, no rollback, no owner for silent degradation.</li>
-<li>Treating hypothetical numbers as facts instead of labelled assumptions.</li>
+<li>Optimising MAU via Instagram prompts while DAU/MAU rots.</li>
+<li>Importing X's conflict dynamics for engagement, then wondering why CPMs fell.</li>
+<li>Paying creators for raw impressions, incentivising clickbait over retention.</li>
+<li>Launching ads at full load before habit forms.</li>
 </ul>
-<h2 id="follow-up-questions">Follow-up questions</h2>
-<ul>
-<li>What metric would make you kill this after launch?</li>
-<li>Where does a human stay in the loop, and what does that cost at 10x?</li>
-<li>How do you eval this before launch and monitor it after?</li>
-<li>What breaks first at 10x and 100x?</li>
-<li>Build, buy, or partner — and what flips the answer?</li>
-</ul>
+<h2 id="follow-ups-with-answers">Follow-ups, with answers</h2>
+<p><strong>Users demand a chronological following feed.</strong> Ship it as a tab; default stays ranked. Assumed 15% use it daily and retain better — choice is cheap, default is strategy.</p>
+<p><strong>Breaking news happens and Threads looks slow.</strong> Accept it. Link out, show verified sources in topic pages, win the reaction conversation an hour later. Being second on news and first on interests is the position.</p>
+<p><strong>Advertisers ask for X-style reach.</strong> Sell incremental reach over Instagram plus brand safety; price on CPM premium, not volume.</p>
+<p><strong>What kills the creator share?</strong> If payout concentrates in the top 100 creators (&gt;50% of pool), broaden eligibility and weight by retained viewers, not impressions.</p>
 <h2 id="rubric">Rubric</h2>
-<ul>
-<li><strong>Structure and framing</strong> — 20 pts</li>
-<li><strong>Quantification and economics</strong> — 25 pts</li>
-<li><strong>Solution depth and trade-offs</strong> — 25 pts</li>
-<li><strong>Risk, evals and guardrails</strong> — 15 pts</li>
-<li><strong>Communication and recommendation</strong> — 15 pts</li>
-</ul>
-<h2 id="60-90-second-closing">60-90 second closing</h2>
-<p>"My recommendation is the layered path: rules for the safe slice, AI for the ambiguous middle, humans for the high-stakes tail, launched behind an eval gate with [primary metric] and [guardrail] reviewed weekly. The decision flips if [flip condition]. The first thing I would validate this week is [cheapest falsifying experiment]."</p></article><nav class='pager'><a href='0035-apple-services-bundling-strategy.html'>&larr; Apple services bundling strategy</a><a class='next' href='0037-jiomart-vs-blinkit-quick-commerce-entry.html'>JioMart vs Blinkit: quick commerce entry &rarr;</a></nav>
+<p>Exhibit contrasting habit/CPM/moderation 25 · DAU/MAU revenue maths 30 · creator economics 20 · explicit non-goals 15 · alternates 10.</p>
+<h2 id="closing-60-90-seconds">Closing (60–90 seconds)</h2>
+<p>"Threads will not out-X X: news and politics are 35% of their time and 8% of ours, and their graph already owns that habit. Our asset is brand-safe interest conversation monetising at $14 CPM against their $6. So I would build the topic graph, pay creators 55% of ad revenue on their posts, add live sport and entertainment moments, and refuse the outrage economy on purpose. Moving DAU/MAU from 28 to 34% is worth roughly $440M a year in ad run-rate. MAU got us the headline; habit is the business."</p></article><nav class='pager'><a href='0035-apple-services-bundling-strategy.html'>&larr; Apple services bundling strategy</a><a class='next' href='0037-jiomart-vs-blinkit-quick-commerce-entry.html'>JioMart vs Blinkit: quick commerce entry &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt'>Prompt</a><a class='toc-2' href='#clarifying-questions-to-ask-first'>Clarifying questions to ask first</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution-outline'>Model solution outline</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#deployment-aws-google-cloud-azure'>Deployment — AWS / Google Cloud / Azure</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-up-questions'>Follow-up questions</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#60-90-second-closing'>60-90 second closing</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions-and-assumed-answers'>Clarifying questions — and assumed answers</a><a class='toc-2' href='#exhibit-1-the-two-products-in-numbers-hypothetical'>Exhibit 1: the two products in numbers (hypothetical)</a><a class='toc-2' href='#step-by-step-strategy-and-maths'>Step-by-step strategy and maths</a><a class='toc-2' href='#recommendation'>Recommendation</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#two-alternates-and-when-each-wins'>Two alternates, and when each wins</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-ups-with-answers'>Follow-ups, with answers</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#closing-60-90-seconds'>Closing (60–90 seconds)</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

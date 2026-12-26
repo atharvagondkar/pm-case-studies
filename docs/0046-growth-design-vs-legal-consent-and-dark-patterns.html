@@ -78,73 +78,68 @@
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
 <main><article><h1 id="growth-design-vs-legal-consent-and-dark-patterns">Growth design vs legal: consent and dark patterns</h1>
-<blockquote>Company numbers are hypothetical teaching data, not internal or leaked figures.</blockquote>
-<h2 id="prompt">Prompt</h2>
-<p>You are the product management lead facing this situation: <strong>Growth design vs legal: consent and dark patterns</strong>. The interviewer wants a decision, not a survey: clarify, structure, quantify with labelled hypothetical numbers, recommend, and defend the trade-off under follow-ups.</p>
-<h2 id="clarifying-questions-to-ask-first">Clarifying questions to ask first</h2>
-<ul>
-<li>Who is affected, how many, and what does success look like in one metric plus one guardrail?</li>
-<li>What is the time horizon and what is explicitly out of scope?</li>
-<li>What data exists today, and where is it known to lie?</li>
-<li>What constraints are hard: budget, latency, regulation, team size, existing contracts?</li>
-</ul>
-<h2 id="structure">Structure</h2>
-<ol>
-<li><strong>Frame</strong> — restate the problem as an outcome gap with a measurable baseline.</li>
-<li><strong>Segment</strong> — split users/requests by value and risk; the average hides the decision.</li>
-<li><strong>Options</strong> — at least three: do nothing/minimal, the recommended path, and the aggressive path.</li>
-<li><strong>Economics</strong> — cost per successful outcome, not cost per attempt; include human review and failure cost.</li>
-<li><strong>Risk and guardrails</strong> — worst credible failure, detection, rollback, owner.</li>
-<li><strong>Rollout</strong> — smallest measurable launch, eval gate, expansion criteria, kill criterion.</li>
-</ol>
-<h2 id="model-solution-outline">Model solution outline</h2>
-<p>Start from the metric tree: primary outcome, input metrics you control, guardrails you must not break. Hypothetical sizing example (labelled teaching numbers): if 100,000 monthly users hit this flow and 8% fail today, that is 8,000 failures; halving failure at a fully-loaded cost of 2 units per attempt costs 200,000 units to save 4,000 failures — 50 units per saved failure. Compare that with the value of a saved failure before recommending anything. Sensitivity-check the two numbers that flip the decision and say so out loud.</p>
-<p>Then design the intervention in layers: deterministic rules for the known-safe slice, model/AI for the ambiguous middle, human review for the high-stakes tail. Each layer needs an eval set, a quality bar, and monitoring that would catch silent degradation — acceptance rate alone lies, so pair it with outcome and complaint metrics.</p>
-<h2 id="alternate-solutions">Alternate solutions</h2>
-<ul>
-<li><strong>Minimal / rules-first</strong> — wins when volume is low, stakes are high, or data is thin; loses on coverage and maintenance.</li>
-<li><strong>Platform / build-for-reuse</strong> — wins when three or more teams share the problem; loses on time-to-first-value.</li>
-<li><strong>Buy / partner</strong> — wins when the capability is undifferentiated and time matters; loses on unit cost at scale and roadmap control.</li>
-</ul>
-<p>State the evidence that would switch you between these.</p>
-<h2 id="scaling">Scaling</h2>
-<p>At 10x: unit cost, latency tail, and review-queue capacity break first — automate triage, cache, and tier by risk. At 100x: data freshness, abuse, and organisational ownership break — you need platform guardrails, budgets per team, and evals in CI, not heroics.</p>
-<h2 id="deployment-aws-google-cloud-azure">Deployment — AWS / Google Cloud / Azure</h2>
-<div class='table-wrap'><table><thead><tr><th>Layer</th><th>AWS</th><th>Google Cloud</th><th>Azure</th></tr></thead><tbody>
-<tr><td>Model serving</td><td>Bedrock / SageMaker</td><td>Vertex AI / Gemini Enterprise</td><td>Microsoft Foundry / Azure OpenAI</td></tr>
-<tr><td>Retrieval</td><td>OpenSearch / Kendra</td><td>Vertex AI Search</td><td>Azure AI Search</td></tr>
-<tr><td>Orchestration</td><td>Step Functions / Lambda</td><td>Cloud Run / Workflows</td><td>Container Apps / Functions</td></tr>
-<tr><td>Observability</td><td>CloudWatch / X-Ray</td><td>Cloud Monitoring / Trace</td><td>Azure Monitor / App Insights</td></tr>
-<tr><td>Identity &amp; policy</td><td>IAM / SCPs</td><td>IAM / VPC-SC</td><td>Entra ID / Azure Policy</td></tr>
+<blockquote>All figures below are hypothetical teaching data, invented for this case.</blockquote>
+<h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
+<p>Growth team proposes consent and checkout designs that lift opt-ins and conversion: pre-ticked marketing consent, confirm-shaming ("No, I hate saving money"), subscription trial that converts silently, and a hard-to-find cancel flow. Legal objects. You are the PM: decide what ships. Objective: growth that survives regulatory scrutiny and does not torch trust. Constraints: data-protection law requires freely given, specific, informed consent; consumer-protection rules ban dark patterns; app-store policies also apply.</p>
+<h2 id="clarifying-questions-and-assumed-answers">Clarifying questions — and assumed answers</h2>
+<p>What lift does each pattern actually produce, measured how? What is complaint/refund rate on current trial flow? What enforcement exposure exists in our markets? Assumed: growth team's lifts are from short A/B tests measuring opt-in, not downstream value; trial refund requests already run 8% of conversions.</p>
+<h2 id="exhibit-1-pattern-by-pattern-economics-hypothetical">Exhibit 1: pattern-by-pattern economics (hypothetical)</h2>
+<p>Monthly new users 2M; trial starts 300k/month; subscription ₹499/month.</p>
+<div class='table-wrap'><table><thead><tr><th>Pattern</th><th>Claimed lift</th><th>Hidden cost</th><th>Net assessment</th></tr></thead><tbody>
+<tr><td>Pre-ticked marketing consent</td><td>Opt-in 22% → 61% (+780k/mo)</td><td>Consent legally invalid; regulator fine exposure; email engagement of pre-ticked cohort 0.4% vs 3.1% genuine; spam complaints 6x</td><td>List grows, value does not; legal risk real</td></tr>
+<tr><td>Confirm-shaming decline copy</td><td>Opt-in +3pts (+60k/mo)</td><td>Brand damage, screenshot virality; no legal ban in some markets, banned pattern in others</td><td>Small gain, reputational tail risk</td></tr>
+<tr><td>Silent trial conversion (no reminder)</td><td>Trial-to-paid 48% → 57% (+27k subs/mo)</td><td>Refunds 8% → 19% of conversions; chargebacks; app-store policy breach</td><td>See maths below</td></tr>
+<tr><td>Buried cancel flow (5 screens)</td><td>Saves 12% of cancellations</td><td>Support contacts +40k/mo; regulator dark-pattern lists name this explicitly</td><td>Short-term retention, long-term liability</td></tr>
 </tbody></table></div>
-<p>Pick based on data gravity and existing identity, not feature checklists; keep the eval and prompt layer portable.</p>
+<p>Silent-conversion maths: +27k subs × ₹499 = +₹13.5M/month gross. Refunds: conversions rise to 171k, refund rate 19% vs 8% → extra refunds ≈ (0.19×171k − 0.08×144k) ≈ 21k × ₹499 ≈ ₹10.5M/month returned, plus chargeback fees and support handling ~₹1.8M. Net ≈ <strong>+₹1.2M/month</strong> before regulatory fines and rating damage. App rating drop of 0.3 stars (assumed from review analysis) cuts organic installs ~6% = 120k users/month × ₹140 LTV contribution ≈ <strong>₹16.8M/month</strong> destroyed. The pattern is deeply negative once second-order effects are priced.</p>
+<p>Pre-ticked consent maths: +780k emails/month at 0.4% engagement vs genuine 3.1% — incremental engaged users ≈ 3,100/month, worth perhaps ₹0.4M/month in campaign revenue, against fine exposure that in comparable enforcement runs to crores and, worse, a forced consent reset that deletes the entire list's legal basis.</p>
+<h2 id="step-by-step-the-honest-design-that-still-grows">Step-by-step: the honest design that still grows</h2>
+<ol>
+<li><strong>Consent:</strong> unticked box, plain-language value exchange ("Get price-drop alerts for items you viewed — about 2 emails a week"). Test value propositions, not tricks: assumed opt-in 22% → 31% with specific benefit copy = +180k genuine opt-ins/month at 3.1% engagement. Worth more than 780k pre-ticked.</li>
+<li><strong>Trial:</strong> reminder on day 5 of 7 ("Your trial ends in 2 days — ₹499/month after"), one-tap cancel from the reminder. Trial-to-paid may dip 48% → 45%, but refunds fall to ~4% and retained subs' month-3 survival improves (assumed 71% vs 58% for silent converts). LTV per trial start: honest = 0.45 × ₹499 × (1/0.29 monthly churn ≈ 3.4 months… using survival curve ≈ ₹760); silent = 0.57 × ₹499 × ~2.2 months − expected refunds (0.57 × 19% × ₹499 ≈ ₹54) ≈ ₹570. Honest wins on LTV per trial.</li>
+<li><strong>Cancel flow:</strong> 2 screens, save offer once, then confirm. Measure save-offer acceptance (assumed 18% of cancellers) — retention earned by value, not friction.</li>
+<li><strong>Governance:</strong> design review checklist against dark-pattern lists; legal sign-off for consent/subscription flows; growth metrics reported net of refunds, complaints and rating impact. A/B tests for these flows run minimum 28 days to capture refund/churn tails.</li>
+</ol>
+<h2 id="recommendation">Recommendation</h2>
+<p>Reject pre-ticked consent, confirm-shaming and buried cancel outright. Ship honest consent with tested value copy, trial reminders, and a clean cancel with one save offer. Report growth net of refunds and complaints so the team optimises the real number.</p>
+<h2 id="diagram">Diagram</h2>
+<pre><code>[Dark patterns priced honestly]
+  pre-ticked consent / confirm-shaming / silent trial / buried cancel
+      |
+      v
+[Net +Rs1.2M/mo before fines] vs [rating drop destroys ~Rs16.8M/mo]
+      |
+      +-- Consent: specific value copy, genuine opt-in 22% -&gt; 31%
+      +-- Trial: day-5 reminder, one-tap cancel, LTV/trial rises
+      +-- Cancel: clean flow + one honest save offer
+      |
+      v
+[Governance: legal + growth review patterns before ship]</code></pre>
+<h2 id="two-alternates-and-when-each-wins">Two alternates, and when each wins</h2>
+<div class='table-wrap'><table><thead><tr><th>Option</th><th>Maths</th><th>Wins when</th></tr></thead><tbody>
+<tr><td>Ship patterns, accept legal risk</td><td>+₹1.2M/mo net before fines/ratings; tail risk crores</td><td>Never on these numbers; only if enforcement were zero and brand worthless — neither holds</td></tr>
+<tr><td>Maximalist compliance (double opt-in, no save offer)</td><td>Opt-in −40% vs honest single opt-in; retention saves lost</td><td>Regulated sector (banking/health) where consent standard is higher</td></tr>
+</tbody></table></div>
+<h2 id="scaling">Scaling</h2>
+<p>Patterns scale harm: at 10x users, complaint volume and regulator attention scale faster than revenue. Honest design scales trust: genuine opt-ins compound into a reachable audience no platform algorithm can take away. Build consent records (who, when, what copy version) as infrastructure — audits ask for exactly that.</p>
 <h2 id="traps">Traps</h2>
 <ul>
-<li>Solving the stated symptom without checking the baseline or segment mix.</li>
-<li>Quoting model quality without cost per successful outcome.</li>
-<li>No guardrail metric, no rollback, no owner for silent degradation.</li>
-<li>Treating hypothetical numbers as facts instead of labelled assumptions.</li>
+<li>Measuring opt-in lift without engagement, refunds or churn tails.</li>
+<li>Treating legal as a blocker to route around rather than pricing enforcement risk.</li>
+<li>Short A/B tests on flows whose costs arrive at day 30.</li>
+<li>Copy that shames users — screenshots outlive campaigns.</li>
 </ul>
-<h2 id="follow-up-questions">Follow-up questions</h2>
-<ul>
-<li>What metric would make you kill this after launch?</li>
-<li>Where does a human stay in the loop, and what does that cost at 10x?</li>
-<li>How do you eval this before launch and monitor it after?</li>
-<li>What breaks first at 10x and 100x?</li>
-<li>Build, buy, or partner — and what flips the answer?</li>
-</ul>
+<h2 id="follow-ups-with-answers">Follow-ups, with answers</h2>
+<p><strong>Growth lead: "Competitors do it."</strong> Some do, and enforcement actions name them. Our numbers show the patterns barely pay even before fines. Compete on value copy and product, where the lift is durable.</p>
+<p><strong>Legal wants double opt-in everywhere.</strong> Show honest single opt-in meets the legal standard with records kept; reserve double opt-in for sensitive categories. Compliance beyond the standard has a real growth cost — price it jointly.</p>
+<p><strong>Trial reminder will cut conversion — prove LTV claim.</strong> Run 28-day test measuring revenue per trial start net of refunds at day 60. Pre-commit to the metric so the argument is settled by data.</p>
+<p><strong>What if a pattern is legal in market A, banned in B?</strong> Ship the honest design globally; maintaining two consent stacks costs more than the pattern earns and invites copy-paste violations.</p>
 <h2 id="rubric">Rubric</h2>
-<ul>
-<li><strong>Structure and framing</strong> — 20 pts</li>
-<li><strong>Quantification and economics</strong> — 25 pts</li>
-<li><strong>Solution depth and trade-offs</strong> — 25 pts</li>
-<li><strong>Risk, evals and guardrails</strong> — 15 pts</li>
-<li><strong>Communication and recommendation</strong> — 15 pts</li>
-</ul>
-<h2 id="60-90-second-closing">60-90 second closing</h2>
-<p>"My recommendation is the layered path: rules for the safe slice, AI for the ambiguous middle, humans for the high-stakes tail, launched behind an eval gate with [primary metric] and [guardrail] reviewed weekly. The decision flips if [flip condition]. The first thing I would validate this week is [cheapest falsifying experiment]."</p></article><nav class='pager'><a href='0045-payment-outage-during-peak-incident-leadership.html'>&larr; Payment outage during peak: incident leadership</a><a class='next' href='0047-feature-flag-experiment-harmed-users-rollback-decision.html'>Feature flag experiment harmed users: rollback decision &rarr;</a></nav>
+<p>Pattern economics incl. second-order costs 35 · honest alternative with LTV maths 30 · governance/measurement 20 · alternates 15.</p>
+<h2 id="closing-60-90-seconds">Closing (60–90 seconds)</h2>
+<p>"Priced honestly, these patterns do not pay. Silent trial conversion nets about ₹1.2M a month before refunds fully land, and a 0.3-star rating drop destroys roughly ₹17M a month in organic installs. Pre-ticked consent adds 780,000 emails that engage at 0.4% and carry fine exposure. The honest versions grow better: specific value copy lifts genuine opt-in from 22 to 31%, trial reminders raise LTV per trial start from about ₹570 to ₹760, and a clean cancel with one save offer retains on value. Growth that survives an audit is the only growth we get to keep."</p></article><nav class='pager'><a href='0045-payment-outage-during-peak-incident-leadership.html'>&larr; Payment outage during peak: incident leadership</a><a class='next' href='0047-feature-flag-experiment-harmed-users-rollback-decision.html'>Feature flag experiment harmed users: rollback decision &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt'>Prompt</a><a class='toc-2' href='#clarifying-questions-to-ask-first'>Clarifying questions to ask first</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution-outline'>Model solution outline</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#deployment-aws-google-cloud-azure'>Deployment — AWS / Google Cloud / Azure</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-up-questions'>Follow-up questions</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#60-90-second-closing'>60-90 second closing</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions-and-assumed-answers'>Clarifying questions — and assumed answers</a><a class='toc-2' href='#exhibit-1-pattern-by-pattern-economics-hypothetical'>Exhibit 1: pattern-by-pattern economics (hypothetical)</a><a class='toc-2' href='#step-by-step-the-honest-design-that-still-grows'>Step-by-step: the honest design that still grows</a><a class='toc-2' href='#recommendation'>Recommendation</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#two-alternates-and-when-each-wins'>Two alternates, and when each wins</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-ups-with-answers'>Follow-ups, with answers</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#closing-60-90-seconds'>Closing (60–90 seconds)</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

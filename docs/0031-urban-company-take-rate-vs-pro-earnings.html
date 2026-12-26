@@ -78,73 +78,67 @@
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
 <main><article><h1 id="urban-company-take-rate-vs-pro-earnings">Urban Company take rate vs pro earnings</h1>
-<blockquote>Company numbers are hypothetical teaching data, not internal or leaked figures.</blockquote>
-<h2 id="prompt">Prompt</h2>
-<p>You are the product management lead facing this situation: <strong>Urban Company take rate vs pro earnings</strong>. The interviewer wants a decision, not a survey: clarify, structure, quantify with labelled hypothetical numbers, recommend, and defend the trade-off under follow-ups.</p>
-<h2 id="clarifying-questions-to-ask-first">Clarifying questions to ask first</h2>
-<ul>
-<li>Who is affected, how many, and what does success look like in one metric plus one guardrail?</li>
-<li>What is the time horizon and what is explicitly out of scope?</li>
-<li>What data exists today, and where is it known to lie?</li>
-<li>What constraints are hard: budget, latency, regulation, team size, existing contracts?</li>
-</ul>
-<h2 id="structure">Structure</h2>
-<ol>
-<li><strong>Frame</strong> — restate the problem as an outcome gap with a measurable baseline.</li>
-<li><strong>Segment</strong> — split users/requests by value and risk; the average hides the decision.</li>
-<li><strong>Options</strong> — at least three: do nothing/minimal, the recommended path, and the aggressive path.</li>
-<li><strong>Economics</strong> — cost per successful outcome, not cost per attempt; include human review and failure cost.</li>
-<li><strong>Risk and guardrails</strong> — worst credible failure, detection, rollback, owner.</li>
-<li><strong>Rollout</strong> — smallest measurable launch, eval gate, expansion criteria, kill criterion.</li>
-</ol>
-<h2 id="model-solution-outline">Model solution outline</h2>
-<p>Start from the metric tree: primary outcome, input metrics you control, guardrails you must not break. Hypothetical sizing example (labelled teaching numbers): if 100,000 monthly users hit this flow and 8% fail today, that is 8,000 failures; halving failure at a fully-loaded cost of 2 units per attempt costs 200,000 units to save 4,000 failures — 50 units per saved failure. Compare that with the value of a saved failure before recommending anything. Sensitivity-check the two numbers that flip the decision and say so out loud.</p>
-<p>Then design the intervention in layers: deterministic rules for the known-safe slice, model/AI for the ambiguous middle, human review for the high-stakes tail. Each layer needs an eval set, a quality bar, and monitoring that would catch silent degradation — acceptance rate alone lies, so pair it with outcome and complaint metrics.</p>
-<h2 id="alternate-solutions">Alternate solutions</h2>
-<ul>
-<li><strong>Minimal / rules-first</strong> — wins when volume is low, stakes are high, or data is thin; loses on coverage and maintenance.</li>
-<li><strong>Platform / build-for-reuse</strong> — wins when three or more teams share the problem; loses on time-to-first-value.</li>
-<li><strong>Buy / partner</strong> — wins when the capability is undifferentiated and time matters; loses on unit cost at scale and roadmap control.</li>
-</ul>
-<p>State the evidence that would switch you between these.</p>
-<h2 id="scaling">Scaling</h2>
-<p>At 10x: unit cost, latency tail, and review-queue capacity break first — automate triage, cache, and tier by risk. At 100x: data freshness, abuse, and organisational ownership break — you need platform guardrails, budgets per team, and evals in CI, not heroics.</p>
-<h2 id="deployment-aws-google-cloud-azure">Deployment — AWS / Google Cloud / Azure</h2>
-<div class='table-wrap'><table><thead><tr><th>Layer</th><th>AWS</th><th>Google Cloud</th><th>Azure</th></tr></thead><tbody>
-<tr><td>Model serving</td><td>Bedrock / SageMaker</td><td>Vertex AI / Gemini Enterprise</td><td>Microsoft Foundry / Azure OpenAI</td></tr>
-<tr><td>Retrieval</td><td>OpenSearch / Kendra</td><td>Vertex AI Search</td><td>Azure AI Search</td></tr>
-<tr><td>Orchestration</td><td>Step Functions / Lambda</td><td>Cloud Run / Workflows</td><td>Container Apps / Functions</td></tr>
-<tr><td>Observability</td><td>CloudWatch / X-Ray</td><td>Cloud Monitoring / Trace</td><td>Azure Monitor / App Insights</td></tr>
-<tr><td>Identity &amp; policy</td><td>IAM / SCPs</td><td>IAM / VPC-SC</td><td>Entra ID / Azure Policy</td></tr>
+<blockquote>All figures below are hypothetical teaching data, invented for this case.</blockquote>
+<h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
+<p>Urban Company takes a commission (take rate) from every home-service job. Finance wants take rate up 3 points; pros say earnings after travel, consumables and idle time are too thin, and churn is rising in repairs. Decide the take-rate policy. Objective: contribution per job up, without pro churn rising in scarce categories. Constraints: customer prices cannot rise more than 5% this year; pros are partners, not employees, so earnings floors must be framed as partner guarantees.</p>
+<h2 id="clarifying-questions-and-assumed-answers">Clarifying questions — and assumed answers</h2>
+<p>Which categories are supply-constrained vs demand-constrained? What do pros actually net per hour after costs? Where does churn bite — new pros or tenured? Assumed: cleaning is demand-constrained (plenty of pros), AC/appliance repair is supply-constrained in summer; churn is worst in months 2–4.</p>
+<h2 id="exhibit-1-unit-economics-per-job-hypothetical">Exhibit 1: unit economics per job (hypothetical)</h2>
+<div class='table-wrap'><table><thead><tr><th>Category</th><th>Jobs/mo</th><th>Avg ticket</th><th>Take rate</th><th>UC revenue</th><th>Pro gross</th><th>Pro costs*</th><th>Pro net/job</th><th>Jobs/day/pro</th></tr></thead><tbody>
+<tr><td>Cleaning</td><td>400k</td><td>₹700</td><td>25%</td><td>₹175</td><td>₹525</td><td>₹140</td><td>₹385</td><td>4</td></tr>
+<tr><td>Salon at home</td><td>250k</td><td>₹1,100</td><td>28%</td><td>₹308</td><td>₹792</td><td>₹220</td><td>₹572</td><td>4</td></tr>
+<tr><td>AC/appliance repair</td><td>200k</td><td>₹900</td><td>22%</td><td>₹198</td><td>₹702</td><td>₹260</td><td>₹442</td><td>3</td></tr>
+<tr><td>Plumbing/electrical</td><td>150k</td><td>₹650</td><td>22%</td><td>₹143</td><td>₹507</td><td>₹180</td><td>₹327</td><td>4</td></tr>
 </tbody></table></div>
-<p>Pick based on data gravity and existing identity, not feature checklists; keep the eval and prompt layer portable.</p>
+<p>*Travel, consumables, tools amortisation. Blended take revenue = 400k×175 + 250k×308 + 200k×198 + 150k×143 = ₹70M + ₹77M + ₹39.6M + ₹21.5M ≈ <strong>₹208M/month</strong>. Support, refunds and payment costs run ₹55/job = ₹55M, leaving contribution ≈ ₹153M before fixed costs.</p>
+<p>Pro monthly net: cleaning 4 jobs × 24 days × ₹385 ≈ <strong>₹37k</strong>; repair 3 × 24 × ₹442 ≈ <strong>₹32k</strong>, with summer peaks and winter troughs. A repair pro's outside option (own shop, local aggregator) is ~₹35k with no rating pressure. That gap is the churn story.</p>
+<h2 id="step-by-step-what-a-uniform-3-points-does">Step-by-step: what a uniform +3 points does</h2>
+<p>Total GMV = 400k×700 + 250k×1,100 + 200k×900 + 150k×650 = ₹280M + ₹275M + ₹180M + ₹97.5M = ₹832.5M. A uniform +3 points gains 3% × ₹832.5M = <strong>₹25M/month</strong>. But pro net falls ₹21–₹33/job. Model the drag: repair pro churn 6% → 9%/month in peak; replacing a trained repair pro costs ~₹18k (recruiting, training, kit, early refunds). With 8,000 repair pros, +3 points of churn = 240 extra exits × ₹18k = <strong>₹4.3M/month</strong>. Unfilled peak demand at 4% of repair jobs: 8,000 jobs × (₹198 − ₹55) ≈ <strong>₹1.1M</strong> lost contribution. Rushed jobs push rework 3% → 5%; each rework costs ₹450, so 200k × 2% × ₹450 = <strong>₹1.8M/month</strong>. Total drag ≈ ₹7.2M against ₹25M gain — finance wins the spreadsheet while the marketplace loses its scarcest supply heading into summer, and repeat customers who got no pro do not come back.</p>
+<h2 id="recommendation-differentiated-take-with-an-earnings-floor">Recommendation: differentiated take with an earnings floor</h2>
+<ul>
+<li><strong>Cleaning 25% → 27%</strong> (demand-constrained; pro net ₹37k vs ~₹28k outside option): +2% × ₹280M = <strong>+₹5.6M/month</strong>.</li>
+<li><strong>Salon stays 28%</strong>; sell consumable kits at cost-plus to cut pro costs ₹220 → ₹185, raising pro net without touching take.</li>
+<li><strong>Repair 22% → 18% in peak months (Mar–Jun)</strong>, 22% off-peak, plus a minimum-earnings guarantee: pros available 6 days/week accepting 90% of assigned jobs are topped up to ₹40k/month. Cost: −4% × ₹180M for 4 months ≈ −₹2.4M/month averaged, plus top-ups ~₹1.5M/month. Benefit: churn held at 6%, peak fulfilment protected.</li>
+<li><strong>Plumbing/electrical 22% → 24%</strong>, with take at 10% for a new pro's first 10 jobs (months 2–4 churn is an onboarding problem): net ≈ <strong>+₹1.4M/month</strong> after ramp cost.</li>
+</ul>
+<p>Net: +5.6 + 1.4 − 2.4 − 1.5 ≈ <strong>+₹3.1M/month</strong> durable contribution. Present it to finance as trading ₹25M of fragile gain for ₹3M plus a supply moat; if more is needed, cleaning to 28% (+₹2.8M) before touching repair.</p>
+<h2 id="diagram">Diagram</h2>
+<pre><code>[Categories are not one market]
+  Cleaning Rs37k net vs Rs28k outside  -&gt; take 25% -&gt; 27%
+  Salon Rs572/job, supply OK           -&gt; hold 28%, cut pro costs
+  Repair Rs32k net vs Rs35k outside    -&gt; take 22% -&gt; 18% in peak
+  Plumbing/electrical                  -&gt; 22% -&gt; 24%, new-pro ramp
+      |
+      v
+[Earnings floor Rs40k for available pros] -&gt; net +~Rs3.1M/mo durable
+      |
+      v
+[Auto-revert if churn/fulfilment guardrails breach]</code></pre>
+<h2 id="two-alternates-and-when-each-wins">Two alternates, and when each wins</h2>
+<div class='table-wrap'><table><thead><tr><th>Option</th><th>Maths</th><th>Wins when</th></tr></thead><tbody>
+<tr><td>Uniform +3 points</td><td>+₹25M/mo gross, ~₹7M drag, churn concentrated in repair</td><td>Supply is abundant everywhere and outside options are weak</td></tr>
+<tr><td>Flat pro subscription ₹2,999/mo, take 10%</td><td>A 96-job cleaning pro pays ₹3k vs ₹16.8k commission today; UC loses ~₹13.8k/pro unless volume explodes</td><td>Pros value predictability above all and UC wants to be a tools/SaaS business, not a marketplace</td></tr>
+</tbody></table></div>
+<h2 id="scaling">Scaling</h2>
+<p>At 5x jobs, take rates need category-by-city granularity: repair scarcity in Delhi summer differs from Bengaluru. Run take-rate experiments per category-city cell with the bottom decile of pro earnings as guardrail — that decile churns first, averages hide it. Earnings guarantees need anti-gaming rules: online-but-rejecting-far-jobs behaviour must reduce top-up eligibility.</p>
 <h2 id="traps">Traps</h2>
 <ul>
-<li>Solving the stated symptom without checking the baseline or segment mix.</li>
-<li>Quoting model quality without cost per successful outcome.</li>
-<li>No guardrail metric, no rollback, no owner for silent degradation.</li>
-<li>Treating hypothetical numbers as facts instead of labelled assumptions.</li>
+<li>Quoting pro gross instead of net after travel and consumables.</li>
+<li>Averaging across categories when the binding constraint is peak-season repair supply.</li>
+<li>Raising take and customer price together — demand and supply shrink simultaneously.</li>
+<li>Ignoring rework and refund costs when pros rush to protect hourly earnings.</li>
 </ul>
-<h2 id="follow-up-questions">Follow-up questions</h2>
-<ul>
-<li>What metric would make you kill this after launch?</li>
-<li>Where does a human stay in the loop, and what does that cost at 10x?</li>
-<li>How do you eval this before launch and monitor it after?</li>
-<li>What breaks first at 10x and 100x?</li>
-<li>Build, buy, or partner — and what flips the answer?</li>
-</ul>
+<h2 id="follow-ups-with-answers">Follow-ups, with answers</h2>
+<p><strong>Pros demand take capped at 15% — response?</strong> Show the stack: at 15% on cleaning, UC revenue ₹105 vs ₹55 variable cost leaves ₹50 for training, insurance and demand generation. Offer the earnings floor and kit subsidies — worth more to a pro than two points of take.</p>
+<p><strong>How do you test without angering pros?</strong> Randomise by city-category cell for new pros; existing pros keep terms for 6 months. Measure churn, rework, fulfilment — not just revenue.</p>
+<p><strong>What if cleaning pros churn at 27%?</strong> Pre-committed revert: churn above 7%/month or fulfilment below 96% automatically rolls the increase back.</p>
+<p><strong>Customer price +5% instead?</strong> Cleaning +₹35; at elasticity −0.8 volume falls 4% (16k jobs, ~₹1.9M contribution lost) while UC's 25% share of the rise on the remaining 384k jobs ≈ +₹3.4M, for a net of roughly +₹1.4M after the volume loss. Viable — but spend it on repair pro earnings, not margin.</p>
 <h2 id="rubric">Rubric</h2>
-<ul>
-<li><strong>Structure and framing</strong> — 20 pts</li>
-<li><strong>Quantification and economics</strong> — 25 pts</li>
-<li><strong>Solution depth and trade-offs</strong> — 25 pts</li>
-<li><strong>Risk, evals and guardrails</strong> — 15 pts</li>
-<li><strong>Communication and recommendation</strong> — 15 pts</li>
-</ul>
-<h2 id="60-90-second-closing">60-90 second closing</h2>
-<p>"My recommendation is the layered path: rules for the safe slice, AI for the ambiguous middle, humans for the high-stakes tail, launched behind an eval gate with [primary metric] and [guardrail] reviewed weekly. The decision flips if [flip condition]. The first thing I would validate this week is [cheapest falsifying experiment]."</p></article><nav class='pager'><a href='0030-convert-spotify-free-users-to-premium.html'>&larr; Convert Spotify free users to Premium</a><a class='next' href='0032-saas-per-seat-to-usage-based-pricing.html'>SaaS: per-seat to usage-based pricing &rarr;</a></nav>
+<p>Per-category unit economics incl. pro net 30 · churn/replacement costing 20 · differentiated recommendation with floor 25 · alternates 10 · guardrails and test design 15.</p>
+<h2 id="closing-60-90-seconds">Closing (60–90 seconds)</h2>
+<p>"A uniform three-point rise earns ₹25M a month on paper and spends it back on repair-pro churn, unfilled peak jobs and rework. These categories are not one market: cleaning pros net ₹37k against a ₹28k outside option, repair pros net ₹32k against ₹35k. So raise take where supply is plentiful, cut it in peak-season repair, and guarantee a ₹40k floor for available pros. That nets about ₹3M a month of durable contribution and protects the scarcest supply we have — which is what take rate is ultimately buying."</p></article><nav class='pager'><a href='0030-convert-spotify-free-users-to-premium.html'>&larr; Convert Spotify free users to Premium</a><a class='next' href='0032-saas-per-seat-to-usage-based-pricing.html'>SaaS: per-seat to usage-based pricing &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt'>Prompt</a><a class='toc-2' href='#clarifying-questions-to-ask-first'>Clarifying questions to ask first</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution-outline'>Model solution outline</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#deployment-aws-google-cloud-azure'>Deployment — AWS / Google Cloud / Azure</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-up-questions'>Follow-up questions</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#60-90-second-closing'>60-90 second closing</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions-and-assumed-answers'>Clarifying questions — and assumed answers</a><a class='toc-2' href='#exhibit-1-unit-economics-per-job-hypothetical'>Exhibit 1: unit economics per job (hypothetical)</a><a class='toc-2' href='#step-by-step-what-a-uniform-3-points-does'>Step-by-step: what a uniform +3 points does</a><a class='toc-2' href='#recommendation-differentiated-take-with-an-earnings-floor'>Recommendation: differentiated take with an earnings floor</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#two-alternates-and-when-each-wins'>Two alternates, and when each wins</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-ups-with-answers'>Follow-ups, with answers</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#closing-60-90-seconds'>Closing (60–90 seconds)</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

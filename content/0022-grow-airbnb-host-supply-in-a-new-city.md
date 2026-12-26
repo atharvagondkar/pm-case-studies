@@ -5,81 +5,89 @@ order: 22
 ---
 # Grow Airbnb host supply in a new city
 
-> Company numbers are hypothetical teaching data, not internal or leaked figures.
+> All figures below are hypothetical teaching numbers, not internal data.
 
+## Prompt, objective, constraints
 
-## Prompt
+Grow Airbnb host supply in a new city. Objective: reach liquidity — enough quality listings in the right neighbourhoods that guests find and book — without buying low-quality supply that destroys trust. Constraints: local regulation (registration, night caps), housing politics, competitor presence, and host acquisition cost. Success: booked nights and guest conversion in target zones, with host retention and listing quality thresholds met.
 
-You are the product management lead facing this situation: **Grow Airbnb host supply in a new city**. The interviewer wants a decision, not a survey: clarify, structure, quantify with labelled hypothetical numbers, recommend, and defend the trade-off under follow-ups.
+## Clarifying questions
 
-## Clarifying questions to ask first
-
-- Who is affected, how many, and what does success look like in one metric plus one guardrail?
-- What is the time horizon and what is explicitly out of scope?
-- What data exists today, and where is it known to lie?
-- What constraints are hard: budget, latency, regulation, team size, existing contracts?
+- City profile: tourist, business, events-driven? Existing guest demand searching but not booking?
+- Regulation: registration, caps, zoning, tax collection requirements?
+- Supply target: entire homes, private rooms, or professional hosts?
+- Budget and timeline: launch in a quarter or build over a year?
+- Quality bar: minimum rating, response time, photo standards?
 
 ## Structure
 
-1. **Frame** — restate the problem as an outcome gap with a measurable baseline.
-2. **Segment** — split users/requests by value and risk; the average hides the decision.
-3. **Options** — at least three: do nothing/minimal, the recommended path, and the aggressive path.
-4. **Economics** — cost per successful outcome, not cost per attempt; include human review and failure cost.
-5. **Risk and guardrails** — worst credible failure, detection, rollback, owner.
-6. **Rollout** — smallest measurable launch, eval gate, expansion criteria, kill criterion.
+Measure demand first (searches, failed searches, prices), pick launch neighbourhoods, segment host types, design acquisition and onboarding per segment, and gate growth on quality and regulatory compliance.
 
-## Model solution outline
+## Model solution
 
-Start from the metric tree: primary outcome, input metrics you control, guardrails you must not break. Hypothetical sizing example (labelled teaching numbers): if 100,000 monthly users hit this flow and 8% fail today, that is 8,000 failures; halving failure at a fully-loaded cost of 2 units per attempt costs 200,000 units to save 4,000 failures — 50 units per saved failure. Compare that with the value of a saved failure before recommending anything. Sensitivity-check the two numbers that flip the decision and say so out loud.
+**Demand-led targeting.** Analyse searches for the city, conversion gaps versus comparable cities, hotel prices/occupancy, and event calendar. Hypothetical: 80,000 monthly searches, booking conversion 2% versus 4% in mature cities, average nightly price $110. Liquidity target: listings covering top 5 neighbourhoods with enough choice that search-to-book conversion reaches 3.5%. Working backwards: if each active listing yields 8 booked nights/month and target is 12,000 booked nights/month in year one, need ~1,500 active quality listings — not 10,000 dormant ones.
 
-Then design the intervention in layers: deterministic rules for the known-safe slice, model/AI for the ambiguous middle, human review for the high-stakes tail. Each layer needs an eval set, a quality bar, and monitoring that would catch silent degradation — acceptance rate alone lies, so pair it with outcome and complaint metrics.
+**Host segmentation.** (1) Occasional hosts (spare room/second home): motivated by income, need trust, insurance, and easy onboarding. (2) Professional operators (5–50 units): motivated by occupancy and tools, need API/channel management and pricing data. (3) Boutique hotels/aparthotels: need distribution, bring instant quality supply. Each gets a different pitch, onboarding, and success metric; one generic "become a host" campaign underperforms all three.
+
+**Acquisition channels.** Referrals from existing hosts in nearby cities, partnerships with property managers and relocation firms, local events and host meetups, targeted outreach to short-term-rental licence holders where public, and search/social ads with earnings calculators using honest local data (median, not top-decile, earnings). Incentives: first-booking bonus or professional photography for quality listings, paid on completed stays, not signups — paying for signups buys dormant, low-quality supply.
+
+**Onboarding and quality.** Guided listing creation with photo standards, pricing suggestions from comparable listings, calendar sync, and regulatory registration built into flow (permit number fields, night-cap tracking, tax collection). First-booking support: co-host marketplace for hosts who want hands-off, cleaning partners, and response-time coaching. Quality gates: listings below rating/response thresholds lose search prominence; repeat safety issues remove supply.
+
+**Quantification (hypothetical).** Acquire 1,500 active listings at blended CAC $180 (referrals cheaper, ads dearer) = $270,000. Each listing: 8 nights/month × $110 × 15% take ≈ $132/month revenue; payback ≈ 1.4 months per listing if occupancy holds. Sensitivity: if occupancy is 4 nights, payback doubles and host churn rises — earnings honesty in acquisition prevents the churn spiral. Track cohort host retention at 6 months and booked nights per listing, not listings created.
+
+**Regulatory and community.** Engage city authorities early, collect and remit taxes, enforce caps, share aggregated data, and position occasional hosts as the story — housing-affordability backlash targets professional conversion of long-term rentals. Supply growth that triggers a ban is negative growth.
+
+**First-year operating rhythm.** Weekly: search-to-book conversion, booked nights per listing, host response and rating distribution by neighbourhood. Monthly: host cohort retention, earnings versus acquisition promises, regulatory compliance audit. Quarterly: neighbourhood expansion decisions based on failed-search demand, not host enthusiasm alone. A local host community manager who knows building societies, local events, and city officials is worth more than another acquisition channel. Supply quality compounds: early great stays produce reviews that make the next host easier to recruit.
+
+## Diagram
+
+```text
+[Demand map: searches, sold-out nights, price] -> target neighbourhoods
+      |
+      v
+[Host segments: occasional / professional / reluctant] -> tailored pitch
+      |
+      v
+[Channels: referrals, local partners, events] -> onboarding + quality bar
+      |
+      v
+[First bookings + host earnings proof] -> retention of supply
+      |
+      v
+[Regulatory/community licence] -> payback ~1.4 months per listing
+```
 
 ## Alternate solutions
 
-- **Minimal / rules-first** — wins when volume is low, stakes are high, or data is thin; loses on coverage and maintenance.
-- **Platform / build-for-reuse** — wins when three or more teams share the problem; loses on time-to-first-value.
-- **Buy / partner** — wins when the capability is undifferentiated and time matters; loses on unit cost at scale and roadmap control.
-State the evidence that would switch you between these.
+- **Buy supply with large signup bonuses:** wins listing count fast; loses on quality, dormancy, and host expectations when bonuses end.
+- **Partner exclusively with professional operators:** wins speed and consistency; loses community story, regulatory goodwill, and margin to operator leverage.
 
-## Scaling
+## Scaling and deployment
 
-At 10x: unit cost, latency tail, and review-queue capacity break first — automate triage, cache, and tier by risk. At 100x: data freshness, abuse, and organisational ownership break — you need platform guardrails, budgets per team, and evals in CI, not heroics.
-
-## Deployment — AWS / Google Cloud / Azure
-
-| Layer | AWS | Google Cloud | Azure |
-| --- | --- | --- | --- |
-| Model serving | Bedrock / SageMaker | Vertex AI / Gemini Enterprise | Microsoft Foundry / Azure OpenAI |
-| Retrieval | OpenSearch / Kendra | Vertex AI Search | Azure AI Search |
-| Orchestration | Step Functions / Lambda | Cloud Run / Workflows | Container Apps / Functions |
-| Observability | CloudWatch / X-Ray | Cloud Monitoring / Trace | Azure Monitor / App Insights |
-| Identity & policy | IAM / SCPs | IAM / VPC-SC | Entra ID / Azure Policy |
-
-Pick based on data gravity and existing identity, not feature checklists; keep the eval and prompt layer portable.
+Host onboarding, pricing suggestions, regulatory rules engine per city, and trust/safety systems. Cloud: AWS (Step Functions onboarding, DynamoDB listings, SageMaker pricing), Google Cloud (Cloud Run, Firestore, Vertex AI), Azure (Container Apps, Cosmos DB, Azure ML). Photo quality checks via vision models with human review for edge cases. Multi-city rollout reuses the playbook but revalidates regulation and neighbourhood demand each time — copy-paste launches fail on local law.
 
 ## Traps
 
-- Solving the stated symptom without checking the baseline or segment mix.
-- Quoting model quality without cost per successful outcome.
-- No guardrail metric, no rollback, no owner for silent degradation.
-- Treating hypothetical numbers as facts instead of labelled assumptions.
+- Counting listings created instead of booked nights and host retention.
+- Advertising top-decile earnings; median hosts feel deceived and churn.
+- Ignoring regulation until enforcement arrives.
+- Supply in wrong neighbourhoods: citywide count hides illiquidity where guests search.
+- Professional supply crowding out occasional hosts and triggering housing backlash.
 
-## Follow-up questions
+## Interview follow-ups
 
-- What metric would make you kill this after launch?
-- Where does a human stay in the loop, and what does that cost at 10x?
-- How do you eval this before launch and monitor it after?
-- What breaks first at 10x and 100x?
-- Build, buy, or partner — and what flips the answer?
+**Q: Demand exists but hosts will not join — why?** Trust, regulation fear, or earnings uncertainty; interview non-joiners, offer co-hosting and guarantees, publish median earnings.
 
-## Rubric
+**Q: Competitor entrenched?** Differentiate on guest quality, host tools, and insurance; target underserved neighbourhoods/segments first.
 
-- **Structure and framing** — 20 pts
-- **Quantification and economics** — 25 pts
-- **Solution depth and trade-offs** — 25 pts
-- **Risk, evals and guardrails** — 15 pts
-- **Communication and recommendation** — 15 pts
+**Q: Quality incident early?** Fast removal, guest rebooking, transparent communication; early trust defines the market.
 
-## 60-90 second closing
+**Q: When is the city "launched"?** Search-to-book conversion and booked nights per listing near mature-city benchmarks for two consecutive months.
 
-"My recommendation is the layered path: rules for the safe slice, AI for the ambiguous middle, humans for the high-stakes tail, launched behind an eval gate with [primary metric] and [guardrail] reviewed weekly. The decision flips if [flip condition]. The first thing I would validate this week is [cheapest falsifying experiment]."
+## Scoring rubric
+
+Strong answers start from demand and liquidity maths, segment hosts, pay incentives on completed stays, and handle regulation. Weak answers propose ads and signup bonuses.
+
+## 60–90 second closing
+
+"Supply growth starts with demand: where guests search, where conversion fails, and how many booked nights liquidity requires. Hypothetically, 12,000 booked nights a month at eight nights per listing means about 1,500 active quality listings in the right five neighbourhoods — not 10,000 dormant signups. I would segment occasional hosts, professional operators, and boutique properties, acquire through referrals and partnerships, pay incentives on completed stays, and build registration, tax, and night-cap compliance into onboarding. At $180 blended acquisition cost and roughly $132 monthly revenue per listing, payback is about six weeks if occupancy holds. Judge success by booked nights, guest conversion, and host retention."

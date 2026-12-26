@@ -5,81 +5,90 @@ order: 14
 ---
 # Define success metrics for Instagram Reels
 
-> Company numbers are hypothetical teaching data, not internal or leaked figures.
+> All figures below are hypothetical teaching numbers, not internal data.
 
+## Prompt, objective, constraints
 
-## Prompt
+Define success metrics for Instagram Reels. Objective: a metric system that tells the team whether Reels is winning — for viewers, creators, and the business — without incentivising addictive or low-quality content. Constraints: Reels competes with TikTok/YouTube Shorts for attention and creator supply; watch time alone rewards outrage and loops; metrics must be actionable by ranking, creation, and distribution teams. Success: a north-star plus input and guardrail metrics, each with definition, segment, and decision it informs.
 
-You are the product management lead facing this situation: **Define success metrics for Instagram Reels**. The interviewer wants a decision, not a survey: clarify, structure, quantify with labelled hypothetical numbers, recommend, and defend the trade-off under follow-ups.
+## Clarifying questions
 
-## Clarifying questions to ask first
-
-- Who is affected, how many, and what does success look like in one metric plus one guardrail?
-- What is the time horizon and what is explicitly out of scope?
-- What data exists today, and where is it known to lie?
-- What constraints are hard: budget, latency, regulation, team size, existing contracts?
+- Stage: growth, maturity, or monetisation emphasis? Metric weights shift by stage.
+- Primary stakeholder: viewer satisfaction, creator earnings, or advertiser value?
+- Surfaces: Reels tab, feed, explore, Facebook cross-posting — counted together?
+- Time horizon: daily engagement or long-term retention of viewers and creators?
+- Any regulatory/wellbeing constraints on teen usage metrics?
 
 ## Structure
 
-1. **Frame** — restate the problem as an outcome gap with a measurable baseline.
-2. **Segment** — split users/requests by value and risk; the average hides the decision.
-3. **Options** — at least three: do nothing/minimal, the recommended path, and the aggressive path.
-4. **Economics** — cost per successful outcome, not cost per attempt; include human review and failure cost.
-5. **Risk and guardrails** — worst credible failure, detection, rollback, owner.
-6. **Rollout** — smallest measurable launch, eval gate, expansion criteria, kill criterion.
+Start from the value exchange: viewers get entertainment/discovery, creators get audience and income, Instagram gets retention and ads. Build a tree: north-star, viewer inputs, creator inputs, business outputs, and guardrails that veto growth.
 
-## Model solution outline
+## Model solution
 
-Start from the metric tree: primary outcome, input metrics you control, guardrails you must not break. Hypothetical sizing example (labelled teaching numbers): if 100,000 monthly users hit this flow and 8% fail today, that is 8,000 failures; halving failure at a fully-loaded cost of 2 units per attempt costs 200,000 units to save 4,000 failures — 50 units per saved failure. Compare that with the value of a saved failure before recommending anything. Sensitivity-check the two numbers that flip the decision and say so out loud.
+**North-star.** Weekly satisfied viewers: users who watched Reels on 3+ days in a week and reported satisfaction (survey-sampled) or showed strong positive signals (shares, saves, follows from Reels) without heavy negative signals (hides, "not interested", rapid skips). It beats raw watch time because it requires return behaviour plus quality, and beats DAU because it is Reels-specific. Hypothetical illustration: 800M weekly Reels viewers, 55% meeting the satisfied definition = 440M north-star users; target growth via quality, not session lengthening.
 
-Then design the intervention in layers: deterministic rules for the known-safe slice, model/AI for the ambiguous middle, human review for the high-stakes tail. Each layer needs an eval set, a quality bar, and monitoring that would catch silent degradation — acceptance rate alone lies, so pair it with outcome and complaint metrics.
+**Viewer input metrics.** Reach (% of Instagram WAU watching Reels), sessions per viewer per week, completion rate by video length band, share/save rate per 1,000 views (intent signals stronger than likes), follow-from-Reel rate, and discovery diversity (share of views from accounts not followed). Funnel: impression → 3-second view → completion → interaction → follow. Each maps to a team lever: ranking (completion, shares), creation tools (supply quality), distribution (reach).
+
+**Creator input metrics.** Weekly active creators posting Reels, median views per Reel for mid-tier creators (not just mean, which stars dominate), creator retention at 90 days, earnings per creator where monetised, and time-to-first-1,000-views for new creators. A healthy ecosystem needs the median creator to feel progress; if only the top 0.1% grow, supply churns to competitors.
+
+**Business metrics.** Ad impressions and revenue per 1,000 Reels views, advertiser repeat rate, and incremental Instagram retention attributable to Reels (holdout-measured). Monetisation must not cannibalise feed/story revenue without net gain; report incremental, not gross.
+
+**Guardrails.** Negative feedback rate (hides/reports per 1,000 views), misinformation and borderline content prevalence in recommendations (sampled human review), teen session length distribution and late-night usage, creator concentration (share of views to top 1% creators), and originality rate (reposted/watermarked content share). Guardrail breach blocks launch even if north-star rises.
+
+**Quantification and decisions (hypothetical).** Ranking change A lifts watch time 3% but share rate falls 5% and hides rise 8%: reject — it bought time with lower satisfaction. Change B lifts completion 2%, shares 4%, median creator views 6%, hides flat: ship. Experiment readouts report the full tree, with pre-registered guardrail thresholds. Segment everything by new versus established viewers, teen versus adult, and region, because global averages hide harm.
+
+**Metric hygiene.** Definitions versioned and frozen per quarter; survey satisfaction sampled continuously with non-response bias checks; holdouts for long-term retention effects that A/B tests under-measure.
+
+**Reporting cadence.** Daily: guardrails and quality signals (hides, prevalence sampling, join-style technical health). Weekly: north-star, viewer and creator inputs, with segment cuts. Monthly: business incrementality and creator-ecosystem health, including median creator earnings and concentration. Quarterly: definition review, survey methodology audit, and long-term holdout readouts. Every ranking launch review uses the same one-page tree, so teams cannot shop for the metric that flatters their change. When metrics conflict, the pre-agreed hierarchy decides: safety and guardrails first, satisfied viewers second, creator median third, revenue fourth.
+
+## Diagram
+
+```text
+[North-star: weekly satisfied Reels viewers]
+      ^                ^                 ^
+      |                |                 |
+[Viewer inputs:   [Creator inputs:  [Business: ads,
+ completion,       median views,     retention]
+ shares]           earnings spread]
+      |
+      v
+[Guardrails: hides, reports, teen safety, originality]
+      |
+      v
+[Ship rule: watch time up + satisfaction down = reject]
+```
 
 ## Alternate solutions
 
-- **Minimal / rules-first** — wins when volume is low, stakes are high, or data is thin; loses on coverage and maintenance.
-- **Platform / build-for-reuse** — wins when three or more teams share the problem; loses on time-to-first-value.
-- **Buy / partner** — wins when the capability is undifferentiated and time matters; loses on unit cost at scale and roadmap control.
-State the evidence that would switch you between these.
+- **Watch time as north-star:** wins on simplicity and ad inventory alignment; loses by rewarding loops, outrage, and passive consumption that erode trust and creator diversity.
+- **Creator earnings as north-star:** wins on supply loyalty; loses because earnings concentrate at the top and can rise while viewer experience rots.
 
-## Scaling
+## Scaling and deployment
 
-At 10x: unit cost, latency tail, and review-queue capacity break first — automate triage, cache, and tier by risk. At 100x: data freshness, abuse, and organisational ownership break — you need platform guardrails, budgets per team, and evals in CI, not heroics.
-
-## Deployment — AWS / Google Cloud / Azure
-
-| Layer | AWS | Google Cloud | Azure |
-| --- | --- | --- | --- |
-| Model serving | Bedrock / SageMaker | Vertex AI / Gemini Enterprise | Microsoft Foundry / Azure OpenAI |
-| Retrieval | OpenSearch / Kendra | Vertex AI Search | Azure AI Search |
-| Orchestration | Step Functions / Lambda | Cloud Run / Workflows | Container Apps / Functions |
-| Observability | CloudWatch / X-Ray | Cloud Monitoring / Trace | Azure Monitor / App Insights |
-| Identity & policy | IAM / SCPs | IAM / VPC-SC | Entra ID / Azure Policy |
-
-Pick based on data gravity and existing identity, not feature checklists; keep the eval and prompt layer portable.
+Metric pipelines need event-level view/interaction logging with privacy controls, sampled human review for prevalence, and experiment platforms reporting guardrails by default. Cloud: AWS (Kinesis, Redshift, SageMaker for ranking evaluation), Google Cloud (Pub/Sub, BigQuery, Vertex AI), Azure (Event Hubs, Fabric/Synapse, Azure ML). At Reels scale, approximate counting and pre-aggregation keep dashboards timely; definition changes require backfill plans. Teen data handling follows stricter retention and access rules.
 
 ## Traps
 
-- Solving the stated symptom without checking the baseline or segment mix.
-- Quoting model quality without cost per successful outcome.
-- No guardrail metric, no rollback, no owner for silent degradation.
-- Treating hypothetical numbers as facts instead of labelled assumptions.
+- Vanity totals (views) with no per-user or per-creator distribution.
+- Mean creator views hiding a collapsing median.
+- Optimising completion by making videos shorter and emptier.
+- Ignoring cannibalisation of feed/stories and calling shifted time growth.
+- Guardrails listed but never allowed to block a launch.
 
-## Follow-up questions
+## Interview follow-ups
 
-- What metric would make you kill this after launch?
-- Where does a human stay in the loop, and what does that cost at 10x?
-- How do you eval this before launch and monitor it after?
-- What breaks first at 10x and 100x?
-- Build, buy, or partner — and what flips the answer?
+**Q: How do you attribute retention to Reels?** Long-term holdouts and geo experiments; short A/B tests understate habit effects.
 
-## Rubric
+**Q: Shares versus likes — why weight shares?** Sharing costs social capital and predicts satisfaction and reach quality better than a tap.
 
-- **Structure and framing** — 20 pts
-- **Quantification and economics** — 25 pts
-- **Solution depth and trade-offs** — 25 pts
-- **Risk, evals and guardrails** — 15 pts
-- **Communication and recommendation** — 15 pts
+**Q: What if north-star rises but teen late-night use spikes?** Guardrail breach: investigate ranking/notification causes, ship mitigations before further growth pushes.
 
-## 60-90 second closing
+**Q: One metric for the CEO, one for ranking team?** CEO: weekly satisfied viewers. Ranking: share/save rate per 1,000 views with hide-rate guardrail.
 
-"My recommendation is the layered path: rules for the safe slice, AI for the ambiguous middle, humans for the high-stakes tail, launched behind an eval gate with [primary metric] and [guardrail] reviewed weekly. The decision flips if [flip condition]. The first thing I would validate this week is [cheapest falsifying experiment]."
+## Scoring rubric
+
+Strong answers build a tree across viewers/creators/business, use distributions not just means, and give guardrails veto power. Weak answers list views, likes, and watch time.
+
+## 60–90 second closing
+
+"Reels succeeds when viewers return satisfied, median creators grow, and advertisers pay for incremental attention — without harming teens or content quality. My north-star is weekly satisfied viewers: watching on three-plus days with strong positive signals like shares and saves, not just minutes watched. Under it, viewer inputs like completion and follow-from-Reel, creator inputs like median views and 90-day creator retention, and business metrics measured incrementally. Guardrails — hides, borderline prevalence, teen late-night use, creator concentration — can veto a launch. Hypothetically, a ranking change that lifts watch time 3% while shares fall and hides rise gets rejected. That discipline is the metric system's whole point."

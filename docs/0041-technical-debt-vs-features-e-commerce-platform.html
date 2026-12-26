@@ -78,73 +78,69 @@
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
 <main><article><h1 id="technical-debt-vs-features-e-commerce-platform">Technical debt vs features: e-commerce platform</h1>
-<blockquote>Company numbers are hypothetical teaching data, not internal or leaked figures.</blockquote>
-<h2 id="prompt">Prompt</h2>
-<p>You are the product management lead facing this situation: <strong>Technical debt vs features: e-commerce platform</strong>. The interviewer wants a decision, not a survey: clarify, structure, quantify with labelled hypothetical numbers, recommend, and defend the trade-off under follow-ups.</p>
-<h2 id="clarifying-questions-to-ask-first">Clarifying questions to ask first</h2>
-<ul>
-<li>Who is affected, how many, and what does success look like in one metric plus one guardrail?</li>
-<li>What is the time horizon and what is explicitly out of scope?</li>
-<li>What data exists today, and where is it known to lie?</li>
-<li>What constraints are hard: budget, latency, regulation, team size, existing contracts?</li>
-</ul>
-<h2 id="structure">Structure</h2>
-<ol>
-<li><strong>Frame</strong> — restate the problem as an outcome gap with a measurable baseline.</li>
-<li><strong>Segment</strong> — split users/requests by value and risk; the average hides the decision.</li>
-<li><strong>Options</strong> — at least three: do nothing/minimal, the recommended path, and the aggressive path.</li>
-<li><strong>Economics</strong> — cost per successful outcome, not cost per attempt; include human review and failure cost.</li>
-<li><strong>Risk and guardrails</strong> — worst credible failure, detection, rollback, owner.</li>
-<li><strong>Rollout</strong> — smallest measurable launch, eval gate, expansion criteria, kill criterion.</li>
-</ol>
-<h2 id="model-solution-outline">Model solution outline</h2>
-<p>Start from the metric tree: primary outcome, input metrics you control, guardrails you must not break. Hypothetical sizing example (labelled teaching numbers): if 100,000 monthly users hit this flow and 8% fail today, that is 8,000 failures; halving failure at a fully-loaded cost of 2 units per attempt costs 200,000 units to save 4,000 failures — 50 units per saved failure. Compare that with the value of a saved failure before recommending anything. Sensitivity-check the two numbers that flip the decision and say so out loud.</p>
-<p>Then design the intervention in layers: deterministic rules for the known-safe slice, model/AI for the ambiguous middle, human review for the high-stakes tail. Each layer needs an eval set, a quality bar, and monitoring that would catch silent degradation — acceptance rate alone lies, so pair it with outcome and complaint metrics.</p>
-<h2 id="alternate-solutions">Alternate solutions</h2>
-<ul>
-<li><strong>Minimal / rules-first</strong> — wins when volume is low, stakes are high, or data is thin; loses on coverage and maintenance.</li>
-<li><strong>Platform / build-for-reuse</strong> — wins when three or more teams share the problem; loses on time-to-first-value.</li>
-<li><strong>Buy / partner</strong> — wins when the capability is undifferentiated and time matters; loses on unit cost at scale and roadmap control.</li>
-</ul>
-<p>State the evidence that would switch you between these.</p>
-<h2 id="scaling">Scaling</h2>
-<p>At 10x: unit cost, latency tail, and review-queue capacity break first — automate triage, cache, and tier by risk. At 100x: data freshness, abuse, and organisational ownership break — you need platform guardrails, budgets per team, and evals in CI, not heroics.</p>
-<h2 id="deployment-aws-google-cloud-azure">Deployment — AWS / Google Cloud / Azure</h2>
-<div class='table-wrap'><table><thead><tr><th>Layer</th><th>AWS</th><th>Google Cloud</th><th>Azure</th></tr></thead><tbody>
-<tr><td>Model serving</td><td>Bedrock / SageMaker</td><td>Vertex AI / Gemini Enterprise</td><td>Microsoft Foundry / Azure OpenAI</td></tr>
-<tr><td>Retrieval</td><td>OpenSearch / Kendra</td><td>Vertex AI Search</td><td>Azure AI Search</td></tr>
-<tr><td>Orchestration</td><td>Step Functions / Lambda</td><td>Cloud Run / Workflows</td><td>Container Apps / Functions</td></tr>
-<tr><td>Observability</td><td>CloudWatch / X-Ray</td><td>Cloud Monitoring / Trace</td><td>Azure Monitor / App Insights</td></tr>
-<tr><td>Identity &amp; policy</td><td>IAM / SCPs</td><td>IAM / VPC-SC</td><td>Entra ID / Azure Policy</td></tr>
+<blockquote>All figures below are hypothetical teaching data, invented for this case.</blockquote>
+<h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
+<p>Your e-commerce platform ships features slowly, incidents are rising before peak season, and engineering wants a quarter of debt paydown. Product leadership wants growth features. Decide the split. Objective: protect peak-season revenue and restore delivery velocity within 2 quarters. Constraints: peak sale is in 5 months; no hiring; checkout is the revenue-critical path.</p>
+<h2 id="clarifying-questions-and-assumed-answers">Clarifying questions — and assumed answers</h2>
+<p>Which debt actually hurts: where do incidents and slow delivery concentrate? What does an hour of checkout downtime cost? What is feature velocity trend? Assumed: 70% of incidents trace to checkout and inventory services; feature lead time doubled in a year (3 → 6 weeks median).</p>
+<h2 id="exhibit-1-the-cost-of-debt-quantified-hypothetical">Exhibit 1: the cost of debt, quantified (hypothetical)</h2>
+<div class='table-wrap'><table><thead><tr><th>Signal</th><th>Last year</th><th>Now</th></tr></thead><tbody>
+<tr><td>GMV</td><td>₹40B/yr</td><td>₹52B/yr</td></tr>
+<tr><td>Checkout uptime</td><td>99.95%</td><td>99.80%</td></tr>
+<tr><td>Sev-1/2 incidents per quarter</td><td>6</td><td>14</td></tr>
+<tr><td>Median feature lead time</td><td>3 weeks</td><td>6 weeks</td></tr>
+<tr><td>Change failure rate</td><td>12%</td><td>24%</td></tr>
+<tr><td>Engineer time on unplanned work</td><td>15%</td><td>32%</td></tr>
 </tbody></table></div>
-<p>Pick based on data gravity and existing identity, not feature checklists; keep the eval and prompt layer portable.</p>
+<p>Cost maths: checkout downtime 0.20% of hours. Peak-weighted, downtime hits high-traffic periods; assume effective GMV loss 0.35% × ₹52B = <strong>₹182M/year</strong>, at 18% contribution margin ≈ ₹33M contribution lost. Unplanned work: 60 engineers × 32% = 19 engineer-equivalents firefighting; recovering half of that (to 16%) returns ~10 engineers ≈ a full squad. Change failure 24% means a quarter of releases cause rollback/hotfix, each costing ~2 engineer-days: 40 releases/month × 24% × 2 = 19 engineer-days/month ≈ 1 engineer full-time, plus incident risk.</p>
+<p>Feature side: the growth roadmap's top 3 features are valued at ₹140M annual contribution combined, probability-weighted ₹90M, needing 2 squads for a quarter. Debt programme (checkout rewrite of payment orchestration, inventory service split, test automation to 70% coverage on critical paths) needs 2 squads for a quarter and is valued at: downtime halved (+₹16M contribution), unplanned work recovered (~10 engineers ≈ ₹60M/year capacity value), lead time back to 3.5 weeks (features arrive a quarter earlier — pull-forward value ~₹25M). Total ≈ <strong>₹101M/year recurring</strong>, vs features ₹90M one-cohort. Debt wins narrowly on maths and decisively on peak risk: a checkout Sev-1 during the peak sale (assumed ₹1.2B GMV/day) at 4 hours costs ~₹200M GMV, ₹36M contribution, plus trust.</p>
+<h2 id="recommendation-step-by-step">Recommendation: step-by-step</h2>
+<p>Split, sequenced — not 50/50 everywhere:</p>
+<ul>
+<li><strong>Squad 1 + 2 (platform/checkout):</strong> debt programme, 13 weeks, with weekly reliability milestones (error budget, p95 latency, change failure rate). Hard deadline: feature freeze on checkout 3 weeks before peak.</li>
+<li><strong>Squad 3 (growth):</strong> top feature only (assumed ₹50M EV of the ₹90M), so growth narrative and learning continue.</li>
+<li><strong>All squads:</strong> 20% capacity reserved for unplanned work — pretending it is zero is how plans die. As debt lands, unplanned share should fall; release the reserve to features in quarter 2.</li>
+<li><strong>Guardrails:</strong> if change failure rate is not below 15% by week 8, extend debt work and cut Squad 3's feature scope; if checkout uptime hits 99.95% for 6 consecutive weeks early, pull growth work forward.</li>
+</ul>
+<p>Quarter 2: flip to 2 squads growth, 1 squad platform, because debt interest has been paid down. The split is a sequence, not a permanent tax.</p>
+<h2 id="diagram">Diagram</h2>
+<pre><code>[Debt signals: uptime 99.80%, lead time 6 wks, 32% unplanned work]
+      |
+      +-- Squads 1+2: checkout/inventory debt programme (one quarter)
+      +-- Squad 3: top growth feature only (learning continues)
+      |
+      v
+[Returns: downtime halved + capacity recovered + pull-forward
+          = ~Rs101M/yr recurring vs Rs90M feature EV]
+      |
+      v
+[Guardrails: change failure &lt;15% by wk 8, else extend debt work]</code></pre>
+<h2 id="two-alternates-and-when-each-wins">Two alternates, and when each wins</h2>
+<div class='table-wrap'><table><thead><tr><th>Option</th><th>Maths</th><th>Wins when</th></tr></thead><tbody>
+<tr><td>All features, debt later</td><td>+₹90M EV features; peak incident risk unmitigated, lead time → 8 weeks</td><td>A competitor launch forces a feature race and peak is 12+ months away</td></tr>
+<tr><td>Full quarter, all squads on debt</td><td>Velocity restored fastest; growth stalls a quarter, team morale/market signal suffers</td><td>Uptime below 99.5% or a Sev-1 already cost a peak event — existential reliability</td></tr>
+</tbody></table></div>
+<h2 id="scaling">Scaling</h2>
+<p>Debt interest compounds with traffic: at 2x GMV, downtime cost doubles while feature value grows sub-linearly (market saturates). Institutionalise: error budgets that automatically shift capacity to reliability when burned, architecture decision records, and a debt register with interest rates (incident cost/month) reviewed like a loan book. New services get paved-road templates so debt is not re-created.</p>
 <h2 id="traps">Traps</h2>
 <ul>
-<li>Solving the stated symptom without checking the baseline or segment mix.</li>
-<li>Quoting model quality without cost per successful outcome.</li>
-<li>No guardrail metric, no rollback, no owner for silent degradation.</li>
-<li>Treating hypothetical numbers as facts instead of labelled assumptions.</li>
+<li>"Refactor everything" without tying each item to incident or velocity data.</li>
+<li>Measuring debt by code quality scores instead of downtime, lead time and change failure.</li>
+<li>Scheduling debt work right up to peak with no freeze buffer.</li>
+<li>Letting the growth squad's feature depend on the services being rewritten.</li>
 </ul>
-<h2 id="follow-up-questions">Follow-up questions</h2>
-<ul>
-<li>What metric would make you kill this after launch?</li>
-<li>Where does a human stay in the loop, and what does that cost at 10x?</li>
-<li>How do you eval this before launch and monitor it after?</li>
-<li>What breaks first at 10x and 100x?</li>
-<li>Build, buy, or partner — and what flips the answer?</li>
-</ul>
+<h2 id="follow-ups-with-answers">Follow-ups, with answers</h2>
+<p><strong>Engineering wants 6 months, not a quarter.</strong> Ask which incidents the extra quarter prevents, priced. Fund in tranches against reliability milestones; open-ended rewrites are where quarters go to die.</p>
+<p><strong>Leadership says features fund the company.</strong> Agree — and show lead time doubling means each feature costs twice the capacity. Debt paydown is feature throughput investment with a 2-quarter payback.</p>
+<p><strong>How do you know the rewrite will not become the next legacy?</strong> Strangler pattern, contract tests, feature flags, no big-bang cutover. Success metric is change failure rate, not lines rewritten.</p>
+<p><strong>Peak sale arrives early (competitor moves).</strong> Freeze checkout changes immediately, staff war-room, defer debt items not yet merged. Reliability posture over roadmap pride.</p>
 <h2 id="rubric">Rubric</h2>
-<ul>
-<li><strong>Structure and framing</strong> — 20 pts</li>
-<li><strong>Quantification and economics</strong> — 25 pts</li>
-<li><strong>Solution depth and trade-offs</strong> — 25 pts</li>
-<li><strong>Risk, evals and guardrails</strong> — 15 pts</li>
-<li><strong>Communication and recommendation</strong> — 15 pts</li>
-</ul>
-<h2 id="60-90-second-closing">60-90 second closing</h2>
-<p>"My recommendation is the layered path: rules for the safe slice, AI for the ambiguous middle, humans for the high-stakes tail, launched behind an eval gate with [primary metric] and [guardrail] reviewed weekly. The decision flips if [flip condition]. The first thing I would validate this week is [cheapest falsifying experiment]."</p></article><nav class='pager'><a href='0040-prioritise-a-fintech-quarter-3-squads-9-bets.html'>&larr; Prioritise a fintech quarter: 3 squads, 9 bets</a><a class='next' href='0042-enterprise-asks-vs-smb-roadmap.html'>Enterprise asks vs SMB roadmap &rarr;</a></nav>
+<p>Debt costed in downtime/capacity/velocity 35 · sequenced split with milestones 25 · peak-risk reasoning 20 · alternates 10 · institutionalising error budgets 10.</p>
+<h2 id="closing-60-90-seconds">Closing (60–90 seconds)</h2>
+<p>"Debt here is not an aesthetic complaint: downtime costs about ₹33M a year in contribution, a third of engineering capacity is firefighting, and feature lead time has doubled. The debt programme returns roughly ₹101M a year recurring and de-risks a peak day worth ₹1.2B in GMV. So two squads pay down checkout and inventory debt this quarter with reliability milestones, one squad ships the top growth feature, and we flip the ratio next quarter. Features fund the company — and right now debt is taxing every feature we ship."</p>
+<p>One more check before committing: interview the on-call engineers and read the last ten postmortems. If the same three failure modes recur — connection-pool exhaustion, inventory oversell races, and untested payment retries — the debt list is validated by evidence, not preference. If postmortems point elsewhere, re-rank the programme before the quarter starts, because paying down the wrong debt is just a slower way to ship nothing.</p></article><nav class='pager'><a href='0040-prioritise-a-fintech-quarter-3-squads-9-bets.html'>&larr; Prioritise a fintech quarter: 3 squads, 9 bets</a><a class='next' href='0042-enterprise-asks-vs-smb-roadmap.html'>Enterprise asks vs SMB roadmap &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt'>Prompt</a><a class='toc-2' href='#clarifying-questions-to-ask-first'>Clarifying questions to ask first</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution-outline'>Model solution outline</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#deployment-aws-google-cloud-azure'>Deployment — AWS / Google Cloud / Azure</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-up-questions'>Follow-up questions</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#60-90-second-closing'>60-90 second closing</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions-and-assumed-answers'>Clarifying questions — and assumed answers</a><a class='toc-2' href='#exhibit-1-the-cost-of-debt-quantified-hypothetical'>Exhibit 1: the cost of debt, quantified (hypothetical)</a><a class='toc-2' href='#recommendation-step-by-step'>Recommendation: step-by-step</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#two-alternates-and-when-each-wins'>Two alternates, and when each wins</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-ups-with-answers'>Follow-ups, with answers</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#closing-60-90-seconds'>Closing (60–90 seconds)</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

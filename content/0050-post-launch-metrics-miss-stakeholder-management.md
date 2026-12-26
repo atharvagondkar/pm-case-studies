@@ -5,81 +5,97 @@ order: 50
 ---
 # Post-launch metrics miss: stakeholder management
 
-> Company numbers are hypothetical teaching data, not internal or leaked figures.
+> All figures below are hypothetical teaching data, invented for this case.
 
+## Prompt, objective, constraints
 
-## Prompt
+You launched a subscription tier for a consumer app. Forecast: 500k subscribers in 90 days. Actual at day 90: 210k. Leadership review is next week; the team is demoralised; a stakeholder wants the tier killed, another wants double marketing spend. Diagnose the miss and manage the room. Objective: honest decomposition, revised forecast, decision with criteria. Constraints: no hiding behind vanity metrics; marketing budget is finite; churn data is still young.
 
-You are the product management lead facing this situation: **Post-launch metrics miss: stakeholder management**. The interviewer wants a decision, not a survey: clarify, structure, quantify with labelled hypothetical numbers, recommend, and defend the trade-off under follow-ups.
+## Clarifying questions — and assumed answers
 
-## Clarifying questions to ask first
+Which funnel stage missed: reach, conversion, or retention? Was forecast built on tested or assumed rates? What changed externally? Assumed: forecast assumed trial-start rate 6% of MAU and trial-to-paid 45%; actual 3.8% and 38%; a competitor launched a free tier in week 3.
 
-- Who is affected, how many, and what does success look like in one metric plus one guardrail?
-- What is the time horizon and what is explicitly out of scope?
-- What data exists today, and where is it known to lie?
-- What constraints are hard: budget, latency, regulation, team size, existing contracts?
+## Exhibit 1: forecast vs actual decomposition (hypothetical)
 
-## Structure
+MAU 10M. Funnel per month at steady state:
 
-1. **Frame** — restate the problem as an outcome gap with a measurable baseline.
-2. **Segment** — split users/requests by value and risk; the average hides the decision.
-3. **Options** — at least three: do nothing/minimal, the recommended path, and the aggressive path.
-4. **Economics** — cost per successful outcome, not cost per attempt; include human review and failure cost.
-5. **Risk and guardrails** — worst credible failure, detection, rollback, owner.
-6. **Rollout** — smallest measurable launch, eval gate, expansion criteria, kill criterion.
+| Stage | Forecast | Actual | Ratio |
+| --- | ---: | ---: | ---: |
+| Trial starts/month | 600k (6.0% MAU) | 380k (3.8%) | 0.63 |
+| Trial-to-paid | 45% | 38% | 0.84 |
+| New subs/month | 270k | 144k | 0.53 |
+| Monthly churn | 5% | 7.5% | 1.5x worse |
+| Subs at day 90 | 500k | 210k | 0.42 |
 
-## Model solution outline
+Note the day-90 totals reflect the launch ramp (month-3 run-rates were not achieved in months 1–2; cumulative adds were ~560k forecast vs ~245k actual before churn). Decomposition: trial-start miss explains ~55% of the gap, conversion ~20%, churn ~25% (compounding). Root causes with evidence: (1) paywall placement — trial prompt shown after core action completion, but 40% of MAU never reach that screen weekly (instrumentation shows prompt seen by 5.2M, not assumed 8M); (2) price ₹299 vs competitor free tier anchoring willingness-to-pay; (3) churn concentrated in users who never used the flagship feature (68% of churners used it zero times) — onboarding failure, not value failure for engaged users: subscribers using flagship feature 3+ times/week churn at 3.1%.
 
-Start from the metric tree: primary outcome, input metrics you control, guardrails you must not break. Hypothetical sizing example (labelled teaching numbers): if 100,000 monthly users hit this flow and 8% fail today, that is 8,000 failures; halving failure at a fully-loaded cost of 2 units per attempt costs 200,000 units to save 4,000 failures — 50 units per saved failure. Compare that with the value of a saved failure before recommending anything. Sensitivity-check the two numbers that flip the decision and say so out loud.
+Unit economics at actuals: price ₹299, gross margin 78% → ₹233/month contribution. CAC via marketing ₹650; organic CAC ~₹90 (prompt-driven). Blended CAC at current mix (70% organic) ≈ ₹258. LTV at 7.5% churn = ₹233/0.075 ≈ ₹3,107. LTV/CAC ≈ 12 — the business is healthy; the forecast was fantasy. At forecast churn 5%, LTV would be ₹4,660; the miss is scale and speed, not viability. That distinction drives the recommendation.
 
-Then design the intervention in layers: deterministic rules for the known-safe slice, model/AI for the ambiguous middle, human review for the high-stakes tail. Each layer needs an eval set, a quality bar, and monitoring that would catch silent degradation — acceptance rate alone lies, so pair it with outcome and complaint metrics.
+## Step-by-step plan
 
-## Alternate solutions
+**Fix reach (weeks 1–3):** move trial prompt to two additional high-traffic surfaces; prompt-seen target 5.2M → 7.5M MAU. Expected trial starts +35% if rate holds: 380k → 513k/month.
+**Fix activation (weeks 2–6):** onboarding checklist driving flagship-feature first use within 48 hours; target zero-use share of new subs 45% → 25%. Modelled churn 7.5% → 6.0%.
+**Price test (weeks 4–8):** ₹249 vs ₹299 vs ₹299 with annual anchor; measure revenue per trial start at day 60, not conversion alone. Competitor-free anchoring may make ₹249 win on volume.
+**Revised forecast:** trial starts 513k × conversion 40% (activation lift) = 205k new subs/month, churn 6% → steady state ≈ 3.4M subs long-run; day-180 subs (three more months at 205k adds and 6% churn) ≈ **750k**. Present forecast as range (650k–850k) with assumptions listed — the original sin was a point forecast on untested rates.
+**Kill/pivot criteria, pre-agreed:** if by day 180 subs <600k or churn stays >7% despite activation fix, tier folds into main product as feature, team redeploys. Criteria agreed now, while heads are cool.
 
-- **Minimal / rules-first** — wins when volume is low, stakes are high, or data is thin; loses on coverage and maintenance.
-- **Platform / build-for-reuse** — wins when three or more teams share the problem; loses on time-to-first-value.
-- **Buy / partner** — wins when the capability is undifferentiated and time matters; loses on unit cost at scale and roadmap control.
-State the evidence that would switch you between these.
+Stakeholder management: lead with decomposition, not excuses; own the forecast error explicitly ("we assumed prompt reach we had not instrumented"); separate what we learned (engaged-user churn 3.1% proves value) from what we got wrong; give the kill criteria to the sceptic and the revised plan to the spender, with marketing spend gated on activation fix landing first — pouring CAC into a leaky bucket at 7.5% churn is the one option maths forbids. Doubling marketing now: +₹20M spend buys ~31k subs at ₹650 CAC, worth LTV ₹3,107 each — actually positive, but same spend after churn fix buys subs worth ₹3,883. Sequence matters; spend after the fix.
+
+## Recommendation
+
+Do not kill; do not double spend yet. Fix reach and activation, test price, reforecast as a range, pre-agree kill criteria for day 180. Report weekly on funnel stages, not just subscriber count.
+
+## Diagram
+
+```text
+[Forecast 500k subs day 90] vs [actual 210k]
+      |
+      v
+[Decompose: reach 0.63x, conversion 0.84x, churn 1.5x worse]
+      |
+      +-- Fix reach (wks 1-3): prompt on high-traffic surfaces
+      +-- Fix activation (wks 2-6): flagship first use in 48 hrs
+      +-- Price test (wks 4-8): Rs249 vs Rs299 vs annual anchor
+      |
+      v
+[Revised forecast as range + kill criteria agreed now]
+      |
+      v
+[Marketing spend gated on activation fix]
+```
+
+## Two alternates, and when each wins
+
+| Option | Maths | Wins when |
+| --- | --- | --- |
+| Kill tier now | Saves team cost ~₹8M/quarter; forfeits LTV/CAC 12 business | Engaged-user churn were also high — value itself absent |
+| Double marketing immediately | Subs grow faster; CAC-heavy cohort churns 7.5%, payback still fine but wasteful vs sequenced spend | Competitor land-grab makes speed decisive and activation is already fixed |
 
 ## Scaling
 
-At 10x: unit cost, latency tail, and review-queue capacity break first — automate triage, cache, and tier by risk. At 100x: data freshness, abuse, and organisational ownership break — you need platform guardrails, budgets per team, and evals in CI, not heroics.
-
-## Deployment — AWS / Google Cloud / Azure
-
-| Layer | AWS | Google Cloud | Azure |
-| --- | --- | --- | --- |
-| Model serving | Bedrock / SageMaker | Vertex AI / Gemini Enterprise | Microsoft Foundry / Azure OpenAI |
-| Retrieval | OpenSearch / Kendra | Vertex AI Search | Azure AI Search |
-| Orchestration | Step Functions / Lambda | Cloud Run / Workflows | Container Apps / Functions |
-| Observability | CloudWatch / X-Ray | Cloud Monitoring / Trace | Azure Monitor / App Insights |
-| Identity & policy | IAM / SCPs | IAM / VPC-SC | Entra ID / Azure Policy |
-
-Pick based on data gravity and existing identity, not feature checklists; keep the eval and prompt layer portable.
+Forecast discipline scales: every launch forecast must show funnel rates with sources (tested vs assumed) and ranges. Instrumentation of prompt reach before launch would have caught the biggest error for near-zero cost. As subs scale, churn composition (never-activated vs value-churned) remains the metric that tells you whether to fix onboarding or product.
 
 ## Traps
 
-- Solving the stated symptom without checking the baseline or segment mix.
-- Quoting model quality without cost per successful outcome.
-- No guardrail metric, no rollback, no owner for silent degradation.
-- Treating hypothetical numbers as facts instead of labelled assumptions.
+- Defending the forecast instead of decomposing it.
+- Vanity metrics (trial starts) while churn compounds quietly.
+- Spending marketing into un-fixed activation.
+- Point forecasts on untested assumptions, presented as commitments.
 
-## Follow-up questions
+## Follow-ups, with answers
 
-- What metric would make you kill this after launch?
-- Where does a human stay in the loop, and what does that cost at 10x?
-- How do you eval this before launch and monitor it after?
-- What breaks first at 10x and 100x?
-- Build, buy, or partner — and what flips the answer?
+**Leadership: "Why should we trust the new forecast?"** Because each rate now has 90 days of observed data or a named test to measure it, and it is a range with kill criteria. Trust the process, verify weekly.
+
+**Team morale after a public miss.** Credit the engaged-churn finding — the team built something users who try it keep. The miss was reach and onboarding, both fixable, both now owned.
+
+**Competitor free tier — match it?** No: our paid tier's engaged churn 3.1% shows differentiated value. Compete on flagship feature depth; use price test to find the point free-anchoring stops binding.
+
+**What if activation fix does not move churn?** Then value communication or feature-market fit is the issue; day-180 criteria trigger the fold-in decision without another debate cycle.
 
 ## Rubric
 
-- **Structure and framing** — 20 pts
-- **Quantification and economics** — 25 pts
-- **Solution depth and trade-offs** — 25 pts
-- **Risk, evals and guardrails** — 15 pts
-- **Communication and recommendation** — 15 pts
+Funnel decomposition 30 · unit economics at actuals 25 · sequenced fix plan 25 · stakeholder/kill-criteria handling 20.
 
-## 60-90 second closing
+## Closing (60–90 seconds)
 
-"My recommendation is the layered path: rules for the safe slice, AI for the ambiguous middle, humans for the high-stakes tail, launched behind an eval gate with [primary metric] and [guardrail] reviewed weekly. The decision flips if [flip condition]. The first thing I would validate this week is [cheapest falsifying experiment]."
+"We forecast 500,000 subscribers and got 210,000, and the decomposition matters more than the headline: prompt reach was 5.2 million users, not the 8 million we assumed, and churn is concentrated in subscribers who never used the flagship feature — those who do churn at 3.1%. At actuals, LTV to CAC is still about twelve, so this is a scale miss, not a dead product. I would fix reach and activation, test price, reforecast as a range to roughly 750,000 by day 180, and agree kill criteria now. Killing it wastes a working business; doubling marketing before fixing churn wastes the money."

@@ -78,73 +78,63 @@
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
 <main><article><h1 id="swiggy-checkout-conversion-dropped-6-points">Swiggy checkout conversion dropped 6 points</h1>
-<blockquote>Company numbers are hypothetical teaching data, not internal or leaked figures.</blockquote>
-<h2 id="prompt">Prompt</h2>
-<p>You are the product management lead facing this situation: <strong>Swiggy checkout conversion dropped 6 points</strong>. The interviewer wants a decision, not a survey: clarify, structure, quantify with labelled hypothetical numbers, recommend, and defend the trade-off under follow-ups.</p>
-<h2 id="clarifying-questions-to-ask-first">Clarifying questions to ask first</h2>
+<blockquote>All figures below are hypothetical teaching numbers, not internal data.</blockquote>
+<h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
+<p>Swiggy checkout conversion dropped 6 percentage points. Diagnose and fix. Objective: find which funnel step, segment, and trigger explain the drop, quantify lost orders, and restore conversion without masking the cause with discounts. Constraints: checkout touches payments, pricing display, address, and restaurant availability; releases and payment-gateway issues are frequent culprits. Success: conversion back within 0.5 points of baseline with payment success and refund rates healthy.</p>
+<h2 id="clarifying-questions">Clarifying questions</h2>
 <ul>
-<li>Who is affected, how many, and what does success look like in one metric plus one guardrail?</li>
-<li>What is the time horizon and what is explicitly out of scope?</li>
-<li>What data exists today, and where is it known to lie?</li>
-<li>What constraints are hard: budget, latency, regulation, team size, existing contracts?</li>
+<li>Definition: cart-to-order-placed, or session-to-order? Denominator changes can fake a drop.</li>
+<li>Time window and onset: cliff or slope? Any app release, fee change, or gateway incident?</li>
+<li>Segments: new versus repeat, prepaid versus COD, city tiers, platform/version?</li>
+<li>Did average order value, delivery fee display, or minimum-order rules change?</li>
+<li>Are restaurant closures or delivery-slot unavailability up?</li>
 </ul>
 <h2 id="structure">Structure</h2>
-<ol>
-<li><strong>Frame</strong> — restate the problem as an outcome gap with a measurable baseline.</li>
-<li><strong>Segment</strong> — split users/requests by value and risk; the average hides the decision.</li>
-<li><strong>Options</strong> — at least three: do nothing/minimal, the recommended path, and the aggressive path.</li>
-<li><strong>Economics</strong> — cost per successful outcome, not cost per attempt; include human review and failure cost.</li>
-<li><strong>Risk and guardrails</strong> — worst credible failure, detection, rollback, owner.</li>
-<li><strong>Rollout</strong> — smallest measurable launch, eval gate, expansion criteria, kill criterion.</li>
-</ol>
-<h2 id="model-solution-outline">Model solution outline</h2>
-<p>Start from the metric tree: primary outcome, input metrics you control, guardrails you must not break. Hypothetical sizing example (labelled teaching numbers): if 100,000 monthly users hit this flow and 8% fail today, that is 8,000 failures; halving failure at a fully-loaded cost of 2 units per attempt costs 200,000 units to save 4,000 failures — 50 units per saved failure. Compare that with the value of a saved failure before recommending anything. Sensitivity-check the two numbers that flip the decision and say so out loud.</p>
-<p>Then design the intervention in layers: deterministic rules for the known-safe slice, model/AI for the ambiguous middle, human review for the high-stakes tail. Each layer needs an eval set, a quality bar, and monitoring that would catch silent degradation — acceptance rate alone lies, so pair it with outcome and complaint metrics.</p>
+<p>Verify measurement, walk the funnel step by step (cart → checkout view → payment → order placed), slice by segment and version, align onset with releases and external payment events, then quantify and fix the binding step.</p>
+<h2 id="model-solution">Model solution</h2>
+<p><strong>Funnel decomposition (hypothetical).</strong> Baseline: 1M daily carts, checkout conversion 42% → 420,000 orders. A 6-point drop to 36% = 60,000 lost orders/day. At ₹450 average order value and 18% take, revenue at risk ≈ 60,000 × ₹450 × 0.18 = ₹48.6L/day. Now find the step: suppose cart→checkout-view is stable, checkout-view→payment-attempt fell 2 points, and payment-attempt→success fell 4 points. That points at payments, not pricing display. Slice payment success by method: UPI down 7 points, cards flat, COD flat → UPI gateway/bank issue or a broken UPI intent flow in the new app version. Check version mix: if the drop concentrates in Android vX.Y released two days ago, roll back or hotfix; if across versions, suspect gateway/bank.</p>
+<p><strong>Alternative patterns.</strong> If checkout-view→payment fell most after a delivery-fee display change, users are balking at total price — test fee transparency earlier in funnel (show estimated total on cart) rather than hiding fees, which trades conversion today for trust tomorrow. If drop is new-user only, suspect address entry or first-order coupon failure. If one city, suspect restaurant availability or delivery partner shortage causing slot unavailability at checkout.</p>
+<p><strong>Diagnosis toolkit.</strong> Error-code distribution from payment gateway, latency p95 on checkout APIs, crash rate on checkout screen, A/B test allocations accidentally overlapping, and feature-flag changes. Reproduce on real devices with real UPI apps; staging rarely catches intent-flow breakage. Compare with peer metrics: search-to-cart conversion stable means demand is fine.</p>
+<p><strong>Fix and verification.</strong> Payment issue: failover to secondary gateway, retry with alternate method prompt ("UPI seems down, try card/COD"), and proactive banner only if failure is widespread. Version bug: staged rollback, force-upgrade prompt for broken version. Pricing balk: experiment fee presentation, measure conversion and repeat rate, not just immediate orders. Verify recovery by segment, not just global average, for 48 hours.</p>
+<p><strong>Customer recovery.</strong> Users whose checkout failed during the incident window should not need to complain to be made whole: restore carts, honour coupons and prices from the failed attempt, and send a short apology with a working reorder link. Track how many failed-checkout users order within 24 hours; that recovery rate is the true customer-impact metric, more honest than conversion alone. Support teams get the incident timeline and refund authority in advance, so frontline answers match reality. Post-incident, publish internally the step-level funnel with the failure annotated — the next on-call engineer should recognise this pattern in minutes.</p>
+<p><strong>Release discipline.</strong> Checkout and payment code changes ship behind flags with conversion guardrails that auto-halt rollout on step-level regression. Festival and sale peaks get change freezes on payment paths. Every incident ends with an alert added for the exact failure signature, so the same break pages the team in minutes next time instead of surfacing through social media complaints.</p>
+<h2 id="diagram">Diagram</h2>
+<pre><code>[1M carts/day] -&gt; checkout 42% -&gt; 36%  (= 60k lost orders/day)
+      |
+      v
+[Funnel by step: address / payment / OTP / fees] x platform x version
+      |
+      +-- payment step --&gt; gateway/bank failover first
+      +-- UI step -------&gt; rollback / hotfix, redesign last
+      |
+      v
+[Verify conversion recovery] -&gt; customer recovery for failed orders</code></pre>
 <h2 id="alternate-solutions">Alternate solutions</h2>
 <ul>
-<li><strong>Minimal / rules-first</strong> — wins when volume is low, stakes are high, or data is thin; loses on coverage and maintenance.</li>
-<li><strong>Platform / build-for-reuse</strong> — wins when three or more teams share the problem; loses on time-to-first-value.</li>
-<li><strong>Buy / partner</strong> — wins when the capability is undifferentiated and time matters; loses on unit cost at scale and roadmap control.</li>
+<li><strong>Blanket free-delivery offer to restore orders:</strong> wins short-term volume; loses money, masks the root cause, and trains users to wait for offers.</li>
+<li><strong>Full checkout redesign:</strong> wins if funnel data shows diffuse friction across steps; loses if one broken step explains the drop — redesign then delays the actual fix by weeks.</li>
 </ul>
-<p>State the evidence that would switch you between these.</p>
-<h2 id="scaling">Scaling</h2>
-<p>At 10x: unit cost, latency tail, and review-queue capacity break first — automate triage, cache, and tier by risk. At 100x: data freshness, abuse, and organisational ownership break — you need platform guardrails, budgets per team, and evals in CI, not heroics.</p>
-<h2 id="deployment-aws-google-cloud-azure">Deployment — AWS / Google Cloud / Azure</h2>
-<div class='table-wrap'><table><thead><tr><th>Layer</th><th>AWS</th><th>Google Cloud</th><th>Azure</th></tr></thead><tbody>
-<tr><td>Model serving</td><td>Bedrock / SageMaker</td><td>Vertex AI / Gemini Enterprise</td><td>Microsoft Foundry / Azure OpenAI</td></tr>
-<tr><td>Retrieval</td><td>OpenSearch / Kendra</td><td>Vertex AI Search</td><td>Azure AI Search</td></tr>
-<tr><td>Orchestration</td><td>Step Functions / Lambda</td><td>Cloud Run / Workflows</td><td>Container Apps / Functions</td></tr>
-<tr><td>Observability</td><td>CloudWatch / X-Ray</td><td>Cloud Monitoring / Trace</td><td>Azure Monitor / App Insights</td></tr>
-<tr><td>Identity &amp; policy</td><td>IAM / SCPs</td><td>IAM / VPC-SC</td><td>Entra ID / Azure Policy</td></tr>
-</tbody></table></div>
-<p>Pick based on data gravity and existing identity, not feature checklists; keep the eval and prompt layer portable.</p>
+<h2 id="scaling-and-deployment">Scaling and deployment</h2>
+<p>Checkout needs payment-gateway redundancy, idempotent order creation, and real-time funnel alerting by step/method/version. Cloud: AWS (API Gateway, Lambda/ECS checkout services, DynamoDB order state, CloudWatch alarms), Google Cloud (Cloud Run, Firestore, Cloud Monitoring), Azure (Container Apps, Cosmos DB, Azure Monitor). Multi-gateway routing with automatic failover on error-rate thresholds; chaos-test payment paths before peak festivals. Logging: every checkout step event with version, method, and error code, retained for incident forensics.</p>
 <h2 id="traps">Traps</h2>
 <ul>
-<li>Solving the stated symptom without checking the baseline or segment mix.</li>
-<li>Quoting model quality without cost per successful outcome.</li>
-<li>No guardrail metric, no rollback, no owner for silent degradation.</li>
-<li>Treating hypothetical numbers as facts instead of labelled assumptions.</li>
+<li>Calling it a demand problem and launching discounts before checking payments.</li>
+<li>Watching global conversion while one version or payment method bleeds.</li>
+<li>Hiding fees to recover conversion, creating refund and trust problems.</li>
+<li>Forgetting denominator changes from a new cart entry point.</li>
+<li>Declaring victory on one day's data with weekend/weekday mix differences.</li>
 </ul>
-<h2 id="follow-up-questions">Follow-up questions</h2>
-<ul>
-<li>What metric would make you kill this after launch?</li>
-<li>Where does a human stay in the loop, and what does that cost at 10x?</li>
-<li>How do you eval this before launch and monitor it after?</li>
-<li>What breaks first at 10x and 100x?</li>
-<li>Build, buy, or partner — and what flips the answer?</li>
-</ul>
-<h2 id="rubric">Rubric</h2>
-<ul>
-<li><strong>Structure and framing</strong> — 20 pts</li>
-<li><strong>Quantification and economics</strong> — 25 pts</li>
-<li><strong>Solution depth and trade-offs</strong> — 25 pts</li>
-<li><strong>Risk, evals and guardrails</strong> — 15 pts</li>
-<li><strong>Communication and recommendation</strong> — 15 pts</li>
-</ul>
-<h2 id="60-90-second-closing">60-90 second closing</h2>
-<p>"My recommendation is the layered path: rules for the safe slice, AI for the ambiguous middle, humans for the high-stakes tail, launched behind an eval gate with [primary metric] and [guardrail] reviewed weekly. The decision flips if [flip condition]. The first thing I would validate this week is [cheapest falsifying experiment]."</p></article><nav class='pager'><a href='0012-uber-completed-trips-fell-12-in-one-city.html'>&larr; Uber completed trips fell 12% in one city</a><a class='next' href='0014-define-success-metrics-for-instagram-reels.html'>Define success metrics for Instagram Reels &rarr;</a></nav>
+<h2 id="interview-follow-ups">Interview follow-ups</h2>
+<p><strong>Q: Conversion down, orders flat — possible?</strong> Yes if carts grew (new entry point, marketing push) with lower intent; segment by source before panicking.</p>
+<p><strong>Q: UPI success down across all apps that day?</strong> External bank/NPCI issue; communicate, promote alternate methods, do not roll back your release.</p>
+<p><strong>Q: How do you prioritise fixes?</strong> Lost orders per day by step × fix time; payment failover first, redesign last.</p>
+<p><strong>Q: Prevent recurrence?</strong> Step-level anomaly alerts, gateway health dashboards, canary releases with checkout conversion as a release gate.</p>
+<h2 id="scoring-rubric">Scoring rubric</h2>
+<p>Strong answers define the funnel, decompose by step/method/version, quantify lost orders, and match fix to mechanism. Weak answers suggest coupons and UI tweaks.</p>
+<h2 id="60-90-second-closing">60–90 second closing</h2>
+<p>"A six-point checkout drop on a hypothetical million daily carts is 60,000 lost orders and roughly ₹49 lakh daily revenue at risk, so I would move fast but diagnose before discounting. Walk the funnel: if cart-to-checkout is stable but payment success fell four points, concentrated in UPI on a new Android version, that is a broken payment flow, not a demand problem. Fail over gateways, prompt alternate payment methods, roll back or hotfix the version, and verify recovery by segment for 48 hours. If instead users balk at a newly displayed fee, fix price transparency earlier in the funnel. The fix must match the step that broke."</p></article><nav class='pager'><a href='0012-uber-completed-trips-fell-12-in-one-city.html'>&larr; Uber completed trips fell 12% in one city</a><a class='next' href='0014-define-success-metrics-for-instagram-reels.html'>Define success metrics for Instagram Reels &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt'>Prompt</a><a class='toc-2' href='#clarifying-questions-to-ask-first'>Clarifying questions to ask first</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution-outline'>Model solution outline</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#deployment-aws-google-cloud-azure'>Deployment — AWS / Google Cloud / Azure</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-up-questions'>Follow-up questions</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#60-90-second-closing'>60-90 second closing</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

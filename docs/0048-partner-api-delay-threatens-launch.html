@@ -78,73 +78,69 @@
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
 <main><article><h1 id="partner-api-delay-threatens-launch">Partner API delay threatens launch</h1>
-<blockquote>Company numbers are hypothetical teaching data, not internal or leaked figures.</blockquote>
-<h2 id="prompt">Prompt</h2>
-<p>You are the product management lead facing this situation: <strong>Partner API delay threatens launch</strong>. The interviewer wants a decision, not a survey: clarify, structure, quantify with labelled hypothetical numbers, recommend, and defend the trade-off under follow-ups.</p>
-<h2 id="clarifying-questions-to-ask-first">Clarifying questions to ask first</h2>
-<ul>
-<li>Who is affected, how many, and what does success look like in one metric plus one guardrail?</li>
-<li>What is the time horizon and what is explicitly out of scope?</li>
-<li>What data exists today, and where is it known to lie?</li>
-<li>What constraints are hard: budget, latency, regulation, team size, existing contracts?</li>
-</ul>
-<h2 id="structure">Structure</h2>
-<ol>
-<li><strong>Frame</strong> — restate the problem as an outcome gap with a measurable baseline.</li>
-<li><strong>Segment</strong> — split users/requests by value and risk; the average hides the decision.</li>
-<li><strong>Options</strong> — at least three: do nothing/minimal, the recommended path, and the aggressive path.</li>
-<li><strong>Economics</strong> — cost per successful outcome, not cost per attempt; include human review and failure cost.</li>
-<li><strong>Risk and guardrails</strong> — worst credible failure, detection, rollback, owner.</li>
-<li><strong>Rollout</strong> — smallest measurable launch, eval gate, expansion criteria, kill criterion.</li>
-</ol>
-<h2 id="model-solution-outline">Model solution outline</h2>
-<p>Start from the metric tree: primary outcome, input metrics you control, guardrails you must not break. Hypothetical sizing example (labelled teaching numbers): if 100,000 monthly users hit this flow and 8% fail today, that is 8,000 failures; halving failure at a fully-loaded cost of 2 units per attempt costs 200,000 units to save 4,000 failures — 50 units per saved failure. Compare that with the value of a saved failure before recommending anything. Sensitivity-check the two numbers that flip the decision and say so out loud.</p>
-<p>Then design the intervention in layers: deterministic rules for the known-safe slice, model/AI for the ambiguous middle, human review for the high-stakes tail. Each layer needs an eval set, a quality bar, and monitoring that would catch silent degradation — acceptance rate alone lies, so pair it with outcome and complaint metrics.</p>
-<h2 id="alternate-solutions">Alternate solutions</h2>
-<ul>
-<li><strong>Minimal / rules-first</strong> — wins when volume is low, stakes are high, or data is thin; loses on coverage and maintenance.</li>
-<li><strong>Platform / build-for-reuse</strong> — wins when three or more teams share the problem; loses on time-to-first-value.</li>
-<li><strong>Buy / partner</strong> — wins when the capability is undifferentiated and time matters; loses on unit cost at scale and roadmap control.</li>
-</ul>
-<p>State the evidence that would switch you between these.</p>
-<h2 id="scaling">Scaling</h2>
-<p>At 10x: unit cost, latency tail, and review-queue capacity break first — automate triage, cache, and tier by risk. At 100x: data freshness, abuse, and organisational ownership break — you need platform guardrails, budgets per team, and evals in CI, not heroics.</p>
-<h2 id="deployment-aws-google-cloud-azure">Deployment — AWS / Google Cloud / Azure</h2>
-<div class='table-wrap'><table><thead><tr><th>Layer</th><th>AWS</th><th>Google Cloud</th><th>Azure</th></tr></thead><tbody>
-<tr><td>Model serving</td><td>Bedrock / SageMaker</td><td>Vertex AI / Gemini Enterprise</td><td>Microsoft Foundry / Azure OpenAI</td></tr>
-<tr><td>Retrieval</td><td>OpenSearch / Kendra</td><td>Vertex AI Search</td><td>Azure AI Search</td></tr>
-<tr><td>Orchestration</td><td>Step Functions / Lambda</td><td>Cloud Run / Workflows</td><td>Container Apps / Functions</td></tr>
-<tr><td>Observability</td><td>CloudWatch / X-Ray</td><td>Cloud Monitoring / Trace</td><td>Azure Monitor / App Insights</td></tr>
-<tr><td>Identity &amp; policy</td><td>IAM / SCPs</td><td>IAM / VPC-SC</td><td>Entra ID / Azure Policy</td></tr>
+<blockquote>All figures below are hypothetical teaching data, invented for this case.</blockquote>
+<h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
+<p>Your launch — instant insurance quotes inside a banking app — depends on a partner insurer's API. Six weeks before launch, the partner says their API slips by 10 weeks. Marketing has announced the date; the bank partner expects launch. Decide the response. Objective: launch something real on the announced date without misleading users or breaching compliance. Constraints: insurance quotes must be accurate and auditable; no selling without partner underwriting; contract has delay penalties but they do not fix the launch.</p>
+<h2 id="clarifying-questions-and-assumed-answers">Clarifying questions — and assumed answers</h2>
+<p>What exactly slips: quote API, policy issuance, or both? Is there a sandbox/stable subset? Can we use batch files or manual ops behind the scenes? Assumed: real-time quote API slips; partner can accept applications via secure file transfer (SFTP) with 4-hour turnaround and issue policies; sandbox quote API works but is rate-limited and not production-supported.</p>
+<h2 id="exhibit-1-options-costed-hypothetical">Exhibit 1: options costed (hypothetical)</h2>
+<p>Launch economics: bank app 8M MAU; expected quote starts 120k/month, conversion to policy 9% = 10.8k policies/month, commission ₹1,800/policy = <strong>₹19.4M/month</strong> revenue at full launch. Marketing spend committed ₹15M. Delay cost: 10 weeks ≈ 2.5 months × ₹19.4M ≈ <strong>₹48M</strong> revenue deferred, plus bank-partner credibility.</p>
+<div class='table-wrap'><table><thead><tr><th>Option</th><th>Launch date</th><th>Revenue capture</th><th>Cost/risk</th></tr></thead><tbody>
+<tr><td>A. Delay full launch 10 weeks</td><td>+10 wks</td><td>0 until launch</td><td>₹48M deferred; marketing wasted; bank trust hit</td></tr>
+<tr><td>B. Launch with file-based fulfilment</td><td>On date</td><td>~55% (4-hr quote turnaround cuts conversion 9% → 5%)</td><td>Ops team 6 FTE ≈ ₹0.9M/mo; error handling</td></tr>
+<tr><td>C. Launch "quote" on sandbox API</td><td>On date</td><td>~85% until it breaks</td><td>Unsupported in prod; rate limits; compliance audit fail risk</td></tr>
+<tr><td>D. Switch to second insurer</td><td>+4 wks integration</td><td>~70% (worse commission ₹1,400, narrower cover)</td><td>Dual integration cost; partner conflict</td></tr>
 </tbody></table></div>
-<p>Pick based on data gravity and existing identity, not feature checklists; keep the eval and prompt layer portable.</p>
+<p>Option B maths: policies = 120k × 5% = 6,000/month × ₹1,800 = <strong>₹10.8M/month</strong> during the 10-week gap vs ₹0 for delay — recovering ~₹27M of the ₹48M. User experience: "Your quote will arrive within 4 hours" — honest, set expectation, SMS/WhatsApp delivery of quote, in-app status tracker. Conversion hit is real but bounded; users who wait 4 hours are high-intent, assumed policy persistency actually better.</p>
+<p>Option C is the trap: sandbox in production is how you get inaccurate quotes (rate tables stale), no SLA, and an audit finding. Reject explicitly, however tempting the demo looks.</p>
+<h2 id="step-by-step-plan">Step-by-step plan</h2>
+<ol>
+<li><strong>This week:</strong> written confirmation from partner on file-transfer SLA (4-hour turnaround, error codes, reconciliation file daily). Contract amendment: delay penalties converted into service credits and a hard API date with weekly joint stand-ups and a named partner engineering lead.</li>
+<li><strong>Build the shim (3 weeks):</strong> application form in-app → encrypted file to partner → quote returned → presented in app with validity window. Idempotency keys per application; status states (submitted, quoted, expired, issued) visible to user and support. Manual ops console for exceptions; 6 FTE ops for the gap period, redeployed after API launch.</li>
+<li><strong>Honest marketing adjustment:</strong> launch messaging changes from "instant quotes" to "quotes in hours, inside your banking app". Bank partner briefed with the recovery maths before they hear it elsewhere.</li>
+<li><strong>Parallel track:</strong> evaluate second insurer as permanent dual-supplier (Option D as strategy, not rescue): integration after launch, commission negotiation from a position of live volume.</li>
+<li><strong>API launch gate:</strong> when partner API arrives, shadow-mode comparison (API quote vs file quote on same inputs) for 2 weeks; cut over only at ≥99.5% match. The shim becomes the fallback path permanently — partner outages will happen again.</li>
+</ol>
+<h2 id="recommendation">Recommendation</h2>
+<p>Launch on date with file-based fulfilment and honest messaging (Option B), convert penalties into credits and a hard date, and build the shim as a permanent fallback. Recover ~₹27M of ₹48M at risk and keep the bank's trust.</p>
+<h2 id="diagram">Diagram</h2>
+<pre><code>[Partner API slips 10 weeks] launch date + bank trust at stake
+      |
+      +-- A delay: -Rs48M deferred (reject)
+      +-- B file-based fulfilment: 4-hr quotes, ~55% capture (ship)
+      +-- C sandbox in prod: compliance fail (reject)
+      +-- D switch insurer: +4 wks, commission -22% (parallel track)
+      |
+      v
+[Build secure file shim in 3 weeks] + honest 'quotes in hours' marketing
+      |
+      v
+[API launch gate when partner ready] -&gt; recover ~Rs27M of Rs48M</code></pre>
+<h2 id="two-alternates-and-when-each-wins">Two alternates, and when each wins</h2>
+<div class='table-wrap'><table><thead><tr><th>Option</th><th>Maths</th><th>Wins when</th></tr></thead><tbody>
+<tr><td>Delay launch (A)</td><td>−₹48M deferred, zero ops complexity</td><td>Product is unusable without real-time (e.g. payments); here 4-hour quotes still serve the need</td></tr>
+<tr><td>Switch insurer now (D)</td><td>+4 wks, commission −22% permanently</td><td>Partner delay signals deeper unreliability and second insurer terms are close</td></tr>
+</tbody></table></div>
+<h2 id="scaling">Scaling</h2>
+<p>Partner-dependency is a scaling risk class: every critical partner needs a fallback path (file, queue, second supplier) and contractual SLAs with teeth. The shim pattern — asynchronous fulfilment behind a synchronous-looking UI with honest status — generalises to any partner API. Track partner SLA adherence as a product metric, reviewed monthly.</p>
 <h2 id="traps">Traps</h2>
 <ul>
-<li>Solving the stated symptom without checking the baseline or segment mix.</li>
-<li>Quoting model quality without cost per successful outcome.</li>
-<li>No guardrail metric, no rollback, no owner for silent degradation.</li>
-<li>Treating hypothetical numbers as facts instead of labelled assumptions.</li>
+<li>Sandbox APIs in production.</li>
+<li>Announcing "instant" when fulfilment is hours; mis-selling risk in insurance is regulatory, not just reputational.</li>
+<li>Waiting silently hoping the partner recovers; weekly joint stand-ups with written dates.</li>
+<li>Building the shim as throwaway; it is the permanent fallback.</li>
 </ul>
-<h2 id="follow-up-questions">Follow-up questions</h2>
-<ul>
-<li>What metric would make you kill this after launch?</li>
-<li>Where does a human stay in the loop, and what does that cost at 10x?</li>
-<li>How do you eval this before launch and monitor it after?</li>
-<li>What breaks first at 10x and 100x?</li>
-<li>Build, buy, or partner — and what flips the answer?</li>
-</ul>
+<h2 id="follow-ups-with-answers">Follow-ups, with answers</h2>
+<p><strong>Partner slips again at week 8.</strong> Trigger dual-supplier integration immediately (Option D) and invoke penalty clauses; file-based launch means users are unaffected while we switch.</p>
+<p><strong>Bank partner demands instant quotes as promised.</strong> Show conversion maths: 4-hour honest quotes capture ₹10.8M/month vs delay zero; offer co-branded communication explaining the phased rollout. Credibility comes from early honesty.</p>
+<p><strong>Ops errors in file handling misquote a customer.</strong> Quotes carry validity and partner confirmation step before payment; no policy issues on an unconfirmed quote. Error budget: &lt;0.5% applications needing manual fix, monitored daily.</p>
+<p><strong>Why not build our own quote engine from partner rate tables?</strong> Rate tables change and underwriting rules are the partner's liability; stale-table quotes create mis-selling exposure. Revisit only with contractual rate-table guarantees.</p>
 <h2 id="rubric">Rubric</h2>
-<ul>
-<li><strong>Structure and framing</strong> — 20 pts</li>
-<li><strong>Quantification and economics</strong> — 25 pts</li>
-<li><strong>Solution depth and trade-offs</strong> — 25 pts</li>
-<li><strong>Risk, evals and guardrails</strong> — 15 pts</li>
-<li><strong>Communication and recommendation</strong> — 15 pts</li>
-</ul>
-<h2 id="60-90-second-closing">60-90 second closing</h2>
-<p>"My recommendation is the layered path: rules for the safe slice, AI for the ambiguous middle, humans for the high-stakes tail, launched behind an eval gate with [primary metric] and [guardrail] reviewed weekly. The decision flips if [flip condition]. The first thing I would validate this week is [cheapest falsifying experiment]."</p></article><nav class='pager'><a href='0047-feature-flag-experiment-harmed-users-rollback-decision.html'>&larr; Feature flag experiment harmed users: rollback decision</a><a class='next' href='0049-migrate-banking-users-to-a-new-app.html'>Migrate banking users to a new app &rarr;</a></nav>
+<p>Options costed incl. delay cost 30 · shim design with honesty/compliance 30 · partner management 20 · alternates 20.</p>
+<h2 id="closing-60-90-seconds">Closing (60–90 seconds)</h2>
+<p>"Delaying costs about ₹48M in deferred revenue and the bank's confidence. The partner can still underwrite via secure files with a four-hour turnaround, so we launch on the announced date with honest 'quotes in hours' messaging, capture roughly ₹27M of the at-risk revenue, and staff a small ops team for exceptions. What we will not do is run their sandbox API in production and call it instant. The file shim stays as a permanent fallback, penalties become service credits with a hard API date, and we start dual-supplier work from live volume instead of desperation."</p></article><nav class='pager'><a href='0047-feature-flag-experiment-harmed-users-rollback-decision.html'>&larr; Feature flag experiment harmed users: rollback decision</a><a class='next' href='0049-migrate-banking-users-to-a-new-app.html'>Migrate banking users to a new app &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt'>Prompt</a><a class='toc-2' href='#clarifying-questions-to-ask-first'>Clarifying questions to ask first</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution-outline'>Model solution outline</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#deployment-aws-google-cloud-azure'>Deployment — AWS / Google Cloud / Azure</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-up-questions'>Follow-up questions</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#60-90-second-closing'>60-90 second closing</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions-and-assumed-answers'>Clarifying questions — and assumed answers</a><a class='toc-2' href='#exhibit-1-options-costed-hypothetical'>Exhibit 1: options costed (hypothetical)</a><a class='toc-2' href='#step-by-step-plan'>Step-by-step plan</a><a class='toc-2' href='#recommendation'>Recommendation</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#two-alternates-and-when-each-wins'>Two alternates, and when each wins</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-ups-with-answers'>Follow-ups, with answers</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#closing-60-90-seconds'>Closing (60–90 seconds)</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

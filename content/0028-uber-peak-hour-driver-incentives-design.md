@@ -5,81 +5,85 @@ order: 28
 ---
 # Uber peak-hour driver incentives design
 
-> Company numbers are hypothetical teaching data, not internal or leaked figures.
+> All figures below are hypothetical teaching numbers, not internal data.
 
+## Prompt, objective, constraints
 
-## Prompt
+Design Uber peak-hour driver incentives. Objective: ensure enough drivers online in the right zones during peak demand to keep ETAs and surge acceptable, at minimum incentive cost and without distorting driver behaviour. Constraints: drivers multi-app and chase earnings per hour; incentives can be gamed; rider prices (surge) already signal scarcity; regulation may cap surge or require earnings transparency. Success: peak completion rate and ETA targets met with incentive cost per incremental trip below contribution.
 
-You are the product management lead facing this situation: **Uber peak-hour driver incentives design**. The interviewer wants a decision, not a survey: clarify, structure, quantify with labelled hypothetical numbers, recommend, and defend the trade-off under follow-ups.
+## Clarifying questions
 
-## Clarifying questions to ask first
-
-- Who is affected, how many, and what does success look like in one metric plus one guardrail?
-- What is the time horizon and what is explicitly out of scope?
-- What data exists today, and where is it known to lie?
-- What constraints are hard: budget, latency, regulation, team size, existing contracts?
+- Peak definition: morning/evening commute, weekend nights, events, rain — which peaks fail today?
+- Current gap: driver online hours shortfall by zone/hour, ETA and surge levels, cancellation rates?
+- Driver earnings per hour at peak versus off-peak and versus competitors?
+- Budget: incentive spend ceiling per trip/city?
+- Regulatory constraints on surge, driver classification, and incentive transparency?
 
 ## Structure
 
-1. **Frame** — restate the problem as an outcome gap with a measurable baseline.
-2. **Segment** — split users/requests by value and risk; the average hides the decision.
-3. **Options** — at least three: do nothing/minimal, the recommended path, and the aggressive path.
-4. **Economics** — cost per successful outcome, not cost per attempt; include human review and failure cost.
-5. **Risk and guardrails** — worst credible failure, detection, rollback, owner.
-6. **Rollout** — smallest measurable launch, eval gate, expansion criteria, kill criterion.
+Forecast demand/supply gap by zone-hour, segment drivers by responsiveness, design incentive types matched to behaviour needed (come online, stay online, relocate), and measure incrementality with holdouts.
 
-## Model solution outline
+## Model solution
 
-Start from the metric tree: primary outcome, input metrics you control, guardrails you must not break. Hypothetical sizing example (labelled teaching numbers): if 100,000 monthly users hit this flow and 8% fail today, that is 8,000 failures; halving failure at a fully-loaded cost of 2 units per attempt costs 200,000 units to save 4,000 failures — 50 units per saved failure. Compare that with the value of a saved failure before recommending anything. Sensitivity-check the two numbers that flip the decision and say so out loud.
+**Gap analysis (hypothetical).** Evening peak 6–9 p.m.: demand 30,000 trip requests/hour across city, driver supply completes 24,000, completion rate 80%, ETA p50 9 minutes, surge averaging 1.6×. Target completion 92% requires roughly 3,600 more completed trips/hour, meaning about 3,000 additional driver-hours in the right zones (at 1.2 trips/driver-hour). Incentives must buy those hours where and when needed — citywide all-day bonuses waste most spend.
 
-Then design the intervention in layers: deterministic rules for the known-safe slice, model/AI for the ambiguous middle, human review for the high-stakes tail. Each layer needs an eval set, a quality bar, and monitoring that would catch silent degradation — acceptance rate alone lies, so pair it with outcome and complaint metrics.
+**Incentive design.** Layered, transparent, and time-boxed: (1) Quest: complete 12 trips in peak window for ₹600 bonus — rewards staying through peak, predictable for drivers. (2) Zone boost: +₹40/trip for pickups in undersupplied zones, shown on heatmap before going online — rewards relocation. (3) Streak/chain bonus for consecutive trips without going offline — reduces churn between trips. (4) Earnings guarantee for new/reactivated drivers' first peak shifts, capped, to rebuild supply. Show expected earnings clearly in driver app; opaque incentives breed distrust and gaming.
+
+**Anti-gaming.** Minimum trip distance/duration for quest counting, no credit for cancelled or self-referred trips, GPS plausibility checks, caps per driver, and random audits. Watch for drivers going offline before peak to manufacture scarcity — quest windows and guarantees that reward early online time counter this.
+
+**Quantification (hypothetical).** Buying 3,000 driver-hours via quests: if average blended incentive cost per incremental driver-hour (quests, zone boosts and guarantees, including payouts to drivers who would have driven anyway) is ₹220, cost = ₹6.6L/hour of peak. Incremental trips 3,600 at contribution ₹70/trip before incentives = ₹2.52L — that does not pay on trip contribution alone. Justification must include rider retention (failed peak experiences churn riders), surge moderation (lower surge lifts demand), and driver retention. Alternatively target narrower: top 10 zones where gap is worst, buying 1,200 hours for ₹2.64L to recover 1,440 trips and cut ETA where it matters. Sensitivity: if incentive elasticity is low (drivers would have come anyway), holdout measurement will show cost per incremental trip exploding — then fix base earnings/fare structure instead of bonuses. Experiment: zone-level randomised incentive levels, measure incremental online hours and completions per rupee.
+
+**Rider side coordination.** Moderate surge as supply responds; communicate ETA honestly; offer scheduled rides and pooled options at peak to shape demand. Incentives and surge are two sides of one market-clearing system — design them together.
+
+**Driver communication and fairness.** Publish incentive rules in plain language inside the driver app before the peak window, show progress toward quests in real time, and pay bonuses on a predictable schedule with itemised statements. Sudden rule changes mid-peak destroy trust faster than low pay. Consult driver representatives on incentive design where forums exist; drivers spot gaming loopholes and perverse effects earlier than analysts. Fairness audits check incentive earnings distribution by zone and driver tenure so the system does not quietly favour one group.
+
+## Diagram
+
+```text
+[Peak gap: 30k requests/hr, 24k completed = 80%]
+      |
+      v
+[Target 92% = +3,600 trips/hr = ~3,000 driver-hours in right zones]
+      |
+      +-- quest: 12 peak trips -> bonus (stay through peak)
+      +-- zone boost +Rs40/trip (relocate to undersupplied zones)
+      +-- capped guarantee for returning drivers
+      |
+      v
+[Anti-gaming + transparent heatmap] -> cost vs contribution + ETA gain
+```
 
 ## Alternate solutions
 
-- **Minimal / rules-first** — wins when volume is low, stakes are high, or data is thin; loses on coverage and maintenance.
-- **Platform / build-for-reuse** — wins when three or more teams share the problem; loses on time-to-first-value.
-- **Buy / partner** — wins when the capability is undifferentiated and time matters; loses on unit cost at scale and roadmap control.
-State the evidence that would switch you between these.
+- **Higher surge only, no incentives:** wins market-clearing purity and zero incentive cost; loses rider trust, regulatory goodwill, and demand from price-sensitive riders.
+- **Scheduled shifts with guaranteed pay:** wins supply predictability; loses driver flexibility that attracts supply, and edges toward employment classification risk.
 
-## Scaling
+## Scaling and deployment
 
-At 10x: unit cost, latency tail, and review-queue capacity break first — automate triage, cache, and tier by risk. At 100x: data freshness, abuse, and organisational ownership break — you need platform guardrails, budgets per team, and evals in CI, not heroics.
-
-## Deployment — AWS / Google Cloud / Azure
-
-| Layer | AWS | Google Cloud | Azure |
-| --- | --- | --- | --- |
-| Model serving | Bedrock / SageMaker | Vertex AI / Gemini Enterprise | Microsoft Foundry / Azure OpenAI |
-| Retrieval | OpenSearch / Kendra | Vertex AI Search | Azure AI Search |
-| Orchestration | Step Functions / Lambda | Cloud Run / Workflows | Container Apps / Functions |
-| Observability | CloudWatch / X-Ray | Cloud Monitoring / Trace | Azure Monitor / App Insights |
-| Identity & policy | IAM / SCPs | IAM / VPC-SC | Entra ID / Azure Policy |
-
-Pick based on data gravity and existing identity, not feature checklists; keep the eval and prompt layer portable.
+Real-time supply/demand forecasting by zone-hour, incentive engine with caps and anti-fraud checks, driver app heatmaps and earnings transparency. Cloud: AWS (Kinesis streams, SageMaker forecasting, DynamoDB incentive state), Google Cloud (Pub/Sub, BigQuery, Vertex AI), Azure (Event Hubs, Azure ML, Cosmos DB). Geo-indexed aggregation (H3) for zone analytics; experiment platform randomising by zone/time. Earnings statements and tax reporting for incentive income built in.
 
 ## Traps
 
-- Solving the stated symptom without checking the baseline or segment mix.
-- Quoting model quality without cost per successful outcome.
-- No guardrail metric, no rollback, no owner for silent degradation.
-- Treating hypothetical numbers as facts instead of labelled assumptions.
+- Paying all drivers for hours they would have worked anyway.
+- Citywide bonuses when the gap is ten zones for three hours.
+- Opaque, ever-changing incentives drivers cannot plan around.
+- Gaming: short fake trips, offline-before-peak scarcity manufacture.
+- Ignoring rider churn cost of failed peaks in the ROI maths — or using it to justify unlimited spend.
 
-## Follow-up questions
+## Interview follow-ups
 
-- What metric would make you kill this after launch?
-- Where does a human stay in the loop, and what does that cost at 10x?
-- How do you eval this before launch and monitor it after?
-- What breaks first at 10x and 100x?
-- Build, buy, or partner — and what flips the answer?
+**Q: Drivers multi-app and cherry-pick incentives?** Design quests requiring sustained online time; accept multi-apping and win on earnings per hour clarity.
 
-## Rubric
+**Q: Rain peak versus commute peak?** Rain is forecastable hours ahead: pre-position incentives and communicate early; commute peaks are structural, needing base supply.
 
-- **Structure and framing** — 20 pts
-- **Quantification and economics** — 25 pts
-- **Solution depth and trade-offs** — 25 pts
-- **Risk, evals and guardrails** — 15 pts
-- **Communication and recommendation** — 15 pts
+**Q: Measure incrementality honestly?** Zone/time holdouts and randomised incentive levels; report cost per incremental completed trip.
 
-## 60-90 second closing
+**Q: Regulation caps surge?** Incentives become the main supply lever; budget accordingly and document earnings transparency.
 
-"My recommendation is the layered path: rules for the safe slice, AI for the ambiguous middle, humans for the high-stakes tail, launched behind an eval gate with [primary metric] and [guardrail] reviewed weekly. The decision flips if [flip condition]. The first thing I would validate this week is [cheapest falsifying experiment]."
+## Scoring rubric
+
+Strong answers size the zone-hour gap, layer incentives by behaviour, anti-game the design, and measure cost per incremental trip with holdouts. Weak answers propose peak bonuses for everyone.
+
+## 60–90 second closing
+
+"Peak incentives should buy specific driver-hours in specific zones, not subsidise the whole city. I would forecast the gap by zone and hour — hypothetically 3,000 extra driver-hours to lift evening completion from 80% toward 92% — then layer transparent quests for staying through peak, zone boosts for relocating, and capped guarantees for returning drivers, all with anti-gaming rules. The maths must be honest: incentive cost per incremental trip can exceed trip contribution, so justify spend with rider retention and surge moderation, target the worst zones first, and prove incrementality with zone holdouts. Design surge and incentives as one market-clearing system."

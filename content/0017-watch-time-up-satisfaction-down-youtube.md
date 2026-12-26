@@ -5,81 +5,89 @@ order: 17
 ---
 # Watch time up, satisfaction down — YouTube
 
-> Company numbers are hypothetical teaching data, not internal or leaked figures.
+> All figures below are hypothetical teaching numbers, not internal data.
 
+## Prompt, objective, constraints
 
-## Prompt
+YouTube watch time is up, but user satisfaction is down. Diagnose the divergence and recommend action. Objective: determine whether ranking is buying minutes with lower-quality, compulsive, or regretted viewing, and rebalance objectives before churn or regulation does it for you. Constraints: satisfaction measurement is survey-based and laggy; creators optimise to whatever ranking rewards; ads revenue follows watch time in the short run. Success: satisfaction recovered with watch time quality improved, even if raw minutes dip.
 
-You are the product management lead facing this situation: **Watch time up, satisfaction down — YouTube**. The interviewer wants a decision, not a survey: clarify, structure, quantify with labelled hypothetical numbers, recommend, and defend the trade-off under follow-ups.
+## Clarifying questions
 
-## Clarifying questions to ask first
-
-- Who is affected, how many, and what does success look like in one metric plus one guardrail?
-- What is the time horizon and what is explicitly out of scope?
-- What data exists today, and where is it known to lie?
-- What constraints are hard: budget, latency, regulation, team size, existing contracts?
+- How is satisfaction measured: surveys, likes/dislikes, hides, churn, or app-store ratings?
+- Which surfaces: home, watch-next, Shorts, search? Which cohorts: teens, new users, heavy users?
+- Timeframe and any ranking/model launches in the window?
+- Is watch time up per user, or from more users? Session count versus session length?
+- Creator side: what content categories gained watch time?
 
 ## Structure
 
-1. **Frame** — restate the problem as an outcome gap with a measurable baseline.
-2. **Segment** — split users/requests by value and risk; the average hides the decision.
-3. **Options** — at least three: do nothing/minimal, the recommended path, and the aggressive path.
-4. **Economics** — cost per successful outcome, not cost per attempt; include human review and failure cost.
-5. **Risk and guardrails** — worst credible failure, detection, rollback, owner.
-6. **Rollout** — smallest measurable launch, eval gate, expansion criteria, kill criterion.
+Decompose watch time (users × sessions × length), segment satisfaction by cohort and surface, inspect what content gained, and test whether ranking objective changes traded quality for minutes.
 
-## Model solution outline
+## Model solution
 
-Start from the metric tree: primary outcome, input metrics you control, guardrails you must not break. Hypothetical sizing example (labelled teaching numbers): if 100,000 monthly users hit this flow and 8% fail today, that is 8,000 failures; halving failure at a fully-loaded cost of 2 units per attempt costs 200,000 units to save 4,000 failures — 50 units per saved failure. Compare that with the value of a saved failure before recommending anything. Sensitivity-check the two numbers that flip the decision and say so out loud.
+**Decomposition (hypothetical).** Watch time +6% quarter-over-quarter; satisfaction survey −4 points. Suppose users are down ~3%, sessions per user flat, and session length +9% (0.97 × 1.09 ≈ +6% total), driven by watch-next autoplay chains, while "not interested" taps +22% and hides +18%. That pattern says: users stay longer but like it less — classic compulsive consumption. Check regret signals: late-night session share, rapid skipping within sessions, survey responses after long sessions versus short, and next-day return rate after heavy days. If heavy days predict lower return, minutes are borrowed from the future.
 
-Then design the intervention in layers: deterministic rules for the known-safe slice, model/AI for the ambiguous middle, human review for the high-stakes tail. Each layer needs an eval set, a quality bar, and monitoring that would catch silent degradation — acceptance rate alone lies, so pair it with outcome and complaint metrics.
+**Content inspection.** Which categories gained the incremental minutes? Outrage/commentary, repetitive Shorts loops, low-effort AI-generated compilations, or genuinely satisfying long-form? Sample recommendations for test accounts across cohorts and human-rate quality, diversity, and borderline prevalence. Check creator concentration: if incremental watch time concentrates in fewer, louder channels, ecosystem health is falling even as minutes rise.
+
+**Ranking objective audit.** Review recent model changes: did the objective weight predicted watch time higher relative to satisfaction signals (surveys, likes, shares, hides)? Predicted watch time is easy to model; satisfaction is sparse and laggy, so gradient pressure naturally favours minutes unless constrained. Check for feedback loops: longer videos recommended → creators pad length → completion falls → ranking pushes more autoplay.
+
+**Intervention.** Rebalance objective: multi-objective ranking with satisfaction prediction (trained on surveys and strong positive/negative signals) given explicit weight and guardrail constraints — no launch may raise watch time while predicted satisfaction falls beyond a threshold. Add session-level diversity and stopping cues, down-rank repetitive near-duplicate content, and strengthen "not interested" so it visibly changes recommendations (users who feel control report higher satisfaction). For teens, stricter defaults on autoplay and late-night prompts.
+
+**Quantification (hypothetical).** Suppose rebalancing costs 2% watch time short-term: on a hypothetical 1B hours/day, that is 20M hours/day, with ad revenue impact partly offset by higher satisfaction, retention, and advertiser brand safety. If satisfaction recovery lifts 90-day retention 1 point among 2B monthly users, that is 20M retained users — worth far more than borrowed minutes. Present leadership the trade explicitly with holdout evidence: run a long-term holdout (1% users, 90 days) on the satisfaction-weighted ranker and measure retention, satisfaction, and revenue together. Sensitivity: if satisfaction drop is concentrated in one cohort (say new users given low-quality onboarding recommendations), targeted fix beats global rebalance.
+
+**Worked check.** Segment satisfaction by session length: if satisfaction falls only in sessions over 60 minutes, the problem is autoplay chains and stopping points; if it falls across all sessions, content quality or relevance broadly degraded. Each implies a different fix and owner.
+
+**Governance.** Ranking launches above a traffic threshold require a satisfaction-impact statement: predicted effect on survey satisfaction, hide rate, and teen guardrails, reviewed by a team that does not own watch-time targets. Quarterly, publish internally a quality report sampling recommendations across cohorts, including borderline prevalence and creator concentration, with named owners for regressions. Creator communications explain objective changes before they bite, with examples of content that gains. This governance is what prevents the next quiet drift back to minutes — objectives change by decision, not by gradient pressure alone.
+
+## Diagram
+
+```text
+[Watch time +6%]  vs  [Satisfaction -4 pts]
+      |
+      v
+[Decompose: users x sessions/user x session length] + regret signals
+      |
+      v
+[Content inspection + ranking-objective audit] (minutes vs satisfaction)
+      |
+      v
+[Multi-objective rebalance + diversity/stopping cues]
+      |
+      v
+[90-day holdout: retention + satisfaction + revenue] -> governance gate
+```
 
 ## Alternate solutions
 
-- **Minimal / rules-first** — wins when volume is low, stakes are high, or data is thin; loses on coverage and maintenance.
-- **Platform / build-for-reuse** — wins when three or more teams share the problem; loses on time-to-first-value.
-- **Buy / partner** — wins when the capability is undifferentiated and time matters; loses on unit cost at scale and roadmap control.
-State the evidence that would switch you between these.
+- **Double down on watch time, dismiss surveys as noisy:** wins short-term revenue; loses retention, creator diversity, advertiser trust, and invites regulation.
+- **Hard caps on session length:** wins on wellbeing optics; loses by punishing satisfied long-form viewing (lectures, live events) and users route around it.
 
-## Scaling
+## Scaling and deployment
 
-At 10x: unit cost, latency tail, and review-queue capacity break first — automate triage, cache, and tier by risk. At 100x: data freshness, abuse, and organisational ownership break — you need platform guardrails, budgets per team, and evals in CI, not heroics.
-
-## Deployment — AWS / Google Cloud / Azure
-
-| Layer | AWS | Google Cloud | Azure |
-| --- | --- | --- | --- |
-| Model serving | Bedrock / SageMaker | Vertex AI / Gemini Enterprise | Microsoft Foundry / Azure OpenAI |
-| Retrieval | OpenSearch / Kendra | Vertex AI Search | Azure AI Search |
-| Orchestration | Step Functions / Lambda | Cloud Run / Workflows | Container Apps / Functions |
-| Observability | CloudWatch / X-Ray | Cloud Monitoring / Trace | Azure Monitor / App Insights |
-| Identity & policy | IAM / SCPs | IAM / VPC-SC | Entra ID / Azure Policy |
-
-Pick based on data gravity and existing identity, not feature checklists; keep the eval and prompt layer portable.
+Multi-objective ranking models, satisfaction prediction from sparse surveys plus dense signals, and long-term holdout infrastructure. Cloud: AWS (SageMaker training/serving, Kinesis telemetry), Google Cloud (native YouTube stack, Vertex AI, BigQuery), Azure (Azure ML, Event Hubs, Fabric). Human rating programmes for recommendation quality sampling scale with stratified sampling by surface/cohort. Experiment platform must report satisfaction guardrails by default on every ranking launch.
 
 ## Traps
 
-- Solving the stated symptom without checking the baseline or segment mix.
-- Quoting model quality without cost per successful outcome.
-- No guardrail metric, no rollback, no owner for silent degradation.
-- Treating hypothetical numbers as facts instead of labelled assumptions.
+- Treating watch time as welfare; regretted time is a liability.
+- Averaging satisfaction globally while teens or new users deteriorate.
+- Survey non-response bias: unhappy users may answer more — triangulate with hides, churn, and return behaviour.
+- Blaming creators for optimising to the incentives ranking set.
+- Fixing with PR about wellbeing while objective weights stay unchanged.
 
-## Follow-up questions
+## Interview follow-ups
 
-- What metric would make you kill this after launch?
-- Where does a human stay in the loop, and what does that cost at 10x?
-- How do you eval this before launch and monitor it after?
-- What breaks first at 10x and 100x?
-- Build, buy, or partner — and what flips the answer?
+**Q: Satisfaction down but churn flat — act now?** Yes: satisfaction leads churn; waiting converts a ranking tweak into a retention problem.
 
-## Rubric
+**Q: How do you measure satisfaction at scale?** Continuous sampled surveys, strong-signal ratios (shares/saves versus hides), and return-after-heavy-day behaviour.
 
-- **Structure and framing** — 20 pts
-- **Quantification and economics** — 25 pts
-- **Solution depth and trade-offs** — 25 pts
-- **Risk, evals and guardrails** — 15 pts
-- **Communication and recommendation** — 15 pts
+**Q: Creator backlash if minutes dip?** Communicate objective change, show median creator outcomes, and reward satisfaction-driving content visibly.
 
-## 60-90 second closing
+**Q: Shorts versus long-form?** Segment everything; Shorts loops can inflate minutes while hollowing satisfaction fastest.
 
-"My recommendation is the layered path: rules for the safe slice, AI for the ambiguous middle, humans for the high-stakes tail, launched behind an eval gate with [primary metric] and [guardrail] reviewed weekly. The decision flips if [flip condition]. The first thing I would validate this week is [cheapest falsifying experiment]."
+## Scoring rubric
+
+Strong answers decompose watch time, find regret signals, audit ranking objectives, and propose holdout-proven rebalancing. Weak answers celebrate minutes or propose content bans.
+
+## 60–90 second closing
+
+"Watch time up with satisfaction down usually means ranking is buying minutes users regret — longer autoplay chains, more hides, heavier late-night sessions that predict weaker return tomorrow. I would decompose watch time, segment satisfaction by cohort and session length, inspect which content gained the incremental minutes, and audit whether objective weights drifted toward predicted minutes over satisfaction. Then rebalance to multi-objective ranking with satisfaction guardrails that can block launches, strengthen user controls, and prove it with a 90-day holdout measuring retention and revenue together. Hypothetically, giving back 2% of minutes to retain one extra point of users is a trade worth making — borrowed time always comes due."

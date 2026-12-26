@@ -78,73 +78,66 @@
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
 <main><article><h1 id="apple-services-bundling-strategy">Apple services bundling strategy</h1>
-<blockquote>Company numbers are hypothetical teaching data, not internal or leaked figures.</blockquote>
-<h2 id="prompt">Prompt</h2>
-<p>You are the product management lead facing this situation: <strong>Apple services bundling strategy</strong>. The interviewer wants a decision, not a survey: clarify, structure, quantify with labelled hypothetical numbers, recommend, and defend the trade-off under follow-ups.</p>
-<h2 id="clarifying-questions-to-ask-first">Clarifying questions to ask first</h2>
-<ul>
-<li>Who is affected, how many, and what does success look like in one metric plus one guardrail?</li>
-<li>What is the time horizon and what is explicitly out of scope?</li>
-<li>What data exists today, and where is it known to lie?</li>
-<li>What constraints are hard: budget, latency, regulation, team size, existing contracts?</li>
-</ul>
-<h2 id="structure">Structure</h2>
-<ol>
-<li><strong>Frame</strong> — restate the problem as an outcome gap with a measurable baseline.</li>
-<li><strong>Segment</strong> — split users/requests by value and risk; the average hides the decision.</li>
-<li><strong>Options</strong> — at least three: do nothing/minimal, the recommended path, and the aggressive path.</li>
-<li><strong>Economics</strong> — cost per successful outcome, not cost per attempt; include human review and failure cost.</li>
-<li><strong>Risk and guardrails</strong> — worst credible failure, detection, rollback, owner.</li>
-<li><strong>Rollout</strong> — smallest measurable launch, eval gate, expansion criteria, kill criterion.</li>
-</ol>
-<h2 id="model-solution-outline">Model solution outline</h2>
-<p>Start from the metric tree: primary outcome, input metrics you control, guardrails you must not break. Hypothetical sizing example (labelled teaching numbers): if 100,000 monthly users hit this flow and 8% fail today, that is 8,000 failures; halving failure at a fully-loaded cost of 2 units per attempt costs 200,000 units to save 4,000 failures — 50 units per saved failure. Compare that with the value of a saved failure before recommending anything. Sensitivity-check the two numbers that flip the decision and say so out loud.</p>
-<p>Then design the intervention in layers: deterministic rules for the known-safe slice, model/AI for the ambiguous middle, human review for the high-stakes tail. Each layer needs an eval set, a quality bar, and monitoring that would catch silent degradation — acceptance rate alone lies, so pair it with outcome and complaint metrics.</p>
-<h2 id="alternate-solutions">Alternate solutions</h2>
-<ul>
-<li><strong>Minimal / rules-first</strong> — wins when volume is low, stakes are high, or data is thin; loses on coverage and maintenance.</li>
-<li><strong>Platform / build-for-reuse</strong> — wins when three or more teams share the problem; loses on time-to-first-value.</li>
-<li><strong>Buy / partner</strong> — wins when the capability is undifferentiated and time matters; loses on unit cost at scale and roadmap control.</li>
-</ul>
-<p>State the evidence that would switch you between these.</p>
-<h2 id="scaling">Scaling</h2>
-<p>At 10x: unit cost, latency tail, and review-queue capacity break first — automate triage, cache, and tier by risk. At 100x: data freshness, abuse, and organisational ownership break — you need platform guardrails, budgets per team, and evals in CI, not heroics.</p>
-<h2 id="deployment-aws-google-cloud-azure">Deployment — AWS / Google Cloud / Azure</h2>
-<div class='table-wrap'><table><thead><tr><th>Layer</th><th>AWS</th><th>Google Cloud</th><th>Azure</th></tr></thead><tbody>
-<tr><td>Model serving</td><td>Bedrock / SageMaker</td><td>Vertex AI / Gemini Enterprise</td><td>Microsoft Foundry / Azure OpenAI</td></tr>
-<tr><td>Retrieval</td><td>OpenSearch / Kendra</td><td>Vertex AI Search</td><td>Azure AI Search</td></tr>
-<tr><td>Orchestration</td><td>Step Functions / Lambda</td><td>Cloud Run / Workflows</td><td>Container Apps / Functions</td></tr>
-<tr><td>Observability</td><td>CloudWatch / X-Ray</td><td>Cloud Monitoring / Trace</td><td>Azure Monitor / App Insights</td></tr>
-<tr><td>Identity &amp; policy</td><td>IAM / SCPs</td><td>IAM / VPC-SC</td><td>Entra ID / Azure Policy</td></tr>
+<blockquote>All figures below are hypothetical teaching data, invented for this case.</blockquote>
+<h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
+<p>Apple sells Music, TV+, Arcade, News+, Fitness+ and iCloud+ separately and as bundles. Decide the bundling strategy: push bundles harder, add tiers, or unbundle? Objective: services revenue per active device up 10% in 2 years, churn down. Constraints: content costs are largely fixed (originals) or per-stream (music); regulators scrutinise tying; hardware margins must not subsidise services invisibly.</p>
+<h2 id="clarifying-questions-and-assumed-answers">Clarifying questions — and assumed answers</h2>
+<p>Who holds multiple standalone subs today? What is churn by bundle vs standalone? Which service is the anchor and which is filler? Assumed: 1B active devices in scope; 220M paid service subscriptions across 150M paying accounts; iCloud+ is the anchor (storage pain is monthly), News+/Arcade are filler.</p>
+<h2 id="exhibit-1-services-today-hypothetical">Exhibit 1: services today (hypothetical)</h2>
+<div class='table-wrap'><table><thead><tr><th>Service</th><th>Subs</th><th>Price/mo</th><th>Revenue/mo</th><th>Monthly churn</th><th>Variable cost ratio</th></tr></thead><tbody>
+<tr><td>iCloud+</td><td>90M</td><td>$2.99</td><td>$269M</td><td>1.2%</td><td>25%</td></tr>
+<tr><td>Music</td><td>70M</td><td>$10.99</td><td>$769M</td><td>2.8%</td><td>70%</td></tr>
+<tr><td>TV+</td><td>40M</td><td>$9.99</td><td>$400M</td><td>4.5%</td><td>85%*</td></tr>
+<tr><td>Arcade</td><td>12M</td><td>$6.99</td><td>$84M</td><td>5.0%</td><td>60%</td></tr>
+<tr><td>News+</td><td>8M</td><td>$12.99</td><td>$104M</td><td>4.0%</td><td>70%</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>220M</strong></td><td>—</td><td><strong>$1.63B/mo</strong></td><td>—</td><td>—</td></tr>
 </tbody></table></div>
-<p>Pick based on data gravity and existing identity, not feature checklists; keep the eval and prompt layer portable.</p>
+<p>*TV+ content is mostly fixed cost; ratio shown at current scale. Bundle (all five + Fitness+) at $37.95 vs $43.95 for the five priced parts alone (Fitness+ excluded from that sum) is held by 18M accounts inside these numbers, churning at 1.6%/month.</p>
+<p>Key insight: a Music-only account churns 2.8%/month → expected life 36 months, LTV revenue ≈ $396. A bundle account at $37.95 churns 1.6% → life 63 months, LTV ≈ $2,391. Even after discount, bundle LTV per account dwarfs standalone — if the account genuinely values 3+ services. The danger is discounting accounts who would have paid full price for 3 services anyway.</p>
+<h2 id="step-by-step-three-moves-costed">Step-by-step: three moves, costed</h2>
+<p><strong>Move 1 — "Pick-3" bundle at $24.95</strong> (any three of Music/TV+/Arcade/News+/Fitness+, iCloud+ 200GB included). Target: 30M accounts currently holding exactly 2 standalone subs averaging $18.40/mo combined. If 40% (12M) upgrade to Pick-3: revenue +12M × ($24.95 − $18.40) = <strong>+$79M/month</strong>. Cannibalisation: 3M existing 3-service full-price payers ($32 avg) downgrade: −3M × $7 = −$21M. Net <strong>+$58M/month</strong>, churn on upgraded cohort assumed 2.8% → 1.9%, extending life ~17 months. Content cost: extra TV+/Arcade usage is mostly fixed-cost, so incremental margin ~80%.</p>
+<p><strong>Move 2 — iCloud+ storage ladder as the funnel.</strong> "Storage full" prompts convert at high intent. Raise free tier messaging, offer 200GB included in any bundle. 90M iCloud+ subs, 55M on 50GB $0.99 tier (inside the $2.99 average). Moving 10M of them into bundles via storage need: even at Pick-3 economics above, each converted account is worth ~$6.55/mo more. Storage cost per GB falls yearly; price holds. This is the highest-margin lever because storage variable cost is 25%.</p>
+<p><strong>Move 3 — family sharing expansion.</strong> Bundle accounts with 3+ family members churn at 1.1% vs 1.9% solo (assumed). Prompting family setup at bundle signup: if 5M solo bundle accounts add members, churn 1.9% → 1.1% implies expected life ~53 → ~91 months; initially that is ~40k fewer cancellations/month (5M × 0.8pts), retaining ~$1.5M/month of revenue in the first month and compounding thereafter. Cost: support and shared-storage consumption, minor.</p>
+<p>Combined: +$58M/mo from Pick-3, storage-led conversion feeding it, family churn reduction. Services revenue/device: $1.63B/mo over 1B devices = $1.63; adding ~$70M/mo run-rate by year two ≈ +4.3%, plus price rises on standalone Music/TV+ (+$1 each on 110M subs = +$110M/mo if churn response stays under 0.3pts) gets past the +10% objective. Sequence price rise after bundle value is established, so the bundle looks better by comparison — the classic decoy, used honestly.</p>
+<h2 id="recommendation">Recommendation</h2>
+<p>Launch Pick-3, make iCloud+ the included anchor in every bundle, push family setup, then raise standalone prices $1. Market the bundle on per-person family cost, not discount percentage. Guardrails: bundle downgrade rate, TV+ content cost per viewing hour, regulator complaints on tying (keep every service available standalone at a fair price — that is both legal cover and pricing architecture).</p>
+<h2 id="diagram">Diagram</h2>
+<pre><code>[Standalone churn 2.8-5.0%/mo] vs [bundle churn 1.6%/mo]
+      |
+      +-- Move 1: Pick-3 bundle $24.95 (iCloud+ always included)
+      +-- Move 2: iCloud+ storage ladder as the funnel
+      +-- Move 3: family sharing setup at signup
+      |
+      v
+[Net +$58M/mo after cannibalisation] -&gt; then +$1 standalone price rises
+      |
+      v
+[Every service stays honestly available standalone]</code></pre>
+<h2 id="two-alternates-and-when-each-wins">Two alternates, and when each wins</h2>
+<div class='table-wrap'><table><thead><tr><th>Option</th><th>Maths</th><th>Wins when</th></tr></thead><tbody>
+<tr><td>One mega-bundle only, kill standalone</td><td>Forces $37.95; modelled account loss 25% of 150M, revenue falls despite higher ARPU</td><td>Content slate is so strong that must-have status holds — it is not, for News+/Arcade</td></tr>
+<tr><td>Unbundle and cut prices to grow subs</td><td>Music $8.99: volume +15% assumed, revenue −3%, royalty cost up</td><td>Objective is subscriber count for hardware lock-in, not services profit</td></tr>
+</tbody></table></div>
+<h2 id="scaling">Scaling</h2>
+<p>At 2B devices, content fixed costs amortise beautifully but music royalties scale linearly — bundle mix shifting toward Music erodes margin. Regional pricing matters: $24.95 is trivial in the US, a month of discretionary income elsewhere; localised bundles with fewer services (Music + iCloud only) win in price-sensitive markets. Watch storage cost curves: if AI features make users store far more, iCloud+ margin compresses.</p>
 <h2 id="traps">Traps</h2>
 <ul>
-<li>Solving the stated symptom without checking the baseline or segment mix.</li>
-<li>Quoting model quality without cost per successful outcome.</li>
-<li>No guardrail metric, no rollback, no owner for silent degradation.</li>
-<li>Treating hypothetical numbers as facts instead of labelled assumptions.</li>
+<li>Discounting customers who would pay full price; measure downgrade cannibalisation explicitly.</li>
+<li>Counting bundle subs as growth when accounts are flat — report paying accounts and revenue/device.</li>
+<li>Filler services (Arcade/News+) hiding weak engagement until renewal shock.</li>
+<li>Tying so aggressively that regulators or users revolt; standalone must stay genuinely available.</li>
 </ul>
-<h2 id="follow-up-questions">Follow-up questions</h2>
-<ul>
-<li>What metric would make you kill this after launch?</li>
-<li>Where does a human stay in the loop, and what does that cost at 10x?</li>
-<li>How do you eval this before launch and monitor it after?</li>
-<li>What breaks first at 10x and 100x?</li>
-<li>Build, buy, or partner — and what flips the answer?</li>
-</ul>
+<h2 id="follow-ups-with-answers">Follow-ups, with answers</h2>
+<p><strong>Why include iCloud+ in every bundle?</strong> It is the anchor with 1.2% churn and 75% margin; including it converts a content bundle (easy to cancel) into infrastructure (painful to cancel). Storage need is also the top-of-funnel prompt.</p>
+<p><strong>TV+ churn 4.5% — fix or fold into bundle?</strong> Fold: TV+ standalone economics need a hit every quarter. Inside Pick-3 its fixed content cost spreads over retained accounts. Keep standalone for prestige/awards marketing.</p>
+<p><strong>Competitor bundles music+video cheaper.</strong> Compete on family per-person cost, privacy, and device integration, not headline price. Matching price cuts royalty-margin services first.</p>
+<p><strong>How do you prove Pick-3 incrementality?</strong> Geo-holdout launch; compare revenue/account and churn vs control regions for two quarters, including downgraders.</p>
 <h2 id="rubric">Rubric</h2>
-<ul>
-<li><strong>Structure and framing</strong> — 20 pts</li>
-<li><strong>Quantification and economics</strong> — 25 pts</li>
-<li><strong>Solution depth and trade-offs</strong> — 25 pts</li>
-<li><strong>Risk, evals and guardrails</strong> — 15 pts</li>
-<li><strong>Communication and recommendation</strong> — 15 pts</li>
-</ul>
-<h2 id="60-90-second-closing">60-90 second closing</h2>
-<p>"My recommendation is the layered path: rules for the safe slice, AI for the ambiguous middle, humans for the high-stakes tail, launched behind an eval gate with [primary metric] and [guardrail] reviewed weekly. The decision flips if [flip condition]. The first thing I would validate this week is [cheapest falsifying experiment]."</p></article><nav class='pager'><a href='0034-google-s-response-to-ai-search-entrants.html'>&larr; Google's response to AI search entrants</a><a class='next' href='0036-threads-strategy-vs-x.html'>Threads strategy vs X &rarr;</a></nav>
+<p>Exhibit with churn/LTV by service 25 · Pick-3 maths incl. cannibalisation 30 · anchor/family logic 20 · alternates 10 · regulatory and measurement guardrails 15.</p>
+<h2 id="closing-60-90-seconds">Closing (60–90 seconds)</h2>
+<p>"Standalone churn is 2.8 to 5% a month; bundle churn is 1.6%, and that difference is worth more than any discount. I would launch a Pick-3 bundle at $24.95 with iCloud+ always included, because storage is the anchor people cannot cancel, push family sharing, and only then raise standalone prices a dollar. Net of cannibalisation that is about $58M a month from Pick-3 alone, with revenue per device up double digits over two years — provided we keep every service honestly available on its own."</p></article><nav class='pager'><a href='0034-google-s-response-to-ai-search-entrants.html'>&larr; Google's response to AI search entrants</a><a class='next' href='0036-threads-strategy-vs-x.html'>Threads strategy vs X &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt'>Prompt</a><a class='toc-2' href='#clarifying-questions-to-ask-first'>Clarifying questions to ask first</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution-outline'>Model solution outline</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#deployment-aws-google-cloud-azure'>Deployment — AWS / Google Cloud / Azure</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-up-questions'>Follow-up questions</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#60-90-second-closing'>60-90 second closing</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions-and-assumed-answers'>Clarifying questions — and assumed answers</a><a class='toc-2' href='#exhibit-1-services-today-hypothetical'>Exhibit 1: services today (hypothetical)</a><a class='toc-2' href='#step-by-step-three-moves-costed'>Step-by-step: three moves, costed</a><a class='toc-2' href='#recommendation'>Recommendation</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#two-alternates-and-when-each-wins'>Two alternates, and when each wins</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-ups-with-answers'>Follow-ups, with answers</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#closing-60-90-seconds'>Closing (60–90 seconds)</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

@@ -78,73 +78,67 @@
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
 <main><article><h1 id="activate-new-graduates-on-linkedin">Activate new graduates on LinkedIn</h1>
-<blockquote>Company numbers are hypothetical teaching data, not internal or leaked figures.</blockquote>
-<h2 id="prompt">Prompt</h2>
-<p>You are the product management lead facing this situation: <strong>Activate new graduates on LinkedIn</strong>. The interviewer wants a decision, not a survey: clarify, structure, quantify with labelled hypothetical numbers, recommend, and defend the trade-off under follow-ups.</p>
-<h2 id="clarifying-questions-to-ask-first">Clarifying questions to ask first</h2>
+<blockquote>All figures below are hypothetical teaching numbers, not internal data.</blockquote>
+<h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
+<p>Activate new graduates on LinkedIn. Objective: turn signups with thin profiles and no network into users who complete a credible profile, connect with relevant people, and take a first career action (apply, message, follow companies) within 30 days. Constraints: graduates have little experience to list, fear judgement from peers, and face spam/scam job posts; employers value verified skills over inflated profiles. Success: 30-day activated graduates and their 6-month retention as they enter work.</p>
+<h2 id="clarifying-questions">Clarifying questions</h2>
 <ul>
-<li>Who is affected, how many, and what does success look like in one metric plus one guardrail?</li>
-<li>What is the time horizon and what is explicitly out of scope?</li>
-<li>What data exists today, and where is it known to lie?</li>
-<li>What constraints are hard: budget, latency, regulation, team size, existing contracts?</li>
+<li>Markets and degree types: engineering, business, arts; metro versus non-metro colleges?</li>
+<li>Activation definition: profile complete, first connection, first application, or first response?</li>
+<li>Acquisition: campus partnerships, search, referrals, or graduation-season campaigns?</li>
+<li>Employer demand: entry-level roles and internships available in target fields?</li>
+<li>Safety: scam job posts targeting freshers — current prevalence?</li>
 </ul>
 <h2 id="structure">Structure</h2>
-<ol>
-<li><strong>Frame</strong> — restate the problem as an outcome gap with a measurable baseline.</li>
-<li><strong>Segment</strong> — split users/requests by value and risk; the average hides the decision.</li>
-<li><strong>Options</strong> — at least three: do nothing/minimal, the recommended path, and the aggressive path.</li>
-<li><strong>Economics</strong> — cost per successful outcome, not cost per attempt; include human review and failure cost.</li>
-<li><strong>Risk and guardrails</strong> — worst credible failure, detection, rollback, owner.</li>
-<li><strong>Rollout</strong> — smallest measurable launch, eval gate, expansion criteria, kill criterion.</li>
-</ol>
-<h2 id="model-solution-outline">Model solution outline</h2>
-<p>Start from the metric tree: primary outcome, input metrics you control, guardrails you must not break. Hypothetical sizing example (labelled teaching numbers): if 100,000 monthly users hit this flow and 8% fail today, that is 8,000 failures; halving failure at a fully-loaded cost of 2 units per attempt costs 200,000 units to save 4,000 failures — 50 units per saved failure. Compare that with the value of a saved failure before recommending anything. Sensitivity-check the two numbers that flip the decision and say so out loud.</p>
-<p>Then design the intervention in layers: deterministic rules for the known-safe slice, model/AI for the ambiguous middle, human review for the high-stakes tail. Each layer needs an eval set, a quality bar, and monitoring that would catch silent degradation — acceptance rate alone lies, so pair it with outcome and complaint metrics.</p>
+<p>Map the graduate's anxieties (empty profile, no network, rejection), design onboarding that manufactures early wins, seed relevant network and jobs, and protect against scams that destroy first impressions.</p>
+<h2 id="model-solution">Model solution</h2>
+<p><strong>Profile without experience.</strong> Guided builder translating coursework, projects, internships, clubs, and part-time work into skills and evidence: project pages with links, skill assessments with verified badges, and AI-assisted summaries the user edits — never fabricates. Import from resume/college systems where possible. Show profile strength as "recruiters can find you for X roles" rather than a percentage to game. Privacy controls: hide job-seeking from current employer later; for graduates, control visibility to college peers if desired.</p>
+<p><strong>Network seeding.</strong> Suggest classmates, alumni from same college/course (alumni are the highest-response connections), professors, and internship colleagues. One-tap connect with personalised note templates. Follow companies hiring entry-level in their field and city. First-week goal: 10 relevant connections and 5 company follows — achievable, not 500-connection theatre.</p>
+<p><strong>First career action.</strong> Entry-level job/internship feed filtered by graduation year, skills, and location, with salary/stipend transparency where possible and scam screening (verified employers, no-fee rule, report flow). Easy Apply with profile-as-resume, application tracker, and gentle follow-up prompts. Content: alumni career stories from their own college, interview preparation, and skill courses tied to job requirements ("Data analyst roles ask for SQL — 4-hour course").</p>
+<p><strong>Quantification (hypothetical).</strong> 2M graduate signups in a season; current 30-day activation (profile complete + 10 connections + 1 application) 22% = 440,000. Lifting to 32% activates 200,000 more. Value: retained professionals over a career are LinkedIn's core asset; even at a hypothetical $6/year near-term value per activated graduate (ads, future Premium, recruiter products), that is $1.2M/year immediate, with lifetime value multiples higher if they stay through first job. Sensitivity: if entry-level job supply is thin in their fields, applications disappoint and activation collapses — supply of real roles is a precondition, requiring employer partnerships for fresher hiring. Experiment: onboarding variants by college tier, primary metric 30-day activation, guardrails scam-report rate and connection-spam complaints.</p>
+<p><strong>Campus partnerships.</strong> College placement cells, alumni associations, and graduation-season workshops; verified college affiliation boosts profile credibility and alumni response rates. Offline-to-online: QR codes at placement drives, but product value must retain after the event.</p>
+<p><strong>Trust and safety operations.</strong> Fresher-targeted scams need dedicated detection: fee demands, off-platform payment requests, unrealistic salaries, and impersonated brands, with fast takedown and warnings to applicants who engaged. Verify employers hiring entry-level roles more strictly, and label verified campus drives. Report scam prevalence per thousand applications as a guardrail on every growth experiment. A single college where students lose money to fake jobs will warn the next three batches; protecting first impressions is cheaper than rebuilding campus trust.</p>
+<p><strong>Employer supply building.</strong> Partner with companies running fresher programmes, startups hiring interns, and placement cells to post verified entry-level roles with stipend/salary ranges and response-time commitments. Employers who ghost applicants damage the platform, so response rate becomes part of employer quality ranking for student-facing roles. Showcase hiring outcomes to the next cohort — named companies, real roles — because proof that graduates get hired here is the strongest activation message available.</p>
+<h2 id="diagram">Diagram</h2>
+<pre><code>[New graduate] -&gt; profile without experience (skills, projects, campus)
+      |
+      v
+[Network seeding: classmates, alumni, mentors] -&gt; first connections
+      |
+      v
+[First career action: apply / message / event] within 30 days
+      |
+      v
+[Campus partnerships + employer supply] -&gt; activation 22% -&gt; 32%
+      |
+      v
+[Trust/safety: verified employers, anti-spam]</code></pre>
 <h2 id="alternate-solutions">Alternate solutions</h2>
 <ul>
-<li><strong>Minimal / rules-first</strong> — wins when volume is low, stakes are high, or data is thin; loses on coverage and maintenance.</li>
-<li><strong>Platform / build-for-reuse</strong> — wins when three or more teams share the problem; loses on time-to-first-value.</li>
-<li><strong>Buy / partner</strong> — wins when the capability is undifferentiated and time matters; loses on unit cost at scale and roadmap control.</li>
+<li><strong>Separate student app:</strong> wins tailored experience; loses network effects — alumni and employers are on LinkedIn, and graduates must migrate later.</li>
+<li><strong>Content-only activation (career advice feed):</strong> wins easy engagement; loses because advice without connections and applications does not change outcomes.</li>
 </ul>
-<p>State the evidence that would switch you between these.</p>
-<h2 id="scaling">Scaling</h2>
-<p>At 10x: unit cost, latency tail, and review-queue capacity break first — automate triage, cache, and tier by risk. At 100x: data freshness, abuse, and organisational ownership break — you need platform guardrails, budgets per team, and evals in CI, not heroics.</p>
-<h2 id="deployment-aws-google-cloud-azure">Deployment — AWS / Google Cloud / Azure</h2>
-<div class='table-wrap'><table><thead><tr><th>Layer</th><th>AWS</th><th>Google Cloud</th><th>Azure</th></tr></thead><tbody>
-<tr><td>Model serving</td><td>Bedrock / SageMaker</td><td>Vertex AI / Gemini Enterprise</td><td>Microsoft Foundry / Azure OpenAI</td></tr>
-<tr><td>Retrieval</td><td>OpenSearch / Kendra</td><td>Vertex AI Search</td><td>Azure AI Search</td></tr>
-<tr><td>Orchestration</td><td>Step Functions / Lambda</td><td>Cloud Run / Workflows</td><td>Container Apps / Functions</td></tr>
-<tr><td>Observability</td><td>CloudWatch / X-Ray</td><td>Cloud Monitoring / Trace</td><td>Azure Monitor / App Insights</td></tr>
-<tr><td>Identity &amp; policy</td><td>IAM / SCPs</td><td>IAM / VPC-SC</td><td>Entra ID / Azure Policy</td></tr>
-</tbody></table></div>
-<p>Pick based on data gravity and existing identity, not feature checklists; keep the eval and prompt layer portable.</p>
+<h2 id="scaling-and-deployment">Scaling and deployment</h2>
+<p>Skill taxonomy and assessment systems, job matching for entry-level roles, scam detection classifiers with human review, and college verification. Cloud: AWS (SageMaker matching, Comprehend-style scam screening), Google Cloud (Vertex AI, BigQuery analytics), Azure (Azure ML, AI Content Safety). Localisation for regional-language graduates; low-bandwidth onboarding. Data protection for young users and strict controls on recruiter outreach to students.</p>
 <h2 id="traps">Traps</h2>
 <ul>
-<li>Solving the stated symptom without checking the baseline or segment mix.</li>
-<li>Quoting model quality without cost per successful outcome.</li>
-<li>No guardrail metric, no rollback, no owner for silent degradation.</li>
-<li>Treating hypothetical numbers as facts instead of labelled assumptions.</li>
+<li>Empty-profile shame: comparing graduates to senior professionals.</li>
+<li>Connection spam that teaches graduates LinkedIn is noise.</li>
+<li>Scam job posts demanding fees — one incident poisons a campus.</li>
+<li>AI-written inflated profiles employers learn to distrust.</li>
+<li>Measuring signups during graduation season while activation rots.</li>
 </ul>
-<h2 id="follow-up-questions">Follow-up questions</h2>
-<ul>
-<li>What metric would make you kill this after launch?</li>
-<li>Where does a human stay in the loop, and what does that cost at 10x?</li>
-<li>How do you eval this before launch and monitor it after?</li>
-<li>What breaks first at 10x and 100x?</li>
-<li>Build, buy, or partner — and what flips the answer?</li>
-</ul>
-<h2 id="rubric">Rubric</h2>
-<ul>
-<li><strong>Structure and framing</strong> — 20 pts</li>
-<li><strong>Quantification and economics</strong> — 25 pts</li>
-<li><strong>Solution depth and trade-offs</strong> — 25 pts</li>
-<li><strong>Risk, evals and guardrails</strong> — 15 pts</li>
-<li><strong>Communication and recommendation</strong> — 15 pts</li>
-</ul>
-<h2 id="60-90-second-closing">60-90 second closing</h2>
-<p>"My recommendation is the layered path: rules for the safe slice, AI for the ambiguous middle, humans for the high-stakes tail, launched behind an eval gate with [primary metric] and [guardrail] reviewed weekly. The decision flips if [flip condition]. The first thing I would validate this week is [cheapest falsifying experiment]."</p></article><nav class='pager'><a href='0023-retain-hotstar-users-after-ipl-season.html'>&larr; Retain Hotstar users after IPL season</a><a class='next' href='0025-increase-blinkit-order-frequency-without-discounts.html'>Increase Blinkit order frequency without discounts &rarr;</a></nav>
+<h2 id="interview-follow-ups">Interview follow-ups</h2>
+<p><strong>Q: Graduates get no responses — morale?</strong> Set expectations, surface alumni paths with higher response, celebrate profile views and skill badges as progress.</p>
+<p><strong>Q: Employers reluctant to hire freshers via LinkedIn?</strong> Verified skills, project evidence, and campus partnerships de-risk fresher hiring; showcase successful cohorts.</p>
+<p><strong>Q: Non-metro, regional-language graduates?</strong> Vernacular onboarding, local employer supply, and skill assessments that do not punish English fluency where irrelevant.</p>
+<p><strong>Q: Retention after first job?</strong> Transition moments: first-job celebration, new-colleague connections, skill growth paths — activation is the start, not the end.</p>
+<h2 id="scoring-rubric">Scoring rubric</h2>
+<p>Strong answers manufacture early wins, seed alumni network, ensure real entry-level job supply, and fight scams. Weak answers propose profile-completion gamification alone.</p>
+<h2 id="60-90-second-closing">60–90 second closing</h2>
+<p>"New graduates arrive with thin profiles, no network, and fear of judgement — activation means early wins, not a percentage bar. I would translate projects and coursework into verified skills, seed connections from classmates and alumni who actually respond, and drive a first career action through transparent, scam-screened entry-level jobs. Hypothetically, lifting 30-day activation from 22% to 32% on 2M graduate signups activates 200,000 more future professionals. The precondition is real fresher job supply through employer and campus partnerships. Measure activated graduates retained at six months, and protect first impressions from scam posts at all costs."</p></article><nav class='pager'><a href='0023-retain-hotstar-users-after-ipl-season.html'>&larr; Retain Hotstar users after IPL season</a><a class='next' href='0025-increase-blinkit-order-frequency-without-discounts.html'>Increase Blinkit order frequency without discounts &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt'>Prompt</a><a class='toc-2' href='#clarifying-questions-to-ask-first'>Clarifying questions to ask first</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution-outline'>Model solution outline</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#deployment-aws-google-cloud-azure'>Deployment — AWS / Google Cloud / Azure</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-up-questions'>Follow-up questions</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#60-90-second-closing'>60-90 second closing</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

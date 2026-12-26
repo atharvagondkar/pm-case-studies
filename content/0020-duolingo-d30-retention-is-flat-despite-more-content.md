@@ -5,81 +5,87 @@ order: 20
 ---
 # Duolingo D30 retention is flat despite more content
 
-> Company numbers are hypothetical teaching data, not internal or leaked figures.
+> All figures below are hypothetical teaching numbers, not internal data.
 
+## Prompt, objective, constraints
 
-## Prompt
+Duolingo D30 retention is flat despite shipping more content. Diagnose why and recommend where to invest next. Objective: find whether the constraint is habit formation, difficulty calibration, motivation, or content relevance — and stop funding content volume if it is not the constraint. Constraints: retention is cohort-based and slow to read; new content may attract different users, masking effects; streaks complicate "retention" definitions. Success: D30 lift with learning outcomes intact, not empty opens.
 
-You are the product management lead facing this situation: **Duolingo D30 retention is flat despite more content**. The interviewer wants a decision, not a survey: clarify, structure, quantify with labelled hypothetical numbers, recommend, and defend the trade-off under follow-ups.
+## Clarifying questions
 
-## Clarifying questions to ask first
-
-- Who is affected, how many, and what does success look like in one metric plus one guardrail?
-- What is the time horizon and what is explicitly out of scope?
-- What data exists today, and where is it known to lie?
-- What constraints are hard: budget, latency, regulation, team size, existing contracts?
+- D30 definition: returned on day 30, active in week 4, or still subscribed?
+- Which cohorts/courses: flagship Spanish/French or long-tail languages? New versus returning learners?
+- What content shipped: more lessons, new formats (stories, podcasts), or new courses?
+- Where do users drop: D1, D7, or steady decay? Streak loss timing?
+- Learning efficacy signals: lesson completion, mistake rates, proficiency progress?
 
 ## Structure
 
-1. **Frame** — restate the problem as an outcome gap with a measurable baseline.
-2. **Segment** — split users/requests by value and risk; the average hides the decision.
-3. **Options** — at least three: do nothing/minimal, the recommended path, and the aggressive path.
-4. **Economics** — cost per successful outcome, not cost per attempt; include human review and failure cost.
-5. **Risk and guardrails** — worst credible failure, detection, rollback, owner.
-6. **Rollout** — smallest measurable launch, eval gate, expansion criteria, kill criterion.
+Plot cohort retention curves, segment by course/goal/device, locate the drop-off cliff, and test hypotheses: onboarding mismatch, difficulty spike, habit failure, or content irrelevance.
 
-## Model solution outline
+## Model solution
 
-Start from the metric tree: primary outcome, input metrics you control, guardrails you must not break. Hypothetical sizing example (labelled teaching numbers): if 100,000 monthly users hit this flow and 8% fail today, that is 8,000 failures; halving failure at a fully-loaded cost of 2 units per attempt costs 200,000 units to save 4,000 failures — 50 units per saved failure. Compare that with the value of a saved failure before recommending anything. Sensitivity-check the two numbers that flip the decision and say so out loud.
+**Retention curve anatomy (hypothetical).** D1 45%, D7 28%, D30 18%, flat across quarters while content library grew 30%. If D1 is flat, the problem is onboarding/first-session value, not content depth — users never reach the new content. If D7→D30 decay steepened for users hitting a difficulty wall (grammar units with mistake rates jumping from 12% to 31%), calibration is the issue. Segment by stated goal: travel learners churn after trips; exam learners churn after test dates; casual learners need habit design. Flat aggregate can hide improving flagship courses offset by weaker new-course cohorts — mix shift, not product failure.
 
-Then design the intervention in layers: deterministic rules for the known-safe slice, model/AI for the ambiguous middle, human review for the high-stakes tail. Each layer needs an eval set, a quality bar, and monitoring that would catch silent degradation — acceptance rate alone lies, so pair it with outcome and complaint metrics.
+**Habit diagnosis.** Check session timing consistency, notification opt-in and open rates, streak length distribution at churn (many churn right after first streak loss?), and friend/league participation. If churn spikes after streak loss, the mechanic that built the habit also breaks it; test streak repair, weekly goals, and comeback paths that do not restart users at zero shame.
+
+**Difficulty and progress.** Users churn when progress feels invisible or impossible. Analyse mistake rates and lesson repeat rates by unit; identify "wall" lessons with completion under 60%. Interventions: adaptive difficulty, targeted practice of weak skills, visible proficiency milestones ("You can now handle restaurant conversations"), and placement accuracy so advanced users are not bored by basics — boredom churn looks identical to difficulty churn in aggregate.
+
+**Quantification (hypothetical).** 10M new users/month, D30 18% = 1.8M retained. Lifting D30 to 20% retains 200,000 more users per cohort; at 7% Super conversion and $7/month, roughly 14,000 subscribers and ~$1.2M annual revenue per monthly cohort. Compare investment: content team producing 500 new lessons costing a hypothetical $2M/quarter with no retention lift, versus difficulty-calibration and streak-repair experiments costing a fraction. Decision: pause content volume, fund retention mechanics and wall-lesson fixes, and require new content proposals to name the retention segment they serve. Sensitivity: if a specific course's D30 lags flagship by 6 points due to thin content, targeted content there still pays — blanket volume does not.
+
+**Experiments.** A/B streak repair offer after first loss; adaptive review sessions; goal-based paths (travel in 60 days) with countdown curriculum; notification timing personalisation. Primary metric D30 (with D7 as leading indicator validated against D30), guardrails learning efficacy and notification opt-outs. Run cohort-based reads; do not judge on weekly active users, which new-user inflow can inflate while retention rots.
+
+**What to stop, start, continue.** Stop: volume content production without a named retention segment, and notification experiments judged on opens. Start: wall-lesson redesign sprints, streak-repair and weekly-goal tests, and goal-based paths with visible milestones. Continue: flagship course quality where D30 already leads, using it as the control benchmark for other courses. Review cohort curves monthly with content, learning science, and growth in one room, because retention is where their incentives collide. Flat D30 is information: the system is telling you where the constraint is not.
+
+## Diagram
+
+```text
+[D1 45% -> D7 28% -> D30 18%]  content +30%, retention flat
+      |
+      v
+[Diagnose: habit loop? difficulty wall? progress visibility?]
+      |
+      +-- mistake-rate jump at grammar units -> recalibrate difficulty
+      +-- streak break -> repair path, not more content
+      |
+      v
+[Experiments on calibration + habit] -> D30 lift per cohort
+      |
+      v
+[Stop: undifferentiated content volume]
+```
 
 ## Alternate solutions
 
-- **Minimal / rules-first** — wins when volume is low, stakes are high, or data is thin; loses on coverage and maintenance.
-- **Platform / build-for-reuse** — wins when three or more teams share the problem; loses on time-to-first-value.
-- **Buy / partner** — wins when the capability is undifferentiated and time matters; loses on unit cost at scale and roadmap control.
-State the evidence that would switch you between these.
+- **More gamification (leagues, quests, characters):** wins engagement among competitive users; loses if difficulty walls and streak-loss shame are the true churn drivers.
+- **Live tutoring/classes upsell:** wins committed learners and revenue; loses scale and does not fix free-tier habit formation.
 
-## Scaling
+## Scaling and deployment
 
-At 10x: unit cost, latency tail, and review-queue capacity break first — automate triage, cache, and tier by risk. At 100x: data freshness, abuse, and organisational ownership break — you need platform guardrails, budgets per team, and evals in CI, not heroics.
-
-## Deployment — AWS / Google Cloud / Azure
-
-| Layer | AWS | Google Cloud | Azure |
-| --- | --- | --- | --- |
-| Model serving | Bedrock / SageMaker | Vertex AI / Gemini Enterprise | Microsoft Foundry / Azure OpenAI |
-| Retrieval | OpenSearch / Kendra | Vertex AI Search | Azure AI Search |
-| Orchestration | Step Functions / Lambda | Cloud Run / Workflows | Container Apps / Functions |
-| Observability | CloudWatch / X-Ray | Cloud Monitoring / Trace | Azure Monitor / App Insights |
-| Identity & policy | IAM / SCPs | IAM / VPC-SC | Entra ID / Azure Policy |
-
-Pick based on data gravity and existing identity, not feature checklists; keep the eval and prompt layer portable.
+Adaptive learning models, experiment platforms with cohort retention reads, and notification personalisation. Cloud: AWS (SageMaker for difficulty models, DynamoDB learner state, Pinpoint-style messaging), Google Cloud (Vertex AI, Firestore, Pub/Sub), Azure (Azure ML, Cosmos DB). Content pipeline costs scale with languages; localisation quality checks matter more than volume. Analytics must join content exposure to cohort retention — if the team cannot see which lessons retained users touched, it is flying blind.
 
 ## Traps
 
-- Solving the stated symptom without checking the baseline or segment mix.
-- Quoting model quality without cost per successful outcome.
-- No guardrail metric, no rollback, no owner for silent degradation.
-- Treating hypothetical numbers as facts instead of labelled assumptions.
+- Assuming content volume equals content value; users churn before reaching depth.
+- Reading weekly actives while cohort retention decays.
+- Making lessons easier to lift completion while learning efficacy collapses.
+- Streak mechanics that convert one missed day into permanent churn.
+- Averaging courses with different goals and difficulty curves.
 
-## Follow-up questions
+## Interview follow-ups
 
-- What metric would make you kill this after launch?
-- Where does a human stay in the loop, and what does that cost at 10x?
-- How do you eval this before launch and monitor it after?
-- What breaks first at 10x and 100x?
-- Build, buy, or partner — and what flips the answer?
+**Q: D30 flat but revenue up?** Monetisation of retained core; still fix retention, because the core eventually shrinks.
 
-## Rubric
+**Q: How fast can you read experiments?** D7 leading indicator plus D30 confirmation; validate correlation historically before trusting early reads.
 
-- **Structure and framing** — 20 pts
-- **Quantification and economics** — 25 pts
-- **Solution depth and trade-offs** — 25 pts
-- **Risk, evals and guardrails** — 15 pts
-- **Communication and recommendation** — 15 pts
+**Q: Content team morale if paused?** Redirect to wall-lesson redesign and goal-based paths — higher-impact craft, not less craft.
 
-## 60-90 second closing
+**Q: AI conversation practice?** Promising for speaking confidence; test on D30 and efficacy, guard against cost per session and error reinforcement.
 
-"My recommendation is the layered path: rules for the safe slice, AI for the ambiguous middle, humans for the high-stakes tail, launched behind an eval gate with [primary metric] and [guardrail] reviewed weekly. The decision flips if [flip condition]. The first thing I would validate this week is [cheapest falsifying experiment]."
+## Scoring rubric
+
+Strong answers read cohort curves, segment by goal/course, find cliffs and walls, and reallocate investment from volume to mechanics. Weak answers propose even more content and notifications.
+
+## 60–90 second closing
+
+"Flat D30 despite more content tells me content volume is not the constraint — users churn before depth matters. I would read cohort curves by course and goal: flat D1 means onboarding, a D7-to-D30 cliff at grammar walls means difficulty calibration, churn after streak loss means the habit mechanic breaks itself. Hypothetically, lifting D30 from 18% to 20% on 10M monthly new users retains 200,000 more learners per cohort, worth far more than another 500 lessons. Pause blanket content production, fund streak repair, adaptive difficulty, and visible progress milestones, and make every content proposal name the retention segment it serves."

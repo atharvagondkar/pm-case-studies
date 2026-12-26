@@ -5,81 +5,103 @@ order: 53
 ---
 # Migrate legacy on-prem customers to your cloud product without churn
 
-> Company numbers are hypothetical teaching data, not internal or leaked figures.
+> All figures below are hypothetical teaching data, invented for this case.
 
+## Prompt, objective, constraints
 
-## Prompt
+You have 400 on-premises enterprise customers on a legacy product; the cloud version is where investment goes. Legacy maintenance ends in 30 months. Migrate customers without churn. Objective: ≥85% of legacy ARR migrated by month 30, logo churn during migration ≤5%/year. Constraints: customers have customisations and integrations; some are regulated and cannot use multi-tenant SaaS; migration effort competes with new-feature work.
 
-You are the product management lead facing this situation: **Migrate legacy on-prem customers to your cloud product without churn**. The interviewer wants a decision, not a survey: clarify, structure, quantify with labelled hypothetical numbers, recommend, and defend the trade-off under follow-ups.
+## Clarifying questions — and assumed answers
 
-## Clarifying questions to ask first
+How customised is each customer, really? What blocks cloud: regulation, features, or inertia? What does dual-running cost us? Assumed: 60% are lightly customised, 25% heavily, 15% regulated (need customer-cloud single-tenant); legacy support costs $4.2M/year and rising 12%/year as skills scarce.
 
-- Who is affected, how many, and what does success look like in one metric plus one guardrail?
-- What is the time horizon and what is explicitly out of scope?
-- What data exists today, and where is it known to lie?
-- What constraints are hard: budget, latency, regulation, team size, existing contracts?
+## Exhibit 1: customer cohorts (hypothetical)
 
-## Structure
+| Cohort | Customers | ARR | Avg ARR | Migration effort/customer | Churn risk if forced |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Light customisation | 240 | $21.6M | $90k | 2 weeks | 4% |
+| Heavy customisation | 100 | $16.0M | $160k | 10 weeks | 12% |
+| Regulated / single-tenant | 60 | $12.0M | $200k | 6 weeks (customer-cloud) | 8% |
+| **Total** | **400** | **$49.6M** | — | — | — |
 
-1. **Frame** — restate the problem as an outcome gap with a measurable baseline.
-2. **Segment** — split users/requests by value and risk; the average hides the decision.
-3. **Options** — at least three: do nothing/minimal, the recommended path, and the aggressive path.
-4. **Economics** — cost per successful outcome, not cost per attempt; include human review and failure cost.
-5. **Risk and guardrails** — worst credible failure, detection, rollback, owner.
-6. **Rollout** — smallest measurable launch, eval gate, expansion criteria, kill criterion.
+Forced-migration maths: churn at stated risks = 240×4% + 100×12% + 60×8% ≈ 26 logos, ARR lost ≈ 9.6×90k + 12×160k + 4.8×200k ≈ **$3.7M ARR** — plus reference damage. Incentivised phased migration targeting half those churn rates saves ~$1.9M ARR, justifying migration subsidies up to that level.
 
-## Model solution outline
+Migration capacity: services team 20 consultants; light cohort 240 × 2 wks = 480 consultant-weeks; heavy 100 × 10 = 1,000; regulated 60 × 6 = 360. Total 1,840 weeks ≈ 35 consultant-years — impossible in 30 months with 20 consultants (50 consultant-years gross, minus BAU). Automation is mandatory: config-migration tooling, data-migration pipelines, integration re-pointing. Target: light cohort self-serve with tooling (effort → 0.5 wk/customer = 120 wks), heavy cohort tooling-assisted (10 → 6 wks = 600 wks), regulated (6 → 4 wks = 240 wks). Total ~960 wks ≈ 18.5 consultant-years over 2.5 years ≈ 7–8 consultants dedicated. Feasible.
 
-Start from the metric tree: primary outcome, input metrics you control, guardrails you must not break. Hypothetical sizing example (labelled teaching numbers): if 100,000 monthly users hit this flow and 8% fail today, that is 8,000 failures; halving failure at a fully-loaded cost of 2 units per attempt costs 200,000 units to save 4,000 failures — 50 units per saved failure. Compare that with the value of a saved failure before recommending anything. Sensitivity-check the two numbers that flip the decision and say so out loud.
+## Step-by-step migration programme
 
-Then design the intervention in layers: deterministic rules for the known-safe slice, model/AI for the ambiguous middle, human review for the high-stakes tail. Each layer needs an eval set, a quality bar, and monitoring that would catch silent degradation — acceptance rate alone lies, so pair it with outcome and complaint metrics.
+**Phase 1 (months 0–9): light cohort + tooling.** Build migration toolkit first (data, config, user/role mapping, validation reports). Offer: free migration, price lock 2 years at current ARR +5%, cloud-only features as carrot. Target 180 of 240 migrated. Early wins become references.
+**Phase 2 (months 6–20): heavy cohort.** Customisation audit per customer: assumed 40% of customisations are obsolete or now standard features — retire them with customer sign-off. Remaining customisations rebuilt as extensions on cloud APIs, not core forks. Migration credits: up to 20% of first-year cloud ARR as services credit for customers signing by month 15. Dual-run period 60 days with parallel validation; cutover on customer's quiet weekend.
+**Phase 3 (months 12–30): regulated cohort to customer-cloud** (single-tenant in their AWS/Azure/GCP account). Longer security reviews; start paperwork month 6. Price at 1.4x legacy ARR reflecting single-tenant costs; most regulated customers accept when data-control story is clear.
+**Legacy sunset discipline:** maintenance price rises 15%/year from month 18 for non-migrated (announced month 0 — no surprises); security patches continue to month 30; after that, extended support at 2x price, which funds the tail honestly instead of pretending it is free.
 
-## Alternate solutions
+ARR bridge: migrate 85% of $49.6M = $42.2M retained, plus cloud expansion (assumed +12% from new modules) ≈ $47.2M; of the remaining ~$7.4M base ARR, churn/loss ~$3.0M and ~$4.4M stays on extended support (base ARR, before the 2x premium pricing). Compare do-nothing: legacy ARR decays as competitors pick off customers, support cost rises 12%/year, product investment splits across two codebases indefinitely.
 
-- **Minimal / rules-first** — wins when volume is low, stakes are high, or data is thin; loses on coverage and maintenance.
-- **Platform / build-for-reuse** — wins when three or more teams share the problem; loses on time-to-first-value.
-- **Buy / partner** — wins when the capability is undifferentiated and time matters; loses on unit cost at scale and roadmap control.
-State the evidence that would switch you between these.
+## Recommendation
+
+Cohort-phased migration with tooling investment first, price locks and credits as carrots, announced legacy price rises as the stick, customer-cloud for regulated customers. Gate phases on migrated ARR and churn, not customer count alone.
+
+## Diagram
+
+```text
+Hypothetical cohorts (400 logos, $49.6M ARR) -> forced churn ~$3.7M ARR
+  Light 240 / $21.6M --+
+  Heavy 100 / $16.0M --+--> Migration toolkit first
+  Regulated 60 / $12.0M-+    data + config + roles + validation
+                                  |
+        +-------------------------+-------------------------+
+        v                         v                         v
+ Phase 1 mo 0-9            Phase 2 mo 6-20           Phase 3 mo 12-30
+ Light self-serve          Heavy: audit customs,     Regulated: single-
+ 0.5 wk/customer           rebuild as extensions     tenant customer-cloud
+ price lock +5%, 2 yrs     6 wk/customer, credits    4 wk/customer, 1.4x ARR
+        +-------------------------+-------------------------+
+                                  v
+        Effort 1,840 -> 960 consultant-weeks (~7-8 consultants)
+        Target: >=85% ARR migrated, churn ~half forced rate
+        Non-migrated: +15%/yr from mo 18, then 2x extended support
+```
+
+## Two alternates, and when each wins
+
+| Option | Maths | Wins when |
+| --- | --- | --- |
+| Hard deadline: migrate in 12 months or lose support | Churn modelled 15%+ logos, ~$7.4M ARR lost (15% of $49.6M), legal exposure on contracts | Legacy platform has unfixable security risk |
+| Support legacy indefinitely | $4.2M/yr support rising 12%/yr; roadmap split; cloud ARR growth starved | Legacy customers are majority of profit and cloud product is immature |
 
 ## Scaling
 
-At 10x: unit cost, latency tail, and review-queue capacity break first — automate triage, cache, and tier by risk. At 100x: data freshness, abuse, and organisational ownership break — you need platform guardrails, budgets per team, and evals in CI, not heroics.
+Migration tooling is the scaling asset: each cohort's automation cuts the next cohort's effort. Reference customers per industry vertical unlock regulated peers. At 2,000 customers, partner-led migration (SIs certified on toolkit) becomes necessary; build partner programme in phase 2.
 
 ## Deployment — AWS / Google Cloud / Azure
 
-| Layer | AWS | Google Cloud | Azure |
+| Need | AWS | Google Cloud | Azure |
 | --- | --- | --- | --- |
-| Model serving | Bedrock / SageMaker | Vertex AI / Gemini Enterprise | Microsoft Foundry / Azure OpenAI |
-| Retrieval | OpenSearch / Kendra | Vertex AI Search | Azure AI Search |
-| Orchestration | Step Functions / Lambda | Cloud Run / Workflows | Container Apps / Functions |
-| Observability | CloudWatch / X-Ray | Cloud Monitoring / Trace | Azure Monitor / App Insights |
-| Identity & policy | IAM / SCPs | IAM / VPC-SC | Entra ID / Azure Policy |
-
-Pick based on data gravity and existing identity, not feature checklists; keep the eval and prompt layer portable.
+| Regulated single-tenant | Customer AWS account, VPC isolation | Customer GCP project | Customer Azure subscription |
+| Data migration | DMS / DataSync | Database Migration Service | Azure Migrate / Data Factory |
+| Identity federation | IAM Identity Center / SAML | Cloud Identity / SAML | Entra ID / SAML |
 
 ## Traps
 
-- Solving the stated symptom without checking the baseline or segment mix.
-- Quoting model quality without cost per successful outcome.
-- No guardrail metric, no rollback, no owner for silent degradation.
-- Treating hypothetical numbers as facts instead of labelled assumptions.
+- Forcing heavy-customisation customers first; they churn and poison references.
+- Migrating data without validating business processes end-to-end.
+- Price shock at migration; lock pricing before asking for effort.
+- Announcing sunset without tooling or credits — a threat without a path.
 
-## Follow-up questions
+## Follow-ups, with answers
 
-- What metric would make you kill this after launch?
-- Where does a human stay in the loop, and what does that cost at 10x?
-- How do you eval this before launch and monitor it after?
-- What breaks first at 10x and 100x?
-- Build, buy, or partner — and what flips the answer?
+**Customer refuses, demands legacy forever.** Extended support at 2x price with security patches only; no new features. Price the tail honestly and let economics decide; some will pay, funding their own support.
+
+**Customisation cannot be replicated in cloud.** Audit whether it is used (telemetry often shows dead customisations). If truly needed, extension API or partner build; if impossible, customer stays on extended support — do not fork cloud core for one account.
+
+**Migration project overruns for a flagship customer.** Dual-run extension at our cost if our tooling caused it; executive sponsor joint steering weekly. Flagship reference value exceeds overrun cost.
+
+**Sales keeps selling legacy to new customers.** Stop: legacy closed to new logos from month 0, comp only on cloud. Every new legacy sale is tomorrow's migration problem.
 
 ## Rubric
 
-- **Structure and framing** — 20 pts
-- **Quantification and economics** — 25 pts
-- **Solution depth and trade-offs** — 25 pts
-- **Risk, evals and guardrails** — 15 pts
-- **Communication and recommendation** — 15 pts
+Cohort exhibit and churn maths 30 · capacity/tooling feasibility 25 · phased carrots-and-stick plan 30 · alternates 15.
 
-## 60-90 second closing
+## Closing (60–90 seconds)
 
-"My recommendation is the layered path: rules for the safe slice, AI for the ambiguous middle, humans for the high-stakes tail, launched behind an eval gate with [primary metric] and [guardrail] reviewed weekly. The decision flips if [flip condition]. The first thing I would validate this week is [cheapest falsifying experiment]."
+"Four hundred legacy customers hold $49.6M of ARR, and forcing them would churn about $3.7M of it. The migration workload is 1,840 consultant-weeks raw, so tooling comes first — that cuts it to a feasible 960. Light customers migrate self-serve with a price lock, heavy customers get customisation audits and credits, regulated customers land in single-tenant customer-cloud, and legacy prices rise on an announced schedule. Target: 85% of ARR migrated in 30 months with churn held near half the forced-migration rate. Carrots, a path, and a deadline — in that order."

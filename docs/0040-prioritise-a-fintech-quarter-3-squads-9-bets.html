@@ -78,73 +78,73 @@
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
 <main><article><h1 id="prioritise-a-fintech-quarter-3-squads-9-bets">Prioritise a fintech quarter: 3 squads, 9 bets</h1>
-<blockquote>Company numbers are hypothetical teaching data, not internal or leaked figures.</blockquote>
-<h2 id="prompt">Prompt</h2>
-<p>You are the product management lead facing this situation: <strong>Prioritise a fintech quarter: 3 squads, 9 bets</strong>. The interviewer wants a decision, not a survey: clarify, structure, quantify with labelled hypothetical numbers, recommend, and defend the trade-off under follow-ups.</p>
-<h2 id="clarifying-questions-to-ask-first">Clarifying questions to ask first</h2>
-<ul>
-<li>Who is affected, how many, and what does success look like in one metric plus one guardrail?</li>
-<li>What is the time horizon and what is explicitly out of scope?</li>
-<li>What data exists today, and where is it known to lie?</li>
-<li>What constraints are hard: budget, latency, regulation, team size, existing contracts?</li>
-</ul>
-<h2 id="structure">Structure</h2>
-<ol>
-<li><strong>Frame</strong> — restate the problem as an outcome gap with a measurable baseline.</li>
-<li><strong>Segment</strong> — split users/requests by value and risk; the average hides the decision.</li>
-<li><strong>Options</strong> — at least three: do nothing/minimal, the recommended path, and the aggressive path.</li>
-<li><strong>Economics</strong> — cost per successful outcome, not cost per attempt; include human review and failure cost.</li>
-<li><strong>Risk and guardrails</strong> — worst credible failure, detection, rollback, owner.</li>
-<li><strong>Rollout</strong> — smallest measurable launch, eval gate, expansion criteria, kill criterion.</li>
-</ol>
-<h2 id="model-solution-outline">Model solution outline</h2>
-<p>Start from the metric tree: primary outcome, input metrics you control, guardrails you must not break. Hypothetical sizing example (labelled teaching numbers): if 100,000 monthly users hit this flow and 8% fail today, that is 8,000 failures; halving failure at a fully-loaded cost of 2 units per attempt costs 200,000 units to save 4,000 failures — 50 units per saved failure. Compare that with the value of a saved failure before recommending anything. Sensitivity-check the two numbers that flip the decision and say so out loud.</p>
-<p>Then design the intervention in layers: deterministic rules for the known-safe slice, model/AI for the ambiguous middle, human review for the high-stakes tail. Each layer needs an eval set, a quality bar, and monitoring that would catch silent degradation — acceptance rate alone lies, so pair it with outcome and complaint metrics.</p>
-<h2 id="alternate-solutions">Alternate solutions</h2>
-<ul>
-<li><strong>Minimal / rules-first</strong> — wins when volume is low, stakes are high, or data is thin; loses on coverage and maintenance.</li>
-<li><strong>Platform / build-for-reuse</strong> — wins when three or more teams share the problem; loses on time-to-first-value.</li>
-<li><strong>Buy / partner</strong> — wins when the capability is undifferentiated and time matters; loses on unit cost at scale and roadmap control.</li>
-</ul>
-<p>State the evidence that would switch you between these.</p>
-<h2 id="scaling">Scaling</h2>
-<p>At 10x: unit cost, latency tail, and review-queue capacity break first — automate triage, cache, and tier by risk. At 100x: data freshness, abuse, and organisational ownership break — you need platform guardrails, budgets per team, and evals in CI, not heroics.</p>
-<h2 id="deployment-aws-google-cloud-azure">Deployment — AWS / Google Cloud / Azure</h2>
-<div class='table-wrap'><table><thead><tr><th>Layer</th><th>AWS</th><th>Google Cloud</th><th>Azure</th></tr></thead><tbody>
-<tr><td>Model serving</td><td>Bedrock / SageMaker</td><td>Vertex AI / Gemini Enterprise</td><td>Microsoft Foundry / Azure OpenAI</td></tr>
-<tr><td>Retrieval</td><td>OpenSearch / Kendra</td><td>Vertex AI Search</td><td>Azure AI Search</td></tr>
-<tr><td>Orchestration</td><td>Step Functions / Lambda</td><td>Cloud Run / Workflows</td><td>Container Apps / Functions</td></tr>
-<tr><td>Observability</td><td>CloudWatch / X-Ray</td><td>Cloud Monitoring / Trace</td><td>Azure Monitor / App Insights</td></tr>
-<tr><td>Identity &amp; policy</td><td>IAM / SCPs</td><td>IAM / VPC-SC</td><td>Entra ID / Azure Policy</td></tr>
+<blockquote>All figures below are hypothetical teaching data, invented for this case.</blockquote>
+<h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
+<p>You have 3 squads for one quarter (13 weeks) and 9 candidate bets. Pick the portfolio and defend it. Objective: maximise risk-adjusted revenue impact this year while keeping the platform compliant and reliable. Constraints: one squad must cover regulatory commitments; dependencies exist between bets; hiring is frozen.</p>
+<h2 id="clarifying-questions-and-assumed-answers">Clarifying questions — and assumed answers</h2>
+<p>What is squad capacity in engineer-weeks after BAU? Which bets are mandatory? What does revenue impact mean — recognised this year or run-rate? Assumed: each squad = 5 engineers × 13 weeks = 65 engineer-weeks, minus 20% BAU/on-call = <strong>52 usable engineer-weeks per squad, 156 total</strong>. Mandatory: KYC re-verification (regulator deadline). Impact = incremental annual contribution at run-rate, probability-weighted.</p>
+<h2 id="exhibit-1-the-9-bets-hypothetical">Exhibit 1: the 9 bets (hypothetical)</h2>
+<div class='table-wrap'><table><thead><tr><th>#</th><th>Bet</th><th>Effort (eng-wks)</th><th>Annual contribution if works</th><th>Success prob.</th><th>Expected value</th><th>EV per eng-wk</th></tr></thead><tbody>
+<tr><td>1</td><td>KYC re-verification (mandatory)</td><td>30</td><td>avoids ₹40M fine + licence risk</td><td>100%</td><td>mandatory</td><td>—</td></tr>
+<tr><td>2</td><td>Merchant credit v2</td><td>45</td><td>₹180M</td><td>60%</td><td>₹108M</td><td>₹2.40M</td></tr>
+<tr><td>3</td><td>Checkout success +2pts (retry logic)</td><td>20</td><td>₹95M</td><td>80%</td><td>₹76M</td><td>₹3.80M</td></tr>
+<tr><td>4</td><td>New card product launch</td><td>70</td><td>₹220M</td><td>40%</td><td>₹88M</td><td>₹1.26M</td></tr>
+<tr><td>5</td><td>Fraud model upgrade</td><td>25</td><td>₹70M (losses avoided)</td><td>75%</td><td>₹52.5M</td><td>₹2.10M</td></tr>
+<tr><td>6</td><td>Referral programme</td><td>15</td><td>₹45M</td><td>50%</td><td>₹22.5M</td><td>₹1.50M</td></tr>
+<tr><td>7</td><td>Bill-pay category expansion</td><td>18</td><td>₹38M</td><td>85%</td><td>₹32.3M</td><td>₹1.79M</td></tr>
+<tr><td>8</td><td>App performance (p95 2.8s→1.6s)</td><td>22</td><td>₹55M (conversion)</td><td>70%</td><td>₹38.5M</td><td>₹1.75M</td></tr>
+<tr><td>9</td><td>International remittance</td><td>60</td><td>₹160M</td><td>35%</td><td>₹56M</td><td>₹0.93M</td></tr>
 </tbody></table></div>
-<p>Pick based on data gravity and existing identity, not feature checklists; keep the eval and prompt layer portable.</p>
+<p>Dependencies: merchant credit v2 needs fraud model upgrade (bet 5) for underwriting signals; card launch needs KYC re-verification complete. Total demand = 305 eng-weeks vs 156 available. Something big must be cut — that is the case.</p>
+<h2 id="step-by-step-portfolio-construction">Step-by-step portfolio construction</h2>
+<p>Step 1: mandatory KYC takes 30, leaving 126.</p>
+<p>Step 2: rank by EV/eng-week, respecting dependencies: checkout retries (3.80), merchant credit (2.40, needs fraud first), fraud (2.10), bill-pay (1.79), performance (1.75), referral (1.50), card (1.26), remittance (0.93).</p>
+<p>Step 3: greedy fill: checkout 20 (106 left), fraud 25 (81), merchant credit 45 (36), bill-pay 18 (18), referral 15 (3 left). Portfolio EV = 76 + 52.5 + 108 + 32.3 + 22.5 = <strong>₹291.3M expected annual contribution</strong>, using 153/156 eng-weeks.</p>
+<p>Step 4: sanity-check alternatives. Swapping referral (15 wks, ₹22.5M) + bill-pay (18, ₹32.3M) for performance (22, ₹38.5M) + slack: EV 38.5 vs 54.8 — worse. Funding the card (70 wks) requires dropping merchant credit + checkout: EV 88 vs 184 — much worse, and card success prob. 40% is the shakiest estimate. Remittance is a next-year bet; its licence timeline alone eats the quarter.</p>
+<p>Squad allocation (dependencies and skills): Squad A (platform): KYC 30 + fraud 25 = 55 ≈ capacity with BAU trimmed — tight, so move 3 weeks of KYC reporting automation to Squad C. Squad B (growth): checkout 20 + bill-pay 18 + referral 15 = 53. Squad C (lending): merchant credit 45 + KYC overflow 3 = 48, leaving buffer for credit-model validation, which is where lending projects actually slip.</p>
+<p>Risk balance: portfolio mixes one mandatory, two high-certainty (checkout, bill-pay), one big swing (merchant credit), one defensive (fraud), one cheap option (referral). If merchant credit fails, EV still ≈ ₹183M from the rest. If checkout underdelivers, we learn in 3 weeks from success-rate dashboards and can reallocate Squad B to performance.</p>
+<h2 id="recommendation">Recommendation</h2>
+<p>Fund bets 1, 2, 3, 5, 6, 7. Explicitly defer card and remittance with revisit dates and the evidence that would revive them (card: partner bank term sheet improving success prob. above 60%; remittance: licence clarity). Publish the EV table internally so "why not my bet" has an answer that is arithmetic, not politics.</p>
+<h2 id="diagram">Diagram</h2>
+<pre><code>[156 usable eng-weeks] vs [305 eng-weeks demanded by 9 bets]
+      |
+      v
+[Mandatory first: KYC re-verification (30 wks)]
+      |
+      v
+[Rank rest by EV/eng-week] -&gt; checkout, merchant credit,
+      fraud, bill-pay, referral  (= 153 wks, EV ~Rs291M)
+      |
+      v
+[Defer card + remittance: biggest headlines, worst EV/week]
+      |
+      v
+[3-week buffer held for incidents]</code></pre>
+<h2 id="two-alternates-and-when-each-wins">Two alternates, and when each wins</h2>
+<div class='table-wrap'><table><thead><tr><th>Option</th><th>Maths</th><th>Wins when</th></tr></thead><tbody>
+<tr><td>Big-bet portfolio: card + remittance + KYC</td><td>EV = 88 + 56 = ₹144M, uses 160 wks (over capacity)</td><td>Board demands a new revenue line for valuation narrative and accepts lower EV</td></tr>
+<tr><td>All small bets, skip merchant credit</td><td>EV ≈ ₹222M, lower variance</td><td>Credit environment deteriorates; merchant default rates rising would cut bet 2's prob. below 35%</td></tr>
+</tbody></table></div>
+<h2 id="scaling">Scaling</h2>
+<p>The portfolio method scales to annual planning if EV estimates are tracked against outcomes — calibration review each quarter (did 80% bets land 80% of the time?). Without calibration, EV tables become advocacy documents. Cap any single bet at 40% of capacity so one failure cannot sink the quarter.</p>
 <h2 id="traps">Traps</h2>
 <ul>
-<li>Solving the stated symptom without checking the baseline or segment mix.</li>
-<li>Quoting model quality without cost per successful outcome.</li>
-<li>No guardrail metric, no rollback, no owner for silent degradation.</li>
-<li>Treating hypothetical numbers as facts instead of labelled assumptions.</li>
+<li>Ranking by revenue without probability or effort — card and remittance look biggest and rank last.</li>
+<li>Ignoring dependencies: merchant credit without fraud upgrade underwrites blind.</li>
+<li>Filling 100% of capacity; the 3-week buffer is where incidents live.</li>
+<li>Treating mandatory work as free; KYC's 30 weeks are real capacity gone.</li>
 </ul>
-<h2 id="follow-up-questions">Follow-up questions</h2>
-<ul>
-<li>What metric would make you kill this after launch?</li>
-<li>Where does a human stay in the loop, and what does that cost at 10x?</li>
-<li>How do you eval this before launch and monitor it after?</li>
-<li>What breaks first at 10x and 100x?</li>
-<li>Build, buy, or partner — and what flips the answer?</li>
-</ul>
+<h2 id="follow-ups-with-answers">Follow-ups, with answers</h2>
+<p><strong>CEO insists on the card launch.</strong> Show the trade explicitly: card in means merchant credit and checkout out (70 wks replacing 65, so 5 more weeks must also be trimmed to stay within 156), and EV falls ₹96M. Offer a 6-week discovery spike (partner terms, unit economics) inside Squad C's buffer to raise success probability before committing 70 weeks.</p>
+<p><strong>Merchant credit success prob. challenged — 60% from where?</strong> Pilot: 2,000 merchants, approval-to-disbursal and 90-day delinquency within target. If pilot delinquency doubles, prob. drops to 35%, EV/week to ₹1.40M, and performance + referral replace part of it.</p>
+<p><strong>A regulator adds a new mandatory item mid-quarter.</strong> Buffer is 3 weeks; beyond that, referral (15 wks, lowest EV/week among funded) is the pre-agreed cut. Deciding the cut order now prevents mid-quarter chaos.</p>
+<p><strong>How do you stop EV inflation next quarter?</strong> Publish last quarter's estimates vs actuals; teams with inflated estimates get a haircut factor. Calibration is a culture, enforced by memory.</p>
 <h2 id="rubric">Rubric</h2>
-<ul>
-<li><strong>Structure and framing</strong> — 20 pts</li>
-<li><strong>Quantification and economics</strong> — 25 pts</li>
-<li><strong>Solution depth and trade-offs</strong> — 25 pts</li>
-<li><strong>Risk, evals and guardrails</strong> — 15 pts</li>
-<li><strong>Communication and recommendation</strong> — 15 pts</li>
-</ul>
-<h2 id="60-90-second-closing">60-90 second closing</h2>
-<p>"My recommendation is the layered path: rules for the safe slice, AI for the ambiguous middle, humans for the high-stakes tail, launched behind an eval gate with [primary metric] and [guardrail] reviewed weekly. The decision flips if [flip condition]. The first thing I would validate this week is [cheapest falsifying experiment]."</p></article><nav class='pager'><a href='0039-monetising-upi-phonepe-paytm-strategy.html'>&larr; Monetising UPI: PhonePe/Paytm strategy</a><a class='next' href='0041-technical-debt-vs-features-e-commerce-platform.html'>Technical debt vs features: e-commerce platform &rarr;</a></nav>
+<p>Capacity maths 15 · EV ranking with dependencies 35 · portfolio construction and squad allocation 25 · alternates and deferral logic 15 · calibration/risks 10.</p>
+<h2 id="closing-60-90-seconds">Closing (60–90 seconds)</h2>
+<p>"Three squads give us 156 engineer-weeks; the nine bets want 305, so the job is choosing what to refuse. After mandatory KYC, I rank by expected value per engineer-week: checkout retries, fraud upgrade, merchant credit, bill-pay and referral. That portfolio is worth about ₹291M in expected annual contribution and still delivers ₹183M if the big lending bet fails. The card and remittance are the largest headlines and the worst economics — 40% and 35% success odds at 70 and 60 weeks. They get discovery spikes and revisit dates, not squads."</p></article><nav class='pager'><a href='0039-monetising-upi-phonepe-paytm-strategy.html'>&larr; Monetising UPI: PhonePe/Paytm strategy</a><a class='next' href='0041-technical-debt-vs-features-e-commerce-platform.html'>Technical debt vs features: e-commerce platform &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt'>Prompt</a><a class='toc-2' href='#clarifying-questions-to-ask-first'>Clarifying questions to ask first</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution-outline'>Model solution outline</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#deployment-aws-google-cloud-azure'>Deployment — AWS / Google Cloud / Azure</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-up-questions'>Follow-up questions</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#60-90-second-closing'>60-90 second closing</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions-and-assumed-answers'>Clarifying questions — and assumed answers</a><a class='toc-2' href='#exhibit-1-the-9-bets-hypothetical'>Exhibit 1: the 9 bets (hypothetical)</a><a class='toc-2' href='#step-by-step-portfolio-construction'>Step-by-step portfolio construction</a><a class='toc-2' href='#recommendation'>Recommendation</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#two-alternates-and-when-each-wins'>Two alternates, and when each wins</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-ups-with-answers'>Follow-ups, with answers</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#closing-60-90-seconds'>Closing (60–90 seconds)</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

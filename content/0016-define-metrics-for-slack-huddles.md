@@ -5,81 +5,92 @@ order: 16
 ---
 # Define metrics for Slack Huddles
 
-> Company numbers are hypothetical teaching data, not internal or leaked figures.
+> All figures below are hypothetical teaching numbers, not internal data.
 
+## Prompt, objective, constraints
 
-## Prompt
+Define success metrics for Slack Huddles (lightweight audio/video conversations inside Slack). Objective: prove Huddles creates value — faster unblocking, fewer meetings — rather than merely adding call minutes. Constraints: Huddles competes with scheduled Zoom/Meet calls and with async threads; enterprise buyers need productivity evidence; privacy limits content analysis. Success: a metric tree linking adoption, quality, outcome, and business impact, with guardrails against meeting creep.
 
-You are the product management lead facing this situation: **Define metrics for Slack Huddles**. The interviewer wants a decision, not a survey: clarify, structure, quantify with labelled hypothetical numbers, recommend, and defend the trade-off under follow-ups.
+## Clarifying questions
 
-## Clarifying questions to ask first
-
-- Who is affected, how many, and what does success look like in one metric plus one guardrail?
-- What is the time horizon and what is explicitly out of scope?
-- What data exists today, and where is it known to lie?
-- What constraints are hard: budget, latency, regulation, team size, existing contracts?
+- Stage: driving adoption, or proving enterprise ROI for renewal?
+- Primary user: small teams, large enterprises, or both segmented?
+- Is success replacing scheduled meetings, or enabling conversations that would not happen?
+- What telemetry is allowed: metadata only, or opt-in surveys on outcomes?
+- Paid-plan gating: which Huddles features drive upgrade?
 
 ## Structure
 
-1. **Frame** — restate the problem as an outcome gap with a measurable baseline.
-2. **Segment** — split users/requests by value and risk; the average hides the decision.
-3. **Options** — at least three: do nothing/minimal, the recommended path, and the aggressive path.
-4. **Economics** — cost per successful outcome, not cost per attempt; include human review and failure cost.
-5. **Risk and guardrails** — worst credible failure, detection, rollback, owner.
-6. **Rollout** — smallest measurable launch, eval gate, expansion criteria, kill criterion.
+Define the value hypothesis (a 5-minute huddle replaces a 30-minute meeting or a day of thread ping-pong), then build north-star, adoption, quality, outcome, and guardrail metrics around it.
 
-## Model solution outline
+## Model solution
 
-Start from the metric tree: primary outcome, input metrics you control, guardrails you must not break. Hypothetical sizing example (labelled teaching numbers): if 100,000 monthly users hit this flow and 8% fail today, that is 8,000 failures; halving failure at a fully-loaded cost of 2 units per attempt costs 200,000 units to save 4,000 failures — 50 units per saved failure. Compare that with the value of a saved failure before recommending anything. Sensitivity-check the two numbers that flip the decision and say so out loud.
+**North-star.** Weekly teams with 3+ "resolved huddles": huddles followed within 24 hours by a decision artefact in the same channel — a message marked as decision, a task created, a doc shared — or a one-tap post-huddle "unblocked?" yes from participants. It measures outcome, not minutes. Hypothetical: 200,000 weekly active teams, 38% meeting the bar = 76,000 north-star teams; growth should come from resolution rate, not call volume.
 
-Then design the intervention in layers: deterministic rules for the known-safe slice, model/AI for the ambiguous middle, human review for the high-stakes tail. Each layer needs an eval set, a quality bar, and monitoring that would catch silent degradation — acceptance rate alone lies, so pair it with outcome and complaint metrics.
+**Adoption metrics.** % of weekly active users joining/starting a huddle, huddles per active team per week, repeat rate (teams huddling in 3 of last 4 weeks), time-to-first-huddle for new workspaces, and distribution by team size/function. Funnel: see huddle → join → speak → start own huddle. Segment by company size; enterprise adoption patterns differ from startups.
+
+**Quality metrics.** Join latency (click to audio, target p95 under 3 seconds), audio drop/reconnect rate, failed join rate, screen-share start success, and caption accuracy where enabled. Quality is a leading indicator: one bad join experience suppresses the next attempt for weeks.
+
+**Outcome metrics.** Post-huddle survey (sampled, one tap): "Did this replace a scheduled meeting?" and "Are you unblocked?" Track scheduled meeting count per team from calendar integration where consented, thread resolution time in channels using huddles versus matched channels without, and decision-artefact rate. Self-reported replacement is biased; triangulate with calendar data.
+
+**Business metrics.** Workspace retention and seat expansion for huddle-active versus matched inactive workspaces, upgrade conversion where huddles features are paywalled (recording, larger groups), and support tickets per 1,000 huddles.
+
+**Guardrails.** Total meeting load: huddles must not simply add to calendar meetings — track combined synchronous minutes per user. Interruption cost: huddle invites per user per day and decline rate. Inclusion: % of huddles with captions on, participation balance (speaking-time concentration) in aggregate. After-hours huddles as a burnout signal for enterprise admins, reported only in aggregate.
+
+**Worked decision example (hypothetical).** A feature prompting huddles from long threads lifts huddle starts 12% but resolved-huddle rate falls from 41% to 36% and decline rate rises 4 points: net resolved huddles roughly flat, interruption up — iterate on prompt targeting (only threads with 3+ participants and no resolution in 4 hours) rather than shipping broadly. Conversely, join-latency improvement from 4.5s to 2.5s p95 lifting repeat rate 3 points is a clear ship. Pre-register these trade-offs so teams do not cherry-pick the metric that moved.
+
+**Metric hygiene.** Metadata-only by default, surveys sampled to avoid fatigue, definitions frozen quarterly, and enterprise reporting aggregated so no manager can surveil individuals.
+
+**Rollout and reporting.** Instrument huddle lifecycle events before promoting the feature, so baseline replacement and resolution rates exist before interventions. Enterprise admins receive aggregate dashboards — resolved huddles, meeting-load trend, quality by region — with minimum group sizes so individuals cannot be identified. Review metrics monthly with product, design, and enterprise sales together: sales hears buyer objections that telemetry misses, such as compliance concerns in regulated industries. When a metric moves, require a segment story (company size, function, region) before accepting a global explanation.
+
+## Diagram
+
+```text
+[North-star: weekly teams with resolved huddles]
+      ^              ^               ^
+      |              |               |
+[Adoption:     [Quality: join   [Outcome: meetings
+ starts,        latency,         replaced, decision
+ repeat rate]   decline rate]    artefact rate]
+      |
+      v
+[Guardrails: interruption, surveillance-free aggregates]
+      |
+      v
+[Ship rule: starts up + resolution down = iterate, do not ship]
+```
 
 ## Alternate solutions
 
-- **Minimal / rules-first** — wins when volume is low, stakes are high, or data is thin; loses on coverage and maintenance.
-- **Platform / build-for-reuse** — wins when three or more teams share the problem; loses on time-to-first-value.
-- **Buy / partner** — wins when the capability is undifferentiated and time matters; loses on unit cost at scale and roadmap control.
-State the evidence that would switch you between these.
+- **Total huddle minutes as north-star:** wins on simplicity; loses by rewarding longer, more frequent calls — the opposite of the product promise.
+- **Meetings replaced (self-reported) alone:** wins on buyer-friendly ROI story; loses on measurement bias without calendar triangulation.
 
-## Scaling
+## Scaling and deployment
 
-At 10x: unit cost, latency tail, and review-queue capacity break first — automate triage, cache, and tier by risk. At 100x: data freshness, abuse, and organisational ownership break — you need platform guardrails, budgets per team, and evals in CI, not heroics.
-
-## Deployment — AWS / Google Cloud / Azure
-
-| Layer | AWS | Google Cloud | Azure |
-| --- | --- | --- | --- |
-| Model serving | Bedrock / SageMaker | Vertex AI / Gemini Enterprise | Microsoft Foundry / Azure OpenAI |
-| Retrieval | OpenSearch / Kendra | Vertex AI Search | Azure AI Search |
-| Orchestration | Step Functions / Lambda | Cloud Run / Workflows | Container Apps / Functions |
-| Observability | CloudWatch / X-Ray | Cloud Monitoring / Trace | Azure Monitor / App Insights |
-| Identity & policy | IAM / SCPs | IAM / VPC-SC | Entra ID / Azure Policy |
-
-Pick based on data gravity and existing identity, not feature checklists; keep the eval and prompt layer portable.
+Real-time media quality telemetry (WebRTC stats), event pipelines for huddle lifecycle, and privacy-preserving aggregation for enterprise dashboards. Cloud: AWS (Kinesis, Redshift, Chime-style media where applicable), Google Cloud (Pub/Sub, BigQuery), Azure (Event Hubs, Fabric, Azure Communication Services). Regional media routing keeps join latency low; metrics pipelines must handle spiky weekday-morning load. Data residency for enterprise metadata follows workspace region settings.
 
 ## Traps
 
-- Solving the stated symptom without checking the baseline or segment mix.
-- Quoting model quality without cost per successful outcome.
-- No guardrail metric, no rollback, no owner for silent degradation.
-- Treating hypothetical numbers as facts instead of labelled assumptions.
+- Counting minutes and calling it productivity.
+- Surveying after every huddle until users hate the product.
+- Individual-level reporting that turns a collaboration tool into surveillance.
+- Ignoring decline rate and interruption cost while pushing adoption prompts.
+- Comparing huddle-active workspaces to inactive ones without matching — they were healthier already.
 
-## Follow-up questions
+## Interview follow-ups
 
-- What metric would make you kill this after launch?
-- Where does a human stay in the loop, and what does that cost at 10x?
-- How do you eval this before launch and monitor it after?
-- What breaks first at 10x and 100x?
-- Build, buy, or partner — and what flips the answer?
+**Q: Prove causality for retention?** Staggered feature rollouts and matched-workspace analysis; where possible, randomised prompts as an instrument.
 
-## Rubric
+**Q: Huddles cannibalising Slack threads — bad?** Only if decisions vanish; decision-artefact rate captures whether outcomes return to the channel.
 
-- **Structure and framing** — 20 pts
-- **Quantification and economics** — 25 pts
-- **Solution depth and trade-offs** — 25 pts
-- **Risk, evals and guardrails** — 15 pts
-- **Communication and recommendation** — 15 pts
+**Q: One metric for enterprise buyers?** Resolved huddles per team per week with meeting-load guardrail — value without creep.
 
-## 60-90 second closing
+**Q: Quality threshold to block launch?** Join failure above 2% or p95 join latency above 5 seconds in any major region.
 
-"My recommendation is the layered path: rules for the safe slice, AI for the ambiguous middle, humans for the high-stakes tail, launched behind an eval gate with [primary metric] and [guardrail] reviewed weekly. The decision flips if [flip condition]. The first thing I would validate this week is [cheapest falsifying experiment]."
+## Scoring rubric
+
+Strong answers measure resolution and replacement, include quality and interruption guardrails, and handle causality honestly. Weak answers list DAU, minutes, and number of huddles.
+
+## 60–90 second closing
+
+"Huddles promises a five-minute conversation instead of a thirty-minute meeting or a day of thread ping-pong, so minutes are the wrong score. My north-star is weekly teams with three-plus resolved huddles — followed by a decision, a task, or a one-tap 'unblocked'. Under it: adoption and repeat rate, join latency and failure rate, sampled replacement surveys triangulated with calendar data, and workspace retention. Guardrails watch total synchronous load, invite declines, and after-hours use so we do not create meeting creep. Hypothetically, a prompt that lifts starts 12% but drops resolution rate gets iterated, not shipped. Measure outcomes, protect attention."

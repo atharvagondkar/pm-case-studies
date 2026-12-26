@@ -5,81 +5,91 @@ order: 46
 ---
 # Growth design vs legal: consent and dark patterns
 
-> Company numbers are hypothetical teaching data, not internal or leaked figures.
+> All figures below are hypothetical teaching data, invented for this case.
 
+## Prompt, objective, constraints
 
-## Prompt
+Growth team proposes consent and checkout designs that lift opt-ins and conversion: pre-ticked marketing consent, confirm-shaming ("No, I hate saving money"), subscription trial that converts silently, and a hard-to-find cancel flow. Legal objects. You are the PM: decide what ships. Objective: growth that survives regulatory scrutiny and does not torch trust. Constraints: data-protection law requires freely given, specific, informed consent; consumer-protection rules ban dark patterns; app-store policies also apply.
 
-You are the product management lead facing this situation: **Growth design vs legal: consent and dark patterns**. The interviewer wants a decision, not a survey: clarify, structure, quantify with labelled hypothetical numbers, recommend, and defend the trade-off under follow-ups.
+## Clarifying questions — and assumed answers
 
-## Clarifying questions to ask first
+What lift does each pattern actually produce, measured how? What is complaint/refund rate on current trial flow? What enforcement exposure exists in our markets? Assumed: growth team's lifts are from short A/B tests measuring opt-in, not downstream value; trial refund requests already run 8% of conversions.
 
-- Who is affected, how many, and what does success look like in one metric plus one guardrail?
-- What is the time horizon and what is explicitly out of scope?
-- What data exists today, and where is it known to lie?
-- What constraints are hard: budget, latency, regulation, team size, existing contracts?
+## Exhibit 1: pattern-by-pattern economics (hypothetical)
 
-## Structure
+Monthly new users 2M; trial starts 300k/month; subscription ₹499/month.
 
-1. **Frame** — restate the problem as an outcome gap with a measurable baseline.
-2. **Segment** — split users/requests by value and risk; the average hides the decision.
-3. **Options** — at least three: do nothing/minimal, the recommended path, and the aggressive path.
-4. **Economics** — cost per successful outcome, not cost per attempt; include human review and failure cost.
-5. **Risk and guardrails** — worst credible failure, detection, rollback, owner.
-6. **Rollout** — smallest measurable launch, eval gate, expansion criteria, kill criterion.
+| Pattern | Claimed lift | Hidden cost | Net assessment |
+| --- | --- | --- | --- |
+| Pre-ticked marketing consent | Opt-in 22% → 61% (+780k/mo) | Consent legally invalid; regulator fine exposure; email engagement of pre-ticked cohort 0.4% vs 3.1% genuine; spam complaints 6x | List grows, value does not; legal risk real |
+| Confirm-shaming decline copy | Opt-in +3pts (+60k/mo) | Brand damage, screenshot virality; no legal ban in some markets, banned pattern in others | Small gain, reputational tail risk |
+| Silent trial conversion (no reminder) | Trial-to-paid 48% → 57% (+27k subs/mo) | Refunds 8% → 19% of conversions; chargebacks; app-store policy breach | See maths below |
+| Buried cancel flow (5 screens) | Saves 12% of cancellations | Support contacts +40k/mo; regulator dark-pattern lists name this explicitly | Short-term retention, long-term liability |
 
-## Model solution outline
+Silent-conversion maths: +27k subs × ₹499 = +₹13.5M/month gross. Refunds: conversions rise to 171k, refund rate 19% vs 8% → extra refunds ≈ (0.19×171k − 0.08×144k) ≈ 21k × ₹499 ≈ ₹10.5M/month returned, plus chargeback fees and support handling ~₹1.8M. Net ≈ **+₹1.2M/month** before regulatory fines and rating damage. App rating drop of 0.3 stars (assumed from review analysis) cuts organic installs ~6% = 120k users/month × ₹140 LTV contribution ≈ **₹16.8M/month** destroyed. The pattern is deeply negative once second-order effects are priced.
 
-Start from the metric tree: primary outcome, input metrics you control, guardrails you must not break. Hypothetical sizing example (labelled teaching numbers): if 100,000 monthly users hit this flow and 8% fail today, that is 8,000 failures; halving failure at a fully-loaded cost of 2 units per attempt costs 200,000 units to save 4,000 failures — 50 units per saved failure. Compare that with the value of a saved failure before recommending anything. Sensitivity-check the two numbers that flip the decision and say so out loud.
+Pre-ticked consent maths: +780k emails/month at 0.4% engagement vs genuine 3.1% — incremental engaged users ≈ 3,100/month, worth perhaps ₹0.4M/month in campaign revenue, against fine exposure that in comparable enforcement runs to crores and, worse, a forced consent reset that deletes the entire list's legal basis.
 
-Then design the intervention in layers: deterministic rules for the known-safe slice, model/AI for the ambiguous middle, human review for the high-stakes tail. Each layer needs an eval set, a quality bar, and monitoring that would catch silent degradation — acceptance rate alone lies, so pair it with outcome and complaint metrics.
+## Step-by-step: the honest design that still grows
 
-## Alternate solutions
+1. **Consent:** unticked box, plain-language value exchange ("Get price-drop alerts for items you viewed — about 2 emails a week"). Test value propositions, not tricks: assumed opt-in 22% → 31% with specific benefit copy = +180k genuine opt-ins/month at 3.1% engagement. Worth more than 780k pre-ticked.
+2. **Trial:** reminder on day 5 of 7 ("Your trial ends in 2 days — ₹499/month after"), one-tap cancel from the reminder. Trial-to-paid may dip 48% → 45%, but refunds fall to ~4% and retained subs' month-3 survival improves (assumed 71% vs 58% for silent converts). LTV per trial start: honest = 0.45 × ₹499 × (1/0.29 monthly churn ≈ 3.4 months… using survival curve ≈ ₹760); silent = 0.57 × ₹499 × ~2.2 months − expected refunds (0.57 × 19% × ₹499 ≈ ₹54) ≈ ₹570. Honest wins on LTV per trial.
+3. **Cancel flow:** 2 screens, save offer once, then confirm. Measure save-offer acceptance (assumed 18% of cancellers) — retention earned by value, not friction.
+4. **Governance:** design review checklist against dark-pattern lists; legal sign-off for consent/subscription flows; growth metrics reported net of refunds, complaints and rating impact. A/B tests for these flows run minimum 28 days to capture refund/churn tails.
 
-- **Minimal / rules-first** — wins when volume is low, stakes are high, or data is thin; loses on coverage and maintenance.
-- **Platform / build-for-reuse** — wins when three or more teams share the problem; loses on time-to-first-value.
-- **Buy / partner** — wins when the capability is undifferentiated and time matters; loses on unit cost at scale and roadmap control.
-State the evidence that would switch you between these.
+## Recommendation
+
+Reject pre-ticked consent, confirm-shaming and buried cancel outright. Ship honest consent with tested value copy, trial reminders, and a clean cancel with one save offer. Report growth net of refunds and complaints so the team optimises the real number.
+
+## Diagram
+
+```text
+[Dark patterns priced honestly]
+  pre-ticked consent / confirm-shaming / silent trial / buried cancel
+      |
+      v
+[Net +Rs1.2M/mo before fines] vs [rating drop destroys ~Rs16.8M/mo]
+      |
+      +-- Consent: specific value copy, genuine opt-in 22% -> 31%
+      +-- Trial: day-5 reminder, one-tap cancel, LTV/trial rises
+      +-- Cancel: clean flow + one honest save offer
+      |
+      v
+[Governance: legal + growth review patterns before ship]
+```
+
+## Two alternates, and when each wins
+
+| Option | Maths | Wins when |
+| --- | --- | --- |
+| Ship patterns, accept legal risk | +₹1.2M/mo net before fines/ratings; tail risk crores | Never on these numbers; only if enforcement were zero and brand worthless — neither holds |
+| Maximalist compliance (double opt-in, no save offer) | Opt-in −40% vs honest single opt-in; retention saves lost | Regulated sector (banking/health) where consent standard is higher |
 
 ## Scaling
 
-At 10x: unit cost, latency tail, and review-queue capacity break first — automate triage, cache, and tier by risk. At 100x: data freshness, abuse, and organisational ownership break — you need platform guardrails, budgets per team, and evals in CI, not heroics.
-
-## Deployment — AWS / Google Cloud / Azure
-
-| Layer | AWS | Google Cloud | Azure |
-| --- | --- | --- | --- |
-| Model serving | Bedrock / SageMaker | Vertex AI / Gemini Enterprise | Microsoft Foundry / Azure OpenAI |
-| Retrieval | OpenSearch / Kendra | Vertex AI Search | Azure AI Search |
-| Orchestration | Step Functions / Lambda | Cloud Run / Workflows | Container Apps / Functions |
-| Observability | CloudWatch / X-Ray | Cloud Monitoring / Trace | Azure Monitor / App Insights |
-| Identity & policy | IAM / SCPs | IAM / VPC-SC | Entra ID / Azure Policy |
-
-Pick based on data gravity and existing identity, not feature checklists; keep the eval and prompt layer portable.
+Patterns scale harm: at 10x users, complaint volume and regulator attention scale faster than revenue. Honest design scales trust: genuine opt-ins compound into a reachable audience no platform algorithm can take away. Build consent records (who, when, what copy version) as infrastructure — audits ask for exactly that.
 
 ## Traps
 
-- Solving the stated symptom without checking the baseline or segment mix.
-- Quoting model quality without cost per successful outcome.
-- No guardrail metric, no rollback, no owner for silent degradation.
-- Treating hypothetical numbers as facts instead of labelled assumptions.
+- Measuring opt-in lift without engagement, refunds or churn tails.
+- Treating legal as a blocker to route around rather than pricing enforcement risk.
+- Short A/B tests on flows whose costs arrive at day 30.
+- Copy that shames users — screenshots outlive campaigns.
 
-## Follow-up questions
+## Follow-ups, with answers
 
-- What metric would make you kill this after launch?
-- Where does a human stay in the loop, and what does that cost at 10x?
-- How do you eval this before launch and monitor it after?
-- What breaks first at 10x and 100x?
-- Build, buy, or partner — and what flips the answer?
+**Growth lead: "Competitors do it."** Some do, and enforcement actions name them. Our numbers show the patterns barely pay even before fines. Compete on value copy and product, where the lift is durable.
+
+**Legal wants double opt-in everywhere.** Show honest single opt-in meets the legal standard with records kept; reserve double opt-in for sensitive categories. Compliance beyond the standard has a real growth cost — price it jointly.
+
+**Trial reminder will cut conversion — prove LTV claim.** Run 28-day test measuring revenue per trial start net of refunds at day 60. Pre-commit to the metric so the argument is settled by data.
+
+**What if a pattern is legal in market A, banned in B?** Ship the honest design globally; maintaining two consent stacks costs more than the pattern earns and invites copy-paste violations.
 
 ## Rubric
 
-- **Structure and framing** — 20 pts
-- **Quantification and economics** — 25 pts
-- **Solution depth and trade-offs** — 25 pts
-- **Risk, evals and guardrails** — 15 pts
-- **Communication and recommendation** — 15 pts
+Pattern economics incl. second-order costs 35 · honest alternative with LTV maths 30 · governance/measurement 20 · alternates 15.
 
-## 60-90 second closing
+## Closing (60–90 seconds)
 
-"My recommendation is the layered path: rules for the safe slice, AI for the ambiguous middle, humans for the high-stakes tail, launched behind an eval gate with [primary metric] and [guardrail] reviewed weekly. The decision flips if [flip condition]. The first thing I would validate this week is [cheapest falsifying experiment]."
+"Priced honestly, these patterns do not pay. Silent trial conversion nets about ₹1.2M a month before refunds fully land, and a 0.3-star rating drop destroys roughly ₹17M a month in organic installs. Pre-ticked consent adds 780,000 emails that engage at 0.4% and carry fine exposure. The honest versions grow better: specific value copy lifts genuine opt-in from 22 to 31%, trial reminders raise LTV per trial start from about ₹570 to ₹760, and a clean cancel with one save offer retains on value. Growth that survives an audit is the only growth we get to keep."

@@ -78,73 +78,62 @@
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
 <main><article><h1 id="notion-for-field-sales-teams">Notion for field sales teams</h1>
-<blockquote>Company numbers are hypothetical teaching data, not internal or leaked figures.</blockquote>
-<h2 id="prompt">Prompt</h2>
-<p>You are the product management lead facing this situation: <strong>Notion for field sales teams</strong>. The interviewer wants a decision, not a survey: clarify, structure, quantify with labelled hypothetical numbers, recommend, and defend the trade-off under follow-ups.</p>
-<h2 id="clarifying-questions-to-ask-first">Clarifying questions to ask first</h2>
+<blockquote>All figures below are hypothetical teaching numbers, not internal data.</blockquote>
+<h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
+<p>Adapt Notion for field sales teams who visit clients, often offline, and currently keep notes in WhatsApp threads and paper diaries while CRM data rots. Objective: capture a visit outcome in under 60 seconds on a phone, sync it to the team's workspace and CRM, and make the next visit smarter. Constraints: Notion is not a CRM and should not become one; reps resist data entry that only helps managers; connectivity and battery are real. Success: visit notes captured same-day and pipeline hygiene improving without rep resentment.</p>
+<h2 id="clarifying-questions">Clarifying questions</h2>
 <ul>
-<li>Who is affected, how many, and what does success look like in one metric plus one guardrail?</li>
-<li>What is the time horizon and what is explicitly out of scope?</li>
-<li>What data exists today, and where is it known to lie?</li>
-<li>What constraints are hard: budget, latency, regulation, team size, existing contracts?</li>
+<li>Team size and deal cycle: 8 reps selling locally, or 500 across regions?</li>
+<li>Which CRM must it sync with (Salesforce/HubSpot), and is two-way sync required?</li>
+<li>What does a visit note minimally need: outcome, next step, date, contact, photos?</li>
+<li>Offline requirement: hours in low-signal areas, or full days?</li>
+<li>Who is the buyer — sales leadership — and what reporting do they actually read?</li>
 </ul>
 <h2 id="structure">Structure</h2>
-<ol>
-<li><strong>Frame</strong> — restate the problem as an outcome gap with a measurable baseline.</li>
-<li><strong>Segment</strong> — split users/requests by value and risk; the average hides the decision.</li>
-<li><strong>Options</strong> — at least three: do nothing/minimal, the recommended path, and the aggressive path.</li>
-<li><strong>Economics</strong> — cost per successful outcome, not cost per attempt; include human review and failure cost.</li>
-<li><strong>Risk and guardrails</strong> — worst credible failure, detection, rollback, owner.</li>
-<li><strong>Rollout</strong> — smallest measurable launch, eval gate, expansion criteria, kill criterion.</li>
-</ol>
-<h2 id="model-solution-outline">Model solution outline</h2>
-<p>Start from the metric tree: primary outcome, input metrics you control, guardrails you must not break. Hypothetical sizing example (labelled teaching numbers): if 100,000 monthly users hit this flow and 8% fail today, that is 8,000 failures; halving failure at a fully-loaded cost of 2 units per attempt costs 200,000 units to save 4,000 failures — 50 units per saved failure. Compare that with the value of a saved failure before recommending anything. Sensitivity-check the two numbers that flip the decision and say so out loud.</p>
-<p>Then design the intervention in layers: deterministic rules for the known-safe slice, model/AI for the ambiguous middle, human review for the high-stakes tail. Each layer needs an eval set, a quality bar, and monitoring that would catch silent degradation — acceptance rate alone lies, so pair it with outcome and complaint metrics.</p>
+<p>Start from the rep's moment (walking out of a client office, next visit in 20 minutes), design capture around that, then layer team visibility, CRM sync, and manager reporting only where they give value back to the rep.</p>
+<h2 id="model-solution">Model solution</h2>
+<p><strong>60-second capture.</strong> A mobile "Log visit" flow: pick account (recent/nearby first, GPS-suggested), tap outcome chips (Interested / Follow-up / Quoted / Closed / Lost), voice-note the details (transcribed on-device where possible), snap photos of shelves, competitor displays, or signed forms, set next-step date with one tap. Everything works offline and syncs when signal returns; conflicts resolve by append, never overwrite. The note lands in a structured database page per account, so the account history reads like a timeline, not scattered docs.</p>
+<p><strong>Give-back to reps.</strong> Before a visit, a one-screen brief: last three outcomes, open next steps, key contacts, and what changed since last visit. Route view orders today's accounts by location with travel time. Weekly personal summary shows their pipeline movement — useful to the rep first, manager second. If the tool only reports upward, reps will feed it garbage; garbage-in is the classic CRM death.</p>
+<p><strong>Manager layer.</strong> Team dashboard from the same database: visits per rep per week, outcome mix, stale accounts (no visit in 30 days), next steps overdue. No separate data entry; if it is not in the visit note, it does not exist. Territory pages hold account lists, targets, and playbooks reps actually open on the road.</p>
+<p><strong>Quantification (hypothetical).</strong> A 40-rep team, 6 visits/day, 22 days/month = 5,280 visits monthly. If same-day capture rises from 45% to 85%, usable visit records rise from 2,376 to 4,488. If better follow-up on next steps lifts quote-to-close from 18% to 20% on a hypothetical 600 quotes/month at ₹80,000 average deal, incremental revenue is 600 × 0.02 × ₹80,000 = ₹9.6L/month. Against Notion seats at a hypothetical ₹800/rep/month (₹32,000), payback is overwhelming if the close-rate lift is real — so validate it in a pilot with two matched territories, not by assertion. Sensitivity: if capture rises but close rate does not, value is manager visibility only, worth far less; price and pitch accordingly.</p>
+<p><strong>CRM sync.</strong> Two-way sync for accounts, contacts, and next steps with Salesforce/HubSpot via API; Notion holds narrative and photos, CRM holds pipeline stages and forecasting. Clear ownership per field prevents sync wars. Rollout: pilot 2 territories, 4 weeks, gate on same-day capture ≥75% and rep satisfaction ≥4/5.</p>
+<h2 id="diagram">Diagram</h2>
+<pre><code>[Field rep visit ends] -&gt; 60-second capture: voice note -&gt; structured fields
+      |
+      v
+[Notion visit record] -&gt; next step + due date -&gt; CRM sync (no double entry)
+      |                         |
+      v                         v
+[Rep give-back: route, follow-ups]   [Manager layer: pipeline, coaching]
+      |
+      v
+[Gate: same-day capture &gt;=75%] -&gt; quote-to-close in matched territories</code></pre>
 <h2 id="alternate-solutions">Alternate solutions</h2>
 <ul>
-<li><strong>Minimal / rules-first</strong> — wins when volume is low, stakes are high, or data is thin; loses on coverage and maintenance.</li>
-<li><strong>Platform / build-for-reuse</strong> — wins when three or more teams share the problem; loses on time-to-first-value.</li>
-<li><strong>Buy / partner</strong> — wins when the capability is undifferentiated and time matters; loses on unit cost at scale and roadmap control.</li>
+<li><strong>Build a full mobile CRM:</strong> wins on control of pipeline features; loses because Notion's strength is flexible docs/databases, and CRM incumbents are entrenched.</li>
+<li><strong>WhatsApp-to-Notion bot only:</strong> wins on zero new behaviour (reps already message notes); loses on structure, offline reliability, and photo/account linking quality.</li>
 </ul>
-<p>State the evidence that would switch you between these.</p>
-<h2 id="scaling">Scaling</h2>
-<p>At 10x: unit cost, latency tail, and review-queue capacity break first — automate triage, cache, and tier by risk. At 100x: data freshness, abuse, and organisational ownership break — you need platform guardrails, budgets per team, and evals in CI, not heroics.</p>
-<h2 id="deployment-aws-google-cloud-azure">Deployment — AWS / Google Cloud / Azure</h2>
-<div class='table-wrap'><table><thead><tr><th>Layer</th><th>AWS</th><th>Google Cloud</th><th>Azure</th></tr></thead><tbody>
-<tr><td>Model serving</td><td>Bedrock / SageMaker</td><td>Vertex AI / Gemini Enterprise</td><td>Microsoft Foundry / Azure OpenAI</td></tr>
-<tr><td>Retrieval</td><td>OpenSearch / Kendra</td><td>Vertex AI Search</td><td>Azure AI Search</td></tr>
-<tr><td>Orchestration</td><td>Step Functions / Lambda</td><td>Cloud Run / Workflows</td><td>Container Apps / Functions</td></tr>
-<tr><td>Observability</td><td>CloudWatch / X-Ray</td><td>Cloud Monitoring / Trace</td><td>Azure Monitor / App Insights</td></tr>
-<tr><td>Identity &amp; policy</td><td>IAM / SCPs</td><td>IAM / VPC-SC</td><td>Entra ID / Azure Policy</td></tr>
-</tbody></table></div>
-<p>Pick based on data gravity and existing identity, not feature checklists; keep the eval and prompt layer portable.</p>
+<h2 id="scaling-and-deployment">Scaling and deployment</h2>
+<p>Offline-first mobile sync with append-only visit records; transcription and photo OCR as async jobs. Cloud: AWS (AppSync/DynamoDB sync, Transcribe, Textract), Google Cloud (Firestore offline sync, Speech-to-Text, Vision), Azure (Cosmos DB, AI Speech/Vision) — all viable; pick by existing enterprise contracts, since sales orgs often mandate one cloud for data residency. Permissions: reps see their territory, managers their team, sensitive pricing pages restricted; audit log for exports, because account lists walk out with departing reps.</p>
 <h2 id="traps">Traps</h2>
 <ul>
-<li>Solving the stated symptom without checking the baseline or segment mix.</li>
-<li>Quoting model quality without cost per successful outcome.</li>
-<li>No guardrail metric, no rollback, no owner for silent degradation.</li>
-<li>Treating hypothetical numbers as facts instead of labelled assumptions.</li>
+<li>Designing for the manager's dashboard and making reps unpaid data-entry clerks.</li>
+<li>Requiring connectivity or long forms in the field; capture will be deferred and forgotten.</li>
+<li>Trying to replace the CRM's forecasting and pipeline stages.</li>
+<li>Voice notes without transcription/search — unfindable audio is where notes go to die.</li>
+<li>GPS tracking that feels like surveillance; suggest accounts by location, do not report rep trails by default.</li>
 </ul>
-<h2 id="follow-up-questions">Follow-up questions</h2>
-<ul>
-<li>What metric would make you kill this after launch?</li>
-<li>Where does a human stay in the loop, and what does that cost at 10x?</li>
-<li>How do you eval this before launch and monitor it after?</li>
-<li>What breaks first at 10x and 100x?</li>
-<li>Build, buy, or partner — and what flips the answer?</li>
-</ul>
-<h2 id="rubric">Rubric</h2>
-<ul>
-<li><strong>Structure and framing</strong> — 20 pts</li>
-<li><strong>Quantification and economics</strong> — 25 pts</li>
-<li><strong>Solution depth and trade-offs</strong> — 25 pts</li>
-<li><strong>Risk, evals and guardrails</strong> — 15 pts</li>
-<li><strong>Communication and recommendation</strong> — 15 pts</li>
-</ul>
-<h2 id="60-90-second-closing">60-90 second closing</h2>
-<p>"My recommendation is the layered path: rules for the safe slice, AI for the ambiguous middle, humans for the high-stakes tail, launched behind an eval gate with [primary metric] and [guardrail] reviewed weekly. The decision flips if [flip condition]. The first thing I would validate this week is [cheapest falsifying experiment]."</p></article><nav class='pager'><a href='0006-instagram-for-burned-out-creators.html'>&larr; Instagram for burned-out creators</a><a class='next' href='0008-zomato-for-office-lunch-groups.html'>Zomato for office lunch groups &rarr;</a></nav>
+<h2 id="interview-follow-ups">Interview follow-ups</h2>
+<p><strong>Q: Reps refuse another tool?</strong> Capture must beat WhatsApp on speed and give the pre-visit brief back; pilot with volunteers and publish their close-rate results internally.</p>
+<p><strong>Q: Data quality of outcome chips?</strong> Few chips, defaults from context, manager spot-checks; trend data tolerates noise, individual punishment for honest "Lost" does not.</p>
+<p><strong>Q: Enterprise security review?</strong> SSO, SCIM, data residency, export controls, and CRM sync scoping answered up front — sales leadership buys only after IT clears it.</p>
+<p><strong>Q: Pricing?</strong> Per-seat workspace pricing plus a field add-on; tie expansion to territories, not features reps do not use.</p>
+<h2 id="scoring-rubric">Scoring rubric</h2>
+<p>Strong answers design the 60-second offline capture, give value back to reps, define CRM field ownership, and quantify close-rate lift with a pilot. Weak answers add a sales template gallery.</p>
+<h2 id="60-90-second-closing">60–90 second closing</h2>
+<p>"Field reps already take notes — in WhatsApp and paper — because CRM entry helps managers, not them. I would make Notion capture a visit in 60 seconds: GPS-suggested account, outcome chips, transcribed voice note, photos, next-step date, fully offline. In return the rep gets a pre-visit brief and route view, while managers get dashboards from the same data with no extra entry, and the CRM keeps pipeline stages via two-way sync. Hypothetically, lifting same-day capture from 45% to 85% and quote-to-close by two points on 600 monthly quotes is worth about ₹9.6 lakh a month for a 40-rep team. Pilot two territories and expand only if capture and rep satisfaction clear the bar."</p></article><nav class='pager'><a href='0006-instagram-for-burned-out-creators.html'>&larr; Instagram for burned-out creators</a><a class='next' href='0008-zomato-for-office-lunch-groups.html'>Zomato for office lunch groups &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt'>Prompt</a><a class='toc-2' href='#clarifying-questions-to-ask-first'>Clarifying questions to ask first</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution-outline'>Model solution outline</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#deployment-aws-google-cloud-azure'>Deployment — AWS / Google Cloud / Azure</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-up-questions'>Follow-up questions</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#60-90-second-closing'>60-90 second closing</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

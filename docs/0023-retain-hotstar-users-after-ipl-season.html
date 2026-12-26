@@ -78,73 +78,64 @@
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
 <main><article><h1 id="retain-hotstar-users-after-ipl-season">Retain Hotstar users after IPL season</h1>
-<blockquote>Company numbers are hypothetical teaching data, not internal or leaked figures.</blockquote>
-<h2 id="prompt">Prompt</h2>
-<p>You are the product management lead facing this situation: <strong>Retain Hotstar users after IPL season</strong>. The interviewer wants a decision, not a survey: clarify, structure, quantify with labelled hypothetical numbers, recommend, and defend the trade-off under follow-ups.</p>
-<h2 id="clarifying-questions-to-ask-first">Clarifying questions to ask first</h2>
+<blockquote>All figures below are hypothetical teaching numbers, not internal data.</blockquote>
+<h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
+<p>Retain Hotstar users after the IPL season ends. Objective: convert seasonal cricket viewers into year-round subscribers by bridging them to other content and habits before the final, not after churn. Constraints: IPL drives huge acquisition with weak intent beyond cricket; content rights are expensive and fragmented; many users are on low-priced mobile plans with high price sensitivity. Success: post-IPL 90-day retained subscribers and non-cricket viewing hours, at sustainable content cost.</p>
+<h2 id="clarifying-questions">Clarifying questions</h2>
 <ul>
-<li>Who is affected, how many, and what does success look like in one metric plus one guardrail?</li>
-<li>What is the time horizon and what is explicitly out of scope?</li>
-<li>What data exists today, and where is it known to lie?</li>
-<li>What constraints are hard: budget, latency, regulation, team size, existing contracts?</li>
+<li>Cohort: new IPL-acquired subscribers, returning cricket-only users, or existing subscribers?</li>
+<li>Plan mix: mobile-only low-price versus premium; annual versus monthly/quarterly?</li>
+<li>Content available post-IPL: other sports, movies, series, regional content — rights secured?</li>
+<li>Churn timing: immediately after final, at renewal, or gradual disengagement?</li>
+<li>Competitor moves: rival platforms' cricket/other sports rights and offers?</li>
 </ul>
 <h2 id="structure">Structure</h2>
-<ol>
-<li><strong>Frame</strong> — restate the problem as an outcome gap with a measurable baseline.</li>
-<li><strong>Segment</strong> — split users/requests by value and risk; the average hides the decision.</li>
-<li><strong>Options</strong> — at least three: do nothing/minimal, the recommended path, and the aggressive path.</li>
-<li><strong>Economics</strong> — cost per successful outcome, not cost per attempt; include human review and failure cost.</li>
-<li><strong>Risk and guardrails</strong> — worst credible failure, detection, rollback, owner.</li>
-<li><strong>Rollout</strong> — smallest measurable launch, eval gate, expansion criteria, kill criterion.</li>
-</ol>
-<h2 id="model-solution-outline">Model solution outline</h2>
-<p>Start from the metric tree: primary outcome, input metrics you control, guardrails you must not break. Hypothetical sizing example (labelled teaching numbers): if 100,000 monthly users hit this flow and 8% fail today, that is 8,000 failures; halving failure at a fully-loaded cost of 2 units per attempt costs 200,000 units to save 4,000 failures — 50 units per saved failure. Compare that with the value of a saved failure before recommending anything. Sensitivity-check the two numbers that flip the decision and say so out loud.</p>
-<p>Then design the intervention in layers: deterministic rules for the known-safe slice, model/AI for the ambiguous middle, human review for the high-stakes tail. Each layer needs an eval set, a quality bar, and monitoring that would catch silent degradation — acceptance rate alone lies, so pair it with outcome and complaint metrics.</p>
+<p>Segment IPL cohorts by intent, map what they watch besides cricket during season, design bridge content and habit loops before the final, and align pricing/renewal moments to retained value.</p>
+<h2 id="model-solution">Model solution</h2>
+<p><strong>Cohort segmentation.</strong> (1) Cricket-only fans: watch matches, nothing else; retain via other cricket (international, domestic), sports documentaries, and next-season early-bird lock-in. (2) Cricket-plus-entertainment: sampled movies/series during season; bridge with personalised recommendations and premieres scheduled post-final. (3) Family accounts: different members watch different content; retain via profiles, kids/regional content, and household value framing. One retention offer for all three wastes money on the already-retained and under-serves the at-risk.</p>
+<p><strong>Bridge before the final.</strong> During IPL, surface non-cricket content in cricket contexts: between innings, post-match, and in notifications that respect match focus. Launch a flagship series/movie premiere in the week after the final, promoted during playoffs when attention peaks. Personalised watchlists: "Because you watched CSK matches and Tamil movies…" Regional language depth matters: dubbing/subtitles and regional originals retain beyond Hindi/English metros.</p>
+<p><strong>Habit and pricing.</strong> Weekly live moments post-IPL (other sports, reality shows, premieres) replace the match cadence. Pricing: annual plan nudges during IPL with post-IPL value explicit; pause option instead of cancel for cricket-only users (keep profile, watchlist, early-bird pricing) — a paused user is cheaper to reactivate than a churned one. Win-back timed to next cricket property, not random discounts.</p>
+<p><strong>Quantification (hypothetical).</strong> IPL acquires 20M subscribers; historical post-season 90-day retention 35% = 7M retained. Lifting to 45% retains 2M extra subscribers. At a hypothetical ₹149/month average revenue, that is ~₹29.8 crore/month recurring revenue preserved. Content bridge cost: flagship premiere plus marketing, say ₹40 crore — payback under two months if retention lift is real. Sensitivity: if lift is only 3 points (600,000 subscribers, ~₹8.9 crore/month), still pays back within a season; if content appeals only to already-retained users, lift is zero and money is wasted — hence cohort-level measurement with holdouts on bridge promotions. Guardrails: content cost per retained subscriber, downgrade rate to free/ad tier, and next-IPL reactivation of paused users.</p>
+<p><strong>Measurement.</strong> Cohort retention curves by acquisition week and segment, non-cricket hours per retained user, and renewal rates — not total subscribers, which new acquisition can mask. Survey churned users on reason: no cricket, price, content, or competitor.</p>
+<p><strong>Content and calendar discipline.</strong> Map the twelve months after IPL before the season starts: other cricket, flagship premieres, regional releases, and weekly live moments, each assigned to the cohort it retains. Gaps longer than three weeks without a reason to open the app are churn invitations for seasonal users. Coordinate marketing spend to bridge moments rather than spreading it evenly. Review cohort retention after each bridge release and kill formats that retain only the already-loyal. The calendar, not any single show, is the retention product.</p>
+<p><strong>Pricing experiments.</strong> Test pause-versus-discount and annual-lock-in offers on matched IPL cohorts, reading 90-day retained revenue rather than immediate save rate. A discount that retains users who watch nothing merely delays churn to the next renewal. Segment price sensitivity by plan and city tier; mobile-plan users may need content value, premium users may need household value. Every retention rupee should be compared against reacquiring the same user next IPL, which is often the honest alternative.</p>
+<h2 id="diagram">Diagram</h2>
+<pre><code>[IPL cohort: 20M subs] -&gt; segment: cricket-only / general / price-led
+      |
+      v
+[Bridge before the final: premiere, next-season hook, habit content]
+      |
+      v
+[Post-IPL calendar + pricing ladder] -&gt; 90-day retention 35% -&gt; 45%
+      |
+      v
+[Holdout-measured bridge promotion] -&gt; no blanket deep discount</code></pre>
 <h2 id="alternate-solutions">Alternate solutions</h2>
 <ul>
-<li><strong>Minimal / rules-first</strong> — wins when volume is low, stakes are high, or data is thin; loses on coverage and maintenance.</li>
-<li><strong>Platform / build-for-reuse</strong> — wins when three or more teams share the problem; loses on time-to-first-value.</li>
-<li><strong>Buy / partner</strong> — wins when the capability is undifferentiated and time matters; loses on unit cost at scale and roadmap control.</li>
+<li><strong>Deep discounting post-IPL:</strong> wins short-term retention numbers; loses margin, trains users to wait for offers, and retains users who still watch nothing.</li>
+<li><strong>Buy more sports rights at any price:</strong> wins cricket-adjacent retention; loses if rights costs exceed subscriber lifetime value — auction discipline matters.</li>
 </ul>
-<p>State the evidence that would switch you between these.</p>
-<h2 id="scaling">Scaling</h2>
-<p>At 10x: unit cost, latency tail, and review-queue capacity break first — automate triage, cache, and tier by risk. At 100x: data freshness, abuse, and organisational ownership break — you need platform guardrails, budgets per team, and evals in CI, not heroics.</p>
-<h2 id="deployment-aws-google-cloud-azure">Deployment — AWS / Google Cloud / Azure</h2>
-<div class='table-wrap'><table><thead><tr><th>Layer</th><th>AWS</th><th>Google Cloud</th><th>Azure</th></tr></thead><tbody>
-<tr><td>Model serving</td><td>Bedrock / SageMaker</td><td>Vertex AI / Gemini Enterprise</td><td>Microsoft Foundry / Azure OpenAI</td></tr>
-<tr><td>Retrieval</td><td>OpenSearch / Kendra</td><td>Vertex AI Search</td><td>Azure AI Search</td></tr>
-<tr><td>Orchestration</td><td>Step Functions / Lambda</td><td>Cloud Run / Workflows</td><td>Container Apps / Functions</td></tr>
-<tr><td>Observability</td><td>CloudWatch / X-Ray</td><td>Cloud Monitoring / Trace</td><td>Azure Monitor / App Insights</td></tr>
-<tr><td>Identity &amp; policy</td><td>IAM / SCPs</td><td>IAM / VPC-SC</td><td>Entra ID / Azure Policy</td></tr>
-</tbody></table></div>
-<p>Pick based on data gravity and existing identity, not feature checklists; keep the eval and prompt layer portable.</p>
+<h2 id="scaling-and-deployment">Scaling and deployment</h2>
+<p>Recommendation systems bridging sports to entertainment, cohort analytics, pause/resume billing, and regional content pipelines. Cloud: AWS (Personalize-style recommendations, Kinesis telemetry, MediaConvert-style transcoding), Google Cloud (Vertex AI recommendations, Pub/Sub, Transcoder), Azure (AI personalisation, Event Hubs, Media Services). Peak IPL concurrency engineering (CDN, adaptive bitrate) is separate from retention systems but shares telemetry. Ad-tier fallback keeps churned subscribers in the ecosystem for next-season conversion.</p>
 <h2 id="traps">Traps</h2>
 <ul>
-<li>Solving the stated symptom without checking the baseline or segment mix.</li>
-<li>Quoting model quality without cost per successful outcome.</li>
-<li>No guardrail metric, no rollback, no owner for silent degradation.</li>
-<li>Treating hypothetical numbers as facts instead of labelled assumptions.</li>
+<li>Starting retention work after the final, when attention has left.</li>
+<li>Discounting everyone, including users who would have stayed.</li>
+<li>Measuring total subscribers while IPL cohort churns underneath.</li>
+<li>Assuming cricket fans automatically love generic entertainment; bridge must be personalised and regional.</li>
+<li>Overpaying for rights to plug a retention hole.</li>
 </ul>
-<h2 id="follow-up-questions">Follow-up questions</h2>
-<ul>
-<li>What metric would make you kill this after launch?</li>
-<li>Where does a human stay in the loop, and what does that cost at 10x?</li>
-<li>How do you eval this before launch and monitor it after?</li>
-<li>What breaks first at 10x and 100x?</li>
-<li>Build, buy, or partner — and what flips the answer?</li>
-</ul>
-<h2 id="rubric">Rubric</h2>
-<ul>
-<li><strong>Structure and framing</strong> — 20 pts</li>
-<li><strong>Quantification and economics</strong> — 25 pts</li>
-<li><strong>Solution depth and trade-offs</strong> — 25 pts</li>
-<li><strong>Risk, evals and guardrails</strong> — 15 pts</li>
-<li><strong>Communication and recommendation</strong> — 15 pts</li>
-</ul>
-<h2 id="60-90-second-closing">60-90 second closing</h2>
-<p>"My recommendation is the layered path: rules for the safe slice, AI for the ambiguous middle, humans for the high-stakes tail, launched behind an eval gate with [primary metric] and [guardrail] reviewed weekly. The decision flips if [flip condition]. The first thing I would validate this week is [cheapest falsifying experiment]."</p></article><nav class='pager'><a href='0022-grow-airbnb-host-supply-in-a-new-city.html'>&larr; Grow Airbnb host supply in a new city</a><a class='next' href='0024-activate-new-graduates-on-linkedin.html'>Activate new graduates on LinkedIn &rarr;</a></nav>
+<h2 id="interview-follow-ups">Interview follow-ups</h2>
+<p><strong>Q: Cricket-only users refuse everything else?</strong> Pause option plus next-season lock-in; retaining the relationship beats forcing content.</p>
+<p><strong>Q: Competitor wins next IPL rights?</strong> Retention becomes existential; entertainment/regional library and annual plans must carry the year — plan before rights auctions.</p>
+<p><strong>Q: Free ad tier cannibalising paid?</strong> Segment by price sensitivity; ad tier as churn fallback, with upgrade prompts tied to live sports.</p>
+<p><strong>Q: One leading indicator during IPL?</strong> Non-cricket viewing among IPL cohort by playoff week predicts post-season retention.</p>
+<h2 id="scoring-rubric">Scoring rubric</h2>
+<p>Strong answers segment cohorts, bridge before the final, use pause/pricing intelligently, and quantify retained-subscriber value versus content cost. Weak answers propose post-season discounts.</p>
+<h2 id="60-90-second-closing">60–90 second closing</h2>
+<p>"IPL retention is won during the season, not after the final. I would segment cricket-only fans, cricket-plus-entertainment viewers, and family accounts, then bridge each group before attention leaves: other cricket and documentaries, a flagship premiere the week after the final promoted during playoffs, regional content, and personalised watchlists. Cricket-only users get a pause option with next-season lock-in instead of a hard cancel. Hypothetically, lifting 90-day retention from 35% to 45% on 20M IPL subscribers preserves 2M subscribers and about ₹30 crore monthly revenue. Measure cohort retention and non-cricket hours, and never let total subscriber counts hide cohort churn."</p></article><nav class='pager'><a href='0022-grow-airbnb-host-supply-in-a-new-city.html'>&larr; Grow Airbnb host supply in a new city</a><a class='next' href='0024-activate-new-graduates-on-linkedin.html'>Activate new graduates on LinkedIn &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt'>Prompt</a><a class='toc-2' href='#clarifying-questions-to-ask-first'>Clarifying questions to ask first</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution-outline'>Model solution outline</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#deployment-aws-google-cloud-azure'>Deployment — AWS / Google Cloud / Azure</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-up-questions'>Follow-up questions</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#60-90-second-closing'>60-90 second closing</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

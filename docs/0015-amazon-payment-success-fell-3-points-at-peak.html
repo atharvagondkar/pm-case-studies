@@ -78,73 +78,63 @@
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
 <main><article><h1 id="amazon-payment-success-fell-3-points-at-peak">Amazon payment success fell 3 points at peak</h1>
-<blockquote>Company numbers are hypothetical teaching data, not internal or leaked figures.</blockquote>
-<h2 id="prompt">Prompt</h2>
-<p>You are the product management lead facing this situation: <strong>Amazon payment success fell 3 points at peak</strong>. The interviewer wants a decision, not a survey: clarify, structure, quantify with labelled hypothetical numbers, recommend, and defend the trade-off under follow-ups.</p>
-<h2 id="clarifying-questions-to-ask-first">Clarifying questions to ask first</h2>
+<blockquote>All figures below are hypothetical teaching numbers, not internal data.</blockquote>
+<h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
+<p>Amazon payment success rate fell 3 percentage points during peak (sale event). Diagnose, mitigate, and prevent recurrence. Objective: restore payment success without double-charging customers or creating reconciliation chaos. Constraints: peak traffic multiplies any defect; banks and gateways have their own limits; retries can duplicate charges; customer trust during a sale is fragile. Success: success rate back to baseline, zero duplicate-charge incidents, and a capacity plan for the next peak.</p>
+<h2 id="clarifying-questions">Clarifying questions</h2>
 <ul>
-<li>Who is affected, how many, and what does success look like in one metric plus one guardrail?</li>
-<li>What is the time horizon and what is explicitly out of scope?</li>
-<li>What data exists today, and where is it known to lie?</li>
-<li>What constraints are hard: budget, latency, regulation, team size, existing contracts?</li>
+<li>Definition: success per attempt or per order eventually paid? Retries distort per-attempt rates.</li>
+<li>Which methods: cards, UPI, netbanking, wallets, EMI? Which banks/gateways?</li>
+<li>Onset aligned with traffic peak, a deployment, or a bank/gateway event?</li>
+<li>Are failures timeouts, declines, or authentication (3DS/OTP) abandonment?</li>
+<li>Customer impact: orders lost, or recovered via retry/COD?</li>
 </ul>
 <h2 id="structure">Structure</h2>
-<ol>
-<li><strong>Frame</strong> — restate the problem as an outcome gap with a measurable baseline.</li>
-<li><strong>Segment</strong> — split users/requests by value and risk; the average hides the decision.</li>
-<li><strong>Options</strong> — at least three: do nothing/minimal, the recommended path, and the aggressive path.</li>
-<li><strong>Economics</strong> — cost per successful outcome, not cost per attempt; include human review and failure cost.</li>
-<li><strong>Risk and guardrails</strong> — worst credible failure, detection, rollback, owner.</li>
-<li><strong>Rollout</strong> — smallest measurable launch, eval gate, expansion criteria, kill criterion.</li>
-</ol>
-<h2 id="model-solution-outline">Model solution outline</h2>
-<p>Start from the metric tree: primary outcome, input metrics you control, guardrails you must not break. Hypothetical sizing example (labelled teaching numbers): if 100,000 monthly users hit this flow and 8% fail today, that is 8,000 failures; halving failure at a fully-loaded cost of 2 units per attempt costs 200,000 units to save 4,000 failures — 50 units per saved failure. Compare that with the value of a saved failure before recommending anything. Sensitivity-check the two numbers that flip the decision and say so out loud.</p>
-<p>Then design the intervention in layers: deterministic rules for the known-safe slice, model/AI for the ambiguous middle, human review for the high-stakes tail. Each layer needs an eval set, a quality bar, and monitoring that would catch silent degradation — acceptance rate alone lies, so pair it with outcome and complaint metrics.</p>
+<p>Segment failures by method/bank/gateway/error code, correlate with traffic and deployments, separate capacity failures from logic failures, mitigate with routing and retries, then fix capacity and observability.</p>
+<h2 id="model-solution">Model solution</h2>
+<p><strong>Sizing (hypothetical).</strong> Peak: 2M payment attempts/hour. A 3-point fall, say 92% → 89%, is 60,000 extra failures/hour. If 40% of those customers eventually pay via retry, net lost orders ≈ 36,000/hour; at ₹1,800 average order value, GMV at risk ≈ ₹6.5 crore/hour. That justifies immediate incident posture, gateway failover, and executive communication — and also caution: reckless retries causing duplicate charges would cost more trust than lost sales.</p>
+<p><strong>Diagnosis.</strong> Slice by payment method, issuing bank, gateway, device, and error code. Patterns: timeouts rising with traffic across gateways → capacity (connection pools, thread limits, downstream fraud-check latency). One bank's declines spiking → issuer issue or BIN-range problem. 3DS/OTP abandonment up → authentication page latency or SMS delays. Failures concentrated after a deployment → config change (timeout values, retry policy, certificate). Check p95/p99 latency of payment APIs, queue depths, and third-party status pages; correlate minute-by-minute with traffic curve.</p>
+<p><strong>Mitigation.</strong> Route traffic away from degraded gateway/bank paths using success-rate-based routing; shed non-essential synchronous checks (move fraud scoring async where risk allows, with post-payment review); extend timeouts carefully where issuer latency rose, while capping total checkout wait with a clear customer message. Offer alternate method prompts intelligently: if UPI is failing, surface cards/COD; preserve cart and sale price for customers whose payment failed during the window — honouring the deal price removes the anger multiplier. Idempotency keys on every attempt prevent duplicate charges during retries; reconciliation jobs flag any duplicates for automatic refund within hours, proactively communicated.</p>
+<p><strong>Communication.</strong> Status updates to customer support with scripts, in-app banner only if failure is broad, and seller communication if order flow dips. Internally: incident commander, single timeline, decisions logged.</p>
+<p><strong>Prevention.</strong> Load-test payment paths at 2× expected peak including bank/gateway sandboxes where possible; capacity contracts with gateways for sale events; circuit breakers per bank/gateway; pre-peak freeze on payment config changes; game days simulating gateway loss. Alert on success rate by method/bank with 5-minute windows during peak, not hourly averages that hide the fire.</p>
+<p><strong>Customer recovery and seller impact.</strong> Customers who lost sale items due to payment failure get price-and-stock honouring where feasible, or priority access to restock; sellers see order-flow impact reporting so they do not misread demand. Support scripts distinguish bank declines, gateway timeouts, and authentication abandonment, because each needs a different customer action. After the peak, reconcile every failed attempt against orders and charges, refund duplicates proactively, and publish an internal timeline with capacity numbers: attempts per second, saturation point, and headroom required next sale. The goal is a payment system whose limits are known before customers discover them.</p>
+<h2 id="diagram">Diagram</h2>
+<pre><code>[Peak attempts 2M/hr] -&gt; payment success 92% -&gt; 89% (60k failures/hr)
+      |
+      v
+[Slice: bank x gateway x method x error code] -&gt; circuit breaker
+      |
+      +-- failover to healthy gateway/bank routes
+      +-- safe retries (idempotency keys, no duplicates)
+      |
+      v
+[Comms + price/stock honouring] -&gt; reconcile -&gt; 2x load test, game days</code></pre>
 <h2 id="alternate-solutions">Alternate solutions</h2>
 <ul>
-<li><strong>Minimal / rules-first</strong> — wins when volume is low, stakes are high, or data is thin; loses on coverage and maintenance.</li>
-<li><strong>Platform / build-for-reuse</strong> — wins when three or more teams share the problem; loses on time-to-first-value.</li>
-<li><strong>Buy / partner</strong> — wins when the capability is undifferentiated and time matters; loses on unit cost at scale and roadmap control.</li>
+<li><strong>Push everyone to COD/wallets during the incident:</strong> wins immediate order completion; loses on COD refusal rates, cash handling, and wallet balance limits, and may not suit high-value orders.</li>
+<li><strong>Pause the sale until fixed:</strong> wins on trust protection if failures are severe and duplicates occur; loses enormous GMV and seller goodwill — reserve for integrity failures, not mere success-rate dips.</li>
 </ul>
-<p>State the evidence that would switch you between these.</p>
-<h2 id="scaling">Scaling</h2>
-<p>At 10x: unit cost, latency tail, and review-queue capacity break first — automate triage, cache, and tier by risk. At 100x: data freshness, abuse, and organisational ownership break — you need platform guardrails, budgets per team, and evals in CI, not heroics.</p>
-<h2 id="deployment-aws-google-cloud-azure">Deployment — AWS / Google Cloud / Azure</h2>
-<div class='table-wrap'><table><thead><tr><th>Layer</th><th>AWS</th><th>Google Cloud</th><th>Azure</th></tr></thead><tbody>
-<tr><td>Model serving</td><td>Bedrock / SageMaker</td><td>Vertex AI / Gemini Enterprise</td><td>Microsoft Foundry / Azure OpenAI</td></tr>
-<tr><td>Retrieval</td><td>OpenSearch / Kendra</td><td>Vertex AI Search</td><td>Azure AI Search</td></tr>
-<tr><td>Orchestration</td><td>Step Functions / Lambda</td><td>Cloud Run / Workflows</td><td>Container Apps / Functions</td></tr>
-<tr><td>Observability</td><td>CloudWatch / X-Ray</td><td>Cloud Monitoring / Trace</td><td>Azure Monitor / App Insights</td></tr>
-<tr><td>Identity &amp; policy</td><td>IAM / SCPs</td><td>IAM / VPC-SC</td><td>Entra ID / Azure Policy</td></tr>
-</tbody></table></div>
-<p>Pick based on data gravity and existing identity, not feature checklists; keep the eval and prompt layer portable.</p>
+<h2 id="scaling-and-deployment">Scaling and deployment</h2>
+<p>Payment orchestration with multi-gateway routing, idempotent APIs, and per-bank circuit breakers. Cloud: AWS (API Gateway, ECS/Lambda payment services, DynamoDB idempotency store, CloudWatch alarms), Google Cloud (Cloud Run/GKE, Firestore/Spanner, Cloud Monitoring), Azure (Container Apps/AKS, Cosmos DB, Azure Monitor). Autoscale checkout tier ahead of sale start (scheduled scaling), pre-warm connection pools, and isolate payment services from browse traffic so a sale stampede cannot starve payments. PCI scope minimised via tokenisation; keys and certificates monitored for expiry — a classic peak-day own goal.</p>
 <h2 id="traps">Traps</h2>
 <ul>
-<li>Solving the stated symptom without checking the baseline or segment mix.</li>
-<li>Quoting model quality without cost per successful outcome.</li>
-<li>No guardrail metric, no rollback, no owner for silent degradation.</li>
-<li>Treating hypothetical numbers as facts instead of labelled assumptions.</li>
+<li>Retrying aggressively and double-charging customers.</li>
+<li>Averaging success rate across methods while one bank burns.</li>
+<li>Blaming traffic generically instead of finding the saturating component.</li>
+<li>Letting customers lose sale pricing due to platform payment failure.</li>
+<li>Declaring recovery on per-attempt rate while per-order completion still lags.</li>
 </ul>
-<h2 id="follow-up-questions">Follow-up questions</h2>
-<ul>
-<li>What metric would make you kill this after launch?</li>
-<li>Where does a human stay in the loop, and what does that cost at 10x?</li>
-<li>How do you eval this before launch and monitor it after?</li>
-<li>What breaks first at 10x and 100x?</li>
-<li>Build, buy, or partner — and what flips the answer?</li>
-</ul>
-<h2 id="rubric">Rubric</h2>
-<ul>
-<li><strong>Structure and framing</strong> — 20 pts</li>
-<li><strong>Quantification and economics</strong> — 25 pts</li>
-<li><strong>Solution depth and trade-offs</strong> — 25 pts</li>
-<li><strong>Risk, evals and guardrails</strong> — 15 pts</li>
-<li><strong>Communication and recommendation</strong> — 15 pts</li>
-</ul>
-<h2 id="60-90-second-closing">60-90 second closing</h2>
-<p>"My recommendation is the layered path: rules for the safe slice, AI for the ambiguous middle, humans for the high-stakes tail, launched behind an eval gate with [primary metric] and [guardrail] reviewed weekly. The decision flips if [flip condition]. The first thing I would validate this week is [cheapest falsifying experiment]."</p></article><nav class='pager'><a href='0014-define-success-metrics-for-instagram-reels.html'>&larr; Define success metrics for Instagram Reels</a><a class='next' href='0016-define-metrics-for-slack-huddles.html'>Define metrics for Slack Huddles &rarr;</a></nav>
+<h2 id="interview-follow-ups">Interview follow-ups</h2>
+<p><strong>Q: Success down but orders recovered via retry — still an incident?</strong> Yes if customer effort and abandonment rose; measure per-order completion and time-to-pay.</p>
+<p><strong>Q: One major bank failing — action?</strong> Route its cards via alternate gateway if possible, prompt alternate methods for that BIN range, engage bank NOC, communicate precisely.</p>
+<p><strong>Q: How do you test before next peak?</strong> Load tests at 2×, gateway failover drills, certificate/config audits, and success-rate alerts rehearsed.</p>
+<p><strong>Q: Duplicate charges found — response?</strong> Auto-refund, proactive customer message, root-cause on idempotency, and pause the retry path that caused them.</p>
+<h2 id="scoring-rubric">Scoring rubric</h2>
+<p>Strong answers segment by method/bank/error, size GMV at risk, mitigate with routing and idempotent retries, and protect customer pricing/trust. Weak answers say "scale servers" generically.</p>
+<h2 id="60-90-second-closing">60–90 second closing</h2>
+<p>"Three points at peak is not a blip: hypothetically 60,000 extra failures an hour and crores of GMV at risk. I would segment failures by method, bank, gateway, and error code to separate capacity saturation from a bank outage or a bad deployment, then mitigate with success-rate routing, circuit breakers, alternate-method prompts, and honouring sale prices for failed payments. Every retry carries an idempotency key so we never double-charge, and reconciliation auto-refunds any duplicate. Afterwards: load-test at twice peak, contract gateway capacity for sale days, freeze payment config before peak, and alert on five-minute success rates by bank. Restore trust first, then the metric."</p></article><nav class='pager'><a href='0014-define-success-metrics-for-instagram-reels.html'>&larr; Define success metrics for Instagram Reels</a><a class='next' href='0016-define-metrics-for-slack-huddles.html'>Define metrics for Slack Huddles &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt'>Prompt</a><a class='toc-2' href='#clarifying-questions-to-ask-first'>Clarifying questions to ask first</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution-outline'>Model solution outline</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#deployment-aws-google-cloud-azure'>Deployment — AWS / Google Cloud / Azure</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-up-questions'>Follow-up questions</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#60-90-second-closing'>60-90 second closing</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

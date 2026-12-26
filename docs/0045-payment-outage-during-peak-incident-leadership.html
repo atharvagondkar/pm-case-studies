@@ -78,73 +78,69 @@
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
 <main><article><h1 id="payment-outage-during-peak-incident-leadership">Payment outage during peak: incident leadership</h1>
-<blockquote>Company numbers are hypothetical teaching data, not internal or leaked figures.</blockquote>
-<h2 id="prompt">Prompt</h2>
-<p>You are the product management lead facing this situation: <strong>Payment outage during peak: incident leadership</strong>. The interviewer wants a decision, not a survey: clarify, structure, quantify with labelled hypothetical numbers, recommend, and defend the trade-off under follow-ups.</p>
-<h2 id="clarifying-questions-to-ask-first">Clarifying questions to ask first</h2>
-<ul>
-<li>Who is affected, how many, and what does success look like in one metric plus one guardrail?</li>
-<li>What is the time horizon and what is explicitly out of scope?</li>
-<li>What data exists today, and where is it known to lie?</li>
-<li>What constraints are hard: budget, latency, regulation, team size, existing contracts?</li>
-</ul>
-<h2 id="structure">Structure</h2>
-<ol>
-<li><strong>Frame</strong> — restate the problem as an outcome gap with a measurable baseline.</li>
-<li><strong>Segment</strong> — split users/requests by value and risk; the average hides the decision.</li>
-<li><strong>Options</strong> — at least three: do nothing/minimal, the recommended path, and the aggressive path.</li>
-<li><strong>Economics</strong> — cost per successful outcome, not cost per attempt; include human review and failure cost.</li>
-<li><strong>Risk and guardrails</strong> — worst credible failure, detection, rollback, owner.</li>
-<li><strong>Rollout</strong> — smallest measurable launch, eval gate, expansion criteria, kill criterion.</li>
-</ol>
-<h2 id="model-solution-outline">Model solution outline</h2>
-<p>Start from the metric tree: primary outcome, input metrics you control, guardrails you must not break. Hypothetical sizing example (labelled teaching numbers): if 100,000 monthly users hit this flow and 8% fail today, that is 8,000 failures; halving failure at a fully-loaded cost of 2 units per attempt costs 200,000 units to save 4,000 failures — 50 units per saved failure. Compare that with the value of a saved failure before recommending anything. Sensitivity-check the two numbers that flip the decision and say so out loud.</p>
-<p>Then design the intervention in layers: deterministic rules for the known-safe slice, model/AI for the ambiguous middle, human review for the high-stakes tail. Each layer needs an eval set, a quality bar, and monitoring that would catch silent degradation — acceptance rate alone lies, so pair it with outcome and complaint metrics.</p>
-<h2 id="alternate-solutions">Alternate solutions</h2>
-<ul>
-<li><strong>Minimal / rules-first</strong> — wins when volume is low, stakes are high, or data is thin; loses on coverage and maintenance.</li>
-<li><strong>Platform / build-for-reuse</strong> — wins when three or more teams share the problem; loses on time-to-first-value.</li>
-<li><strong>Buy / partner</strong> — wins when the capability is undifferentiated and time matters; loses on unit cost at scale and roadmap control.</li>
-</ul>
-<p>State the evidence that would switch you between these.</p>
-<h2 id="scaling">Scaling</h2>
-<p>At 10x: unit cost, latency tail, and review-queue capacity break first — automate triage, cache, and tier by risk. At 100x: data freshness, abuse, and organisational ownership break — you need platform guardrails, budgets per team, and evals in CI, not heroics.</p>
-<h2 id="deployment-aws-google-cloud-azure">Deployment — AWS / Google Cloud / Azure</h2>
-<div class='table-wrap'><table><thead><tr><th>Layer</th><th>AWS</th><th>Google Cloud</th><th>Azure</th></tr></thead><tbody>
-<tr><td>Model serving</td><td>Bedrock / SageMaker</td><td>Vertex AI / Gemini Enterprise</td><td>Microsoft Foundry / Azure OpenAI</td></tr>
-<tr><td>Retrieval</td><td>OpenSearch / Kendra</td><td>Vertex AI Search</td><td>Azure AI Search</td></tr>
-<tr><td>Orchestration</td><td>Step Functions / Lambda</td><td>Cloud Run / Workflows</td><td>Container Apps / Functions</td></tr>
-<tr><td>Observability</td><td>CloudWatch / X-Ray</td><td>Cloud Monitoring / Trace</td><td>Azure Monitor / App Insights</td></tr>
-<tr><td>Identity &amp; policy</td><td>IAM / SCPs</td><td>IAM / VPC-SC</td><td>Entra ID / Azure Policy</td></tr>
+<blockquote>All figures below are hypothetical teaching data, invented for this case.</blockquote>
+<h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
+<p>Peak sale day, 8:12pm. Payment success rate has fallen from 92% to 61% in 15 minutes. You are the product lead on incident duty. Lead the response: decisions, communications, trade-offs, and the follow-up. Objective: restore success rate, protect customers from double charges, preserve trust. Constraints: root cause unknown; a release went out at 6pm; the sale ends at midnight; support queues are exploding.</p>
+<h2 id="clarifying-questions-asked-in-the-first-five-minutes">Clarifying questions — asked in the first five minutes</h2>
+<p>Is it all payment methods or one? All regions/banks? Did the 6pm release touch payments? Are retries creating duplicate debits? Assumed answers arriving by 8:20pm: cards and netbanking affected, UPI mostly fine (88%); all regions; 6pm release changed retry logic; duplicate-debit reports: 340 and rising.</p>
+<h2 id="exhibit-1-impact-sizing-live-hypothetical">Exhibit 1: impact sizing, live (hypothetical)</h2>
+<div class='table-wrap'><table><thead><tr><th>Metric</th><th>Normal peak</th><th>Now</th></tr></thead><tbody>
+<tr><td>Checkout attempts/minute</td><td>9,000</td><td>9,400 (retries inflating)</td></tr>
+<tr><td>Payment success rate</td><td>92%</td><td>61%</td></tr>
+<tr><td>Successful orders/minute</td><td>8,280</td><td>5,734</td></tr>
+<tr><td>Avg order value</td><td>₹1,450</td><td>₹1,450</td></tr>
+<tr><td>GMV/minute</td><td>₹12.0M</td><td>₹8.3M</td></tr>
 </tbody></table></div>
-<p>Pick based on data gravity and existing identity, not feature checklists; keep the eval and prompt layer portable.</p>
+<p>GMV bleeding ≈ <strong>₹3.7M/minute</strong>, contribution at 18% ≈ ₹0.67M/minute. Every 15 minutes of indecision ≈ ₹10M contribution. That number is why rollback decisions cannot wait for perfect root-cause certainty. Duplicate debits: if retry logic double-charges 0.5% of attempts, that is ~47 customers/minute accumulating a trust and refund problem.</p>
+<h2 id="recommendation-leadership-minute-by-minute">Recommendation: leadership, minute by minute</h2>
+<p><strong>8:15 — Declare and structure.</strong> Sev-1 declared. Roles: incident commander (engineering lead), product lead (me: customer decisions, comms, business trade-offs), comms owner, support liaison. One channel, updates every 15 minutes, decisions logged with timestamps.</p>
+<p><strong>8:20 — Rollback decision.</strong> Evidence: failure onset correlates with 6pm release + traffic ramp; UPI path (untouched by release) is healthy. Decision: roll back retry-logic release immediately. Rollback risk (schema change?) checked: release was config + code, no schema. Rollback ETA 12 minutes. Alternative — feature-flag off new retry path — is faster (2 minutes) if flag exists; assumed yes. <strong>Flag off first, rollback second.</strong> Expected recovery if hypothesis right: success back to ~90% by 8:35.</p>
+<p><strong>8:22 — Stop the bleeding for customers.</strong> Disable automatic retries on card payments (manual retry with clear messaging) to stop duplicate debits. Extend sale prices until 2am and honour prices for carts created before midnight — announced now, costed later: price-extension cost estimated ₹25M margin, versus churn/complaint cost of "sale ended while your payment failed" which support data says is worse.</p>
+<p><strong>8:25 — Communicate.</strong> Status page + in-app banner: "Card and netbanking payments are failing for many customers. UPI is working. If money was debited without an order confirmation, it will be auto-refunded within 24 hours — you do not need to contact us." Specific, honest, actionable. No "some users may experience issues" when 39% are failing. Support gets the same script plus authority to issue ₹200 goodwill credit for duplicate-debit cases without escalation.</p>
+<p><strong>8:40 — Verify.</strong> Success rate 89% and climbing after flag-off. Keep incident open; monitor duplicate-debit queue; reconcile debited-but-no-order transactions proactively from payment gateway logs rather than waiting for complaints. Assumed affected: ~1,200 transactions (47/minute over ~25 minutes), ~₹1.7M to refund, auto-refund batch by midnight, SMS confirmation to each customer.</p>
+<p><strong>9:30 — Stand down to Sev-2.</strong> Success 91.5% sustained 45 minutes. Sale extension communicated. War-room stays staffed till midnight peak passes.</p>
+<p><strong>Next 48 hours:</strong> blameless postmortem with timeline; root cause (assumed: retry storm — new logic retried failed bank calls aggressively, saturating connection pool, cascading). Actions with owners/dates: retry budgets and circuit breakers, load test at 2x peak with failure injection, payment-method-level automatic traffic shifting to healthy rails, duplicate-debit reconciliation as a standing hourly job, release freeze windows before peak events, game-day rehearsal. Customer remediation report published internally: refunds completed, credits issued, complaint volume.</p>
+<p>Total incident cost estimate: GMV lost ~₹3.7M/min × 25 min ≈ ₹92M (partly recovered by sale extension, say net ₹55M), contribution ~₹10M, refunds are pass-through, goodwill credits ~₹0.24M (1,200 × ₹200), price extension ₹25M margin. Call it ~₹35M all-in — the number that justifies the prevention backlog.</p>
+<h2 id="diagram">Diagram</h2>
+<pre><code>[8:15 declare Sev-1] success 92% -&gt; 61%, GMV bleeding Rs3.7M/min
+      |
+      v
+[8:20 rollback decision] -&gt; flag off first, rollback second
+      |
+      v
+[8:22 stop customer bleeding] duplicate-debit refunds, goodwill credit
+      |
+      v
+[8:25 communicate] status page, support script, sale-price extension
+      |
+      v
+[8:40 verify ~91.5%] -&gt; [9:30 stand down] -&gt; 48-hr prevention backlog</code></pre>
+<h2 id="two-alternates-and-when-each-wins">Two alternates, and when each wins</h2>
+<div class='table-wrap'><table><thead><tr><th>Option</th><th>Maths</th><th>Wins when</th></tr></thead><tbody>
+<tr><td>Debug forward, no rollback</td><td>Preserves release features; each 15 min ≈ ₹10M contribution + duplicate debits</td><td>Failure clearly external (bank outage) and rollback itself is risky (schema migration)</td></tr>
+<tr><td>Shut checkout entirely, queue users</td><td>Stops duplicates; GMV → 0, ₹12M/min loss</td><td>Data corruption risk — wrong amounts charged; integrity beats availability</td></tr>
+</tbody></table></div>
+<h2 id="scaling">Scaling</h2>
+<p>Incident process must scale to the organisation: pre-written comms templates, pre-authorised goodwill budgets, automatic rail-shifting so the next failure is a metric blip not a war-room. Peak readiness: load tests at 2x forecast, failure-injection game days quarterly, error budgets that freeze releases when burned. The 15-minute update cadence and single decision log prevent the second incident — confusion — that usually accompanies the first.</p>
 <h2 id="traps">Traps</h2>
 <ul>
-<li>Solving the stated symptom without checking the baseline or segment mix.</li>
-<li>Quoting model quality without cost per successful outcome.</li>
-<li>No guardrail metric, no rollback, no owner for silent degradation.</li>
-<li>Treating hypothetical numbers as facts instead of labelled assumptions.</li>
+<li>Waiting for root cause before mitigating; mitigation (flag off) precedes diagnosis.</li>
+<li>Vague comms that send everyone to support simultaneously.</li>
+<li>Retries that convert a failure into duplicate charges — the trust-killing version.</li>
+<li>Declaring victory at first recovery tick; sustain-and-monitor before stand-down.</li>
+<li>Postmortem that names a culprit instead of fixing retry budgets and release windows.</li>
 </ul>
-<h2 id="follow-up-questions">Follow-up questions</h2>
-<ul>
-<li>What metric would make you kill this after launch?</li>
-<li>Where does a human stay in the loop, and what does that cost at 10x?</li>
-<li>How do you eval this before launch and monitor it after?</li>
-<li>What breaks first at 10x and 100x?</li>
-<li>Build, buy, or partner — and what flips the answer?</li>
-</ul>
+<h2 id="follow-ups-with-answers">Follow-ups, with answers</h2>
+<p><strong>Rollback might lose the 6pm feature (sale pricing fix).</strong> Flag-off isolates retry logic; pricing fix stays. If inseparable, rollback wins: a pricing bug is recoverable, a payment outage at peak is not.</p>
+<p><strong>Media picks it up.</strong> Same facts as status page, one spokesperson, no speculation on cause until postmortem. Speed of honesty beats spin.</p>
+<p><strong>Gateway blames banks; banks blame us.</strong> Customer remediation does not wait for vendor attribution. Reconcile and refund first, settle liability later with logs.</p>
+<p><strong>What do you change Monday morning?</strong> Retry budgets, circuit breakers, hourly duplicate-debit reconciliation, peak release freeze — each with owner and date, reviewed in 2 weeks.</p>
 <h2 id="rubric">Rubric</h2>
-<ul>
-<li><strong>Structure and framing</strong> — 20 pts</li>
-<li><strong>Quantification and economics</strong> — 25 pts</li>
-<li><strong>Solution depth and trade-offs</strong> — 25 pts</li>
-<li><strong>Risk, evals and guardrails</strong> — 15 pts</li>
-<li><strong>Communication and recommendation</strong> — 15 pts</li>
-</ul>
-<h2 id="60-90-second-closing">60-90 second closing</h2>
-<p>"My recommendation is the layered path: rules for the safe slice, AI for the ambiguous middle, humans for the high-stakes tail, launched behind an eval gate with [primary metric] and [guardrail] reviewed weekly. The decision flips if [flip condition]. The first thing I would validate this week is [cheapest falsifying experiment]."</p></article><nav class='pager'><a href='0044-build-vs-buy-recommendation-engine.html'>&larr; Build vs buy: recommendation engine</a><a class='next' href='0046-growth-design-vs-legal-consent-and-dark-patterns.html'>Growth design vs legal: consent and dark patterns &rarr;</a></nav>
+<p>Impact sizing under pressure 20 · mitigation-before-diagnosis decisions 30 · customer comms and remediation 25 · postmortem/prevention 15 · alternates 10.</p>
+<h2 id="closing-60-90-seconds">Closing (60–90 seconds)</h2>
+<p>"At ₹3.7M of GMV bleeding a minute, the first job is mitigation, not diagnosis. The release correlation and healthy UPI path pointed at the new retry logic, so: flag it off in two minutes, stop auto-retries to prevent duplicate debits, tell customers plainly what is broken and that refunds are automatic, and extend the sale. Success recovered to about 91% within the half hour. Then the real work: reconcile every debited-but-unordered transaction proactively, and fix retry budgets, circuit breakers and peak release freezes so the next failure is a blip, not a war-room."</p></article><nav class='pager'><a href='0044-build-vs-buy-recommendation-engine.html'>&larr; Build vs buy: recommendation engine</a><a class='next' href='0046-growth-design-vs-legal-consent-and-dark-patterns.html'>Growth design vs legal: consent and dark patterns &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt'>Prompt</a><a class='toc-2' href='#clarifying-questions-to-ask-first'>Clarifying questions to ask first</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution-outline'>Model solution outline</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#deployment-aws-google-cloud-azure'>Deployment — AWS / Google Cloud / Azure</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-up-questions'>Follow-up questions</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#60-90-second-closing'>60-90 second closing</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions-asked-in-the-first-five-minutes'>Clarifying questions — asked in the first five minutes</a><a class='toc-2' href='#exhibit-1-impact-sizing-live-hypothetical'>Exhibit 1: impact sizing, live (hypothetical)</a><a class='toc-2' href='#recommendation-leadership-minute-by-minute'>Recommendation: leadership, minute by minute</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#two-alternates-and-when-each-wins'>Two alternates, and when each wins</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-ups-with-answers'>Follow-ups, with answers</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#closing-60-90-seconds'>Closing (60–90 seconds)</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

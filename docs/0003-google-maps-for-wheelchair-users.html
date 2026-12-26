@@ -78,73 +78,62 @@
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
 <main><article><h1 id="google-maps-for-wheelchair-users">Google Maps for wheelchair users</h1>
-<blockquote>Company numbers are hypothetical teaching data, not internal or leaked figures.</blockquote>
-<h2 id="prompt">Prompt</h2>
-<p>You are the product management lead facing this situation: <strong>Google Maps for wheelchair users</strong>. The interviewer wants a decision, not a survey: clarify, structure, quantify with labelled hypothetical numbers, recommend, and defend the trade-off under follow-ups.</p>
-<h2 id="clarifying-questions-to-ask-first">Clarifying questions to ask first</h2>
+<blockquote>All figures below are hypothetical teaching numbers, not internal data.</blockquote>
+<h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
+<p>Improve Google Maps for wheelchair users. Objective: a route and a destination the user can trust end-to-end — not merely a "wheelchair accessible" badge that fails at one kerb. Constraints: accessibility data is incomplete and goes stale (lifts break, ramps get blocked), crowdsourcing must not expose users to harm, and routing must stay fast. Success is completed journeys without a forced detour or abandonment, measured per trip, not per click.</p>
+<h2 id="clarifying-questions">Clarifying questions</h2>
 <ul>
-<li>Who is affected, how many, and what does success look like in one metric plus one guardrail?</li>
-<li>What is the time horizon and what is explicitly out of scope?</li>
-<li>What data exists today, and where is it known to lie?</li>
-<li>What constraints are hard: budget, latency, regulation, team size, existing contracts?</li>
+<li>Scope: transit, walking/rolling directions, place accessibility, or all three? I will prioritise rolling directions plus place entrances.</li>
+<li>Which geographies first, given data quality varies hugely by city?</li>
+<li>Can we use Street View imagery and municipal open data, or only user reports?</li>
+<li>What is the cost of a wrong answer? A false "accessible" can strand someone; false "inaccessible" merely detours. Design must reflect that asymmetry.</li>
+<li>Manual vs powered wheelchair, and companions pushing — gradient and surface tolerance differ.</li>
 </ul>
 <h2 id="structure">Structure</h2>
-<ol>
-<li><strong>Frame</strong> — restate the problem as an outcome gap with a measurable baseline.</li>
-<li><strong>Segment</strong> — split users/requests by value and risk; the average hides the decision.</li>
-<li><strong>Options</strong> — at least three: do nothing/minimal, the recommended path, and the aggressive path.</li>
-<li><strong>Economics</strong> — cost per successful outcome, not cost per attempt; include human review and failure cost.</li>
-<li><strong>Risk and guardrails</strong> — worst credible failure, detection, rollback, owner.</li>
-<li><strong>Rollout</strong> — smallest measurable launch, eval gate, expansion criteria, kill criterion.</li>
-</ol>
-<h2 id="model-solution-outline">Model solution outline</h2>
-<p>Start from the metric tree: primary outcome, input metrics you control, guardrails you must not break. Hypothetical sizing example (labelled teaching numbers): if 100,000 monthly users hit this flow and 8% fail today, that is 8,000 failures; halving failure at a fully-loaded cost of 2 units per attempt costs 200,000 units to save 4,000 failures — 50 units per saved failure. Compare that with the value of a saved failure before recommending anything. Sensitivity-check the two numbers that flip the decision and say so out loud.</p>
-<p>Then design the intervention in layers: deterministic rules for the known-safe slice, model/AI for the ambiguous middle, human review for the high-stakes tail. Each layer needs an eval set, a quality bar, and monitoring that would catch silent degradation — acceptance rate alone lies, so pair it with outcome and complaint metrics.</p>
+<p>Decompose a journey into links: leave building, footpath, crossings, transit boarding, alighting, destination entrance, interior. Accessibility is a chain whose strength is its weakest link, so model confidence per link, then design routing, data collection, and honest uncertainty display around that.</p>
+<h2 id="model-solution">Model solution</h2>
+<p><strong>Data model.</strong> Replace the single accessible flag with structured attributes: step-free entrance (yes/no/unknown), door width, lift availability with last-verified timestamp, ramp gradient, footpath surface and width, kerb cuts at crossings, accessible toilet, and parking. Each attribute carries source and freshness; a lift verified yesterday outranks one verified in 2019. Confidence decays over time, faster for lifts and construction-prone segments.</p>
+<p><strong>Routing.</strong> Add a "step-free" routing profile with user-set tolerances: maximum gradient (e.g. 1:12 default), avoid cobblestones/gravel, minimum footpath width, and whether stairs with a handrail are ever acceptable (default no). The router optimises for reliability, not just distance: a 900m route with all links verified beats a 700m route with two unknowns, and the UI says why — "12 min longer, but every crossing verified this month." Unknown segments are shown hatched with a prompt: "No data for this crossing — view Street View" rather than silently assumed fine.</p>
+<p><strong>Quantification (hypothetical).</strong> Suppose a pilot city has 60,000 monthly wheelchair-using Maps users taking 8 routed trips each = 480,000 trips. If 9% currently hit an impassable barrier, that is 43,200 failed trips monthly. Cutting failures to 4% through verified routing saves 24,000 trips. Data cost: verifying the top 5,000 places and 20,000 crossings covering 80% of trips, at a hypothetical $2 per verified attribute bundle via local guides and municipal feeds, is roughly $50k per city — trivial against the trust value, but freshness is the recurring cost: re-verify lifts weekly via transit agency feeds, places quarterly. Sensitivity: if coverage reaches only 40% of trips, failures fall to about 7.0% (0.40 × 4% + 0.60 × 9%), still worthwhile, which argues for corridor-based rollout (hospital, university, transit hubs) over thin citywide coverage.</p>
+<p><strong>Contribution loop.</strong> After a trip, one-tap prompts: "Was the entrance step-free?" with photo option. Reward Local Guides points, but weight reports by reporter history and corroboration; a single report flips "unknown" to "reported", two independent reports or a photo make it "verified". Business owners can claim and update attributes, flagged as owner-reported. Partner with disability organisations for audit walks on priority corridors — paid, not extractive volunteering.</p>
+<p><strong>Safety.</strong> Never route through isolated unlit segments by default at night when a lit alternative exists; show gradient profile before departure; one-tap "report barrier" that reroutes immediately and warns others within the hour.</p>
+<h2 id="diagram">Diagram</h2>
+<pre><code>[Wheelchair user] -&gt; route request + chair profile (width, slope limit)
+      |
+      v
+[Accessibility graph: kerbs, lifts, gradients, surfaces, entrances]
+      |        ^ verified places/crossings + transit lift feeds
+      v        |
+[Barrier-free routing] -&gt; step-free route + failure fallback / report
+      |
+      v
+[User reports barrier] -&gt; re-verify -&gt; graph freshness (corridors first)</code></pre>
 <h2 id="alternate-solutions">Alternate solutions</h2>
 <ul>
-<li><strong>Minimal / rules-first</strong> — wins when volume is low, stakes are high, or data is thin; loses on coverage and maintenance.</li>
-<li><strong>Platform / build-for-reuse</strong> — wins when three or more teams share the problem; loses on time-to-first-value.</li>
-<li><strong>Buy / partner</strong> — wins when the capability is undifferentiated and time matters; loses on unit cost at scale and roadmap control.</li>
+<li><strong>Partner/integrate specialist accessibility datasets:</strong> wins on existing community data and credibility; loses on data licensing, inconsistent schemas, and routing integration depth.</li>
+<li><strong>Accessibility layer only on places, no routing change:</strong> wins on speed to ship; loses because the journey still breaks between places, which is where most failures occur.</li>
 </ul>
-<p>State the evidence that would switch you between these.</p>
-<h2 id="scaling">Scaling</h2>
-<p>At 10x: unit cost, latency tail, and review-queue capacity break first — automate triage, cache, and tier by risk. At 100x: data freshness, abuse, and organisational ownership break — you need platform guardrails, budgets per team, and evals in CI, not heroics.</p>
-<h2 id="deployment-aws-google-cloud-azure">Deployment — AWS / Google Cloud / Azure</h2>
-<div class='table-wrap'><table><thead><tr><th>Layer</th><th>AWS</th><th>Google Cloud</th><th>Azure</th></tr></thead><tbody>
-<tr><td>Model serving</td><td>Bedrock / SageMaker</td><td>Vertex AI / Gemini Enterprise</td><td>Microsoft Foundry / Azure OpenAI</td></tr>
-<tr><td>Retrieval</td><td>OpenSearch / Kendra</td><td>Vertex AI Search</td><td>Azure AI Search</td></tr>
-<tr><td>Orchestration</td><td>Step Functions / Lambda</td><td>Cloud Run / Workflows</td><td>Container Apps / Functions</td></tr>
-<tr><td>Observability</td><td>CloudWatch / X-Ray</td><td>Cloud Monitoring / Trace</td><td>Azure Monitor / App Insights</td></tr>
-<tr><td>Identity &amp; policy</td><td>IAM / SCPs</td><td>IAM / VPC-SC</td><td>Entra ID / Azure Policy</td></tr>
-</tbody></table></div>
-<p>Pick based on data gravity and existing identity, not feature checklists; keep the eval and prompt layer portable.</p>
+<h2 id="scaling-and-deployment">Scaling and deployment</h2>
+<p>Routing graphs gain per-edge accessibility attributes; precompute step-free subgraphs per city for latency. Imagery-based detection (kerb cuts, ramps from Street View) needs human review queues for low-confidence cases. Cloud shape: AWS (custom routing on EC2, Rekognition for imagery triage), Google Cloud (native Maps/Street View stack, Vertex AI vision), Azure (Azure Maps, AI Vision). Realistically this ships inside Google's stack; the transferable lesson is confidence-decayed attributes plus review queues, portable across clouds. Privacy: accessibility preferences are sensitive health-adjacent data — store on-device where possible, never use for ads.</p>
 <h2 id="traps">Traps</h2>
 <ul>
-<li>Solving the stated symptom without checking the baseline or segment mix.</li>
-<li>Quoting model quality without cost per successful outcome.</li>
-<li>No guardrail metric, no rollback, no owner for silent degradation.</li>
-<li>Treating hypothetical numbers as facts instead of labelled assumptions.</li>
+<li>A single green wheelchair icon hiding unknown data; false confidence strands people.</li>
+<li>Assuming "accessible entrance" means it is open, unlocked, and not through a service yard.</li>
+<li>Designing only for powered chairs on flat, well-paved cities; gradients and surfaces dominate elsewhere.</li>
+<li>Extracting free labour from disabled users to fix data the platform profits from.</li>
+<li>Optimising shortest path when reliability and energy cost matter more.</li>
 </ul>
-<h2 id="follow-up-questions">Follow-up questions</h2>
-<ul>
-<li>What metric would make you kill this after launch?</li>
-<li>Where does a human stay in the loop, and what does that cost at 10x?</li>
-<li>How do you eval this before launch and monitor it after?</li>
-<li>What breaks first at 10x and 100x?</li>
-<li>Build, buy, or partner — and what flips the answer?</li>
-</ul>
-<h2 id="rubric">Rubric</h2>
-<ul>
-<li><strong>Structure and framing</strong> — 20 pts</li>
-<li><strong>Quantification and economics</strong> — 25 pts</li>
-<li><strong>Solution depth and trade-offs</strong> — 25 pts</li>
-<li><strong>Risk, evals and guardrails</strong> — 15 pts</li>
-<li><strong>Communication and recommendation</strong> — 15 pts</li>
-</ul>
-<h2 id="60-90-second-closing">60-90 second closing</h2>
-<p>"My recommendation is the layered path: rules for the safe slice, AI for the ambiguous middle, humans for the high-stakes tail, launched behind an eval gate with [primary metric] and [guardrail] reviewed weekly. The decision flips if [flip condition]. The first thing I would validate this week is [cheapest falsifying experiment]."</p></article><nav class='pager'><a href='0002-whatsapp-ordering-for-kirana-stores.html'>&larr; WhatsApp ordering for kirana stores</a><a class='next' href='0004-duolingo-for-shift-workers.html'>Duolingo for shift workers &rarr;</a></nav>
+<h2 id="interview-follow-ups">Interview follow-ups</h2>
+<p><strong>Q: How do you handle a lift outage in real time?</strong> Transit agency realtime accessibility feeds plus user reports; reroute proactively and notify users with saved trips through that station.</p>
+<p><strong>Q: Cold start in a new city?</strong> Seed from municipal open data and Street View detection, launch on priority corridors, recruit paid local auditors, show coverage honestly on the map.</p>
+<p><strong>Q: Metric for success?</strong> Barrier-encounter rate per completed trip and trip completion rate, segmented by confidence level; guardrail: added journey time versus standard routing.</p>
+<p><strong>Q: Indoor navigation?</strong> Start with entrance-to-reception step-free confirmation and toilet location; full indoor routing only where venue maps exist.</p>
+<h2 id="scoring-rubric">Scoring rubric</h2>
+<p>Strong answers model the journey as a chain, handle uncertainty explicitly, price data verification, and respect the false-positive asymmetry. Weak answers add a filter and an icon.</p>
+<h2 id="60-90-second-closing">60–90 second closing</h2>
+<p>"For a wheelchair user, accessibility is a chain: one missing kerb cut breaks the whole journey, and a wrong 'accessible' label can strand someone. So I would replace the single badge with per-link attributes — entrance, lift, gradient, surface, crossings — each with source and freshness, and a step-free routing profile that optimises reliability over distance and shows unknowns honestly. Hypothetically, in a pilot city with 480,000 monthly trips and a 9% barrier rate, verified routing cutting failures to 4% saves 24,000 trips a month, and verifying priority corridors costs tens of thousands, not millions. Roll out corridor by corridor, pay local auditors, and measure barrier encounters per completed trip."</p></article><nav class='pager'><a href='0002-whatsapp-ordering-for-kirana-stores.html'>&larr; WhatsApp ordering for kirana stores</a><a class='next' href='0004-duolingo-for-shift-workers.html'>Duolingo for shift workers &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt'>Prompt</a><a class='toc-2' href='#clarifying-questions-to-ask-first'>Clarifying questions to ask first</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution-outline'>Model solution outline</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#deployment-aws-google-cloud-azure'>Deployment — AWS / Google Cloud / Azure</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-up-questions'>Follow-up questions</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#60-90-second-closing'>60-90 second closing</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">
