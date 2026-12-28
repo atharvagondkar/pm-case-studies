@@ -79,6 +79,29 @@ Bill-fetch integrations with banks, payment orchestration with idempotent retrie
 
 **Q: Trust incident fear?** Transparent security page, tokenisation, instant support for payment disputes with provisional resolution.
 
+## Deep dive — sensitivity, failure drills and operating plan
+
+### Sensitivity: eligibility caps the funnel maths
+
+The case's improvement path — card-added 55% to 65%, payment initiation 45% to 55% — lifts activation from about 18.2% to 26.3%, roughly 81,000 extra activated users per 1M signups, worth about ₹12.2 crore per cohort at ₹1,500 first-year gross profit. The fragile assumption is that non-adders are persuadable. Suppose 30% of signups have no eligible card, as the case's sensitivity note raises: then the addressable base for card-adding is 70% of signups, and even perfect persuasion caps card-added at 70%. Reaching 65% would require converting $65/70 \approx 93\%$ of eligible users — unrealistic. A realistic 75% conversion of eligible users gives card-added of $0.70 \times 0.75 = 52.5\%$, below today's 55%, implying today's mix cannot be 30% ineligible unless eligible conversion is already near 79%. This consistency check is the point: measure eligibility before setting funnel targets.
+
+$$ \text{Activation} = P(\text{eligible}) \times P(\text{add} \mid \text{eligible}) \times 0.80 \times P(\text{initiate}) \times 0.92 $$
+
+Vary initiation instead: if due-date reminders lift initiation only from 45% to 50% (many users genuinely prefer their bank app), activation with card-added at 65% is $0.65 \times 0.80 \times 0.50 \times 0.92 \approx 23.9\%$, about 57,000 extra users and ₹8.6 crore — still worthwhile. Vary user value: if incentive-bought activators are worth ₹700 rather than ₹1,500 in year one because second-payment rates are poor, the full 81,000-user gain is worth ₹5.7 crore, and a first-payment reward costing ₹300 per activated user across all 263,000 activators (₹7.9 crore) would destroy value. The flip threshold for rewards is therefore incrementality: the reward must cause enough extra activations that $\Delta\text{users} \times ₹1{,}500 > \text{reward} \times \text{all activators}$; at ₹300 reward, it must lift activation by more than about 5.3 points on its own — a high bar that only a holdout test can verify.
+
+### Failure drills
+
+First, trust copy backfires: emphasising security makes users think about risk, and card-added falls in the test cell. Detection: card-add conversion by variant with a pre-registered kill threshold — if the trust-forward variant trails control by over 1 point at significance, stop it. Rollback is trivial (copy revert), but the learning matters: lead with value, place security reassurance at the moment of card entry. Second, due-date reminders misfire because bill-fetch data is stale: users are nagged after already paying elsewhere, generating complaints and notification opt-outs. Detection: reminder-to-complaint rate, opt-out rate above 0.5% per campaign, and payments made within 24 hours before a reminder. Mitigation: refresh bill status before sending, suppress reminders after any detected payment, cap frequency per cycle. Third, first-payment rewards attract multi-accounting and card-rotation abuse. Detection: devices or bank accounts linked to multiple new activations, reward redemption velocity anomalies. Mitigation: one reward per card and per bank account, delayed reward credit until second payment or 45 days, velocity checks owned by Risk.
+
+### 30-60-90 day operating plan
+
+Days 0–30 (PM owns funnel truth; Data owns cohort/channel cuts): eligibility measurement added to signup analytics, activation reported by channel and billing-cycle timing, second-payment rate baselined. Gate: the 55% card-added leak split into ineligible, trust, and no-reason segments with sizes. Days 31–60 (Design owns card-add flow; Lifecycle/Growth owns reminder timing; Eng lead owns bill-fetch freshness): trust-copy and value-first tests, due-date reminder test, sample-bill exploration for non-adders. Gate: card-added among eligible users up at least 5 points in test, reminder opt-outs below threshold. Days 61–90 (PM with Finance and Risk): incentive holdout read against the 5.3-point incrementality bar, acquisition targeting shift if ineligibility is large, second-payment lifecycle shipped. Gate: campaigns judged on cost per activated user, reward continued only if holdout clears break-even, activation within 30 days trending toward the mid-20s without payment-success or complaint regression.
+
+### Sources
+
+- [CRED official site](https://cred.club/)
+- [Reserve Bank of India](https://www.rbi.org.in/)
+
 ## Scoring rubric
 
 Strong answers decompose the funnel, separate cannot-pay-yet from will-not-pay, fix timing and trust, and quantify activated-user value. Weak answers propose more ads and bigger signup bonuses.

@@ -4,6 +4,9 @@
 <title>Multi-cloud pricing &amp; packaging: same product, three clouds, different COGS · PM Case Studies</title>
 <meta name="description" content="Product management case studies with detailed model solutions, alternates, follow-ups, traps and rubrics. Company numbers are hypothetical teaching data.">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
 </head><body data-prefix="">
 <header class="topbar">
@@ -77,12 +80,12 @@
 </ul></details></nav>
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
-<main><article><h1 id="multi-cloud-pricing-packaging-same-product-three-clouds-different-cogs">Multi-cloud pricing &amp; packaging: same product, three clouds, different COGS</h1>
+<main><div id="progress"></div><nav class="crumbs"><a href="index.html">Home</a> &rsaquo; Enterprise &amp; Cloud Deployment &rsaquo; <span>Multi-cloud pricing &amp; packaging: same product, three clouds, different COGS</span></nav><div class='page-meta'>Enterprise &amp; Cloud Deployment · 2,009 words · ~10 min read</div><article><h1 id="multi-cloud-pricing-packaging-same-product-three-clouds-different-cogs">Multi-cloud pricing &amp; packaging: same product, three clouds, different COGS</h1>
 <blockquote>All figures below are hypothetical teaching data, invented for this case.</blockquote>
 <h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
 <p>Your product runs on AWS, Azure and GCP (customer-cloud and your SaaS cells). COGS differ by cloud: GPU availability/pricing, egress, managed-service costs, committed-use discounts. Customers expect one price list. Design pricing and packaging. Objective: blended gross margin ≥72%, no cloud segment below 60%, price list customers can understand. Constraints: enterprise contracts promise price parity clauses in some cases; marketplace listings on all three clouds; engineering cannot optimise for every cloud's quirks.</p>
 <h2 id="clarifying-questions-and-assumed-answers">Clarifying questions — and assumed answers</h2>
-<p>How large are COGS differences per workload? Which cost drivers dominate: compute, GPU inference, egress, storage? Where do we hold commitments? Assumed: GPU inference is ~43% of blended COGS at representative usage (weighted GPU $1,495 of $3,455); we hold AWS and Azure commitments, GCP is on-demand.</p>
+<p>How large are COGS differences per workload? Which cost drivers dominate: compute, GPU inference, egress, storage? Where do we hold commitments? Assumed: GPU inference is ~43% of blended COGS at representative usage (weighted GPU \(1,495 of\)3,455); we hold AWS and Azure commitments, GCP is on-demand.</p>
 <h2 id="exhibit-1-cogs-per-customer-per-month-by-cloud-hypothetical">Exhibit 1: COGS per customer per month by cloud (hypothetical)</h2>
 <p>Representative enterprise customer: $10,000/month list price, standard usage.</p>
 <div class='table-wrap'><table><thead><tr><th>Cost line</th><th>AWS</th><th>Azure</th><th>GCP</th></tr></thead><tbody>
@@ -97,15 +100,71 @@
 <p>Customer mix assumed: AWS 50%, Azure 30%, GCP 20% → blended COGS = 0.5×3,300 + 0.3×3,750 + 0.2×3,400 = 1,650 + 1,125 + 680 = <strong>$3,455</strong>, margin 65.5% — below the 72% objective. The gap is not only cloud choice; list price was set when inference was cheaper. Options: raise price, cut COGS, or differentiate packaging so heavy inference is metered.</p>
 <p>Sensitivity: a heavy-inference customer uses 3x GPU: AWS COGS $6,200 (margin 38%), Azure $7,150 (28.5%), GCP $6,000 (40%). Flat pricing with uncapped inference is the real margin killer; cloud variance ($450 max–min across clouds) is second-order vs usage variance (+$2,900 COGS on AWS for the heavy customer). Packaging must meter the driver that varies most.</p>
 <h2 id="step-by-step-pricing-design">Step-by-step pricing design</h2>
-<p><strong>1. One list price, usage-metered inference.</strong> Platform fee $7,000/month (includes baseline usage: 100k inference units) + $0.045/unit overage. Representative customer uses 130k units → pays $7,000 + 30k×$0.045 = $8,350… that is below today's $10k; calibrate: platform $8,500 including 100k units, overage $0.05/unit → representative pays $10,000 (unchanged), heavy customer (300k units) pays $8,500 + 200k×$0.05 = <strong>$18,500</strong> vs COGS ~$6,200 → margin 66%. Light customer (60k units) pays $8,500 vs COGS ~$2,500 (non-GPU $1,850 + GPU scaled 60/130 × $1,450 ≈ $670) → ~71% margin. Margin by usage tier stabilises; cloud variance remains but bounded.</p>
-<p><strong>2. Cloud-neutral list, cloud-aware discounts.</strong> Keep one price list (parity clauses satisfied, marketplace listings consistent). Manage cloud COGS internally: shift our SaaS cells' inference to cheapest GPU cloud per region (GCP in this exhibit), negotiate Azure commitment to close its $450 gap (committed GPU reservations assumed −25% on inference → Azure COGS $3,325, margin 66.75%). For customer-cloud deployments, customer pays their own cloud bill — our price is licence/support, COGS is support plus deployment ops (assumed ~$400 + ~$400 = ~$800), margin ~90% at the licence price below; price customer-cloud licence at $8,000 to reflect customer-borne infra while keeping our margin.</p>
+<p><strong>1. One list price, usage-metered inference.</strong> Platform fee \(7,000/month (includes baseline usage: 100k inference units) +\)0.045/unit overage. Representative customer uses 130k units → pays \(7,000 + 30k×\)0.045 = $8,350… that is below today's $10k; calibrate: platform $8,500 including 100k units, overage $0.05/unit → representative pays $10,000 (unchanged), heavy customer (300k units) pays $8,500 + 200k×\(0.05 = **\)18,500** vs COGS ~$6,200 → margin 66%. Light customer (60k units) pays $8,500 vs COGS ~\(2,500 (non-GPU\)1,850 + GPU scaled 60/130 × \(1,450 ≈\)670) → ~71% margin. Margin by usage tier stabilises; cloud variance remains but bounded.</p>
+<p><strong>2. Cloud-neutral list, cloud-aware discounts.</strong> Keep one price list (parity clauses satisfied, marketplace listings consistent). Manage cloud COGS internally: shift our SaaS cells' inference to cheapest GPU cloud per region (GCP in this exhibit), negotiate Azure commitment to close its $450 gap (committed GPU reservations assumed −25% on inference → Azure COGS $3,325, margin 66.75%). For customer-cloud deployments, customer pays their own cloud bill — our price is licence/support, COGS is support plus deployment ops (assumed ~\(400 + ~\)400 = ~$800), margin ~90% at the licence price below; price customer-cloud licence at $8,000 to reflect customer-borne infra while keeping our margin.</p>
 <p><strong>3. Egress guardrails.</strong> Cap included egress; overage at cost-plus. Azure egress $260 vs GCP $150 is small per customer but scales with data-heavy tenants; metering prevents tail losses.</p>
 <p><strong>4. Annual price/COGS review clause.</strong> Contracts include annual adjustment tied to a published inference-cost index, capped at ±5%. Protects against GPU price spikes without surprise repricing.</p>
-<p>Resulting blended margin: usage-metered pricing lifts heavy-customer margin from ~35% (mix-weighted) to ~66%; the Azure commitment cuts representative blended SaaS COGS to ~$3,328 (0.5×$3,300 + 0.3×$3,325 + 0.2×$3,400), a 66.7% margin at $10,000 — metering alone does not reach 72%. The 72% objective needs the customer-cloud mix: at an assumed 70% SaaS / 30% customer-cloud mix, average revenue is 0.7×$10,000 + 0.3×$8,000 = $9,400 and average COGS is 0.7×$3,328 + 0.3×$800 ≈ $2,570, for a ~72.7% blended margin. No cloud segment falls below 62.5% at representative usage even before the Azure commitment.</p>
+<p>Resulting blended margin: usage-metered pricing lifts heavy-customer margin from ~35% (mix-weighted) to ~66%; the Azure commitment cuts representative blended SaaS COGS to ~\(3,328 (0.5×\)3,300 + 0.3×\(3,325 + 0.2×\)3,400), a 66.7% margin at $10,000 — metering alone does not reach 72%. The 72% objective needs the customer-cloud mix: at an assumed 70% SaaS / 30% customer-cloud mix, average revenue is 0.7×$10,000 + 0.3×\(8,000 =\)9,400 and average COGS is 0.7×\(3,328 + 0.3×\)800 ≈ $2,570, for a ~72.7% blended margin. No cloud segment falls below 62.5% at representative usage even before the Azure commitment.</p>
 <h2 id="recommendation">Recommendation</h2>
 <p>One cloud-neutral price list; meter inference (the variance driver); fix Azure COGS via commitments rather than surcharging Azure customers; price customer-cloud as licence since customers carry infra. Review COGS by cloud quarterly; adjust overage unit price annually within contract caps.</p>
 <h2 id="diagram">Diagram</h2>
-<pre><code>Hypothetical representative customer, $/month at $10,000 list price
+<figure class="diagram"><svg viewBox="0 0 860 1328" role="img" aria-label="Diagram" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-arrowhead"/></marker></defs>
+<rect class="dg-node" x="14" y="14" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="38" text-anchor="middle">Hypothetical representative customer, $/month at $10,000 list price</text>
+<line class="dg-arrow" x1="430" y1="58" x2="430" y2="92" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="98" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="122" text-anchor="middle">COGS: AWS $3,300 (67%) Azure $3,750 (62.5%) GCP $3,400 (66%)</text>
+<line class="dg-arrow" x1="430" y1="142" x2="430" y2="176" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="182" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="206" text-anchor="middle">cloud spread = $450 &lt;&lt; heavy-usage uplift = +$2,900 (AWS)</text>
+<line class="dg-arrow" x1="430" y1="226" x2="430" y2="260" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="266" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="290" text-anchor="middle">One cloud-neutral price list (parity-safe)</text>
+<line class="dg-arrow" x1="430" y1="310" x2="430" y2="344" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="350" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="374" text-anchor="middle">Platform $8,500 incl. 100k inference units</text>
+<line class="dg-arrow" x1="430" y1="394" x2="430" y2="428" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="434" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="458" text-anchor="middle">$0.05/unit overage + capped included egress</text>
+<line class="dg-arrow" x1="430" y1="478" x2="430" y2="512" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="518" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="542" text-anchor="middle">/ | \</text>
+<line class="dg-arrow" x1="430" y1="562" x2="430" y2="596" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="602" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="626" text-anchor="middle">Light 60k units Standard 130k Heavy 300k units</text>
+<line class="dg-arrow" x1="430" y1="646" x2="430" y2="680" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="686" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="710" text-anchor="middle">pays $8,500 pays $10,000 pays $18,500</text>
+<line class="dg-arrow" x1="430" y1="730" x2="430" y2="764" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="770" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="794" text-anchor="middle">COGS ~$2,500 COGS ~$3,300 COGS ~$6,200 (AWS)</text>
+<line class="dg-arrow" x1="430" y1="814" x2="430" y2="848" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="854" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="878" text-anchor="middle">margin ~71% margin ~67% margin ~66%</text>
+<line class="dg-arrow" x1="430" y1="898" x2="430" y2="932" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="938" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="962" text-anchor="middle">Internal COGS fixes, no cloud surcharge: Azure GPU commitment</text>
+<line class="dg-arrow" x1="430" y1="982" x2="430" y2="1016" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="1022" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="1046" text-anchor="middle">(-25% inference</text>
+<line class="dg-arrow" x1="406" y1="1042" x2="454" y2="1042" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="1022" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="1046" text-anchor="middle">COGS $3,325); route SaaS inference to</text>
+<line class="dg-arrow" x1="430" y1="1066" x2="430" y2="1100" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="1106" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="1130" text-anchor="middle">cheapest GPU cloud where residency allows</text>
+<line class="dg-arrow" x1="430" y1="1150" x2="430" y2="1184" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="1190" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="1214" text-anchor="middle">Customer-cloud branch: $8,000 licence, customer pays infra,</text>
+<line class="dg-arrow" x1="430" y1="1234" x2="430" y2="1268" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="1274" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="1298" text-anchor="middle">our COGS ~$800</text>
+<line class="dg-arrow" x1="406" y1="1294" x2="454" y2="1294" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="1274" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="1298" text-anchor="middle">~90% margin; 30% mix lifts blend to ~73%</text>
+</svg>
+<details class="diagram-src"><summary>Text version</summary><pre><code>Hypothetical representative customer, $/month at $10,000 list price
   COGS:  AWS $3,300 (67%)   Azure $3,750 (62.5%)   GCP $3,400 (66%)
          cloud spread = $450  &lt;&lt;  heavy-usage uplift = +$2,900 (AWS)
                                   |
@@ -125,7 +184,7 @@
         cheapest GPU cloud where residency allows
                                   |
         Customer-cloud branch: $8,000 licence, customer pays infra,
-        our COGS ~$800 -&gt; ~90% margin; 30% mix lifts blend to ~73%</code></pre>
+        our COGS ~$800 -&gt; ~90% margin; 30% mix lifts blend to ~73%</code></pre></details></figure>
 <h2 id="two-alternates-and-when-each-wins">Two alternates, and when each wins</h2>
 <div class='table-wrap'><table><thead><tr><th>Option</th><th>Maths</th><th>Wins when</th></tr></thead><tbody>
 <tr><td>Cloud-specific price lists (Azure +4.5%)</td><td>Recovers $450/customer on Azure (4.5% of $10,000); parity clauses breached, marketplace confusion, sales friction</td><td>COGS gap exceeds 15% and contracts allow differentiation</td></tr>
@@ -151,12 +210,26 @@
 <p><strong>GPU prices spike 40% on one cloud.</strong> Shift SaaS inference routing to other clouds where residency allows; annual index clause passes through capped adjustment at renewal; customer-cloud customers bear their own cloud bill by design.</p>
 <p><strong>Why not steer all customers to cheapest cloud?</strong> Customers choose cloud for their own commitments and residency; steering against that loses deals worth far more than $450/month COGS variance.</p>
 <p><strong>Marketplace fees differ by cloud — pass through?</strong> No: treat as channel cost in segment margin; customer sees one price. Revisit if fee gap exceeds 2 points sustained.</p>
+<h2 id="deep-dive-sensitivity-failure-drills-and-operating-plan">Deep dive — sensitivity, failure drills and operating plan</h2>
+<p>The blended \(72\%\) margin target depends less on cloud choice than on two mixes: usage tiers and the customer-cloud share. Start with the latter. With SaaS revenue of $10,000 and COGS of $3,328 after the Azure commitment, and customer-cloud licence revenue of $8,000 against roughly $800 COGS, let \(m\) be the customer-cloud share. Margin reaches \(72\%\) when COGS equals \(28\%\) of revenue:</p>
+<div class="math-display">\[3{,}328 - 2{,}528m = 0.28 \times (10{,}000 - 2{,}000m) \;\Rightarrow\; m \approx 26.8\%\]</div>
+<p><strong>Break-even: at least about 27% of customers must be on customer-cloud licences for the blend to hit 72% at current prices; below that share, either list price rises or the target is missed.</strong> The assumed \(30\%\) mix clears it narrowly. Now stress cloud COGS. If Azure GPU prices rise \(40\%\) before the commitment lands, Azure inference goes from $1,700 to $2,380, COGS reaches $4,430, and margin at $10,000 falls to \(55.7\%\) — below the \(60\%\) floor for any segment, which would force routing SaaS inference elsewhere or accelerating the reservation. In the other direction, a \(20\%\) committed-use saving on GCP compute plus GPU ($$1{,}250 + $1{,}300 = $2{,}550$) cuts GCP COGS to about $2,890 and lifts its margin to \(71.1\%\), making GCP the natural home for SaaS inference where residency allows. Heavy users remain the tail risk: at 300k units they pay $18,500 against roughly $6,200 AWS COGS, a \(66\%\) margin; reaching \(72\%\) on that tier alone would need revenue of $$6{,}200 / 0.28 \approx $22{,}143$, i.e. overage near $0.068 per unit instead of $0.05.</p>
+<h3 id="failure-drills">Failure drills</h3>
+<p>Drill one: customers game the 100k included units by splitting workloads across tenants or batching inference into one account. Detection: tenants clustering just under 100k units with shared billing entities, or unit consumption per active user diverging by more than \(30\%\) between similar customers. Mitigation: fair-use terms per legal entity and anomaly review before invoicing, not after. Drill two: metering disputes — customers' own counts differ from ours and enterprise invoices stall. Detection: metering-related invoice queries above \(2\%\) of enterprise accounts in a month. Response: publish unit definitions, expose near-real-time usage dashboards, and credit disputed overage while the meter is audited; trust in the meter is the pricing model. Drill three: egress overage, capped in the design, becomes the new tail as data-heavy tenants export results at scale, especially on Azure at $260 baseline. Detection: any customer egress cost above \(10\%\) of their revenue. Mitigation: cost-plus egress overage enforced, private-connectivity options offered, and export batching defaults changed.</p>
+<h3 id="30-60-90">30-60-90</h3>
+<p><strong>Days 0–30 (PM, Finance, Data):</strong> margin reporting by customer, cloud and usage tier automated; parity-clause inventory across enterprise contracts. Gate: every enterprise customer has a computed margin, no spreadsheet estimates. <strong>Days 31–60 (PM, Sales lead, Legal):</strong> metered pricing packaged with usage dashboard and annual index clause capped at \(\pm 5\%\); Azure GPU commitment negotiated. Gate: Azure representative COGS at or below $3,325 and no segment below \(60\%\) margin. <strong>Days 61–90 (Eng lead, PM, Finance):</strong> inference routing to cheapest GPU cloud where residency allows, egress caps enforced, customer-cloud licence motion pushed toward the \(27\%\) mix threshold. Gate: blended margin trending to \(72\%\) on signed mix, with heavy-tier margin at or above \(65\%\).</p>
+<p>Marketplace fees, treated elsewhere as a channel cost, belong in this sensitivity set as well. If one cloud's marketplace fee is two points higher than another's, that is $200 a month on a $10,000 customer — nearly half the $450 COGS spread between AWS and Azure. Segment margin reporting that ignores fees will misrank clouds and could steer SaaS inference routing or co-sell effort toward the apparently cheaper cloud that is actually dearer once the transaction route is priced in.</p>
+<h3 id="sources">Sources</h3>
+<ul>
+<li><a href="https://aws.amazon.com/aws-cost-management/aws-cost-explorer">AWS Cost Explorer — official AWS cost and usage analysis tool</a></li>
+<li><a href="https://azure.microsoft.com/en-us/products/cost-management">Azure Cost Management — official Microsoft cost management product page</a></li>
+</ul>
 <h2 id="rubric">Rubric</h2>
 <p>COGS exhibit by cloud 30 · usage-variance insight and metering design 35 · commitment/internal fixes vs surcharges 20 · alternates 15.</p>
 <h2 id="closing-60-90-seconds">Closing (60–90 seconds)</h2>
 <p>"Cloud COGS vary by about $450 a customer a month, but heavy usage adds $2,900 of COGS on AWS alone — flat pricing with uncapped inference is the real margin leak, taking heavy customers to 30% margin. So: one cloud-neutral price list, platform fee with metered inference overage, Azure's gap closed by GPU commitments rather than surcharging Azure customers, and customer-cloud priced as licence because the customer carries the infra bill. With an assumed 30% customer-cloud mix that restores blended margin to roughly 73% with no cloud segment below 62.5% at representative usage, and customers keep the single understandable price list they asked for."</p></article><nav class='pager'><a href='0054-data-residency-sovereignty-strategy-for-eu-and-india-expansion.html'>&larr; Data residency &amp; sovereignty strategy for EU and India expansion</a><a class='next' href='0001-spotify-for-listeners-over-65.html'>Spotify for listeners over 65 &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions-and-assumed-answers'>Clarifying questions — and assumed answers</a><a class='toc-2' href='#exhibit-1-cogs-per-customer-per-month-by-cloud-hypothetical'>Exhibit 1: COGS per customer per month by cloud (hypothetical)</a><a class='toc-2' href='#step-by-step-pricing-design'>Step-by-step pricing design</a><a class='toc-2' href='#recommendation'>Recommendation</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#two-alternates-and-when-each-wins'>Two alternates, and when each wins</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#deployment-aws-google-cloud-azure'>Deployment — AWS / Google Cloud / Azure</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-ups-with-answers'>Follow-ups, with answers</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#closing-60-90-seconds'>Closing (60–90 seconds)</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions-and-assumed-answers'>Clarifying questions — and assumed answers</a><a class='toc-2' href='#exhibit-1-cogs-per-customer-per-month-by-cloud-hypothetical'>Exhibit 1: COGS per customer per month by cloud (hypothetical)</a><a class='toc-2' href='#step-by-step-pricing-design'>Step-by-step pricing design</a><a class='toc-2' href='#recommendation'>Recommendation</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#two-alternates-and-when-each-wins'>Two alternates, and when each wins</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#deployment-aws-google-cloud-azure'>Deployment — AWS / Google Cloud / Azure</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-ups-with-answers'>Follow-ups, with answers</a><a class='toc-2' href='#deep-dive-sensitivity-failure-drills-and-operating-plan'>Deep dive — sensitivity, failure drills and operating plan</a><a class='toc-3' href='#failure-drills'>Failure drills</a><a class='toc-3' href='#30-60-90'>30-60-90</a><a class='toc-3' href='#sources'>Sources</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#closing-60-90-seconds'>Closing (60–90 seconds)</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

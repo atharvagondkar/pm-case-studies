@@ -4,6 +4,9 @@
 <title>Uber completed trips fell 12% in one city · PM Case Studies</title>
 <meta name="description" content="Product management case studies with detailed model solutions, alternates, follow-ups, traps and rubrics. Company numbers are hypothetical teaching data.">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
 </head><body data-prefix="">
 <header class="topbar">
@@ -77,7 +80,7 @@
 </ul></details></nav>
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
-<main><article><h1 id="uber-completed-trips-fell-12-in-one-city">Uber completed trips fell 12% in one city</h1>
+<main><div id="progress"></div><nav class="crumbs"><a href="index.html">Home</a> &rsaquo; PM Cases &rsaquo; <span>Uber completed trips fell 12% in one city</span></nav><div class='page-meta'>PM Cases · 1,857 words · ~9 min read</div><article><h1 id="uber-completed-trips-fell-12-in-one-city">Uber completed trips fell 12% in one city</h1>
 <blockquote>All figures below are hypothetical teaching numbers, not internal data.</blockquote>
 <h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
 <p>Completed Uber trips fell 12% in one city. Diagnose and act. Objective: determine whether demand, supply, matching, pricing, or an external shock caused the fall, then intervene on the binding constraint only. Constraints: marketplace metrics move together (fewer drivers → longer ETAs → fewer requests), competitors and weather confound, and incentives burn money fast if misaimed. Success: completed trips recovered with unit economics intact, not trips bought at any price.</p>
@@ -99,7 +102,27 @@
 <p><strong>Verification.</strong> Difference-in-differences versus peer cities for any intervention; pre-register recovery target (e.g. completion rate back within 1 point of baseline in 2 weeks).</p>
 <p><strong>First 48 hours.</strong> Freeze non-essential marketplace changes in the city, stand up hourly monitoring of requests, online hours, ETA, surge, and completion by zone, and assign one owner for supply and one for demand analysis. Interview a sample of drivers who reduced hours and riders who cancelled — telemetry shows what moved, conversations show why. Communicate internally what is known, ruled out, and next to check, so incentive money is not committed on the first plausible story. If an external shock (strike, weather, road closure) explains the fall, say so early and protect driver earnings through it rather than chasing trips that cannot happen.</p>
 <h2 id="diagram">Diagram</h2>
-<pre><code>[Completed trips -12%] = requests x match rate x completion rate
+<figure class="diagram"><svg viewBox="0 0 860 320" role="img" aria-label="Diagram" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-arrowhead"/></marker></defs>
+<rect class="dg-node" x="14" y="14" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="38" text-anchor="middle">[Completed trips -12%] = requests x match rate x completion rate</text>
+<line class="dg-arrow" x1="430" y1="58" x2="430" y2="92" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="98" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="122" text-anchor="middle">[Demand: sessions] [Supply: online hrs, acceptance] [ETA/surge by zone]</text>
+<line class="dg-arrow" x1="430" y1="142" x2="430" y2="176" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="182" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="206" text-anchor="middle">[Peer cities as control]</text>
+<line class="dg-arrow" x1="406" y1="202" x2="454" y2="202" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="182" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="206" text-anchor="middle">isolate supply vs demand vs external cause</text>
+<line class="dg-arrow" x1="430" y1="226" x2="430" y2="260" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="266" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="290" text-anchor="middle">[Targeted fix only: e.g. driver retention]</text>
+<line class="dg-arrow" x1="406" y1="286" x2="454" y2="286" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="266" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="290" text-anchor="middle">completion-rate alerting</text>
+</svg>
+<details class="diagram-src"><summary>Text version</summary><pre><code>[Completed trips -12%] = requests x match rate x completion rate
       |                    |              |
       v                    v              v
 [Demand: sessions]  [Supply: online hrs, acceptance]  [ETA/surge by zone]
@@ -108,7 +131,7 @@
 [Peer cities as control] -&gt; isolate supply vs demand vs external cause
       |
       v
-[Targeted fix only: e.g. driver retention] -&gt; completion-rate alerting</code></pre>
+[Targeted fix only: e.g. driver retention] -&gt; completion-rate alerting</code></pre></details></figure>
 <h2 id="alternate-solutions">Alternate solutions</h2>
 <ul>
 <li><strong>Rider discount campaign:</strong> wins if diagnosis shows price-driven demand loss; loses — expensively — if supply is the constraint, since more requests chase fewer drivers and ETAs worsen.</li>
@@ -129,12 +152,26 @@
 <p><strong>Q: Surge up and trips down — good or bad?</strong> Revenue per trip up but marketplace health down; check rider churn risk and driver earnings, not just gross bookings.</p>
 <p><strong>Q: Competitor launched with big discounts?</strong> Defend supply first (drivers multi-app), match rider offers selectively in contested zones, avoid citywide price war.</p>
 <p><strong>Q: How fast must you act?</strong> Leading indicators within 48 hours; incentive decisions within a week, with sunset clauses.</p>
+<h2 id="deep-dive-sensitivity-failure-drills-and-operating-plan">Deep dive — sensitivity, failure drills and operating plan</h2>
+<h3 id="what-the-bonus-arithmetic-really-assumes">What the bonus arithmetic really assumes</h3>
+<p>The case's retention-bonus sketch is more fragile than its headline suggests, because it quietly assumes the bonus recovers trips rather than merely subsidising drivers who would have stayed. Restate it with a recovery fraction \(r\) — the share of the 60,000 lost weekly trips actually restored — and contribution \(c\) per trip. The bonus costs ₹25 on 150,000 trips, i.e. ₹37.5 lakh weekly regardless of outcome, while recovered contribution is \(60{,}000 \times r \times c\).</p>
+<div class="math-display">\[\text{Net weekly value} = 60{,}000 \times r \times c - 150{,}000 \times 25\]</div>
+<p>At the case's \(c = ₹70\) and full recovery (\(r = 1\)), net value is \(₹42.0\text{L} - ₹37.5\text{L} = +₹4.5\) lakh — positive, but thin. Drop recovery to \(r = 0.7\), plausible if the competitor's incentive targets multi-apping drivers whom ₹25 only partly wins back, and recovered contribution falls to \(60{,}000 \times 0.7 \times 70 = ₹29.4\) lakh, a net loss of ₹8.1 lakh per week. Alternatively hold recovery at 90% but suppose average fare is ₹280 rather than ₹320, so contribution at a 22% take is about ₹62: recovered value is \(60{,}000 \times 0.9 \times 62 \approx ₹33.5\) lakh, still below the ₹37.5 lakh cost. The break-even recovery rate at ₹70 contribution is \(r^{*} = 37.5 / 42.0 \approx 89\%\); at ₹62 contribution it exceeds 100%, meaning the bonus cannot pay for itself at any recovery rate and the recommendation flips to a smaller, zone-targeted bonus (airport and IT-corridor peak hours only) or to fixing earnings per hour structurally. Equally, if targeting narrows the subsidised base from 150,000 to 80,000 trips, cost falls to ₹20 lakh and break-even recovery drops to about 48% — targeting precision, not bonus size, is the lever that decides viability.</p>
+<h3 id="pre-mortem-three-ways-this-intervention-fails">Pre-mortem: three ways this intervention fails</h3>
+<p>First, the diagnosis is wrong and requests, not supply, are binding in the zones that matter: bonus money flows, online hours rise, but completion barely moves because airport demand fell with flight schedules. Detection: driver online hours up at least 8% week-on-week while requests per online hour fall below 90% of baseline for three consecutive days. Rollback: halt the bonus at the next weekly cycle, redirect spend to demand investigation, and do not renew without a zone-level request recovery. Second, drivers game the bonus by logging on in low-demand hours or rejecting short trips to chase qualifying trips, so hours recover but acceptance and ETA do not. Detection: acceptance rate below 75% or median pickup ETA still above 7 minutes in target zones despite hours recovering. Mitigation: rebase eligibility on completed trips in deficit zones and hours, with acceptance-rate floors, rather than trips anywhere. Third, the competitor matches within a fortnight and the bonus becomes a permanent earnings supplement; sunset then triggers a second supply cliff. Detection: competitor incentive tracking plus driver earnings-per-hour dependence — if more than 15% of driver earnings come from the bonus by week three, dependence is forming. Mitigation: pre-announce the taper (₹25 → ₹15 → ₹8) at launch so expectations anchor on the glide path, and convert part of the spend into non-cash retention such as priority dispatch for consistent drivers.</p>
+<h3 id="30-60-90-day-operating-plan">30-60-90 day operating plan</h3>
+<p>Days 0–30 (PM owns diagnosis, Data owns peer-city difference-in-differences): hourly zone heatmaps live within 48 hours; bonus, if justified, launches only in deficit zones with the taper published. Gate: completion rate back within 2 points of the 80.6% baseline in target zones, and recovered trips per lakh of incentive reported weekly. Days 31–60 (Ops and driver-experience lead own supply quality; Eng lead owns matching-radius and pickup-distance instrumentation): interview churned and returned drivers, fix document-verification purge friction if that cohort is implicated, and A/B test acceptance-floor eligibility. Gate: median ETA at or below baseline plus 30 seconds, driver earnings per hour within 5% of peer cities, bonus cost per recovered trip below ₹45. Days 61–90 (PM with Finance): taper incentives to zero or convert to a standing peak-zone scheme only if break-even recovery above 89% was demonstrated; institutionalise completion-rate alerting at a 3% deviation versus peer cities so the next fall is caught early. Gate: two consecutive weeks at baseline completion with zero blanket incentive, and a written post-mortem naming the binding constraint and the evidence that identified it.</p>
+<h3 id="sources">Sources</h3>
+<ul>
+<li><a href="https://www.uber.com/us/en/drive/">Uber driver information and earnings resources</a></li>
+<li><a href="https://help.uber.com/">Uber Help Centre</a></li>
+</ul>
 <h2 id="scoring-rubric">Scoring rubric</h2>
 <p>Strong answers decompose trips, use peer cities as control, identify the binding constraint, and price interventions against contribution. Weak answers propose discounts and marketing.</p>
 <h2 id="60-90-second-closing">60–90 second closing</h2>
 <p>"Completed trips are demand filtered through supply and matching, so I first decompose: requests times match rate times completion. Hypothetically, if requests fell 3% but completion fell from about 81% to 73%, this is a supply problem — check driver online hours, earnings per hour, acceptance, ETA, and surge, sliced by zone and driver cohort, with peer cities as control. Sixty thousand lost weekly trips at roughly ₹70 contribution is about ₹42 lakh a week at risk, which justifies targeted driver retention if supply is binding — and makes rider discounts exactly wrong. Spend only on the constraint, sunset incentives, and verify recovery against peer cities."</p></article><nav class='pager'><a href='0011-facebook-dau-dropped-4-in-a-week-diagnose.html'>&larr; Facebook DAU dropped 4% in a week — diagnose</a><a class='next' href='0013-swiggy-checkout-conversion-dropped-6-points.html'>Swiggy checkout conversion dropped 6 points &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#deep-dive-sensitivity-failure-drills-and-operating-plan'>Deep dive — sensitivity, failure drills and operating plan</a><a class='toc-3' href='#what-the-bonus-arithmetic-really-assumes'>What the bonus arithmetic really assumes</a><a class='toc-3' href='#pre-mortem-three-ways-this-intervention-fails'>Pre-mortem: three ways this intervention fails</a><a class='toc-3' href='#30-60-90-day-operating-plan'>30-60-90 day operating plan</a><a class='toc-3' href='#sources'>Sources</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

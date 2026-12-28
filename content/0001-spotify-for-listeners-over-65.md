@@ -76,6 +76,39 @@ Ranking for era stations reuses existing recommendation infrastructure; the new 
 
 **Q: Accessibility beyond vision?** Hearing: loudness normalisation and mono option. Motor: no long-press-only actions. Cognitive: consistent placement, resume-where-you-left-off, and no autoplaying video.
 
+## Deep dive — sensitivity, failure drills and operating plan
+
+### Stress-testing the 192,000 retained listeners
+
+The headline rests on three multiplied guesses, so treat it as a surface, not a point. With cohort $N=8{,}000{,}000$, Simple Home adoption $a$, and weekly-retention lift $\Delta r$, incremental retained listeners are $\Delta R = N \times a \times \Delta r$. The case assumes $a=40\%$ and $\Delta r=6$ points, giving $8\text{M} \times 0.40 \times 0.06 = 192{,}000$. Now vary each lever alone. If the onboarding offer is buried and only $a=15\%$ of radio refugees and assisted users ever find the toggle, the same 6-point lift yields $8\text{M} \times 0.15 \times 0.06 = 72{,}000$ retained listeners; at 12% eventual conversion and \$6/month, that is $72{,}000 \times 0.12 \times 72 \approx \$0.62\text{M}$ annual recurring revenue, not \$1.7M. Conversely, keep adoption at 40% but suppose the four-card Home only lifts retention by 2 points because covers still outrank originals in voice search: $8\text{M} \times 0.40 \times 0.02 = 64{,}000$, or roughly \$0.55M ARR on the same conversion maths. A third cut matters for the pensioner tier idea: if conversion among incremental retained users is 5% rather than 12% — plausible when billing fear, not price, is the blocker — even the base case falls to $192{,}000 \times 0.05 \times 72 \approx \$0.69\text{M}$.
+
+Set a decision bar before building: say the squad needs at least 100,000 incremental retained weekly listeners to justify two quarters over other retention work. Then the flip condition is explicit:
+
+$$a \times \Delta r \geq \frac{100{,}000}{8{,}000{,}000} = 1.25\%$$
+
+At a 6-point lift, adoption must reach about 20.8%; at 40% adoption, the lift must be at least 3.1 points. Below that frontier, the recommendation flips: stop adding Simple Home features and spend the quarter on distribution (family invites, font-size-triggered offers) or on search correctness, whichever the funnel shows is binding.
+
+### Pre-mortem: how this quietly fails
+
+First, patronising framing. If copy or press coverage labels it a "senior mode," confident streamers aged 65–74 may refuse it and assisted users may feel singled out. Detection: offer-acceptance rate below 20% among users who enlarged system font, or qualitative complaints naming stigma in support tags. Mitigation: rename around benefit ("Simple Home," never age), A/B the offer copy, and roll back any age-based targeting in onboarding.
+
+Second, ad confusion persists despite the banner — for example a free-tier listener taps an advertisement styled like a play button, lands in a browser, and cannot get back. Detection: ad-tap-to-app-exit rate and "I was charged / I got lost" support contacts per 1,000 Simple Home users rising above the pre-launch baseline by more than 10%. Rollback: freeze ad formats in Simple Home to static, clearly bordered units until the exit path is retested with 75+ users.
+
+Third, voice search returns karaoke or cover versions for era requests, so "Play something familiar" feels broken. Detection: skip rate within 10 seconds on era stations above 25%, or original-recording share of first results below 90% for a fixed audit set of 200 classic tracks. Mitigation: pin originals in ranking for this surface and disable fuzzy matching that swaps artist identity.
+
+### 30-60-90 days
+
+Days 1–30 (PM and Design lead, Data supporting): recruit 30 usability participants across the three confidence segments; gate is at least 85% unaided success finding and resuming a named song, plus zero participants mistaking an ad for a control. Eng lead instruments adoption, task success, and support-contact tagging.
+
+Days 31–60 (Eng lead and PM): ship the 5% A/B to new 65+ signups and large-font users. Gate: adoption of at least 21% among those offered (the break-even frontier above) and no regression in skip rate for younger users exposed to original-over-cover ranking. Legal reviews plain-language billing and cancellation copy.
+
+Days 61–90 (PM, Data, Support Ops): read D28 retained listening; expand only if the $a \times \Delta r$ frontier is cleared. Launch the family-plan invite ("set it up together") if assisted users lag, and publish a support guide in large print. If adoption clears but retention does not, pivot effort to search correctness before any pricing tier.
+
+### Sources
+
+- [W3C Web Accessibility Initiative — WCAG standards and guidelines](https://www.w3.org/WAI/standards-guidelines/wcag/)
+- [Spotify Support — Accessibility on Spotify](http://support.spotify.com/ie/article/accessibility/)
+
 ## Scoring rubric
 
 Strong answers segment behaviourally, name a wedge, quantify retention and conversion with stated assumptions, and include trust/billing design. Weak answers list bigger fonts and oldies playlists without adoption mechanics, metrics, or guardrails.

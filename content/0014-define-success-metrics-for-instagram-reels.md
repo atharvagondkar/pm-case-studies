@@ -85,6 +85,29 @@ Metric pipelines need event-level view/interaction logging with privacy controls
 
 **Q: One metric for the CEO, one for ranking team?** CEO: weekly satisfied viewers. Ranking: share/save rate per 1,000 views with hide-rate guardrail.
 
+## Deep dive — sensitivity, failure drills and operating plan
+
+### How sensitive is the north-star to its own definition?
+
+Weekly satisfied viewers sounds robust until you vary the two knobs inside it: the 3+-days threshold and the satisfaction signal. The case's illustration gives $800\text{M} \times 55\% = 440\text{M}$ north-star users. Tighten the activity bar to 4+ days and suppose only 42% of weekly viewers qualify on activity, with satisfaction unchanged: the north-star falls to about 336M without any real-world change — a 24% definitional swing that would swamp a quarter of genuine ranking gains. Loosen the satisfaction proxy instead, counting a like as sufficient positive signal, and suppose the satisfied share rises from 55% to 68%: the metric inflates to 544M, again with no behaviour change. The lesson is that definition governance matters as much as the definition: freeze the formula quarterly, version it, and backfill history whenever it changes.
+
+$$ \text{North-star} = \text{weekly viewers} \times P(\text{active} \geq 3 \text{ days}) \times P(\text{satisfied} \mid \text{active}) $$
+
+A second sensitivity governs ship decisions. Change A in the case lifts watch time 3% while shares fall 5% and hides rise 8%. Whether that is truly bad depends on how predictive shares are of retention. Suppose each 1% share-rate decline predicts a 0.1% decline in 90-day retention, while each 1% watch-time gain predicts a 0.05% retention gain through habit: net retention effect is $-0.5\% + 0.15\% = -0.35\%$, still a reject. But if share elasticity were only 0.02, the net flips to roughly $+0.05\%$ and shipping becomes defensible. The break-even is where share elasticity equals about 0.03 given those watch-time assumptions — so the team should estimate that elasticity from holdout data rather than arguing from intuition, and pre-register the resulting trade-off weights before the next ranking launch review. The same logic applies to creator concentration: if the top 1% share of views rises from, say, 38% to 45% while median creator views fall, ecosystem supply risk should veto even a north-star-positive launch.
+
+### Failure drills
+
+First failure mode: survey satisfaction drifts because response propensity changes — unhappy users answer more after a controversial ranking change — and the team chases a phantom decline. Detection: survey response rate moving more than 20% relative week-on-week, or divergence between survey satisfaction and behavioural proxies (share/save rate, hide rate) beyond their historical correlation band. Mitigation: weight responses by viewer segment, triangulate with hides and follows, and never gate a launch on survey movement alone. Second: creators game the satisfaction proxy by baiting shares and saves ("send this to someone who…"), inflating the north-star while genuine satisfaction stagnates. Detection: share rate rising while completion and follow-from-Reel fall, plus sampled human review flagging engagement-bait prevalence above an agreed ceiling, say 2% of recommended views. Mitigation: down-rank bait patterns, cap the contribution of any single signal in the satisfied definition, and rotate audit samples. Third: teen guardrails breach quietly inside a rising global average — late-night teen sessions climb while adult metrics improve. Detection: teen-segment dashboards with hard thresholds, for example late-night session share up 1 point quarter-on-quarter. Mitigation: ranking and notification mitigations for teen accounts ship before further growth experiments, regardless of north-star cost.
+
+### 30-60-90 day operating plan
+
+Days 0–30 (PM owns metric definitions; Data owns pipelines): publish the versioned metric tree with exact formulas, segment cuts (new/established, teen/adult, region), and the one-page launch-review template. Gate: every ranking experiment readout reports north-star, shares/saves per 1,000 views, hide rate, and median creator views by default. Days 31–60 (Ranking lead and Creator team): estimate share-to-retention elasticity from existing holdouts, set pre-registered guardrail thresholds, and launch sampled human review for borderline and bait prevalence. Gate: elasticity estimate with confidence interval presented at launch review; guardrail veto exercised or explicitly waived in writing at least once, proving it is real. Days 61–90 (PM with Policy and Monetisation): first quarterly definition review, long-term holdout readout on retention and incremental ad revenue, and creator-concentration report. Gate: holdout shows whether satisfied-viewer growth predicts 90-day retention better than watch time; if not, revise the north-star openly rather than defending it.
+
+### Sources
+
+- [Instagram official blog and product updates](https://about.instagram.com/)
+- [Meta Transparency Center](https://transparency.meta.com/)
+
 ## Scoring rubric
 
 Strong answers build a tree across viewers/creators/business, use distributions not just means, and give guardrails veto power. Weak answers list views, likes, and watch time.

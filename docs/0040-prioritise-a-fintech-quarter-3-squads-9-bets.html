@@ -4,6 +4,9 @@
 <title>Prioritise a fintech quarter: 3 squads, 9 bets · PM Case Studies</title>
 <meta name="description" content="Product management case studies with detailed model solutions, alternates, follow-ups, traps and rubrics. Company numbers are hypothetical teaching data.">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
 </head><body data-prefix="">
 <header class="topbar">
@@ -77,7 +80,7 @@
 </ul></details></nav>
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
-<main><article><h1 id="prioritise-a-fintech-quarter-3-squads-9-bets">Prioritise a fintech quarter: 3 squads, 9 bets</h1>
+<main><div id="progress"></div><nav class="crumbs"><a href="index.html">Home</a> &rsaquo; PM Cases &rsaquo; <span>Prioritise a fintech quarter: 3 squads, 9 bets</span></nav><div class='page-meta'>PM Cases · 1,875 words · ~9 min read</div><article><h1 id="prioritise-a-fintech-quarter-3-squads-9-bets">Prioritise a fintech quarter: 3 squads, 9 bets</h1>
 <blockquote>All figures below are hypothetical teaching data, invented for this case.</blockquote>
 <h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
 <p>You have 3 squads for one quarter (13 weeks) and 9 candidate bets. Pick the portfolio and defend it. Objective: maximise risk-adjusted revenue impact this year while keeping the platform compliant and reliable. Constraints: one squad must cover regulatory commitments; dependencies exist between bets; hiring is frozen.</p>
@@ -106,7 +109,30 @@
 <h2 id="recommendation">Recommendation</h2>
 <p>Fund bets 1, 2, 3, 5, 6, 7. Explicitly defer card and remittance with revisit dates and the evidence that would revive them (card: partner bank term sheet improving success prob. above 60%; remittance: licence clarity). Publish the EV table internally so "why not my bet" has an answer that is arithmetic, not politics.</p>
 <h2 id="diagram">Diagram</h2>
-<pre><code>[156 usable eng-weeks] vs [305 eng-weeks demanded by 9 bets]
+<figure class="diagram"><svg viewBox="0 0 860 488" role="img" aria-label="Diagram" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-arrowhead"/></marker></defs>
+<rect class="dg-node" x="14" y="14" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="38" text-anchor="middle">[156 usable eng-weeks] vs [305 eng-weeks demanded by 9 bets]</text>
+<line class="dg-arrow" x1="430" y1="58" x2="430" y2="92" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="98" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="122" text-anchor="middle">[Mandatory first: KYC re-verification (30 wks)]</text>
+<line class="dg-arrow" x1="430" y1="142" x2="430" y2="176" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="182" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="206" text-anchor="middle">[Rank rest by EV/eng-week]</text>
+<line class="dg-arrow" x1="406" y1="202" x2="454" y2="202" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="182" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="206" text-anchor="middle">checkout, merchant credit,</text>
+<line class="dg-arrow" x1="430" y1="226" x2="430" y2="260" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="266" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="290" text-anchor="middle">fraud, bill-pay, referral (= 153 wks, EV ~Rs291M)</text>
+<line class="dg-arrow" x1="430" y1="310" x2="430" y2="344" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="350" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="374" text-anchor="middle">[Defer card + remittance: biggest headlines, worst EV/week]</text>
+<line class="dg-arrow" x1="430" y1="394" x2="430" y2="428" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="434" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="458" text-anchor="middle">[3-week buffer held for incidents]</text>
+</svg>
+<details class="diagram-src"><summary>Text version</summary><pre><code>[156 usable eng-weeks] vs [305 eng-weeks demanded by 9 bets]
       |
       v
 [Mandatory first: KYC re-verification (30 wks)]
@@ -119,7 +145,7 @@
 [Defer card + remittance: biggest headlines, worst EV/week]
       |
       v
-[3-week buffer held for incidents]</code></pre>
+[3-week buffer held for incidents]</code></pre></details></figure>
 <h2 id="two-alternates-and-when-each-wins">Two alternates, and when each wins</h2>
 <div class='table-wrap'><table><thead><tr><th>Option</th><th>Maths</th><th>Wins when</th></tr></thead><tbody>
 <tr><td>Big-bet portfolio: card + remittance + KYC</td><td>EV = 88 + 56 = ₹144M, uses 160 wks (over capacity)</td><td>Board demands a new revenue line for valuation narrative and accepts lower EV</td></tr>
@@ -139,12 +165,24 @@
 <p><strong>Merchant credit success prob. challenged — 60% from where?</strong> Pilot: 2,000 merchants, approval-to-disbursal and 90-day delinquency within target. If pilot delinquency doubles, prob. drops to 35%, EV/week to ₹1.40M, and performance + referral replace part of it.</p>
 <p><strong>A regulator adds a new mandatory item mid-quarter.</strong> Buffer is 3 weeks; beyond that, referral (15 wks, lowest EV/week among funded) is the pre-agreed cut. Deciding the cut order now prevents mid-quarter chaos.</p>
 <p><strong>How do you stop EV inflation next quarter?</strong> Publish last quarter's estimates vs actuals; teams with inflated estimates get a haircut factor. Calibration is a culture, enforced by memory.</p>
+<h2 id="deep-dive-sensitivity-failure-drills-and-operating-plan">Deep dive — sensitivity, failure drills and operating plan</h2>
+<p>An EV table is only as honest as its probabilities, so find the values at which the ranking breaks. Merchant credit is the portfolio's big swing: ₹180M at 60% over 45 engineer-weeks, EV per week ₹2.40M. If pilot delinquency doubles and success probability falls to 35%, EV drops to \(180 \times 0.35 = 63\) million and EV per week to ₹1.40M — below bill-pay (₹1.79M), performance (₹1.75M) and even referral (₹1.50M). Portfolio EV falls by ₹45M to about ₹246M, and the correct response is not to cancel lending outright but to shrink it to a validation tranche and fund performance with the freed weeks. The precise flip point against the performance bet: merchant credit matches ₹1.75M per week when \(180p / 45 = 1.75\), i.e. \(p \approx 44\%\). Below roughly 44% confidence, performance work outranks expanding credit.</p>
+<p>Checkout retries are more robust. Halve the assumed gain — success rate up 1 point instead of 2, contribution ₹47.5M at 80% — and EV is ₹38M, still ₹1.90M per week, ahead of everything except merchant credit at base case. The card bet is the mirror image: it enters the portfolio only if a partner term sheet lifts success probability from 40% toward 60%, making EV \(220 \times 0.6 = 132\) million and EV per week about ₹1.89M. Even then its 70 weeks displace roughly three funded bets, so the comparison is portfolio against portfolio, not rank against rank. Capacity itself is a sensitivity: if BAU and on-call consume 30% rather than 20%, usable capacity falls from 156 to about 137 engineer-weeks, and the funded set (153 weeks) no longer fits — referral and part of bill-pay are the pre-agreed cuts, in that order, before touching KYC or the fraud dependency.</p>
+<div class="math-display">\[\text{EV per eng-week} = \frac{\text{contribution if it works} \times p(\text{success})}{\text{eng-weeks}}, \qquad p^{*}_{\text{merchant credit}} = \frac{1.75 \times 45}{180} \approx 44\%\]</div>
+<p><strong>Pre-mortem.</strong> (1) <em>Fraud dependency slips:</em> the fraud model upgrade misses its underwriting-signal milestone by week 6, leaving merchant credit building on stale features; detection is signal-quality metrics on pilot merchants, mitigation is descoping credit v2 to existing-score segments rather than launching blind. (2) <em>KYC scope expands:</em> the regulator adds reporting fields mid-quarter, eating the 3-week buffer and then referral's 15 weeks; the cut order is decided now precisely so this is an execution step, not a negotiation. (3) <em>Checkout retry double-charges:</em> retry logic creates duplicate debits, success rate rises while complaints and refunds spike; trigger is duplicate-transaction rate above 0.05% of retries, response is immediate flag-off of aggressive retries and idempotency-key audit before re-enable.</p>
+<p><strong>30-60-90.</strong> Days 0–30 (PM + Squad leads): publish the EV table with probability sources, start KYC and fraud in Squad A, checkout retries in Squad B; gate is retry success-rate movement visible by week 3. Days 31–60 (Data + Lending PM): merchant-credit pilot readout on 2,000 merchants — approval-to-disbursal and 90-day delinquency against the 44% flip threshold; bill-pay expansion ships. Days 61–90 (PM + Compliance + Finance): KYC evidence pack for the regulator, referral launch, calibration review comparing estimates with outcomes; gates are KYC deadline met with buffer intact, portfolio EV re-forecast published, and card/remittance discovery spikes reporting the evidence that would revive them next quarter.</p>
+<p>The small bets deserve the same scrutiny as the headline ones. Referral at 50% success is the portfolio's designated cut, yet if referral mechanics prove stronger — say 70% probability — its EV per week rises to about ₹2.10M, matching the fraud upgrade, and it should be protected ahead of bill-pay instead. Publishing the cut order alongside the probabilities makes that revision a data update rather than a political reversal, which is the cultural point of the whole exercise.</p>
+<h3 id="sources">Sources</h3>
+<ul>
+<li><a href="https://www.rbi.org.in/">Reserve Bank of India — official site</a></li>
+<li><a href="https://www.sebi.gov.in/">SEBI — Securities and Exchange Board of India</a></li>
+</ul>
 <h2 id="rubric">Rubric</h2>
 <p>Capacity maths 15 · EV ranking with dependencies 35 · portfolio construction and squad allocation 25 · alternates and deferral logic 15 · calibration/risks 10.</p>
 <h2 id="closing-60-90-seconds">Closing (60–90 seconds)</h2>
 <p>"Three squads give us 156 engineer-weeks; the nine bets want 305, so the job is choosing what to refuse. After mandatory KYC, I rank by expected value per engineer-week: checkout retries, fraud upgrade, merchant credit, bill-pay and referral. That portfolio is worth about ₹291M in expected annual contribution and still delivers ₹183M if the big lending bet fails. The card and remittance are the largest headlines and the worst economics — 40% and 35% success odds at 70 and 60 weeks. They get discovery spikes and revisit dates, not squads."</p></article><nav class='pager'><a href='0039-monetising-upi-phonepe-paytm-strategy.html'>&larr; Monetising UPI: PhonePe/Paytm strategy</a><a class='next' href='0041-technical-debt-vs-features-e-commerce-platform.html'>Technical debt vs features: e-commerce platform &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions-and-assumed-answers'>Clarifying questions — and assumed answers</a><a class='toc-2' href='#exhibit-1-the-9-bets-hypothetical'>Exhibit 1: the 9 bets (hypothetical)</a><a class='toc-2' href='#step-by-step-portfolio-construction'>Step-by-step portfolio construction</a><a class='toc-2' href='#recommendation'>Recommendation</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#two-alternates-and-when-each-wins'>Two alternates, and when each wins</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-ups-with-answers'>Follow-ups, with answers</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#closing-60-90-seconds'>Closing (60–90 seconds)</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions-and-assumed-answers'>Clarifying questions — and assumed answers</a><a class='toc-2' href='#exhibit-1-the-9-bets-hypothetical'>Exhibit 1: the 9 bets (hypothetical)</a><a class='toc-2' href='#step-by-step-portfolio-construction'>Step-by-step portfolio construction</a><a class='toc-2' href='#recommendation'>Recommendation</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#two-alternates-and-when-each-wins'>Two alternates, and when each wins</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-ups-with-answers'>Follow-ups, with answers</a><a class='toc-2' href='#deep-dive-sensitivity-failure-drills-and-operating-plan'>Deep dive — sensitivity, failure drills and operating plan</a><a class='toc-3' href='#sources'>Sources</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#closing-60-90-seconds'>Closing (60–90 seconds)</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

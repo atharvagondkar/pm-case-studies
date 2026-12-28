@@ -4,6 +4,9 @@
 <title>Define metrics for Slack Huddles · PM Case Studies</title>
 <meta name="description" content="Product management case studies with detailed model solutions, alternates, follow-ups, traps and rubrics. Company numbers are hypothetical teaching data.">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
 </head><body data-prefix="">
 <header class="topbar">
@@ -77,7 +80,7 @@
 </ul></details></nav>
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
-<main><article><h1 id="define-metrics-for-slack-huddles">Define metrics for Slack Huddles</h1>
+<main><div id="progress"></div><nav class="crumbs"><a href="index.html">Home</a> &rsaquo; PM Cases &rsaquo; <span>Define metrics for Slack Huddles</span></nav><div class='page-meta'>PM Cases · 1,729 words · ~9 min read</div><article><h1 id="define-metrics-for-slack-huddles">Define metrics for Slack Huddles</h1>
 <blockquote>All figures below are hypothetical teaching numbers, not internal data.</blockquote>
 <h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
 <p>Define success metrics for Slack Huddles (lightweight audio/video conversations inside Slack). Objective: prove Huddles creates value — faster unblocking, fewer meetings — rather than merely adding call minutes. Constraints: Huddles competes with scheduled Zoom/Meet calls and with async threads; enterprise buyers need productivity evidence; privacy limits content analysis. Success: a metric tree linking adoption, quality, outcome, and business impact, with guardrails against meeting creep.</p>
@@ -102,7 +105,27 @@
 <p><strong>Metric hygiene.</strong> Metadata-only by default, surveys sampled to avoid fatigue, definitions frozen quarterly, and enterprise reporting aggregated so no manager can surveil individuals.</p>
 <p><strong>Rollout and reporting.</strong> Instrument huddle lifecycle events before promoting the feature, so baseline replacement and resolution rates exist before interventions. Enterprise admins receive aggregate dashboards — resolved huddles, meeting-load trend, quality by region — with minimum group sizes so individuals cannot be identified. Review metrics monthly with product, design, and enterprise sales together: sales hears buyer objections that telemetry misses, such as compliance concerns in regulated industries. When a metric moves, require a segment story (company size, function, region) before accepting a global explanation.</p>
 <h2 id="diagram">Diagram</h2>
-<pre><code>[North-star: weekly teams with resolved huddles]
+<figure class="diagram"><svg viewBox="0 0 860 488" role="img" aria-label="Diagram" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-arrowhead"/></marker></defs>
+<rect class="dg-node" x="14" y="14" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="38" text-anchor="middle">[North-star: weekly teams with resolved huddles]</text>
+<line class="dg-arrow" x1="430" y1="58" x2="430" y2="92" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="98" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="122" text-anchor="middle">[Adoption: [Quality: join [Outcome: meetings</text>
+<line class="dg-arrow" x1="430" y1="142" x2="430" y2="176" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="182" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="206" text-anchor="middle">starts, latency, replaced, decision</text>
+<line class="dg-arrow" x1="430" y1="226" x2="430" y2="260" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="266" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="290" text-anchor="middle">repeat rate] decline rate] artefact rate]</text>
+<line class="dg-arrow" x1="430" y1="310" x2="430" y2="344" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="350" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="374" text-anchor="middle">[Guardrails: interruption, surveillance-free aggregates]</text>
+<line class="dg-arrow" x1="430" y1="394" x2="430" y2="428" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="434" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="458" text-anchor="middle">[Ship rule: starts up + resolution down = iterate, do not ship]</text>
+</svg>
+<details class="diagram-src"><summary>Text version</summary><pre><code>[North-star: weekly teams with resolved huddles]
       ^              ^               ^
       |              |               |
 [Adoption:     [Quality: join   [Outcome: meetings
@@ -113,7 +136,7 @@
 [Guardrails: interruption, surveillance-free aggregates]
       |
       v
-[Ship rule: starts up + resolution down = iterate, do not ship]</code></pre>
+[Ship rule: starts up + resolution down = iterate, do not ship]</code></pre></details></figure>
 <h2 id="alternate-solutions">Alternate solutions</h2>
 <ul>
 <li><strong>Total huddle minutes as north-star:</strong> wins on simplicity; loses by rewarding longer, more frequent calls — the opposite of the product promise.</li>
@@ -134,12 +157,26 @@
 <p><strong>Q: Huddles cannibalising Slack threads — bad?</strong> Only if decisions vanish; decision-artefact rate captures whether outcomes return to the channel.</p>
 <p><strong>Q: One metric for enterprise buyers?</strong> Resolved huddles per team per week with meeting-load guardrail — value without creep.</p>
 <p><strong>Q: Quality threshold to block launch?</strong> Join failure above 2% or p95 join latency above 5 seconds in any major region.</p>
+<h2 id="deep-dive-sensitivity-failure-drills-and-operating-plan">Deep dive — sensitivity, failure drills and operating plan</h2>
+<h3 id="the-resolved-huddle-north-star-varied">The resolved-huddle north-star, varied</h3>
+<p>Take the case's hypothetical: 200,000 weekly active teams, 38% with 3+ resolved huddles, giving 76,000 north-star teams. The definition contains two thresholds, and both are load-bearing. Raise the bar to 5+ resolved huddles and suppose only 22% of teams clear it: the north-star drops to 44,000, and growth work suddenly looks like failure. Lower it to 2+ and suppose 52% qualify: 104,000 teams, and the same product looks triumphant. Neither change reflects user value, which is why the threshold should be chosen from outcome data — the point where huddle frequency starts predicting workspace retention — and then frozen.</p>
+<div class="math-display">\[\text{North-star} = \text{weekly teams} \times P(\text{resolved huddles} \geq 3)\]</div>
+<p>The sharper sensitivity is in the worked example: a thread prompt lifts starts 12% but resolution rate falls from 41% to 36%. Resolved huddles scale as \(1.12 \times (36/41) \approx 0.983\), i.e. about 1.7% fewer resolved huddles despite 12% more starts — the case's "roughly flat" is, if anything, generous. The break-even resolution rate for a 12% start lift is \(41\% / 1.12 \approx 36.6\%\); the observed 36% sits just below it, so the iterate-don't-ship verdict holds, but narrowly. If targeting improves resolution to 38% while keeping half the start lift (\(1.06 \times 38/41 \approx 0.982\)), it still fails; targeting must preserve nearly all the lift at 38% resolution (\(1.12 \times 38/41 \approx 1.038\)) to clear break-even with margin. A second sensitivity: if decision-artefact detection misses outcomes recorded outside Slack, measured resolution understates true resolution, perhaps by 5–10 points in engineering-heavy workspaces where decisions land in issue trackers. That bias argues for the one-tap "unblocked?" survey as a calibration sample, and for segmenting resolution by function before comparing teams.</p>
+<h3 id="pre-mortem">Pre-mortem</h3>
+<p>Failure one: prompts manufacture interruption — starts rise, decline rate climbs 4 points as in the example, and users disable huddle notifications entirely, killing organic adoption. Detection: invite decline rate above 25% or notification opt-outs up 2 points in prompted cohorts. Rollback: restrict prompts to threads with 3+ participants unresolved after 4 hours, cap prompts per user per day, and re-test. Failure two: enterprise admins perceive surveillance — aggregate dashboards with small team sizes let managers infer who huddles after hours — and regulated customers block rollout. Detection: admin complaints, dashboard access patterns, and any report cell with fewer than the minimum group size. Mitigation: enforce minimum aggregation thresholds technically, remove after-hours cuts below large-org level, and publish a plain-language data-use page. Failure three: join quality rots in a region — p95 join latency above 5 seconds or failed joins above 2% — and repeat rate collapses there while global averages look fine. Detection: region-level quality alerts tied to the launch-blocking thresholds in the case. Mitigation: regional media-routing fixes and a quality gate that pauses adoption prompts in degraded regions, because prompting users into a broken join experience burns trust.</p>
+<h3 id="30-60-90-day-operating-plan">30-60-90 day operating plan</h3>
+<p>Days 0–30 (PM owns definitions; Data owns lifecycle instrumentation): baseline resolution, replacement, and meeting-load metrics before any promotion; survey sampling live at low frequency. Gate: north-star reproducible from raw events, with segment cuts by company size and function. Days 31–60 (Design and Eng lead own prompt targeting and join quality; PM owns experiment pre-registration): test targeted thread prompts against the 36.6% break-even resolution bar, and ship join-latency improvements. Gate: prompt experiment reads on resolved huddles and decline rate jointly; p95 join latency under 3 seconds in major regions. Days 61–90 (PM with Enterprise Sales and Legal/Privacy): admin dashboard with aggregation safeguards, matched-workspace retention analysis, calendar-triangulated replacement estimate. Gate: retention difference reported with matching method stated, no dashboard cell below minimum group size, and a buyer-facing one-pager using resolved huddles per team with the meeting-load guardrail.</p>
+<h3 id="sources">Sources</h3>
+<ul>
+<li><a href="https://slack.com/intl/en-gb/help/articles/4402059015315-Use-huddles-in-Slack">Slack Help Center — use huddles in Slack</a></li>
+<li><a href="https://api.slack.com/">Slack API documentation</a></li>
+</ul>
 <h2 id="scoring-rubric">Scoring rubric</h2>
 <p>Strong answers measure resolution and replacement, include quality and interruption guardrails, and handle causality honestly. Weak answers list DAU, minutes, and number of huddles.</p>
 <h2 id="60-90-second-closing">60–90 second closing</h2>
 <p>"Huddles promises a five-minute conversation instead of a thirty-minute meeting or a day of thread ping-pong, so minutes are the wrong score. My north-star is weekly teams with three-plus resolved huddles — followed by a decision, a task, or a one-tap 'unblocked'. Under it: adoption and repeat rate, join latency and failure rate, sampled replacement surveys triangulated with calendar data, and workspace retention. Guardrails watch total synchronous load, invite declines, and after-hours use so we do not create meeting creep. Hypothetically, a prompt that lifts starts 12% but drops resolution rate gets iterated, not shipped. Measure outcomes, protect attention."</p></article><nav class='pager'><a href='0015-amazon-payment-success-fell-3-points-at-peak.html'>&larr; Amazon payment success fell 3 points at peak</a><a class='next' href='0017-watch-time-up-satisfaction-down-youtube.html'>Watch time up, satisfaction down — YouTube &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#deep-dive-sensitivity-failure-drills-and-operating-plan'>Deep dive — sensitivity, failure drills and operating plan</a><a class='toc-3' href='#the-resolved-huddle-north-star-varied'>The resolved-huddle north-star, varied</a><a class='toc-3' href='#pre-mortem'>Pre-mortem</a><a class='toc-3' href='#30-60-90-day-operating-plan'>30-60-90 day operating plan</a><a class='toc-3' href='#sources'>Sources</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

@@ -91,6 +91,35 @@ At 3x orders, thresholds should vary by city tier and restaurant density, comput
 
 **Why not raise commission now?** Contractually fixed this year, and restaurants would pass it into menu prices, shrinking baskets — the opposite of the goal.
 
+## Deep dive — sensitivity, failure drills and operating plan
+
+### Scenario C wins on top-ups; check what happens without them
+
+Distance-tiered thresholds (₹349/₹499/₹699 by distance, fees ₹30/₹45/₹70 below threshold) are modelled to add ₹9 per order in fees and ₹28 of AOV, worth $0.20 \times 28 = ₹5.6$ commission — together about ₹14.6 per order, or roughly ₹140M a month on 10M orders after volume drag, plus ₹22.5M from the peak fee. Stress the top-up: if AOV rises only ₹10 instead of ₹28, commission gain falls to ₹2 per order and total gain to about $10\text{M} \times (9 + 2) = ₹110\text{M}$, or ₹11 per order — short of the ₹15 target even with the peak fee adding about ₹2.25 per order averaged across all orders. Stress fee collection: if users instead abandon or shift to pickup and fee collected rises only ₹5, with AOV up ₹10, gain is $10\text{M} \times 7 = ₹70\text{M}$, or ₹7 per order — half the objective, and contribution only reaches about +₹5. Stress volume: at $-5\%$ orders rather than $-1$ to $-2\%$, the drag at roughly ₹14 contribution on lost orders is about $500{,}000 \times 14 = ₹7\text{M}$ — surprisingly small against ₹140M, which tells you volume loss within the $-3\%$ constraint is not the binding risk; basket behaviour is.
+
+Break-even for the ₹15-per-order objective (₹150M a month), crediting the peak fee's ₹22.5M, requires fee-plus-commission gains of:
+
+$$\frac{150 - 22.5}{10\text{M}} = ₹12.75\ \text{per order}$$
+
+With fee collection at +₹9, that needs commission of ₹3.75, i.e. AOV uplift of about ₹19. Below roughly ₹19 of top-up AOV, Scenario C misses the target and the recommendation flips to Scenario B-plus: raise the mid-distance threshold toward ₹599 and accept the volume risk, or reprice membership harder. Above ₹19, C is comfortably the right answer and B's blunter threshold is unnecessary.
+
+### Failure drills
+
+- **Top-up items clog kitchens.** "Add ₹61 for free delivery" suggestions push slow-prep or low-margin items; prep time rises, rider wait rises, and delivery times degrade exactly at peak. Detection: order-to-pickup time up 3 minutes in treated cities, or top-up item share concentrated in high-prep categories. Mitigation: restrict suggestions to fast-prep, high-margin items, cap suggestions when kitchen load is high, and judge top-ups on contribution after rider-wait cost.
+- **Long-distance users feel punished and churn to a rival.** The ₹70 fee beyond 5km reads as a penalty on suburban households with fewer restaurant choices; order frequency there collapses beyond the modelled $-1\%$. Detection: order volume beyond 5km down more than 8% versus control cities, or member churn in outer zones up 3 points. Rollback: soften the outer tier (₹599 threshold, ₹55 fee) in low-density cities and protect members within 5km as designed, rather than abandoning distance tiering everywhere.
+- **Restaurants game the threshold.** Menu prices inflate so baskets cross thresholds sooner, AOV rises on paper, conversion and repeat fall, and commission gain is borrowed from future demand. Detection: menu-price index for treated-city restaurants rising 4% faster than control, with items-per-order flat. Mitigation: price-parity monitoring, threshold based on post-discount basket excluding inflated staples, and restaurant-level warnings before delisting threats.
+
+### 30-60-90 by city cluster
+
+- **Days 0–30.** PM selects matched city clusters (rider supply is shared, so user-level A/B would contaminate); Data baselines fee collected, AOV, distance mix and rider earnings per hour. Gate: clusters matched within 5% on AOV and distance mix before launch.
+- **Days 31–60.** Eng lead ships distance-tiered thresholds with checkout explanation ("free above ₹349 — 1.4km away"), peak fee below threshold, and top-up suggestions restricted to fast-prep items; Ops briefs rider partners with earnings modelling. Gate: week-one top-up rate and AOV uplift read against the ₹19 break-even line; rider earnings per hour not below baseline.
+- **Days 61–90.** PM and Finance read contribution per order, volume and member churn by distance band; Marketing launches repriced membership (₹149, free above ₹299 within 5km). Gate: scale if contribution gain annualises to at least ₹12.75 per order before peak fee and volume loss stays within 3%; otherwise raise mid-distance threshold one notch and retest.
+
+### Sources
+
+- [Zomato official site](https://www.zomato.com/) — a major Indian food-delivery platform facing these fee/threshold trade-offs.
+- [Food Safety and Standards Authority of India](https://www.fssai.gov.in/) — the Indian food regulator whose licensing rules govern restaurant partners.
+
 ## Rubric
 
 Per-order exhibit 20 · scenario maths incl. top-up commission 35 · distance logic and peak pricing 20 · alternates 10 · test design and guardrails 15.

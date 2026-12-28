@@ -77,6 +77,39 @@ The hard scaling problems are catalog hygiene across thousands of stores, langua
 
 **Q: What metric kills the project?** If 14-day repeat rate stays under 35% after onboarding fixes, the habit is not forming and fees will not be paid.
 
+## Deep dive — sensitivity, failure drills and operating plan
+
+### What the kirana margin can actually carry
+
+Rebuild the store maths with the fee as the variable, because that is where this product lives or dies. Base case: 400 households, 25% adoption, 3 orders a month at ₹650 gives monthly GMV of $100 \times 3 \times 650 = ₹195{,}000$. If half is truly incremental and gross margin is 8%, incremental gross profit is $195{,}000 \times 0.5 \times 0.08 = ₹7{,}800$. A 1.5% GMV fee takes ₹2,925 — already 37.5% of the incremental profit. Now stress it. If the store's real margin is 5% (loose staples, heavy discounting to regulars), incremental profit falls to $195{,}000 \times 0.5 \times 0.05 = ₹4{,}875$, and the same ₹2,925 fee eats 60% of it; the owner will churn at the first quiet month. If instead adoption is only 10% — 40 households ordering — GMV drops to $40 \times 3 \times 650 = ₹78{,}000$, incremental profit at 8% is ₹3,120, and even the gentler ₹999-plus-0.5% model charges $999 + 390 = ₹1{,}389$, or 45% of the gain. Message costs bite too: at a hypothetical ₹2 per template message and 4 messages per order, messaging is ₹8 against ₹52 margin on a ₹650 basket at 8% — 15% of margin gone before delivery effort.
+
+Adopt a rule that the fee should stay under 30% of incremental gross profit. For the 1.5% fee, that requires incremental profit of at least $2{,}925 / 0.30 = ₹9{,}750$, i.e. a margin of:
+
+$$\text{margin} \geq \frac{9{,}750}{195{,}000 \times 0.5} = 10\%$$
+
+So the recommendation flips by store type: above roughly 10% margin, a GMV-linked fee is defensible; below it — most pure kirana — only the flat ₹999 fee survives, since it needs incremental profit of just $999/0.30 = ₹3{,}330$, a margin near 3.4% in the base case. Price by segment, not one rate card.
+
+### Failure drills at the counter
+
+Khata dispute spiral: a customer insists the running balance is wrong, the owner loses face in the neighbourhood, and both abandon the ledger. Detection: khata-related support chats or balance-view-then-no-order behaviour in more than 5% of khata households weekly. Mitigation: append-only ledger entries with a one-tap "this looks wrong" flag that freezes reminders (not ordering) until the owner confirms; roll back automated month-end nudges if dispute rate crosses 8%.
+
+Voice/OCR misreads: "sarson tel" becomes the wrong oil, or a handwritten list photo drops quantities, and silent errors destroy trust faster than slow delivery. Detection: line-item correction rate above 5% at confirmation, or substitution complaints above 3% of orders. Mitigation: force confirmation cards for any item above ₹300 or with low recognition confidence, and disable auto-accept for weight-based items until error rates recover.
+
+Owner queue overload at peak: orders pile up between 7–9 p.m., acceptance latency stretches, customers revert to phoning. Detection: median accept time above 10 minutes in the evening peak, or unaccepted orders above 2%. Mitigation: cap concurrent open orders per store, show honest slots ("by 9:30 pm"), and pause new-store onboarding in that neighbourhood until staffing patterns are understood.
+
+### 30-60-90 days
+
+Days 1–30 (Ops lead with PM): onboard 50 stores in two neighbourhoods in person, place counter QR codes, seed each store's ~300-SKU price list. Gate: at least 80% of owners weekly-active and first-order completion above 70% for customers who scan.
+
+Days 31–60 (PM, Eng lead, Data): instrument reorder, error, and khata-dispute rates by store margin band; test flat fee versus GMV fee across matched stores. Gate: 60% of first-order customers reorder within 14 days and order errors stay under 3%; kill the GMV fee in low-margin stores if fee-to-incremental-profit exceeds 30%.
+
+Days 61–90 (Ops, PM, Finance/Legal): expand to the next neighbourhoods only where the gates held; formalise khata terms and UPI reconciliation; publish the distributor reorder summary. Gate: owner churn under 10% monthly and messaging cost per order under ₹3 through session-message discipline.
+
+### Sources
+
+- [Meta for Developers — WhatsApp Business Platform documentation](https://developers.facebook.com/docs/whatsapp/)
+- [National Payments Corporation of India — UPI operator](https://www.npci.org.in/)
+
 ## Scoring rubric
 
 Strong answers design for both sides of the counter, include khata, price against 5–12% margins, and quantify per-store GMV. Weak answers pitch a generic grocery app with WhatsApp as a notification channel.

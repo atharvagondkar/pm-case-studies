@@ -84,6 +84,35 @@ Safety classifiers for images/messages, verification systems, ranking with inten
 
 **Q: Paid features harming women's experience?** Audit boosts/superswipes impact on women's report and churn rates; cap or redesign if harmful.
 
+## Deep dive — sensitivity, failure drills and operating plan
+
+### What a retained woman is worth, and when the maths stops helping
+
+The case lifts women's D30 retention from $28\%$ to $34\%$ on 4M monthly actives: $0.06 \times 4\text{M} = 240{,}000$ more retained women per cohort month, of whom $8\%$ paying \$15 a month gives $240{,}000 \times 0.08 \times 15 = \$288\text{k}$ direct monthly revenue. Vary the retention lift: $+3$ points retains 120,000 women and \$144k direct; $+10$ points retains 400,000 and \$480k. Vary paying conversion: at $4\%$ the base lift yields \$144k; at $12\%$, \$432k. The combined downside ($+3$ points, $4\%$ conversion) is \$72k a month per cohort — real money, but it would not justify an expensive ranking rebuild on direct revenue alone; the case then rests entirely on male-side liquidity, which must be measured, not asserted.
+
+That gives the flip condition. If the quality-queue and safety programme costs a hypothetical \$250k a month to run (moderation, verification, ranking work), direct revenue covers it only when:
+
+$$\Delta r \times 4\text{M} \times 0.08 \times \$15 \geq \$250\text{k} \;\Rightarrow\; \Delta r \geq 5.2\ \text{points}$$
+
+Below about $+5$ points of D30 lift at $8\%$ conversion, the programme must prove at least \$100k-plus a month of male retention/subscription value in the experiment, or the recommendation flips to the cheaper subset: safety visibility and report handling (which are obligations anyway) without the curated quality queue. Equally, if exit surveys show most churn is successful-relationship exits, the addressable lift shrinks — a $+6$-point target on a base where half the $72\%$ churn is "good" means fixing a much larger share of bad-experience churn than the headline suggests.
+
+### Failure drills
+
+- **Quality queue reads as rejection.** Capping daily matches makes women in thinner markets (smaller cities, older age bands) see near-empty queues and conclude nobody is there. Detection: sessions with zero quality-queue candidates above 15% in any market/age cell, or D7 retention in those cells falling 2 points versus control. Mitigation: market-adaptive queue size, widen distance/intent filters transparently with her consent, and never let the queue be emptier than the old feed for low-liquidity cells.
+- **Constrained opening move recreates harassment.** Men answering her prompt still send sexual or abusive openers at scale, and she now faces them without having chosen to start. Detection: report rate on opening messages above 1% of conversations, or block-before-reply rate rising 3 points in test versus control. Rollback: kill the format in that market immediately — safety guardrails outrank conversation-rate gains — and keep prompt-based icebreakers she initiates.
+- **Verification theatre.** Photo verification is adopted by genuine users but scammers pass with stolen photos, so the badge increases trust in exactly the wrong profiles. Detection: verified accounts' report rate not at least 30% below unverified, or romance-scam reports flat after rollout. Mitigation: add liveness checks, re-verify on photo change, and stop marketing the badge as "safe" until the data earns it.
+
+### 30-60-90
+
+- **Days 0–30.** PM and Research segment churn by exit reason (bad experience vs relationship vs no matches) per market; Data baselines report/block rates and time-to-first-quality-conversation. Gate: exit-reason mix known for the top five markets before any ranking change ships.
+- **Days 31–60.** Eng lead ships intent-enforced ranking and the quality queue as an A/B test; Trust & Safety Ops cuts report-review time and surfaces safety tools pre-first-match; Design tests opening prompts. Gate: women's D30 retention trending at least $+3$ points in test cells with report rate no worse than control.
+- **Days 61–90.** PM reads full D30/D90 retention, male match-rate guardrail and paying conversion; Legal/Policy reviews market-specific dating regulation for any first-move change. Gate: scale only cells clearing $+5$ points D30 lift or proving equivalent male-side value; roll back cells where safety metrics degraded, regardless of retention.
+
+### Sources
+
+- [Bumble Support — Safety](https://support.bumble.com/hc/en-us/sections/28055531417501-Safety) — Bumble's official safety guidance and reporting routes.
+- [Bumble Support — Our safety features](https://support.bumble.com/hc/en-us/articles/28537051467293-Our-safety-features) — verification, Private Detector and block/report tooling.
+
 ## Scoring rubric
 
 Strong answers prioritise match quality, safety visibility, and first-move burden, quantify liquidity value, and distinguish good churn. Weak answers propose notifications and profile tips.

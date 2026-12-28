@@ -4,6 +4,9 @@
 <title>Define success metrics for Instagram Reels · PM Case Studies</title>
 <meta name="description" content="Product management case studies with detailed model solutions, alternates, follow-ups, traps and rubrics. Company numbers are hypothetical teaching data.">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
 </head><body data-prefix="">
 <header class="topbar">
@@ -77,7 +80,7 @@
 </ul></details></nav>
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
-<main><article><h1 id="define-success-metrics-for-instagram-reels">Define success metrics for Instagram Reels</h1>
+<main><div id="progress"></div><nav class="crumbs"><a href="index.html">Home</a> &rsaquo; PM Cases &rsaquo; <span>Define success metrics for Instagram Reels</span></nav><div class='page-meta'>PM Cases · 1,787 words · ~9 min read</div><article><h1 id="define-success-metrics-for-instagram-reels">Define success metrics for Instagram Reels</h1>
 <blockquote>All figures below are hypothetical teaching numbers, not internal data.</blockquote>
 <h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
 <p>Define success metrics for Instagram Reels. Objective: a metric system that tells the team whether Reels is winning — for viewers, creators, and the business — without incentivising addictive or low-quality content. Constraints: Reels competes with TikTok/YouTube Shorts for attention and creator supply; watch time alone rewards outrage and loops; metrics must be actionable by ranking, creation, and distribution teams. Success: a north-star plus input and guardrail metrics, each with definition, segment, and decision it informs.</p>
@@ -101,7 +104,27 @@
 <p><strong>Metric hygiene.</strong> Definitions versioned and frozen per quarter; survey satisfaction sampled continuously with non-response bias checks; holdouts for long-term retention effects that A/B tests under-measure.</p>
 <p><strong>Reporting cadence.</strong> Daily: guardrails and quality signals (hides, prevalence sampling, join-style technical health). Weekly: north-star, viewer and creator inputs, with segment cuts. Monthly: business incrementality and creator-ecosystem health, including median creator earnings and concentration. Quarterly: definition review, survey methodology audit, and long-term holdout readouts. Every ranking launch review uses the same one-page tree, so teams cannot shop for the metric that flatters their change. When metrics conflict, the pre-agreed hierarchy decides: safety and guardrails first, satisfied viewers second, creator median third, revenue fourth.</p>
 <h2 id="diagram">Diagram</h2>
-<pre><code>[North-star: weekly satisfied Reels viewers]
+<figure class="diagram"><svg viewBox="0 0 860 488" role="img" aria-label="Diagram" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-arrowhead"/></marker></defs>
+<rect class="dg-node" x="14" y="14" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="38" text-anchor="middle">[North-star: weekly satisfied Reels viewers]</text>
+<line class="dg-arrow" x1="430" y1="58" x2="430" y2="92" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="98" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="122" text-anchor="middle">[Viewer inputs: [Creator inputs: [Business: ads,</text>
+<line class="dg-arrow" x1="430" y1="142" x2="430" y2="176" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="182" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="206" text-anchor="middle">completion, median views, retention]</text>
+<line class="dg-arrow" x1="430" y1="226" x2="430" y2="260" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="266" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="290" text-anchor="middle">shares] earnings spread]</text>
+<line class="dg-arrow" x1="430" y1="310" x2="430" y2="344" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="350" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="374" text-anchor="middle">[Guardrails: hides, reports, teen safety, originality]</text>
+<line class="dg-arrow" x1="430" y1="394" x2="430" y2="428" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="434" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="458" text-anchor="middle">[Ship rule: watch time up + satisfaction down = reject]</text>
+</svg>
+<details class="diagram-src"><summary>Text version</summary><pre><code>[North-star: weekly satisfied Reels viewers]
       ^                ^                 ^
       |                |                 |
 [Viewer inputs:   [Creator inputs:  [Business: ads,
@@ -112,7 +135,7 @@
 [Guardrails: hides, reports, teen safety, originality]
       |
       v
-[Ship rule: watch time up + satisfaction down = reject]</code></pre>
+[Ship rule: watch time up + satisfaction down = reject]</code></pre></details></figure>
 <h2 id="alternate-solutions">Alternate solutions</h2>
 <ul>
 <li><strong>Watch time as north-star:</strong> wins on simplicity and ad inventory alignment; loses by rewarding loops, outrage, and passive consumption that erode trust and creator diversity.</li>
@@ -133,12 +156,26 @@
 <p><strong>Q: Shares versus likes — why weight shares?</strong> Sharing costs social capital and predicts satisfaction and reach quality better than a tap.</p>
 <p><strong>Q: What if north-star rises but teen late-night use spikes?</strong> Guardrail breach: investigate ranking/notification causes, ship mitigations before further growth pushes.</p>
 <p><strong>Q: One metric for the CEO, one for ranking team?</strong> CEO: weekly satisfied viewers. Ranking: share/save rate per 1,000 views with hide-rate guardrail.</p>
+<h2 id="deep-dive-sensitivity-failure-drills-and-operating-plan">Deep dive — sensitivity, failure drills and operating plan</h2>
+<h3 id="how-sensitive-is-the-north-star-to-its-own-definition">How sensitive is the north-star to its own definition?</h3>
+<p>Weekly satisfied viewers sounds robust until you vary the two knobs inside it: the 3+-days threshold and the satisfaction signal. The case's illustration gives \(800\text{M} \times 55\% = 440\text{M}\) north-star users. Tighten the activity bar to 4+ days and suppose only 42% of weekly viewers qualify on activity, with satisfaction unchanged: the north-star falls to about 336M without any real-world change — a 24% definitional swing that would swamp a quarter of genuine ranking gains. Loosen the satisfaction proxy instead, counting a like as sufficient positive signal, and suppose the satisfied share rises from 55% to 68%: the metric inflates to 544M, again with no behaviour change. The lesson is that definition governance matters as much as the definition: freeze the formula quarterly, version it, and backfill history whenever it changes.</p>
+<div class="math-display">\[\text{North-star} = \text{weekly viewers} \times P(\text{active} \geq 3 \text{ days}) \times P(\text{satisfied} \mid \text{active})\]</div>
+<p>A second sensitivity governs ship decisions. Change A in the case lifts watch time 3% while shares fall 5% and hides rise 8%. Whether that is truly bad depends on how predictive shares are of retention. Suppose each 1% share-rate decline predicts a 0.1% decline in 90-day retention, while each 1% watch-time gain predicts a 0.05% retention gain through habit: net retention effect is \(-0.5\% + 0.15\% = -0.35\%\), still a reject. But if share elasticity were only 0.02, the net flips to roughly \(+0.05\%\) and shipping becomes defensible. The break-even is where share elasticity equals about 0.03 given those watch-time assumptions — so the team should estimate that elasticity from holdout data rather than arguing from intuition, and pre-register the resulting trade-off weights before the next ranking launch review. The same logic applies to creator concentration: if the top 1% share of views rises from, say, 38% to 45% while median creator views fall, ecosystem supply risk should veto even a north-star-positive launch.</p>
+<h3 id="failure-drills">Failure drills</h3>
+<p>First failure mode: survey satisfaction drifts because response propensity changes — unhappy users answer more after a controversial ranking change — and the team chases a phantom decline. Detection: survey response rate moving more than 20% relative week-on-week, or divergence between survey satisfaction and behavioural proxies (share/save rate, hide rate) beyond their historical correlation band. Mitigation: weight responses by viewer segment, triangulate with hides and follows, and never gate a launch on survey movement alone. Second: creators game the satisfaction proxy by baiting shares and saves ("send this to someone who…"), inflating the north-star while genuine satisfaction stagnates. Detection: share rate rising while completion and follow-from-Reel fall, plus sampled human review flagging engagement-bait prevalence above an agreed ceiling, say 2% of recommended views. Mitigation: down-rank bait patterns, cap the contribution of any single signal in the satisfied definition, and rotate audit samples. Third: teen guardrails breach quietly inside a rising global average — late-night teen sessions climb while adult metrics improve. Detection: teen-segment dashboards with hard thresholds, for example late-night session share up 1 point quarter-on-quarter. Mitigation: ranking and notification mitigations for teen accounts ship before further growth experiments, regardless of north-star cost.</p>
+<h3 id="30-60-90-day-operating-plan">30-60-90 day operating plan</h3>
+<p>Days 0–30 (PM owns metric definitions; Data owns pipelines): publish the versioned metric tree with exact formulas, segment cuts (new/established, teen/adult, region), and the one-page launch-review template. Gate: every ranking experiment readout reports north-star, shares/saves per 1,000 views, hide rate, and median creator views by default. Days 31–60 (Ranking lead and Creator team): estimate share-to-retention elasticity from existing holdouts, set pre-registered guardrail thresholds, and launch sampled human review for borderline and bait prevalence. Gate: elasticity estimate with confidence interval presented at launch review; guardrail veto exercised or explicitly waived in writing at least once, proving it is real. Days 61–90 (PM with Policy and Monetisation): first quarterly definition review, long-term holdout readout on retention and incremental ad revenue, and creator-concentration report. Gate: holdout shows whether satisfied-viewer growth predicts 90-day retention better than watch time; if not, revise the north-star openly rather than defending it.</p>
+<h3 id="sources">Sources</h3>
+<ul>
+<li><a href="https://about.instagram.com/">Instagram official blog and product updates</a></li>
+<li><a href="https://transparency.meta.com/">Meta Transparency Center</a></li>
+</ul>
 <h2 id="scoring-rubric">Scoring rubric</h2>
 <p>Strong answers build a tree across viewers/creators/business, use distributions not just means, and give guardrails veto power. Weak answers list views, likes, and watch time.</p>
 <h2 id="60-90-second-closing">60–90 second closing</h2>
 <p>"Reels succeeds when viewers return satisfied, median creators grow, and advertisers pay for incremental attention — without harming teens or content quality. My north-star is weekly satisfied viewers: watching on three-plus days with strong positive signals like shares and saves, not just minutes watched. Under it, viewer inputs like completion and follow-from-Reel, creator inputs like median views and 90-day creator retention, and business metrics measured incrementally. Guardrails — hides, borderline prevalence, teen late-night use, creator concentration — can veto a launch. Hypothetically, a ranking change that lifts watch time 3% while shares fall and hides rise gets rejected. That discipline is the metric system's whole point."</p></article><nav class='pager'><a href='0013-swiggy-checkout-conversion-dropped-6-points.html'>&larr; Swiggy checkout conversion dropped 6 points</a><a class='next' href='0015-amazon-payment-success-fell-3-points-at-peak.html'>Amazon payment success fell 3 points at peak &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#deep-dive-sensitivity-failure-drills-and-operating-plan'>Deep dive — sensitivity, failure drills and operating plan</a><a class='toc-3' href='#how-sensitive-is-the-north-star-to-its-own-definition'>How sensitive is the north-star to its own definition?</a><a class='toc-3' href='#failure-drills'>Failure drills</a><a class='toc-3' href='#30-60-90-day-operating-plan'>30-60-90 day operating plan</a><a class='toc-3' href='#sources'>Sources</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

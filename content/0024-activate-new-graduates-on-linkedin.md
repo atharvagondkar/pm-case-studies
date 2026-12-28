@@ -84,6 +84,35 @@ Skill taxonomy and assessment systems, job matching for entry-level roles, scam 
 
 **Q: Retention after first job?** Transition moments: first-job celebration, new-colleague connections, skill growth paths — activation is the start, not the end.
 
+## Deep dive — sensitivity, failure drills and operating plan
+
+### Pricing the activation lift honestly
+
+The case values an activated graduate at a hypothetical \$6 in near-term annual revenue and lifts 30-day activation from $22\%$ to $32\%$ on 2M signups: $0.10 \times 2\text{M} = 200{,}000$ extra activated users, worth \$1.2M a year before lifetime effects. Two assumptions carry that number. Activation lift first: a $+5$-point outcome (27%) activates 100,000 extra graduates worth \$600k; a $+15$-point outcome (37%) activates 300,000 worth \$1.8M. Value per graduate second: at \$3 a year — plausible if fresher ad targeting and early Premium conversion disappoint — the base lift is worth only \$600k; at \$12, reflecting faster recruiter-product monetisation once they are employed, it is \$2.4M. The pair that should worry you is $+5$ points at \$3: \$300k a year, which would not fund a serious campus-partnerships team.
+
+Suppose onboarding, alumni seeding and scam screening cost a hypothetical \$720k a year to run for this cohort. Break-even activation lift is:
+
+$$\Delta a^{*} = \frac{720{,}000}{2\text{M} \times 6} = 6\ \text{percentage points}$$
+
+So the programme must reach at least $28\%$ activation at \$6 value — or $34\%$ if value is really \$3 — before it beats spending the same money on generic member acquisition. Below that threshold the recommendation flips: keep the cheap profile builder and safety screening, but cut campus workshops and employer-supply partnerships, because their fixed costs are what the lift fails to cover. Note the asymmetry: lifetime value argues for patience, yet the 6-month retention read, not the 30-day activation headline, is what validates the \$6 assumption.
+
+### Failure drills
+
+- **Scam jobs poison a campus.** A fake employer charging "training fees" extracts money from freshers at one college; placement cells warn the next batches. Detection: scam reports above 2 per 1,000 entry-level applications, or any verified fee-demand report from a partner campus. Response: immediate employer takedown, proactive warning to every applicant who engaged, and a pause on that college's acquisition campaign until Trust & Safety clears the employer list — growth spend into a distrusted campus is wasted.
+- **Applications into a void.** Activation rises, but entry-level supply is thin in arts/commerce fields, so graduates apply, hear nothing, and churn feeling rejected. Detection: application-to-response rate below 10% within 14 days for a field/college-tier cell. Mitigation: throttle job prompts in that cell, substitute alumni conversations and skill courses, and redirect employer partnerships to fields with real fresher demand before re-opening prompts.
+- **Alumni seeding becomes spam.** One-tap connects flood recent alumni, who start ignoring or reporting requests, destroying the highest-response channel. Detection: alumni connection-acceptance rate falling below 25% or spam complaints above 1% of invitations. Rollback: cap invitations per graduate per week, require the personalised note, and rank suggestions by shared course/project rather than college alone.
+
+### 30-60-90 from graduation season
+
+- **Days 0–30.** PM and Design ship the project-to-skills profile builder with peer-visibility controls; Data defines activation cohorts by college tier and field. Gate: profile completion among new graduates up 10 points versus control, with zero fabricated-content complaints upheld.
+- **Days 31–60.** Eng lead launches alumni/classmate seeding with invitation caps; Trust & Safety Ops staffs fresher-scam review with a 24-hour takedown SLA; Partnerships signs placement cells and fresher employers. Gate: 30-day activation at or above 28% (the break-even line) and scam reports under 2 per 1,000 applications.
+- **Days 61–90.** PM reads 6-month-retention proxies (profile views, responses, second application) and employer response rates; Legal reviews recruiter outreach rules for students. Gate: application-to-response at least 15% in target fields; cells below 10% lose paid acquisition until supply is fixed.
+
+### Sources
+
+- [LinkedIn official site](https://www.linkedin.com/) — the platform whose graduate activation is being designed.
+- [About LinkedIn](https://about.linkedin.com/) — company background on its member and employer ecosystem.
+
 ## Scoring rubric
 
 Strong answers manufacture early wins, seed alumni network, ensure real entry-level job supply, and fight scams. Weak answers propose profile-completion gamification alone.

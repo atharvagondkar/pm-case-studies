@@ -95,6 +95,29 @@ At 50 banks, customer-cloud operations need automation: fleet management across 
 
 **Exit plan if we are acquired/fail.** Source-code escrow for on-prem/customer-cloud, data export in open formats, 12-month run-off support clause. Banks ask; having the answer wins deals.
 
+## Deep dive — sensitivity, failure drills and operating plan
+
+Customer-cloud is the swing decision, so vary its close rate. The pipeline holds 13 banks requiring it at \$900k ARR. At the assumed $25\%$ close rate that is about 3.25 banks and \$2.9M ARR. At $15\%$ — if bank security reviews stall — it is $13 \times 0.15 \approx 1.95$ banks and roughly \$1.76M ARR, still above SaaS-only's \$1.8M total when combined with mid-tier wins. At $35\%$, it is 4.55 banks and about \$4.1M ARR. Against this, the adapter build is two engineers for two quarters; at a hypothetical \$150k loaded cost per engineer-quarter, that is \$600k. Contribution per customer-cloud bank is $\$900\text{k} - \$220\text{k} = \$680\text{k}$ a year, so the build pays back with under one bank-year of contribution. The flip condition is therefore about close rate, not build cost:
+
+$$13 \times p \times \$680\text{k} = \$600\text{k} \;\Rightarrow\; p \approx 6.8\%$$
+
+**Break-even: customer-cloud is worth building if the close rate on those 13 banks exceeds roughly 7%; below that, stay SaaS-only and revisit.** On-prem has the opposite profile. Support repriced to \$450k against \$380k COGS leaves only $15.6\%$ margin on support, and if field costs rise to \$550k — one extra dedicated engineer per two banks — support loses \$100k per bank per year even at the honest price. Year-one licence flatters this: $(\$1.2\text{M} + \$450\text{k} - \$380\text{k}) / \$1.65\text{M} \approx 77\%$ margin, which collapses at renewal. Any on-prem deal must therefore carry support-price indexation and a version cap, or the second year quietly eats the first.
+
+### Failure drills
+
+Drill one: a bank's change window slips repeatedly, leaving customer-cloud tenants two versions behind and a security patch unapplied. Detection: any tenant more than one version behind for over 45 days, or patch age above 30 days. Mitigation: contractual right to apply security patches outside windows, priced extended support beyond current-plus-one versions. Drill two: telemetry from customer-cloud accidentally includes document metadata that a bank auditor classifies as content. Detection: egress inspection or audit finding; treat any confirmed content in telemetry as Sev-1. Rollback: disable phone-home entirely for that tenant, disclose per contract within 24 hours, and ship a metadata allowlist with tests. Drill three: model updates degrade accuracy on a bank's specific document mix, and the bank blocks promotion, freezing them on an old model. Detection: validation-pack accuracy drop above one point on the bank's golden set. Mitigation: per-bank promotion gates with rollback to the prior model version, never a forced upgrade.
+
+### 30-60-90
+
+**Days 0–30 (PM, Eng lead, Legal):** deployment-mode decision documented, on-prem exception pricing and version cap approved, exit-plan and audit clauses templated. Gate: sales can quote all three modes from one price sheet with COGS-backed margins. **Days 31–60 (Eng lead, Security, PM):** customer-cloud adapter on one cloud first (EKS, Helm, Terraform), metadata-only telemetry with allowlist tests, validation pack for model promotion. Gate: a design-partner bank deploys in its account with data-plane egress verified at zero. **Days 61–90 (Ops, PM, Sales lead):** second cloud adapter, fleet drift detection, support runbooks per mode. Gate: blended gross margin on signed deals at or above $70\%$ and no on-prem deal signed below the \$450k support floor without executive sign-off.
+
+Document volume is a further sensitivity inside each mode. At 20M documents a year, a SaaS bank's inference and storage COGS could double the \$150k assumed, cutting margin from $75\%$ toward $50\%$ unless pricing has a per-document tier; at 2M documents, the same fixed support allocation makes customer-cloud look expensive relative to deal size. Mode pricing therefore needs a volume band, not a single ARR number, and the \$600k/\$900k/\$1.2M ladder should be quoted at a stated document volume with overage beyond it.
+
+### Sources
+
+- [AWS Compliance Programs — official overview of AWS compliance and audit resources](https://aws.amazon.com/compliance/)
+- [Microsoft Azure compliance documentation — official compliance offerings for Azure](https://learn.microsoft.com/en-us/azure/compliance/)
+
 ## Rubric
 
 Mode economics exhibit 30 · SaaS+BYOC standard, on-prem exception 30 · one-codebase architecture 20 · alternates 20.

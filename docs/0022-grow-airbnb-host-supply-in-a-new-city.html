@@ -4,6 +4,9 @@
 <title>Grow Airbnb host supply in a new city · PM Case Studies</title>
 <meta name="description" content="Product management case studies with detailed model solutions, alternates, follow-ups, traps and rubrics. Company numbers are hypothetical teaching data.">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
 </head><body data-prefix="">
 <header class="topbar">
@@ -77,7 +80,7 @@
 </ul></details></nav>
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
-<main><article><h1 id="grow-airbnb-host-supply-in-a-new-city">Grow Airbnb host supply in a new city</h1>
+<main><div id="progress"></div><nav class="crumbs"><a href="index.html">Home</a> &rsaquo; PM Cases &rsaquo; <span>Grow Airbnb host supply in a new city</span></nav><div class='page-meta'>PM Cases · 1,732 words · ~9 min read</div><article><h1 id="grow-airbnb-host-supply-in-a-new-city">Grow Airbnb host supply in a new city</h1>
 <blockquote>All figures below are hypothetical teaching numbers, not internal data.</blockquote>
 <h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
 <p>Grow Airbnb host supply in a new city. Objective: reach liquidity — enough quality listings in the right neighbourhoods that guests find and book — without buying low-quality supply that destroys trust. Constraints: local regulation (registration, night caps), housing politics, competitor presence, and host acquisition cost. Success: booked nights and guest conversion in target zones, with host retention and listing quality thresholds met.</p>
@@ -96,11 +99,44 @@
 <p><strong>Host segmentation.</strong> (1) Occasional hosts (spare room/second home): motivated by income, need trust, insurance, and easy onboarding. (2) Professional operators (5–50 units): motivated by occupancy and tools, need API/channel management and pricing data. (3) Boutique hotels/aparthotels: need distribution, bring instant quality supply. Each gets a different pitch, onboarding, and success metric; one generic "become a host" campaign underperforms all three.</p>
 <p><strong>Acquisition channels.</strong> Referrals from existing hosts in nearby cities, partnerships with property managers and relocation firms, local events and host meetups, targeted outreach to short-term-rental licence holders where public, and search/social ads with earnings calculators using honest local data (median, not top-decile, earnings). Incentives: first-booking bonus or professional photography for quality listings, paid on completed stays, not signups — paying for signups buys dormant, low-quality supply.</p>
 <p><strong>Onboarding and quality.</strong> Guided listing creation with photo standards, pricing suggestions from comparable listings, calendar sync, and regulatory registration built into flow (permit number fields, night-cap tracking, tax collection). First-booking support: co-host marketplace for hosts who want hands-off, cleaning partners, and response-time coaching. Quality gates: listings below rating/response thresholds lose search prominence; repeat safety issues remove supply.</p>
-<p><strong>Quantification (hypothetical).</strong> Acquire 1,500 active listings at blended CAC $180 (referrals cheaper, ads dearer) = $270,000. Each listing: 8 nights/month × $110 × 15% take ≈ $132/month revenue; payback ≈ 1.4 months per listing if occupancy holds. Sensitivity: if occupancy is 4 nights, payback doubles and host churn rises — earnings honesty in acquisition prevents the churn spiral. Track cohort host retention at 6 months and booked nights per listing, not listings created.</p>
+<p><strong>Quantification (hypothetical).</strong> Acquire 1,500 active listings at blended CAC \(180 (referrals cheaper, ads dearer) =\)270,000. Each listing: 8 nights/month × $110 × 15% take ≈ $132/month revenue; payback ≈ 1.4 months per listing if occupancy holds. Sensitivity: if occupancy is 4 nights, payback doubles and host churn rises — earnings honesty in acquisition prevents the churn spiral. Track cohort host retention at 6 months and booked nights per listing, not listings created.</p>
 <p><strong>Regulatory and community.</strong> Engage city authorities early, collect and remit taxes, enforce caps, share aggregated data, and position occasional hosts as the story — housing-affordability backlash targets professional conversion of long-term rentals. Supply growth that triggers a ban is negative growth.</p>
 <p><strong>First-year operating rhythm.</strong> Weekly: search-to-book conversion, booked nights per listing, host response and rating distribution by neighbourhood. Monthly: host cohort retention, earnings versus acquisition promises, regulatory compliance audit. Quarterly: neighbourhood expansion decisions based on failed-search demand, not host enthusiasm alone. A local host community manager who knows building societies, local events, and city officials is worth more than another acquisition channel. Supply quality compounds: early great stays produce reviews that make the next host easier to recruit.</p>
 <h2 id="diagram">Diagram</h2>
-<pre><code>[Demand map: searches, sold-out nights, price] -&gt; target neighbourhoods
+<figure class="diagram"><svg viewBox="0 0 860 414" role="img" aria-label="Diagram" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-arrowhead"/></marker></defs>
+<rect class="dg-node" x="14" y="14" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="38" text-anchor="middle">[Demand map: searches, sold-out nights, price]</text>
+<line class="dg-arrow" x1="406" y1="34" x2="454" y2="34" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="14" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="38" text-anchor="middle">target neighbourhoods</text>
+<line class="dg-arrow" x1="430" y1="58" x2="430" y2="92" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="98" width="388" height="50" rx="10"/>
+<text class="dg-text" x="208" y="119" text-anchor="middle">[Host segments: occasional / professional /</text>
+<text class="dg-text" x="208" y="136" text-anchor="middle">reluctant]</text>
+<line class="dg-arrow" x1="406" y1="123" x2="454" y2="123" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="103" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="128" text-anchor="middle">tailored pitch</text>
+<line class="dg-arrow" x1="430" y1="152" x2="430" y2="186" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="192" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="216" text-anchor="middle">[Channels: referrals, local partners, events]</text>
+<line class="dg-arrow" x1="406" y1="212" x2="454" y2="212" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="192" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="216" text-anchor="middle">onboarding + quality bar</text>
+<line class="dg-arrow" x1="430" y1="236" x2="430" y2="270" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="276" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="300" text-anchor="middle">[First bookings + host earnings proof]</text>
+<line class="dg-arrow" x1="406" y1="296" x2="454" y2="296" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="276" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="300" text-anchor="middle">retention of supply</text>
+<line class="dg-arrow" x1="430" y1="320" x2="430" y2="354" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="360" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="384" text-anchor="middle">[Regulatory/community licence]</text>
+<line class="dg-arrow" x1="406" y1="380" x2="454" y2="380" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="360" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="384" text-anchor="middle">payback ~1.4 months per listing</text>
+</svg>
+<details class="diagram-src"><summary>Text version</summary><pre><code>[Demand map: searches, sold-out nights, price] -&gt; target neighbourhoods
       |
       v
 [Host segments: occasional / professional / reluctant] -&gt; tailored pitch
@@ -112,7 +148,7 @@
 [First bookings + host earnings proof] -&gt; retention of supply
       |
       v
-[Regulatory/community licence] -&gt; payback ~1.4 months per listing</code></pre>
+[Regulatory/community licence] -&gt; payback ~1.4 months per listing</code></pre></details></figure>
 <h2 id="alternate-solutions">Alternate solutions</h2>
 <ul>
 <li><strong>Buy supply with large signup bonuses:</strong> wins listing count fast; loses on quality, dormancy, and host expectations when bonuses end.</li>
@@ -133,12 +169,26 @@
 <p><strong>Q: Competitor entrenched?</strong> Differentiate on guest quality, host tools, and insurance; target underserved neighbourhoods/segments first.</p>
 <p><strong>Q: Quality incident early?</strong> Fast removal, guest rebooking, transparent communication; early trust defines the market.</p>
 <p><strong>Q: When is the city "launched"?</strong> Search-to-book conversion and booked nights per listing near mature-city benchmarks for two consecutive months.</p>
+<h2 id="deep-dive-sensitivity-failure-drills-and-operating-plan">Deep dive — sensitivity, failure drills and operating plan</h2>
+<h3 id="sensitivity-payback-lives-and-dies-on-booked-nights">Sensitivity: payback lives and dies on booked nights</h3>
+<p>The case's unit economics — 1,500 listings at $180 blended CAC, each yielding $8 \times $110 \times 15\% \approx $132$/month, payback about 1.4 months — are unusually sensitive to occupancy because CAC is paid up front while revenue trickles. Halve occupancy to 4 booked nights and monthly revenue per listing falls to $66, stretching payback to about 2.7 months. Drop nightly price to $85 as well (supply growth itself pressures price) and revenue becomes $4 \times 85 \times 0.15 = $51$/month, payback roughly 3.5 months. Now add host churn: if 25% of acquired listings go dormant within six months, effective CAC per surviving listing rises to $180 / 0.75 = $240$, and at $51/month payback extends to about 4.7 months — before support, photography, and incentive costs.</p>
+<div class="math-display">\[\text{Payback (months)} = \frac{\text{CAC} / (1 - \text{dormancy})}{\text{nights} \times \text{price} \times \text{take rate}}\]</div>
+<p>The liquidity target is equally sensitive. Needing 12,000 booked nights/month requires 1,500 listings at 8 nights each, but 3,000 at 4 nights — double the acquisition budget ($540k rather than $270k) and double the neighbourhood-coverage problem. The flip thresholds follow: if early cohorts show under 5 booked nights per listing per month after 90 days, or six-month host retention below about 70%, the paid-acquisition-heavy plan stops clearing a sensible payback bar and the recommendation flips to slower, referral- and partnership-led growth concentrated in fewer neighbourhoods until conversion (the 2% to 3.5% search-to-book goal) proves demand depth. Conversely, if professional operators deliver 14 nights/month at $95, revenue per listing is about $200/month and even a $300 operator CAC pays back in six weeks — justifying a heavier professional mix despite the community-story cost, provided regulation allows it.</p>
+<h3 id="failure-drills">Failure drills</h3>
+<p>First, incentive-paid supply goes dormant or low-quality: listings created for first-booking bonuses, then calendars close. Detection: share of acquired listings with zero booked nights after 60 days above 20%, or response rate below 80% in new cohorts. Rollback: shift all incentive spend to completed-stay milestones, claw back photography subsidies for listings that never host, and pause the worst-performing acquisition channel. Second, regulatory backlash: professional conversion of long-term rentals triggers housing-affordability coverage and the city proposes registration caps or a night limit mid-launch. Detection: permit-application rejection rates, council agenda monitoring by the local policy lead, and share of supply from multi-unit operators exceeding an agreed ceiling, say 35% of listings. Mitigation: cap professional share proactively, enforce registration and night-cap tracking in onboarding, share aggregated data with the city, and foreground occasional-host stories. Third, quality incidents in a thin market destroy trust disproportionately: a few safety or cleanliness failures dominate early reviews because volume is low. Detection: rating distribution of first stays — alert if sub-4-star reviews exceed 8% of early stays or safety reports exceed a near-zero threshold. Mitigation: rapid removal and guest rebooking, pre-launch listing verification in the first neighbourhoods, and slower expansion until rating distribution matches mature-city benchmarks.</p>
+<h3 id="30-60-90-day-operating-plan">30-60-90 day operating plan</h3>
+<p>Days 0–30 (PM owns demand map and neighbourhood selection; Legal/Policy owns registration, tax, and cap requirements; Data owns failed-search analysis): launch zones chosen from search demand and conversion gaps, host-segment pitches and honest median-earnings calculators ready. Gate: regulatory requirements built into onboarding flow, target listings per neighbourhood set from booked-night maths. Days 31–60 (Growth/Ops own referrals, partnerships, and host meetups; Design owns onboarding and photo standards): acquire first cohorts with incentives on completed stays, co-host and cleaning partners live. Gate: at least 60% of acquired listings take a first booking within 45 days; response rates above 85%; search-to-book conversion moving from 2% toward 3%. Days 61–90 (PM with Finance and Community lead): cohort retention and earnings-versus-promise audit, neighbourhood expansion decision, professional-share check against the ceiling. Gate: booked nights per listing at or above 6/month trending to 8, host retention and rating distribution within mature-city ranges, payback recomputed with actual dormancy before scaling spend.</p>
+<h3 id="sources">Sources</h3>
+<ul>
+<li><a href="https://www.airbnb.com/help">Airbnb Help Centre</a></li>
+<li><a href="https://news.airbnb.com/">Airbnb Newsroom</a></li>
+</ul>
 <h2 id="scoring-rubric">Scoring rubric</h2>
 <p>Strong answers start from demand and liquidity maths, segment hosts, pay incentives on completed stays, and handle regulation. Weak answers propose ads and signup bonuses.</p>
 <h2 id="60-90-second-closing">60–90 second closing</h2>
 <p>"Supply growth starts with demand: where guests search, where conversion fails, and how many booked nights liquidity requires. Hypothetically, 12,000 booked nights a month at eight nights per listing means about 1,500 active quality listings in the right five neighbourhoods — not 10,000 dormant signups. I would segment occasional hosts, professional operators, and boutique properties, acquire through referrals and partnerships, pay incentives on completed stays, and build registration, tax, and night-cap compliance into onboarding. At $180 blended acquisition cost and roughly $132 monthly revenue per listing, payback is about six weeks if occupancy holds. Judge success by booked nights, guest conversion, and host retention."</p></article><nav class='pager'><a href='0021-pinterest-organic-acquisition-fell-25.html'>&larr; Pinterest organic acquisition fell 25%</a><a class='next' href='0023-retain-hotstar-users-after-ipl-season.html'>Retain Hotstar users after IPL season &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#deep-dive-sensitivity-failure-drills-and-operating-plan'>Deep dive — sensitivity, failure drills and operating plan</a><a class='toc-3' href='#sensitivity-payback-lives-and-dies-on-booked-nights'>Sensitivity: payback lives and dies on booked nights</a><a class='toc-3' href='#failure-drills'>Failure drills</a><a class='toc-3' href='#30-60-90-day-operating-plan'>30-60-90 day operating plan</a><a class='toc-3' href='#sources'>Sources</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

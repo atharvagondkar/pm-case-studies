@@ -4,6 +4,9 @@
 <title>Duolingo for shift workers · PM Case Studies</title>
 <meta name="description" content="Product management case studies with detailed model solutions, alternates, follow-ups, traps and rubrics. Company numbers are hypothetical teaching data.">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
 </head><body data-prefix="">
 <header class="topbar">
@@ -77,7 +80,7 @@
 </ul></details></nav>
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
-<main><article><h1 id="duolingo-for-shift-workers">Duolingo for shift workers</h1>
+<main><div id="progress"></div><nav class="crumbs"><a href="index.html">Home</a> &rsaquo; PM Cases &rsaquo; <span>Duolingo for shift workers</span></nav><div class='page-meta'>PM Cases · 1,828 words · ~9 min read</div><article><h1 id="duolingo-for-shift-workers">Duolingo for shift workers</h1>
 <blockquote>All figures below are hypothetical teaching numbers, not internal data.</blockquote>
 <h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
 <p>Design Duolingo for shift workers — nurses, factory staff, drivers, retail and hospitality workers on rotating rosters. Objective: sustain a learning habit when "daily" is meaningless because sleep and work rotate. Constraints: sessions happen in break rooms and commutes, often offline and one-handed; streak mechanics currently punish exactly this user; no employer integration assumed in v1. Success is weekly learning consistency and D30/D90 retention, not an unbroken calendar streak.</p>
@@ -98,7 +101,33 @@
 <p><strong>Quantification (hypothetical).</strong> Suppose 4M monthly users self-identify irregular schedules and their D30 retention is 18% versus 27% for regular-schedule users. If wake-cycle streaks plus roster reminders lift D30 by 4 points for the 50% who enable them, that retains 4M × 0.5 × 0.04 = 80,000 extra users at D30 per cohort month. At a hypothetical 6% Super conversion and $7/month, that is roughly 4,800 subscribers and ~$400k annual revenue per monthly cohort, compounding as cohorts stack. Sensitivity: if lift is only 1.5 points, still 30,000 retained — the feature is cheap (scheduling logic, not content), so even small lifts clear the bar. Experiment: randomise among irregular-schedule users; primary metric D30 retention; guardrails notification opt-out rate and sleep-window violations (target zero).</p>
 <p><strong>Motivation design.</strong> Leagues currently reward daily grinders; add opt-in "shift leagues" ranked by weekly XP with rest days neutral, and celebrate "4 weeks consistent" milestones. Copy acknowledges reality: "Night shift done. Two minutes before sleep?" beats "Don't break your streak!"</p>
 <h2 id="diagram">Diagram</h2>
-<pre><code>[Shift roster / wake time] -&gt; wake-cycle day boundary (not midnight)
+<figure class="diagram"><svg viewBox="0 0 860 320" role="img" aria-label="Diagram" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-arrowhead"/></marker></defs>
+<rect class="dg-node" x="14" y="14" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="38" text-anchor="middle">[Shift roster / wake time]</text>
+<line class="dg-arrow" x1="406" y1="34" x2="454" y2="34" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="14" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="38" text-anchor="middle">wake-cycle day boundary (not midnight)</text>
+<line class="dg-arrow" x1="430" y1="58" x2="430" y2="92" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="98" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="122" text-anchor="middle">[Roster-aware reminder]</text>
+<line class="dg-arrow" x1="406" y1="118" x2="454" y2="118" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="98" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="122" text-anchor="middle">2-5 min micro-session at break / commute</text>
+<line class="dg-arrow" x1="430" y1="142" x2="430" y2="176" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="182" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="206" text-anchor="middle">[Streak counts wake cycles]</text>
+<line class="dg-arrow" x1="406" y1="202" x2="454" y2="202" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="182" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="206" text-anchor="middle">freeze for roster flips, no guilt copy</text>
+<line class="dg-arrow" x1="430" y1="226" x2="430" y2="260" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="266" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="290" text-anchor="middle">[Measure D30 by schedule type]</text>
+<line class="dg-arrow" x1="406" y1="286" x2="454" y2="286" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="266" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="290" text-anchor="middle">employer cohorts only if habit holds</text>
+</svg>
+<details class="diagram-src"><summary>Text version</summary><pre><code>[Shift roster / wake time] -&gt; wake-cycle day boundary (not midnight)
       |
       v
 [Roster-aware reminder] -&gt; 2-5 min micro-session at break / commute
@@ -107,7 +136,7 @@
 [Streak counts wake cycles] -&gt; freeze for roster flips, no guilt copy
       |
       v
-[Measure D30 by schedule type] -&gt; employer cohorts only if habit holds</code></pre>
+[Measure D30 by schedule type] -&gt; employer cohorts only if habit holds</code></pre></details></figure>
 <h2 id="alternate-solutions">Alternate solutions</h2>
 <ul>
 <li><strong>Employer-sponsored cohorts (hospital/factory teams):</strong> wins on distribution and social accountability; loses on sales cycles, privacy concerns about employer visibility, and excludes gig workers.</li>
@@ -128,12 +157,31 @@
 <p><strong>Q: Won't wake-cycle streaks be gamed?</strong> Anchor changes limited to once per week; XP caps per wake cycle already limit farming, and gaming a language streak harms only the gamer.</p>
 <p><strong>Q: What about content relevance?</strong> Later, occupational vocabulary packs (healthcare, hospitality) — but habit mechanics first, since content cannot help churned users.</p>
 <p><strong>Q: Success metric if DAU falls?</strong> Weekly active learners and D90 retention; DAU can dip as rest days legitimise days off while retention rises — agree this with leadership before launch.</p>
+<h2 id="deep-dive-sensitivity-failure-drills-and-operating-plan">Deep dive — sensitivity, failure drills and operating plan</h2>
+<h3 id="how-small-can-the-retention-lift-be">How small can the retention lift be?</h3>
+<p>The case's arithmetic is forgiving, but only up to a point worth naming. Base: 4M irregular-schedule monthly users, 50% enable wake-cycle streaks and roster reminders, D30 retention lifts 4 points, so extra retained learners per cohort month are \(4\text{M} \times 0.5 \times 0.04 = 80{,}000\). At 6% Super conversion and $7/month, that cohort is worth $80{,}000 \times 0.06 \times 84 \approx $403{,}000$ annualised. Alternative one: enablement is the weak link — only 25% of nurses, drivers, and retail staff bother setting a sleep window — so retained learners halve to $4\text{M} \times 0.25 \times 0.04 = 40{,}000$, about $202,000 annualised. Alternative two: enablement holds at 50% but the lift is 1.5 points rather than 4, because roster chaos also kills motivation, not just streak accounting: \(4\text{M} \times 0.5 \times 0.015 = 30{,}000\) retained, roughly $151,000. A third sensitivity cuts conversion to 3% — shift workers may be price-sensitive — halving every revenue figure above while leaving the retention story intact.</p>
+<p>Suppose the full build (wake-cycle streak service, reminder windows, micro-session splitting, shift leagues) costs a hypothetical $250,000 a year to run and maintain. Annualised cohort value per retained learner is $0.06 \times 84 = $5.04$, so break-even needs $250{,}000 / 5.04 \approx 49{,}600$ extra retained learners per cohort month:</p>
+<div class="math-display">\[\text{enable rate} \times \text{lift} \geq \frac{49{,}600}{4{,}000{,}000} \approx 1.24\%\]</div>
+<p>At 50% enablement, the lift must be at least about 2.5 points; at a 4-point lift, enablement must reach about 31%. Below that frontier the recommendation flips in scope, not in direction: ship only the cheap, unambiguously humane pieces — never notify inside a declared sleep window, and rest-day framing — and defer leagues and micro-session re-architecture until enablement is proven. Note the asymmetry: sleep-window suppression is worth doing even at zero measured lift, because waking a post-night-shift nurse is a trust event, not a metric event.</p>
+<h3 id="failure-drills">Failure drills</h3>
+<p>Reminder fires during sleep anyway. Causes: roster flips from days to nights, the inferred wake anchor drifts, or a timezone change on a driving route. Detection: sleep-window violations logged by the pre-send check — target zero, page the team above 0.1% of sends — plus notification opt-out rate among enabled users rising more than 2 points in a week. Mitigation: a hard pre-send suppression check independent of the scheduler, one notification maximum per wake cycle, and immediate rollback to "reminders off unless re-confirmed" for any user whose anchor changed twice in a week.</p>
+<p>Wake-cycle gaming and streak inflation: users shift their anchor to rescue streaks, leagues fill with implausible XP, and regular-schedule users call it unfair. Detection: anchor changes clustering just before streak expiry, or shift-league XP distributions diverging from XP caps. Mitigation: anchor changes limited to once weekly (already in the design), XP caps per wake cycle enforced server-side, and leagues ranked on weekly consistency rather than raw XP.</p>
+<p>Micro-sessions fragment learning: 90-second units keep the ring moving but listening and speaking skills stall because speaking is always deferred. Detection: deferred-speaking backlog growing beyond, say, 20 exercises per active user, or unit-completion up while checkpoint pass rates fall. Mitigation: a weekly "private moment" prompt timed to days off, and rebalancing unit mix so deferred types cannot accumulate indefinitely.</p>
+<h3 id="30-60-90-days">30-60-90 days</h3>
+<p>Days 1–30 (PM and Data): identify irregular-schedule users by self-report at onboarding plus erratic session-time inference; baseline their D30 at the assumed 18% versus 27% and measure current sleep-window notification violations. Gate: cohort definition validated against a 500-user survey before any streak logic changes.</p>
+<p>Days 31–60 (Eng lead, Design): ship wake-cycle anchoring, sleep-window suppression with pre-send checks, and the week ring to a randomised half of the cohort. Gate: zero-tolerance violation rate under 0.1%, enablement at least 31% of those offered, notification opt-outs not worse than control.</p>
+<p>Days 61–90 (PM, Data, Lifecycle Marketing): read D30 lift against the 2.5-point break-even at observed enablement; add 90-second resumable units and offline break-mode packs only if the frontier is cleared. Report weekly active learners and D90 alongside DAU so leadership sees rest days as retention, not decline. If lift is real but enablement is low, invest in onboarding prompts at the 3 a.m. break moment rather than more mechanics.</p>
+<h3 id="sources">Sources</h3>
+<ul>
+<li><a href="https://www.duolingo.com/help/what-is-a-streak">Duolingo Help Center — What is a streak?</a></li>
+<li><a href="https://www.osha.gov/">Occupational Safety and Health Administration — worker safety and health</a></li>
+</ul>
 <h2 id="scoring-rubric">Scoring rubric</h2>
 <p>Strong answers redefine "day", fix notifications around sleep, shrink session units, and quantify retention lift. Weak answers add a night-mode theme and more freezes.</p>
 <h2 id="60-90-second-closing">60–90 second closing</h2>
 <p>"Shift workers do not lack motivation; Duolingo's calendar does. A streak that dies at midnight and a reminder that fires during post-night-shift sleep punish exactly the users with the least predictable days. I would anchor the streak to the wake cycle, replace daily perfection with a weekly goal and earned rest days, send at most one reminder per wake cycle outside declared sleep, and break lessons into 90-second resumable offline units. Hypothetically, lifting D30 retention four points for half of a 4M irregular-schedule cohort retains 80,000 extra learners per monthly cohort. Measure weekly consistency and D90 retention, and accept that healthy rest days may soften DAU while the habit survives."</p></article><nav class='pager'><a href='0003-google-maps-for-wheelchair-users.html'>&larr; Google Maps for wheelchair users</a><a class='next' href='0005-airbnb-for-30-night-remote-workers.html'>Airbnb for 30+ night remote workers &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#deep-dive-sensitivity-failure-drills-and-operating-plan'>Deep dive — sensitivity, failure drills and operating plan</a><a class='toc-3' href='#how-small-can-the-retention-lift-be'>How small can the retention lift be?</a><a class='toc-3' href='#failure-drills'>Failure drills</a><a class='toc-3' href='#30-60-90-days'>30-60-90 days</a><a class='toc-3' href='#sources'>Sources</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

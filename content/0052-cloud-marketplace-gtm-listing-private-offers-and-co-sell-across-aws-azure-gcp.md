@@ -105,6 +105,29 @@ At $100M ARR, marketplace operations (private-offer approvals, metering disputes
 
 **Security review for listing stalls.** Start reviews quarter-ahead; reuse SOC 2 evidence across clouds. Sequence listing work before co-sell promises.
 
+## Deep dive — sensitivity, failure drills and operating plan
+
+Private offers win on two numbers: the marketplace fee and the discount saving. The base case nets $\$150\text{k} \times 0.88 \times 0.97 \approx \$128\text{k}$ per enterprise deal against \$123k direct. Vary the fee first. At $5\%$, net is $\$150\text{k} \times 0.88 \times 0.95 = \$125.4\text{k}$, still ahead. At $8\%$, net falls to $\$121.4\text{k}$, behind direct. The fee at which the channel stops paying, holding the 12% discount, is:
+
+$$\$150\text{k} \times 0.88 \times (1-f) = \$123\text{k} \;\Rightarrow\; f \approx 6.8\%$$
+
+**Break-even: if marketplace fees rise above about 6.8% without a matching discount saving, private offers destroy value per deal and should be used only where commit burn-down is the customer's hard requirement.** Now vary the discount saving at the $3\%$ fee. If customers extract a 15% discount through marketplace instead of 12% — only three points saved versus direct's 18% — net is $\$150\text{k} \times 0.85 \times 0.97 \approx \$123.7\text{k}$, barely ahead. At a 16% discount, net is about \$122.2k and the route loses. Solving, the discount must stay below roughly $15.5\%$, i.e. at least 2.5 points of saving must survive negotiation. Win rate is the third lever: the assumed $+7$ points on 30 deals adds about two deals and \$256k net ARR; if win rate only improves by two points, that falls to roughly \$73k, and the co-sell FTE at \$180k loaded needs the sourced-pipeline term (\$300k ARR at ten opportunities and $20\%$ win rate) to carry the case.
+
+### Failure drills
+
+Failure one: AEs steer deals direct despite comp neutrality, because private offers add procurement steps they do not control. Detection: marketplace share of enterprise deals below $20\%$ in AWS-committed accounts after two quarters, or offer-creation cycle time above ten business days. Mitigation: partnerships team creates offers on the AE's behalf and cycle time becomes a tracked SLA. Failure two: a customer demands both commit burn-down and the full 18% direct discount, collapsing the discount saving below the 2.5-point floor. Detection: average private-offer discount drifting above $15\%$. Response: trade multi-year term or expansion commitments for discount, and walk the deal back to direct contracting if the floor breaks. Failure three: co-sell registrations are filed but cloud sellers never engage because the product does not drive consumption on their cloud. Detection: registered opportunities with no seller touch within 30 days above $50\%$. Mitigation: reposition around consumption attach, bring account intelligence to fewer, better-chosen accounts, and cut the target list.
+
+### 30-60-90
+
+**Days 0–30 (Partnerships lead, PM, Legal):** AWS listing and private-offer playbook, AE comp neutrality confirmed in writing, "buy via AWS?" check added to procurement stage. Gate: first private offer issued end-to-end in under ten business days. **Days 31–60 (Partnerships, Sales lead, Data):** ACE co-sell registration discipline, discount and win-rate reporting by route. Gate: average private-offer discount at or below $13\%$ and fee drag under $1.2\%$ of revenue. **Days 61–90 (Eng lead, Partnerships, PM):** Azure listing preparation and security review started a quarter ahead, fifteen target accounts aligned with Microsoft sellers. Gate: at least $25\%$ of enterprise ARR in AWS-committed accounts transacted via marketplace, on the path to $25\%$ of new ARR in 18 months.
+
+Cycle shortening deserves a number too, because it is easy to hand-wave. Pulling a \$128k net deal forward by 1.5 months at a hypothetical $12\%$ annual cost of capital is worth only about \$1.9k in present value — trivial beside the discount and win-rate effects. Its real value is forecast reliability and quarter-end attainment, not economics. That ordering matters in the room: defend private offers on discount saved and deals won, and treat faster procurement as a supporting benefit rather than the headline justification.
+
+### Sources
+
+- [AWS Marketplace — official marketplace for buying and selling software on AWS](https://aws.amazon.com/marketplace/)
+- [Google Cloud Marketplace — official marketplace for Google Cloud solutions](https://cloud.google.com/marketplace)
+
 ## Rubric
 
 Private-offer economics vs direct 35 · sequencing by commitment gravity 20 · co-sell and comp neutrality 25 · alternates 20.

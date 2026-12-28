@@ -80,6 +80,29 @@ Document OCR, liveness, and video KYC as orchestrated services with vendor failo
 
 **Q: Prevent recurrence?** Step-level alerts by device/vendor, canary vendor model updates, and release gates on KYC funnel.
 
+## Deep dive — sensitivity, failure drills and operating plan
+
+### Sensitivity: recovered users versus imported fraud
+
+The case estimates restoring liveness pass from 71% to 83% recovers about 41,000 verified users monthly: $500{,}000 \times 0.90 \times 0.93 \times 0.12 \times 0.81 \approx 40{,}700$. Vary the recovery: if guidance and threshold fixes only reach 78% liveness pass, recovered users fall to $500{,}000 \times 0.90 \times 0.93 \times 0.07 \times 0.81 \approx 23{,}700$ — still material, but the remaining gap then demands upload/OCR and video-connect work rather than more liveness tuning. Vary user value instead: at ₹2,400 first-year gross profit, 41,000 users are worth about ₹9.8 crore per cohort; if these marginal users — disproportionately low-end-device, low-connectivity — are worth only ₹1,200 in year one, value halves to roughly ₹4.9 crore, which changes how much assisted-KYC cost per user is justifiable but not whether the fix is worth doing.
+
+$$ \text{Recovered} = \text{starters} \times \prod \text{step pass rates} \times \Delta\text{liveness} $$
+
+The binding sensitivity is fraud. Suppose loosening liveness thresholds to hit 83% raises fraud incidence among newly verified users from 0.2% to 0.8%: on 41,000 recovered users that is about 246 extra fraud accounts monthly. If average fraud loss plus remediation is a hypothetical ₹40,000 per account, expected loss is roughly ₹98 lakh monthly — still below the ₹4.9–9.8 crore value range. The flip threshold: fraud cost would need to exceed about ₹12,000–24,000 per recovered user in expectation, e.g. fraud incidence near 3% at ₹40,000 loss, before loosening destroys value on pure economics. But regulatory and licence risk sit outside this arithmetic: a single audit finding on weakened verification can cost more than any cohort's profit, so compliance sign-off, not break-even maths, is the real gate. The honest statement is that economics favour recovery across plausible ranges, while compliance determines the permissible method.
+
+### Failure drills
+
+Drill one: the vendor silently ships another model update and liveness pass drops 5 points overnight on low-end Android devices. Detection: step pass rate alerting by device tier and vendor model version, paging if any major segment falls more than 3 points day-on-day. Rollback: pin the previous model version via the abstraction layer, route affected segments to video-KYC fallback, and invoke the contractual change-notice clause. Drill two: save-and-resume deep links leak or are phished, letting attackers resume someone else's KYC session. Detection: resume-link redemption from new devices/IPs, support reports, and fraud-team monitoring of resumed-session anomalies. Mitigation: short-lived signed links bound to device and phone OTP, with step-up verification on resume. Drill three: progressive KYC with limited accounts is abused for mule accounts at scale, because limits are set per account rather than per identity. Detection: clusters of limited accounts sharing device, address, or funding source; transaction patterns just under limits. Mitigation: identity-level velocity checks, lower limits until full verification, and compliance review of the progressive tier's abuse rate monthly — with a pre-agreed trigger, such as abuse above 1% of limited accounts, to suspend the tier.
+
+### 30-60-90 day operating plan
+
+Days 0–30 (PM owns funnel recovery; Compliance co-owns every threshold change; Data owns segment alerting): error-code and device-tier decomposition published, vernacular liveness guidance and retry-without-restart shipped, vendor version pinning in place. Gate: liveness pass at or above 78% with fraud catch rate unchanged within statistical noise. Days 31–60 (Eng lead owns on-device document quality checks and DigiLocker pre-fill; Ops owns video-KYC queue staffing): A/B guidance variants, callback slots for video KYC, false-reject sample review with compliance weekly. Gate: overall completion at or above 57%, manual-review overturn rate tracked, no segment (device tier, language) lagging the average by more than 8 points. Days 61–90 (PM with Compliance and Vendor Management): shadow-mode evaluation of the next vendor model before enforcement, progressive-KYC decision with abuse thresholds, audit-ready decision log. Gate: completion back above 60%, fraud and audit pass rates at baseline, and a regulator-ready summary of what changed and how monitoring responded.
+
+### Sources
+
+- [Reserve Bank of India](https://www.rbi.org.in/)
+- [Unique Identification Authority of India](https://uidai.gov.in/)
+
 ## Scoring rubric
 
 Strong answers decompose by step, separate abandonment from rejection, protect compliance, and quantify recovered users. Weak answers propose removing KYC steps.

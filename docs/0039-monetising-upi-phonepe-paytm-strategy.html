@@ -4,6 +4,9 @@
 <title>Monetising UPI: PhonePe/Paytm strategy · PM Case Studies</title>
 <meta name="description" content="Product management case studies with detailed model solutions, alternates, follow-ups, traps and rubrics. Company numbers are hypothetical teaching data.">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
 </head><body data-prefix="">
 <header class="topbar">
@@ -77,7 +80,7 @@
 </ul></details></nav>
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
-<main><article><h1 id="monetising-upi-phonepe-paytm-strategy">Monetising UPI: PhonePe/Paytm strategy</h1>
+<main><div id="progress"></div><nav class="crumbs"><a href="index.html">Home</a> &rsaquo; PM Cases &rsaquo; <span>Monetising UPI: PhonePe/Paytm strategy</span></nav><div class='page-meta'>PM Cases · 1,825 words · ~9 min read</div><article><h1 id="monetising-upi-phonepe-paytm-strategy">Monetising UPI: PhonePe/Paytm strategy</h1>
 <blockquote>All figures below are hypothetical teaching data, invented for this case.</blockquote>
 <h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
 <p>UPI payments are free for users and (for P2M) zero-MDR for merchants by policy. You run a leading UPI app with huge transaction volume and thin direct revenue. Build the monetisation strategy. Objective: revenue per monthly active user (MAU) from ₹8 to ₹25 in 3 years, without charging for UPI payments themselves. Constraints: NPCI market-share caps and interoperability mean users multi-home; trust is the brand; lending requires regulated partners.</p>
@@ -100,7 +103,42 @@
 <h2 id="recommendation">Recommendation</h2>
 <p>Monetise around the payment, never the payment: merchants pay for devices, software and credit; consumers pay (via partners) for credit, insurance and investments. Guardrails: payment success rate, complaint rate per 10k transactions, credit delinquency of sourced cohorts, ad opt-out rate. Report revenue/MAU and contribution/MAU, not GMV.</p>
 <h2 id="diagram">Diagram</h2>
-<pre><code>[UPI rail: 3B txn/mo, cost Rs0.35/txn, loses Rs2.50/MAU]
+<figure class="diagram"><svg viewBox="0 0 860 488" role="img" aria-label="Diagram" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-arrowhead"/></marker></defs>
+<rect class="dg-node" x="14" y="14" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="38" text-anchor="middle">[UPI rail: 3B txn/mo, cost Rs0.35/txn, loses Rs2.50/MAU]</text>
+<line class="dg-arrow" x1="430" y1="58" x2="430" y2="92" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="98" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="122" text-anchor="middle">merchant services: soundbox/POS/SaaS</text>
+<line class="dg-arrow" x1="406" y1="118" x2="454" y2="118" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="98" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="122" text-anchor="middle">&gt; Rs5.6/MAU</text>
+<line class="dg-arrow" x1="430" y1="142" x2="430" y2="176" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="182" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="206" text-anchor="middle">credit distribution (consumer+merchant)</text>
+<line class="dg-arrow" x1="406" y1="202" x2="454" y2="202" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="182" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="206" text-anchor="middle">Rs10.1/MAU</text>
+<line class="dg-arrow" x1="430" y1="226" x2="430" y2="260" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="266" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="290" text-anchor="middle">insurance + investments</text>
+<line class="dg-arrow" x1="406" y1="286" x2="454" y2="286" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="266" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="290" text-anchor="middle">&gt; Rs4.3/MAU</text>
+<line class="dg-arrow" x1="430" y1="310" x2="430" y2="344" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="350" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="374" text-anchor="middle">commerce + capped ads</text>
+<line class="dg-arrow" x1="406" y1="370" x2="454" y2="370" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="350" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="374" text-anchor="middle">&gt; Rs5.5/MAU</text>
+<line class="dg-arrow" x1="430" y1="394" x2="430" y2="428" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="434" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="458" text-anchor="middle">[Total ~Rs25.5/MAU vs Rs10.5 payment cost]</text>
+<line class="dg-arrow" x1="406" y1="454" x2="454" y2="454" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="434" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="458" text-anchor="middle">never charge for UPI itself</text>
+</svg>
+<details class="diagram-src"><summary>Text version</summary><pre><code>[UPI rail: 3B txn/mo, cost Rs0.35/txn, loses Rs2.50/MAU]
       |
       +-- merchant services: soundbox/POS/SaaS ----&gt; Rs5.6/MAU
       +-- credit distribution (consumer+merchant) -&gt; Rs10.1/MAU
@@ -108,7 +146,7 @@
       +-- commerce + capped ads -------------------&gt; Rs5.5/MAU
       |
       v
-[Total ~Rs25.5/MAU vs Rs10.5 payment cost] -&gt; never charge for UPI itself</code></pre>
+[Total ~Rs25.5/MAU vs Rs10.5 payment cost] -&gt; never charge for UPI itself</code></pre></details></figure>
 <h2 id="two-alternates-and-when-each-wins">Two alternates, and when each wins</h2>
 <div class='table-wrap'><table><thead><tr><th>Option</th><th>Maths</th><th>Wins when</th></tr></thead><tbody>
 <tr><td>Lobby for MDR on large merchants (0.3%)</td><td>P2M volume assumed ₹4T/month industry; our share 45% × 0.3% = ₹5.4B/month — dwarfs everything</td><td>Policy changes; until then it is a hope, not a strategy — keep lobbying, build the rest</td></tr>
@@ -128,12 +166,24 @@
 <p><strong>Why will merchants pay us vs their bank?</strong> Soundbox + instant settlement visibility + credit scored on their QR inflows. Banks sell accounts; we sell daily cash-flow tools. Churn data (assumed 1.8%/month with soundbox vs 4.5% QR-only) is the proof.</p>
 <p><strong>Credit losses spike in a downturn.</strong> Partners bear credit risk; our revenue is origination-based, so volume falls but no balance-sheet hole. Tighten eligibility cutoffs proactively — partner trust is the asset.</p>
 <p><strong>What if MDR returns?</strong> Treat as windfall: reinvest half into merchant pricing to gain share, bank half. Do not build fixed costs on policy-dependent revenue.</p>
+<h2 id="deep-dive-sensitivity-failure-drills-and-operating-plan">Deep dive — sensitivity, failure drills and operating plan</h2>
+<p>The ₹25.5 per MAU stack looks diversified until you notice credit is ₹10.1 of it — about 40% — and credit is the lever most exposed to partner appetite and the economic cycle. Halve consumer-loan disbursal from 1.2% of eligible users monthly to 0.6% and that lever falls from ₹4.3 to about ₹2.2 per MAU. Halve merchant-loan take-up similarly and ₹5.8 becomes ₹2.9. Together those two disappointments cut the stack to roughly ₹20.4 per MAU: still above the ₹10.5 payment cost, but the three-year target is missed and fixed costs must be covered from a thinner surplus. Soundbox penetration is the second swing factor. At 12.5% of 12M merchants instead of 25%, soundbox margin falls from ₹210M to ₹105M a month, about ₹1.05 per MAU, and — more importantly — the churn advantage assumed for soundbox merchants (1.8% versus 4.5% monthly) applies to half as many merchants, weakening merchant-credit scoring data too.</p>
+<p>Cost side next. If fully-loaded cost per transaction rises from ₹0.35 to ₹0.50 — fraud operations and dispute handling scaling super-linearly, as the case warns — payment cost per MAU at 30 transactions becomes \(30 \times 0.50 = 15\) rupees instead of ₹10.5. The stack must then achieve \(15 / 25.5 \approx 59\%\) of plan merely to cover the rail, versus \(10.5 / 25.5 \approx 41\%\) at base cost. That is the flip threshold in one line: below about 41% achievement of the lever stack at current costs, or below 59% if unit costs drift to ₹0.50, the app is subsidising payments without a path to contribution, and sequencing should change — merchant services and cost-per-transaction reduction first, consumer credit and ads deferred. Conversely, cost falling toward ₹0.22 lowers the bar to about 26% achievement, which is why infra efficiency is a monetisation lever, not an engineering nicety.</p>
+<div class="math-display">\[\text{Required stack achievement} = \frac{30 \times \text{cost per transaction}}{25.5}, \qquad \text{at } ₹0.35 \Rightarrow 41\%, \quad \text{at } ₹0.50 \Rightarrow 59\%\]</div>
+<p><strong>Failure drills.</strong> (1) <em>Credit conduct event:</em> sourced-cohort 90-day delinquency exceeds partner-agreed bands by 150 basis points, or mis-selling complaints per 10,000 loans double in a quarter; tighten EMI-to-inflow caps, pause the worst-performing sourcing segment, and show total cost of credit more prominently before partners tighten for you. (2) <em>Ad-load trust erosion:</em> payment share or success-rate perception drops while ad opt-outs climb above the budgeted cap; detection is opt-out rate plus transaction share among exposed users versus holdout, mitigation is cutting impressions back toward the ₹200M budget line rather than the ₹360M gross temptation. (3) <em>Merchant device economics rot:</em> soundbox churn rises above 2.5% monthly or device failure rates push net margin under ₹40 a month; renegotiate device and connectivity costs, and bundle soundbox with SaaS so the relationship is software, not hardware rental.</p>
+<p><strong>30-60-90.</strong> Days 0–30 (PM + Data + Risk): per-MAU contribution dashboard separating rail cost from each lever, credit cohort delinquency baselines with partners; gate is reporting contribution per MAU, not GMV, in the weekly review. Days 31–60 (Ops + Partnerships): soundbox and POS push to the highest-inflow QR merchants, merchant SaaS pilot with GST-report value proof; gates are soundbox penetration trending toward 25% and merchant churn gap visible between device and QR-only cohorts. Days 61–90 (PM + Legal + Compliance): consumer-credit eligibility tightening tools, insurance and SIP journeys with consent-first design, capped ad pilot with holdout; gates are complaint rate per 10,000 transactions flat, delinquency inside partner bands, and stack achievement tracking above the 41% rail-coverage line.</p>
+<p>Insurance and SIP trails are the only levers that compound without new selling: renewal commissions and a growing SIP book mean year-three revenue per MAU can rise even if monthly conversion stays flat. The sensitivity runs through persistency — if first-year insurance lapse rates are high, the ₹324M monthly figure at maturity never arrives because the renewal base keeps resetting. Persistency by cohort, not policies sold, is therefore the metric that decides whether this lever deserves more app surface.</p>
+<h3 id="sources">Sources</h3>
+<ul>
+<li><a href="https://www.npci.org.in/product/upi/about-upi">NPCI — UPI product overview</a></li>
+<li><a href="https://www.rbi.org.in/">Reserve Bank of India — official site</a></li>
+</ul>
 <h2 id="rubric">Rubric</h2>
 <p>Cost-base exhibit 20 · lever sizing per MAU 35 · sequencing and conduct guardrails 20 · alternates incl. MDR scenario 15 · scaling risks 10.</p>
 <h2 id="closing-60-90-seconds">Closing (60–90 seconds)</h2>
 <p>"UPI loses ₹2.50 per user a month at ₹0.35 a transaction, so the rail must be paid for by what surrounds it. Merchants will pay for soundboxes, POS, software and credit scored on their QR inflows — that is over ₹11 per MAU. Consumer credit, insurance and investments add roughly ₹9, commerce and capped ads the rest, reaching about ₹25 per MAU against ₹10.50 of payment cost. Charge for everything around the payment, never the payment itself, and guard trust like it is the balance sheet — because it is."</p></article><nav class='pager'><a href='0038-slack-s-response-to-microsoft-teams-bundling.html'>&larr; Slack's response to Microsoft Teams bundling</a><a class='next' href='0040-prioritise-a-fintech-quarter-3-squads-9-bets.html'>Prioritise a fintech quarter: 3 squads, 9 bets &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions-and-assumed-answers'>Clarifying questions — and assumed answers</a><a class='toc-2' href='#exhibit-1-the-cost-base-and-today-s-revenue-hypothetical'>Exhibit 1: the cost base and today's revenue (hypothetical)</a><a class='toc-2' href='#step-by-step-levers-sized'>Step-by-step levers, sized</a><a class='toc-2' href='#recommendation'>Recommendation</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#two-alternates-and-when-each-wins'>Two alternates, and when each wins</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-ups-with-answers'>Follow-ups, with answers</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#closing-60-90-seconds'>Closing (60–90 seconds)</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions-and-assumed-answers'>Clarifying questions — and assumed answers</a><a class='toc-2' href='#exhibit-1-the-cost-base-and-today-s-revenue-hypothetical'>Exhibit 1: the cost base and today's revenue (hypothetical)</a><a class='toc-2' href='#step-by-step-levers-sized'>Step-by-step levers, sized</a><a class='toc-2' href='#recommendation'>Recommendation</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#two-alternates-and-when-each-wins'>Two alternates, and when each wins</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-ups-with-answers'>Follow-ups, with answers</a><a class='toc-2' href='#deep-dive-sensitivity-failure-drills-and-operating-plan'>Deep dive — sensitivity, failure drills and operating plan</a><a class='toc-3' href='#sources'>Sources</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#closing-60-90-seconds'>Closing (60–90 seconds)</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

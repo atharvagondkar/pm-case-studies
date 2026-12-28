@@ -4,6 +4,9 @@
 <title>Payment outage during peak: incident leadership · PM Case Studies</title>
 <meta name="description" content="Product management case studies with detailed model solutions, alternates, follow-ups, traps and rubrics. Company numbers are hypothetical teaching data.">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
 </head><body data-prefix="">
 <header class="topbar">
@@ -77,7 +80,7 @@
 </ul></details></nav>
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
-<main><article><h1 id="payment-outage-during-peak-incident-leadership">Payment outage during peak: incident leadership</h1>
+<main><div id="progress"></div><nav class="crumbs"><a href="index.html">Home</a> &rsaquo; PM Cases &rsaquo; <span>Payment outage during peak: incident leadership</span></nav><div class='page-meta'>PM Cases · 1,845 words · ~9 min read</div><article><h1 id="payment-outage-during-peak-incident-leadership">Payment outage during peak: incident leadership</h1>
 <blockquote>All figures below are hypothetical teaching data, invented for this case.</blockquote>
 <h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
 <p>Peak sale day, 8:12pm. Payment success rate has fallen from 92% to 61% in 15 minutes. You are the product lead on incident duty. Lead the response: decisions, communications, trade-offs, and the follow-up. Objective: restore success rate, protect customers from double charges, preserve trust. Constraints: root cause unknown; a release went out at 6pm; the sale ends at midnight; support queues are exploding.</p>
@@ -102,7 +105,36 @@
 <p><strong>Next 48 hours:</strong> blameless postmortem with timeline; root cause (assumed: retry storm — new logic retried failed bank calls aggressively, saturating connection pool, cascading). Actions with owners/dates: retry budgets and circuit breakers, load test at 2x peak with failure injection, payment-method-level automatic traffic shifting to healthy rails, duplicate-debit reconciliation as a standing hourly job, release freeze windows before peak events, game-day rehearsal. Customer remediation report published internally: refunds completed, credits issued, complaint volume.</p>
 <p>Total incident cost estimate: GMV lost ~₹3.7M/min × 25 min ≈ ₹92M (partly recovered by sale extension, say net ₹55M), contribution ~₹10M, refunds are pass-through, goodwill credits ~₹0.24M (1,200 × ₹200), price extension ₹25M margin. Call it ~₹35M all-in — the number that justifies the prevention backlog.</p>
 <h2 id="diagram">Diagram</h2>
-<pre><code>[8:15 declare Sev-1] success 92% -&gt; 61%, GMV bleeding Rs3.7M/min
+<figure class="diagram"><svg viewBox="0 0 860 404" role="img" aria-label="Diagram" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-arrowhead"/></marker></defs>
+<rect class="dg-node" x="14" y="14" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="38" text-anchor="middle">[8:15 declare Sev-1] success 92%</text>
+<line class="dg-arrow" x1="406" y1="34" x2="454" y2="34" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="14" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="38" text-anchor="middle">61%, GMV bleeding Rs3.7M/min</text>
+<line class="dg-arrow" x1="430" y1="58" x2="430" y2="92" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="98" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="122" text-anchor="middle">[8:20 rollback decision]</text>
+<line class="dg-arrow" x1="406" y1="118" x2="454" y2="118" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="98" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="122" text-anchor="middle">flag off first, rollback second</text>
+<line class="dg-arrow" x1="430" y1="142" x2="430" y2="176" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="182" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="206" text-anchor="middle">[8:22 stop customer bleeding] duplicate-debit refunds, goodwill credit</text>
+<line class="dg-arrow" x1="430" y1="226" x2="430" y2="260" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="266" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="290" text-anchor="middle">[8:25 communicate] status page, support script, sale-price extension</text>
+<line class="dg-arrow" x1="430" y1="310" x2="430" y2="344" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="350" width="240" height="40" rx="10"/>
+<text class="dg-text" x="134" y="374" text-anchor="middle">[8:40 verify ~91.5%]</text>
+<line class="dg-arrow" x1="258" y1="370" x2="306" y2="370" marker-end="url(#ah)"/>
+<rect class="dg-node" x="310" y="350" width="240" height="40" rx="10"/>
+<text class="dg-text" x="430" y="374" text-anchor="middle">[9:30 stand down]</text>
+<line class="dg-arrow" x1="554" y1="370" x2="602" y2="370" marker-end="url(#ah)"/>
+<rect class="dg-node" x="606" y="350" width="240" height="40" rx="10"/>
+<text class="dg-text" x="726" y="374" text-anchor="middle">48-hr prevention backlog</text>
+</svg>
+<details class="diagram-src"><summary>Text version</summary><pre><code>[8:15 declare Sev-1] success 92% -&gt; 61%, GMV bleeding Rs3.7M/min
       |
       v
 [8:20 rollback decision] -&gt; flag off first, rollback second
@@ -114,7 +146,7 @@
 [8:25 communicate] status page, support script, sale-price extension
       |
       v
-[8:40 verify ~91.5%] -&gt; [9:30 stand down] -&gt; 48-hr prevention backlog</code></pre>
+[8:40 verify ~91.5%] -&gt; [9:30 stand down] -&gt; 48-hr prevention backlog</code></pre></details></figure>
 <h2 id="two-alternates-and-when-each-wins">Two alternates, and when each wins</h2>
 <div class='table-wrap'><table><thead><tr><th>Option</th><th>Maths</th><th>Wins when</th></tr></thead><tbody>
 <tr><td>Debug forward, no rollback</td><td>Preserves release features; each 15 min ≈ ₹10M contribution + duplicate debits</td><td>Failure clearly external (bank outage) and rollback itself is risky (schema migration)</td></tr>
@@ -135,12 +167,27 @@
 <p><strong>Media picks it up.</strong> Same facts as status page, one spokesperson, no speculation on cause until postmortem. Speed of honesty beats spin.</p>
 <p><strong>Gateway blames banks; banks blame us.</strong> Customer remediation does not wait for vendor attribution. Reconcile and refund first, settle liability later with logs.</p>
 <p><strong>What do you change Monday morning?</strong> Retry budgets, circuit breakers, hourly duplicate-debit reconciliation, peak release freeze — each with owner and date, reviewed in 2 weeks.</p>
+<h2 id="deep-dive-sensitivity-failure-drills-and-operating-plan">Deep dive — sensitivity, failure drills and operating plan</h2>
+<h3 id="what-the-bleed-rate-really-depends-on">What the bleed rate really depends on</h3>
+<p>The exhibit's ₹3.7M/minute assumes 9,400 attempts, a fall from \(92\%\) to \(61\%\), and ₹1,450 average order value. Recompute at two other success rates, holding attempts and basket fixed. At \(75\%\), lost orders are \(9{,}400 \times 0.17 = 1{,}598\) per minute, so GMV loss is \(1{,}598 \times ₹1{,}450 \approx ₹2.32\text{M}\) per minute and contribution loss at \(18\%\) is about ₹0.42M per minute. At \(45\%\) — plausible if the retry storm saturates the remaining bank connections — lost orders reach \(9{,}400 \times 0.47 = 4{,}418\) per minute, GMV loss ₹6.41M per minute, contribution loss ₹1.15M per minute. The decision to flag off rather than debug forward for 15 minutes can be priced as an expected-value bet:</p>
+<div class="math-display">\[E[\text{wait}] \approx p \times 15 \times ₹0.67\text{M}, \qquad p^{*} = \frac{₹3\text{M}}{₹10\text{M}+₹3\text{M}} \approx 23\%\]</div>
+<p>Here ₹3M is a hypothetical cost of flagging off wrongly (losing the retry recovery benefit and re-enabling later), and \(p\) is the probability the 6pm release is the cause. <strong>Break-even: if the release is more than about 23% likely to be the culprit, flag off immediately; below that, a short diagnostic pause wins.</strong> Given UPI at 88% on the untouched path, \(p\) was plainly far above 23%. The duplicate-debit side is more fragile: at a \(0.5\%\) double-charge rate, 47 customers a minute are harmed; at \(2\%\) it is 188 a minute, and 25 minutes creates roughly 4,700 refunds plus ₹0.94M in ₹200 credits — at that rate, disabling card retries entirely, not merely the new logic, becomes correct even at some conversion cost.</p>
+<h3 id="pre-mortem-three-ways-the-recovery-fails">Pre-mortem: three ways the recovery fails</h3>
+<p>First, flag-off does not restore success because the connection pool is already exhausted and drains slowly. Detection: card success still below \(75\%\) five minutes after flag-off, or pool wait-queue depth not falling. Mitigation: shed load by capping checkout attempts, shift prominence to UPI, and restart the saturated service tier in rotation. Second, refunds miss a cohort because gateway logs and order records use different identifiers for netbanking. Detection: debited-but-no-order reconciliation finds more than 0.1% unmatched after the midnight batch, or support contacts mentioning debits exceed 200 in an hour. Rollback step: freeze the "all refunded" message, run a second reconciliation keyed on bank reference numbers, and proactively SMS that cohort. Third, the 2am sale extension creates a second peak that re-triggers failure. Detection: attempts above 11,000 per minute with success slipping below \(88\%\). Mitigation: stagger extension messaging by region and pre-scale payment services before announcing.</p>
+<h3 id="operating-plan">Operating plan</h3>
+<p><strong>Days 0–30 (Eng lead, PM):</strong> retry budgets and circuit breakers per bank, hourly duplicate-debit reconciliation as a standing job, pre-authorised goodwill budget. Gate: game-day at 1.5x peak with injected bank latency keeps success above \(88\%\) and duplicates at zero. <strong>Days 31–60 (Data, Ops):</strong> payment-method health dashboard with automatic rail-shifting recommendations, support scripts tied to live success by method. Gate: rail shift executed in under five minutes in rehearsal; refund SLA of 24 hours met for 99% of cases. <strong>Days 61–90 (PM, Eng lead, Legal):</strong> peak release-freeze policy, error-budget rules, vendor liability review with gateway logs. Gate: load test at 2x forecast peak passed, postmortem actions 100% closed or explicitly re-dated by owners, and a second game-day run without Sev-1 declaration.</p>
+<p>One more sensitivity matters for the sale extension: it costs an estimated ₹25M of margin, which equals roughly 37 minutes of contribution bleed at ₹0.67M a minute. If recovery had instead taken until 9:30 with success stuck near \(61\%\), the extension would have been cheap insurance; because success recovered by 8:40, its value is mostly goodwill and recovered carts. Track extension redemption separately — carts created before midnight completing by 2am — so next peak's extension decision uses observed recovery, not a guess made mid-incident.</p>
+<h3 id="sources">Sources</h3>
+<ul>
+<li><a href="https://www.npci.org.in/">National Payments Corporation of India — official site for UPI and retail payment systems</a></li>
+<li><a href="https://www.rbi.org.in/">Reserve Bank of India — official site of India's central bank and payment-system regulator</a></li>
+</ul>
 <h2 id="rubric">Rubric</h2>
 <p>Impact sizing under pressure 20 · mitigation-before-diagnosis decisions 30 · customer comms and remediation 25 · postmortem/prevention 15 · alternates 10.</p>
 <h2 id="closing-60-90-seconds">Closing (60–90 seconds)</h2>
 <p>"At ₹3.7M of GMV bleeding a minute, the first job is mitigation, not diagnosis. The release correlation and healthy UPI path pointed at the new retry logic, so: flag it off in two minutes, stop auto-retries to prevent duplicate debits, tell customers plainly what is broken and that refunds are automatic, and extend the sale. Success recovered to about 91% within the half hour. Then the real work: reconcile every debited-but-unordered transaction proactively, and fix retry budgets, circuit breakers and peak release freezes so the next failure is a blip, not a war-room."</p></article><nav class='pager'><a href='0044-build-vs-buy-recommendation-engine.html'>&larr; Build vs buy: recommendation engine</a><a class='next' href='0046-growth-design-vs-legal-consent-and-dark-patterns.html'>Growth design vs legal: consent and dark patterns &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions-asked-in-the-first-five-minutes'>Clarifying questions — asked in the first five minutes</a><a class='toc-2' href='#exhibit-1-impact-sizing-live-hypothetical'>Exhibit 1: impact sizing, live (hypothetical)</a><a class='toc-2' href='#recommendation-leadership-minute-by-minute'>Recommendation: leadership, minute by minute</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#two-alternates-and-when-each-wins'>Two alternates, and when each wins</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-ups-with-answers'>Follow-ups, with answers</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#closing-60-90-seconds'>Closing (60–90 seconds)</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions-asked-in-the-first-five-minutes'>Clarifying questions — asked in the first five minutes</a><a class='toc-2' href='#exhibit-1-impact-sizing-live-hypothetical'>Exhibit 1: impact sizing, live (hypothetical)</a><a class='toc-2' href='#recommendation-leadership-minute-by-minute'>Recommendation: leadership, minute by minute</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#two-alternates-and-when-each-wins'>Two alternates, and when each wins</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-ups-with-answers'>Follow-ups, with answers</a><a class='toc-2' href='#deep-dive-sensitivity-failure-drills-and-operating-plan'>Deep dive — sensitivity, failure drills and operating plan</a><a class='toc-3' href='#what-the-bleed-rate-really-depends-on'>What the bleed rate really depends on</a><a class='toc-3' href='#pre-mortem-three-ways-the-recovery-fails'>Pre-mortem: three ways the recovery fails</a><a class='toc-3' href='#operating-plan'>Operating plan</a><a class='toc-3' href='#sources'>Sources</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#closing-60-90-seconds'>Closing (60–90 seconds)</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

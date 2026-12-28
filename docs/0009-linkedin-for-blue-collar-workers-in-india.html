@@ -4,6 +4,9 @@
 <title>LinkedIn for blue-collar workers in India · PM Case Studies</title>
 <meta name="description" content="Product management case studies with detailed model solutions, alternates, follow-ups, traps and rubrics. Company numbers are hypothetical teaching data.">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
 </head><body data-prefix="">
 <header class="topbar">
@@ -77,7 +80,7 @@
 </ul></details></nav>
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
-<main><article><h1 id="linkedin-for-blue-collar-workers-in-india">LinkedIn for blue-collar workers in India</h1>
+<main><div id="progress"></div><nav class="crumbs"><a href="index.html">Home</a> &rsaquo; PM Cases &rsaquo; <span>LinkedIn for blue-collar workers in India</span></nav><div class='page-meta'>PM Cases · 1,776 words · ~9 min read</div><article><h1 id="linkedin-for-blue-collar-workers-in-india">LinkedIn for blue-collar workers in India</h1>
 <blockquote>All figures below are hypothetical teaching numbers, not internal data.</blockquote>
 <h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
 <p>Design LinkedIn for blue-collar workers in India — drivers, technicians, warehouse staff, retail and hospitality workers, domestic and care workers. Objective: trusted job matching and portable work identity for people whose hiring today runs on contractors, WhatsApp forwards, and word of mouth. Constraints: many users are on low-end Android phones, prefer Hindi/regional languages, have no CV or email habit, and employers range from households to large logistics firms. Success: verified placements retained at 90 days, not profile signups.</p>
@@ -99,7 +102,27 @@
 <p><strong>Portable benefits layer.</strong> Over time: digital wage record, insurance enrolment, skill-upgrade courses tied to wage jumps ("AC technician L2 earns ₹4,000/month more in your city"), and emergency advance partnerships — carefully regulated, never predatory lending.</p>
 <p><strong>Trust operations on the ground.</strong> Digital verification alone will not convince a worker who has been cheated by contractors, or an employer burned by no-shows. Partner with local worker collectives, unions, and training institutes whose endorsement transfers trust, and staff city-level support in the local language for disputes over wages, attendance, and joining. Publish placement and wage data by trade and city so workers can judge offers against market reality. Every rupee of wage transparency compounds: workers who trust the platform bring peers, which lowers acquisition cost more durably than advertising.</p>
 <h2 id="diagram">Diagram</h2>
-<pre><code>[Worker: phone-first profile] voice/vernacular, trade, location, wage floor
+<figure class="diagram"><svg viewBox="0 0 860 320" role="img" aria-label="Diagram" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-arrowhead"/></marker></defs>
+<rect class="dg-node" x="14" y="14" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="38" text-anchor="middle">[Worker: phone-first profile] voice/vernacular, trade, location, wage floor</text>
+<line class="dg-arrow" x1="430" y1="58" x2="430" y2="92" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="98" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="122" text-anchor="middle">[Matching without a feed]</text>
+<line class="dg-arrow" x1="406" y1="118" x2="454" y2="118" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="98" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="122" text-anchor="middle">nearby jobs by distance + shift + wage fit</text>
+<line class="dg-arrow" x1="430" y1="142" x2="430" y2="176" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="182" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="206" text-anchor="middle">[Employer: pay per joining] [Trust ops: ID, wage record, grievance]</text>
+<line class="dg-arrow" x1="430" y1="226" x2="430" y2="260" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="266" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="290" text-anchor="middle">[90-day retention check]</text>
+<line class="dg-arrow" x1="406" y1="286" x2="454" y2="286" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="266" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="290" text-anchor="middle">rehire loop + portable benefits layer</text>
+</svg>
+<details class="diagram-src"><summary>Text version</summary><pre><code>[Worker: phone-first profile] voice/vernacular, trade, location, wage floor
       |
       v
 [Matching without a feed] -&gt; nearby jobs by distance + shift + wage fit
@@ -108,7 +131,7 @@
 [Employer: pay per joining]     [Trust ops: ID, wage record, grievance]
       |
       v
-[90-day retention check] -&gt; rehire loop + portable benefits layer</code></pre>
+[90-day retention check] -&gt; rehire loop + portable benefits layer</code></pre></details></figure>
 <h2 id="alternate-solutions">Alternate solutions</h2>
 <ul>
 <li><strong>Agency/contractor digitisation only:</strong> wins on existing supply control; loses because contractor opacity and wage skimming are part of the problem.</li>
@@ -129,12 +152,31 @@
 <p><strong>Q: Women workers' safety?</strong> Verified employers, women-preferred job filters, safe-commute distance defaults, and escalation support in-language.</p>
 <p><strong>Q: Why would employers pay?</strong> Replacement guarantee, verified identity/skills, and faster joining than contractor channels; price against contractor commission.</p>
 <p><strong>Q: Moat versus job portals?</strong> Portable verified reputation and wage records that follow the worker across employers and cities.</p>
+<h2 id="deep-dive-sensitivity-failure-drills-and-operating-plan">Deep dive — sensitivity, failure drills and operating plan</h2>
+<h3 id="placement-rate-and-retained-hires-carry-the-model">Placement rate and retained hires carry the model</h3>
+<p>Base case: 300,000 registered workers across 3 cities and 5 trades, 25% monthly active seekers (75,000), 8% placed monthly gives \(75{,}000 \times 0.08 = 6{,}000\) placements, and at ₹2,500 average employer fee, revenue is ₹1.5 crore a month. Alternative one: placement rate is 4%, because wage expectations and commute distance mismatch more than expected. Placements halve to 3,000 and revenue to ₹75 lakh, while trust-operations costs — city support in local languages, employer verification, dispute handling — barely fall. Alternative two: placement holds but the fee clears at ₹1,500, the low end of the band, because households and small shops dominate early demand: revenue is \(6{,}000 \times 1{,}500 = ₹90\) lakh. Alternative three: only 15% of registered workers are active seekers in a month (45,000), since many register through an ITI drive before they are actually job-hunting; at 8% placement that is 3,600 placements and ₹90 lakh.</p>
+<p>Suppose city operations, verification, and support cost a hypothetical ₹60 lakh a month at this scale. Break-even placements at ₹2,500 are \(6{,}000{,}000 / 2{,}500 = 2{,}400\), a placement rate of:</p>
+<div class="math-display">\[\frac{2{,}400}{75{,}000} = 3.2\% \text{ of active seekers}\]</div>
+<p>At a ₹1,500 fee the required rate rises to about 5.3%. So the model flips on matching quality, not registrations: below roughly 3–5% monthly placement of active seekers, depending on fee mix, employer-pays revenue cannot fund the trust layer that makes the product different from a WhatsApp group. Retention is the second flip. With a 30-day replacement guarantee, an employer effectively pays \(2{,}500 / 0.70 \approx ₹3{,}571\) per hire retained at 90 days if retention is 70%, but \(2{,}500 / 0.50 = ₹5{,}000\) at 50% retention — at which point contractor channels look cheap again and rehire collapses. Worker acquisition must also stay under about ₹150: acquiring 300,000 workers at that cap costs ₹4.5 crore before a rupee of revenue, which is why ITI, NSDC-centre, union, and collective partnerships are not a channel preference but a solvency requirement.</p>
+<h3 id="failure-drills">Failure drills</h3>
+<p>Fake-employer fraud: listings harvest workers with advance-fee demands or send them across the city to nonexistent jobs, burning bus fare and trust. Detection: worker reports per 1,000 applications, advance-fee keyword flags, and interview no-show-by-employer rate; any verified advance-fee case triggers same-day takedown. Mitigation: verified employer identity before posting, wage-range sanity checks, no-fee rule stated in the worker's language on every job card, and human review before a flagged employer can post again.</p>
+<p>Wage and joining disputes: the wage paid differs from the wage shown, or attendance-verified joining is contested. Detection: dispute rate above 2% of placements, segmented by trade and employer type. Mitigation: wage, hours, and location locked into the offer record both sides confirm, in-language grievance support, and employer ratings visible to workers; roll back an employer's bulk-hiring privileges after repeat disputes.</p>
+<p>Women workers' safety failure: a placement involves unsafe commute timing or an unverified household employer. Detection: safety reports and early exits among women workers tracked as a first-class metric, not buried in overall retention. Mitigation: verified employers, women-preferred filters, safe-commute distance defaults, escalation support in-language, and immediate placement pause for any employer with a credible safety complaint pending review.</p>
+<h3 id="30-60-90-days">30-60-90 days</h3>
+<p>Days 1–30 (PM, City Ops, Legal): launch in 3 cities and 5 trades only; sign ITI/collective partnerships; define consent-based Aadhaar verification through authorised partners with data minimisation explained in Hindi and regional languages. Gate: employer verification and no-fee enforcement live before worker acquisition spend.</p>
+<p>Days 31–60 (Eng lead, Design, Data): ship phone-OTP vernacular profiles, wage/distance/rating job cards, one-tap or missed-call apply, and 48-hour employer response ranking. Gate: active-seeker share at least 20% of registered workers and placement rate trending above the 3.2% break-even.</p>
+<p>Days 61–90 (Ops, PM, Finance): read 90-day retention on early cohorts, publish placement and wage data by trade and city, and test replacement-guarantee pricing by trade. Gate: retention at or above 70% and worker acquisition cost under ₹150; expand trades only where density already produces matches.</p>
+<h3 id="sources">Sources</h3>
+<ul>
+<li><a href="https://www.nsdcindia.org/">National Skill Development Corporation</a></li>
+<li><a href="https://uidai.gov.in/">Unique Identification Authority of India</a></li>
+</ul>
 <h2 id="scoring-rubric">Scoring rubric</h2>
 <p>Strong answers are phone-first, vernacular, wage-transparent, employer-pays, and measured on retained placements. Weak answers translate LinkedIn's UI into Hindi.</p>
 <h2 id="60-90-second-closing">60–90 second closing</h2>
 <p>"Blue-collar hiring in India runs on contractors and WhatsApp forwards, and trust breaks on fake jobs, hidden wages, and experience that cannot be proved. I would build phone-OTP, vernacular, voice-friendly profiles with verified identity, skills, and employer references; show wage, distance, and employer rating before applying; charge employers per joining and workers nothing, ever. Hypothetically, 75,000 active seekers with an 8% monthly placement rate is 6,000 placements and about ₹1.5 crore monthly revenue at ₹2,500 per hire. Launch in three cities and five trades for density, acquire through ITIs and collectives, and judge success by 90-day retained placements."</p></article><nav class='pager'><a href='0008-zomato-for-office-lunch-groups.html'>&larr; Zomato for office lunch groups</a><a class='next' href='0010-youtube-that-parents-trust-for-kids-6-12.html'>YouTube that parents trust for kids 6–12 &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#deep-dive-sensitivity-failure-drills-and-operating-plan'>Deep dive — sensitivity, failure drills and operating plan</a><a class='toc-3' href='#placement-rate-and-retained-hires-carry-the-model'>Placement rate and retained hires carry the model</a><a class='toc-3' href='#failure-drills'>Failure drills</a><a class='toc-3' href='#30-60-90-days'>30-60-90 days</a><a class='toc-3' href='#sources'>Sources</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

@@ -4,6 +4,9 @@
 <title>Improve women's retention on Bumble · PM Case Studies</title>
 <meta name="description" content="Product management case studies with detailed model solutions, alternates, follow-ups, traps and rubrics. Company numbers are hypothetical teaching data.">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
 </head><body data-prefix="">
 <header class="topbar">
@@ -77,7 +80,7 @@
 </ul></details></nav>
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
-<main><article><h1 id="improve-women-s-retention-on-bumble">Improve women's retention on Bumble</h1>
+<main><div id="progress"></div><nav class="crumbs"><a href="index.html">Home</a> &rsaquo; PM Cases &rsaquo; <span>Improve women's retention on Bumble</span></nav><div class='page-meta'>PM Cases · 1,739 words · ~9 min read</div><article><h1 id="improve-women-s-retention-on-bumble">Improve women's retention on Bumble</h1>
 <blockquote>All figures below are hypothetical teaching numbers, not internal data.</blockquote>
 <h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
 <p>Improve women's retention on Bumble. Objective: retain women users by improving match quality, safety, and conversation burden — because in heterosexual dating markets, women's retention determines everyone's experience and the business. Constraints: Bumble's women-make-the-first-move positioning creates both differentiation and burden; safety failures are existential; growth tactics that flood women with low-quality attention backfire. Success: women's 30/90-day retention and quality conversations, with safety incident rates falling.</p>
@@ -100,7 +103,30 @@
 <p><strong>Measurement with care.</strong> Retention analysis must respect privacy and safety: aggregate reporting, no individual-level inference about dating behaviour shared beyond product need, and survey research conducted with consent and trauma-informed design. Segment by market and age band, because safety risks and norms differ; a global average can hide a market where harassment drives churn. Review safety metrics — report rate, repeat-offender removal time, verification adoption — alongside retention in the same forum, so growth decisions never trade against safety invisibly.</p>
 <p><strong>Product details that signal respect.</strong> Profile prompts that surface values and intent, photo guidelines that reduce unwanted attention, and controls over who can see distance or online status all shape daily experience. Small frictions for low-intent behaviour — rate limits on likes, prompts to personalise messages, warnings after reports — raise conversation quality without burdening genuine users. Test each change on women's retention and report rates first; male engagement is a guardrail, not the objective, in this programme.</p>
 <h2 id="diagram">Diagram</h2>
-<pre><code>[Women D30 retention 28% -&gt; 34%] on 4M monthly actives
+<figure class="diagram"><svg viewBox="0 0 860 404" role="img" aria-label="Diagram" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-arrowhead"/></marker></defs>
+<rect class="dg-node" x="14" y="14" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="38" text-anchor="middle">[Women D30 retention 28%</text>
+<line class="dg-arrow" x1="406" y1="34" x2="454" y2="34" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="14" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="38" text-anchor="middle">34%] on 4M monthly actives</text>
+<line class="dg-arrow" x1="430" y1="58" x2="430" y2="92" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="98" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="122" text-anchor="middle">[Match quality over quantity] + [lower first-move burden]</text>
+<line class="dg-arrow" x1="430" y1="142" x2="430" y2="176" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="182" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="206" text-anchor="middle">[Safety system: verification, reporting, fast enforcement]</text>
+<line class="dg-arrow" x1="430" y1="226" x2="430" y2="260" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="266" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="290" text-anchor="middle">[Onboarding expectations + respect-signalling details]</text>
+<line class="dg-arrow" x1="430" y1="310" x2="430" y2="344" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="350" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="374" text-anchor="middle">[Measure retention + safety together]</text>
+<line class="dg-arrow" x1="406" y1="370" x2="454" y2="370" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="350" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="374" text-anchor="middle">match liquidity for all</text>
+</svg>
+<details class="diagram-src"><summary>Text version</summary><pre><code>[Women D30 retention 28% -&gt; 34%] on 4M monthly actives
       |
       v
 [Match quality over quantity] + [lower first-move burden]
@@ -112,7 +138,7 @@
 [Onboarding expectations + respect-signalling details]
       |
       v
-[Measure retention + safety together] -&gt; match liquidity for all</code></pre>
+[Measure retention + safety together] -&gt; match liquidity for all</code></pre></details></figure>
 <h2 id="alternate-solutions">Alternate solutions</h2>
 <ul>
 <li><strong>Women-only events/community features:</strong> wins belonging and brand; loses if core match quality and safety remain broken.</li>
@@ -133,12 +159,35 @@
 <p><strong>Q: How do you measure conversation quality?</strong> Reply rate, conversation length, mutual rating prompts, and report rate — triangulated, privacy-respecting.</p>
 <p><strong>Q: Safety incident goes viral?</strong> Fast action on the account, support for the user, transparent communication, and systemic fix — not minimisation.</p>
 <p><strong>Q: Paid features harming women's experience?</strong> Audit boosts/superswipes impact on women's report and churn rates; cap or redesign if harmful.</p>
+<h2 id="deep-dive-sensitivity-failure-drills-and-operating-plan">Deep dive — sensitivity, failure drills and operating plan</h2>
+<h3 id="what-a-retained-woman-is-worth-and-when-the-maths-stops-helping">What a retained woman is worth, and when the maths stops helping</h3>
+<p>The case lifts women's D30 retention from \(28\%\) to \(34\%\) on 4M monthly actives: \(0.06 \times 4\text{M} = 240{,}000\) more retained women per cohort month, of whom \(8\%\) paying $15 a month gives $240{,}000 \times 0.08 \times 15 = $288\text{k}$ direct monthly revenue. Vary the retention lift: $+3$ points retains 120,000 women and $144k direct; \(+10\) points retains 400,000 and $480k. Vary paying conversion: at \(4\%\) the base lift yields $144k; at \(12\%\), $432k. The combined downside (\(+3\) points, \(4\%\) conversion) is $72k a month per cohort — real money, but it would not justify an expensive ranking rebuild on direct revenue alone; the case then rests entirely on male-side liquidity, which must be measured, not asserted.</p>
+<p>That gives the flip condition. If the quality-queue and safety programme costs a hypothetical $250k a month to run (moderation, verification, ranking work), direct revenue covers it only when:</p>
+<div class="math-display">\[\Delta r \times 4\text{M} \times 0.08 \times \$15 \geq \$250\text{k} \;\Rightarrow\; \Delta r \geq 5.2\ \text{points}\]</div>
+<p>Below about \(+5\) points of D30 lift at \(8\%\) conversion, the programme must prove at least $100k-plus a month of male retention/subscription value in the experiment, or the recommendation flips to the cheaper subset: safety visibility and report handling (which are obligations anyway) without the curated quality queue. Equally, if exit surveys show most churn is successful-relationship exits, the addressable lift shrinks — a \(+6\)-point target on a base where half the \(72\%\) churn is "good" means fixing a much larger share of bad-experience churn than the headline suggests.</p>
+<h3 id="failure-drills">Failure drills</h3>
+<ul>
+<li><strong>Quality queue reads as rejection.</strong> Capping daily matches makes women in thinner markets (smaller cities, older age bands) see near-empty queues and conclude nobody is there. Detection: sessions with zero quality-queue candidates above 15% in any market/age cell, or D7 retention in those cells falling 2 points versus control. Mitigation: market-adaptive queue size, widen distance/intent filters transparently with her consent, and never let the queue be emptier than the old feed for low-liquidity cells.</li>
+<li><strong>Constrained opening move recreates harassment.</strong> Men answering her prompt still send sexual or abusive openers at scale, and she now faces them without having chosen to start. Detection: report rate on opening messages above 1% of conversations, or block-before-reply rate rising 3 points in test versus control. Rollback: kill the format in that market immediately — safety guardrails outrank conversation-rate gains — and keep prompt-based icebreakers she initiates.</li>
+<li><strong>Verification theatre.</strong> Photo verification is adopted by genuine users but scammers pass with stolen photos, so the badge increases trust in exactly the wrong profiles. Detection: verified accounts' report rate not at least 30% below unverified, or romance-scam reports flat after rollout. Mitigation: add liveness checks, re-verify on photo change, and stop marketing the badge as "safe" until the data earns it.</li>
+</ul>
+<h3 id="30-60-90">30-60-90</h3>
+<ul>
+<li><strong>Days 0–30.</strong> PM and Research segment churn by exit reason (bad experience vs relationship vs no matches) per market; Data baselines report/block rates and time-to-first-quality-conversation. Gate: exit-reason mix known for the top five markets before any ranking change ships.</li>
+<li><strong>Days 31–60.</strong> Eng lead ships intent-enforced ranking and the quality queue as an A/B test; Trust &amp; Safety Ops cuts report-review time and surfaces safety tools pre-first-match; Design tests opening prompts. Gate: women's D30 retention trending at least \(+3\) points in test cells with report rate no worse than control.</li>
+<li><strong>Days 61–90.</strong> PM reads full D30/D90 retention, male match-rate guardrail and paying conversion; Legal/Policy reviews market-specific dating regulation for any first-move change. Gate: scale only cells clearing \(+5\) points D30 lift or proving equivalent male-side value; roll back cells where safety metrics degraded, regardless of retention.</li>
+</ul>
+<h3 id="sources">Sources</h3>
+<ul>
+<li><a href="https://support.bumble.com/hc/en-us/sections/28055531417501-Safety">Bumble Support — Safety</a> — Bumble's official safety guidance and reporting routes.</li>
+<li><a href="https://support.bumble.com/hc/en-us/articles/28537051467293-Our-safety-features">Bumble Support — Our safety features</a> — verification, Private Detector and block/report tooling.</li>
+</ul>
 <h2 id="scoring-rubric">Scoring rubric</h2>
 <p>Strong answers prioritise match quality, safety visibility, and first-move burden, quantify liquidity value, and distinguish good churn. Weak answers propose notifications and profile tips.</p>
 <h2 id="60-90-second-closing">60–90 second closing</h2>
 <p>"Women's retention is the dating marketplace: if women leave, liquidity and revenue follow. I would diagnose churn moments, then fix match quality with intent-enforced ranking and a curated quality queue, reduce first-move burden with prompts and constrained opening formats she controls, and make safety visible — verification, inappropriate-content detection, fast report handling, and date check-in tools. Hypothetically, lifting women's D30 retention from 28% to 34% on 4M monthly actives retains 240,000 more women per cohort, with male retention multiplying the value. Distinguish bad-experience churn from successful-relationship exits, and never buy growth by flooding women with low-quality attention."</p></article><nav class='pager'><a href='0025-increase-blinkit-order-frequency-without-discounts.html'>&larr; Increase Blinkit order frequency without discounts</a><a class='next' href='0027-netflix-pricing-tiers-for-india.html'>Netflix pricing tiers for India &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#deep-dive-sensitivity-failure-drills-and-operating-plan'>Deep dive — sensitivity, failure drills and operating plan</a><a class='toc-3' href='#what-a-retained-woman-is-worth-and-when-the-maths-stops-helping'>What a retained woman is worth, and when the maths stops helping</a><a class='toc-3' href='#failure-drills'>Failure drills</a><a class='toc-3' href='#30-60-90'>30-60-90</a><a class='toc-3' href='#sources'>Sources</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

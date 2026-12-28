@@ -87,6 +87,29 @@ Partner-dependency is a scaling risk class: every critical partner needs a fallb
 
 **Why not build our own quote engine from partner rate tables?** Rate tables change and underwriting rules are the partner's liability; stale-table quotes create mis-selling exposure. Revisit only with contractual rate-table guarantees.
 
+## Deep dive — sensitivity, failure drills and operating plan
+
+Option B's case depends on one behavioural number: conversion when the quote takes four hours instead of arriving instantly. The plan assumes $5\%$ against $9\%$ instant, on 120k quote starts a month at ₹1,800 commission. Stress it both ways. If four hours feels like abandonment and conversion falls to $3\%$, policies are $120{,}000 \times 0.03 = 3{,}600$ a month and revenue is $3{,}600 \times ₹1{,}800 = ₹6.48\text{M}$ a month. If the bank's in-app tracker and WhatsApp delivery keep intent warm and conversion reaches $7\%$, policies are 8,400 and revenue is ₹15.12M a month, close to the ₹19.4M full-launch figure. The real contest is B against switching insurer (Option D): D starts four weeks late, then earns $10{,}800 \times ₹1{,}400 = ₹15.12\text{M}$ a month, so over the ten-week window it operates about 1.5 months and collects roughly ₹22.7M, while B collects for 2.5 months minus ₹0.9M monthly ops cost. Setting them equal, with $c$ as B's conversion rate:
+
+$$2.5 \times (120{,}000 \times c \times ₹1{,}800 - ₹0.9\text{M}) = ₹22.7\text{M} \;\Rightarrow\; c \approx 4.6\%$$
+
+**Break-even: if file-based conversion falls below about 4.6%, switching to the second insurer wins within the delay window; above it, launching on files wins.** The assumed $5\%$ sits uncomfortably close to that line, which argues for measuring conversion in the first two weeks and keeping D warm. Turnaround is the lever: if the partner's file SLA slips from four to eight hours and conversion drops to a hypothetical $3.5\%$, revenue falls to ₹7.56M a month and D should trigger immediately.
+
+### Pre-mortem
+
+Failure one: files arrive but error codes are ambiguous, so 8% of applications stall silently and users see "processing" for days. Detection: applications older than eight hours without a quote above $2\%$ of daily volume, or manual-fix rate above the $0.5\%$ error budget. Mitigation: daily reconciliation file becomes hourly, ops console escalates by age, and affected users get a proactive status message with a named callback. Failure two: quote validity expires before users act, because a four-hour quote plus a day of deliberation outlives the partner's rate window. Detection: expired-quote rate above $15\%$ of quotes issued. Fix: negotiate a 72-hour validity window in the contract amendment and add one-tap re-quote. Failure three: the bank's front-line staff, briefed on "instant," keep promising instant quotes. Detection: complaint tags mentioning "instant" above 100 a week, or mystery-shopping failures. Rollback step: joint communication reset with the bank, updated scripts, and launch messaging pulled from any channel still saying instant.
+
+### 30-60-90
+
+**Days 0–30 (PM, Eng lead, Legal):** signed file-transfer SLA with error-code dictionary, shim built with idempotency keys and status states, honest "quotes in hours" marketing approved by compliance. Gate: end-to-end test files reconcile at $100\%$ for five consecutive days. **Days 31–60 (Ops, Data, PM):** launch, six-FTE exception desk, daily conversion and turnaround reporting against the $4.6\%$ break-even. Gate: conversion at or above $5\%$ and 95th-percentile turnaround under four hours, else trigger insurer D. **Days 61–90 (Eng lead, PM):** partner API shadow-mode comparison on live inputs, cutover only at $\geq 99.5\%$ quote match; shim retained as fallback. Gate: two weeks of shadow parity and a rehearsed fallback drill.
+
+Quote-start volume is the quieter sensitivity. The 120k monthly starts assume the bank promotes the launch inside its app as planned; if placement slips and starts fall to 80k, Option B at $5\%$ conversion yields $80{,}000 \times 0.05 \times ₹1{,}800 = ₹7.2\text{M}$ a month, and the break-even against switching rises because ops cost is fixed while revenue scales down. That makes bank placement — banner position, push permission, branch referral — a contractual deliverable to confirm this week, not a marketing detail to discover after launch.
+
+### Sources
+
+- [IRDAI — Insurance Regulatory and Development Authority of India, official regulator site](https://irdai.gov.in/)
+- [Reserve Bank of India — official site of the banking regulator](https://www.rbi.org.in/)
+
 ## Rubric
 
 Options costed incl. delay cost 30 · shim design with honesty/compliance 30 · partner management 20 · alternates 20.

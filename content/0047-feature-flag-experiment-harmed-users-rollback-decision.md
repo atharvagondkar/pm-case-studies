@@ -91,6 +91,31 @@ Feedback loops scale with the platform: ranking that rewards history concentrate
 
 **How long to re-test?** 14 days minimum, covering two weekly seller cycles; segment guardrails checked daily with auto-rollback.
 
+## Deep dive — sensitivity, failure drills and operating plan
+
+### Sensitivity: how good would orders have to be?
+
+The rollback rests on two uncertain numbers: the true overall orders lift (measured $+0.8\%$, not significant) and the depth of new-seller harm (orders $-14\%$ on ₹900M monthly feed GMV for that segment). Vary the orders lift first. At $+0.3\%$ on ₹30B monthly GMV, the gain is $0.003 \times ₹30\text{B} = ₹90\text{M}$ GMV, about ₹16M contribution at $18\%$. At $+2.0\%$, it is ₹600M GMV and roughly ₹108M contribution. Now vary harm: if the exploration quota only halves the new-seller order drop to $-7\%$, segment GMV loss is $0.07 \times ₹900\text{M} = ₹63\text{M}$ a month; if it restores impressions fully and the drop goes to $-2\%$, loss is ₹18M. The churn term dominates the long run: 1,200 extra seller exits a month at ₹180k lifetime GMV each is ₹216M of lifetime GMV destroyed per month of exposure, dwarfing one month's click gains. A compact flip condition:
+
+$$\text{Ship only if } \Delta\text{Orders}_{\text{overall}} \times ₹30\text{B} > \text{new-seller GMV loss} + \frac{₹216\text{M}}{12}$$
+
+**Break-even: with the quota halving harm to ₹63M and churn amortised at ₹18M a month, overall orders must lift by more than $(63+18)/30{,}000 \approx 0.27\%$ with a confidence interval excluding zero, and new-seller impressions must stay within $-5\%$.** The current model fails the second clause at $-31\%$ regardless of the first, which is why rollback, not a smaller ramp, is right today. Note also the South region: $-9\%$ conversion on $18\%$ of users is not a regional quirk to exclude, because the mechanism — new-seller density — exists everywhere.
+
+### Failure drills for the re-test
+
+Drill one: the 10% exploration quota restores impressions but the promoted new listings are low quality, so orders fall. Detection: new-seller impressions within $-5\%$ yet overall orders below $-0.5\%$ for three consecutive days at 25% ramp. Mitigation: rank within the quota by category-relative quality signals and shrink quota to $6\%$ rather than abandoning it. Drill two: established sellers game category-relative normalisation by listing in thin categories. Detection: category-switching rate among top sellers up more than $20\%$ week on week, or quota slots captured by sellers older than 90 days above $10\%$. Rollback: freeze category assignment for ranking purposes and audit. Drill three: guardrail dashboards lag, so a breach runs a full weekend before anyone acts. Detection: guardrail data freshness older than two hours. Mitigation: auto-rollback on stale guardrails, not only on breached ones — no data, no ramp.
+
+### Operating plan
+
+**Days 0–30 (PM, Data, Eng lead):** flag at 0%, ship exploration quota and decayed history features behind the flag, pre-register guardrails. Gate: offline replay shows new-seller impressions at or above $95\%$ of baseline. **Days 31–60 (Data, PM):** 14-day re-test at 5% then 25%, orders as primary metric, daily guardrail review. Gate: orders lift confidence interval excludes zero and South conversion within $-2\%$, else iterate, do not ramp. **Days 61–90 (Eng lead, Ops, PM):** ramp to 100% ahead of peak with auto-rollback armed; seller-communications playbook ready. Gate: two full weekly seller cycles at 100% with new-seller churn no worse than the $9\%$ monthly baseline.
+
+There is also a timing sensitivity the headline numbers hide. Peak season is six weeks away, and new sellers need those weeks to accumulate the very history the ranking rewards. A seller buried for the next month enters peak with thin click history, so the $-31\%$ impression drop compounds into peak rather than ending when the flag flips. Rolling back today preserves roughly five selling weeks of history-building; rolling back after a two-week 'wait and see' would preserve only three, and no exploration quota in peak week can retroactively create that history.
+
+### Sources
+
+- [LaunchDarkly documentation — getting started with feature flags and targeting](https://launchdarkly.com/docs/home/getting-started)
+- [Unleash documentation — open-source feature flag platform](https://docs.getunleash.io/)
+
 ## Rubric
 
 Segment exhibit and significance check 30 · harm vs gain sizing 25 · rollback + fix + re-test plan 30 · alternates 15.

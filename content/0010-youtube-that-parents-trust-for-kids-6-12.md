@@ -79,6 +79,39 @@ Classifier screening of uploads for kids' eligibility, human review queues prior
 
 **Q: Educational value — who decides?** Advisory standards with educators, creator self-declaration plus audit; label topics rather than preaching curriculum.
 
+## Deep dive — sensitivity, failure drills and operating plan
+
+### Trust economics, and where the funding model breaks
+
+Base case: 20M monthly active families, family-subscription conversion rising from 4% to 5.5% as parent trust improves, at \$8/month. Incremental subscribers are $20\text{M} \times 0.015 = 300{,}000$, worth $300{,}000 \times 96 = \$28.8\text{M}$ a year. Human review of 50,000 new channels at a hypothetical \$40 each costs \$2M — small against that prize, and smaller against regulatory downside. Alternative one: trust rises but conversion only lifts 0.5 points, because price, not safety, was the real subscription blocker. Incremental subscribers fall to 100,000 and revenue to \$9.6M. Alternative two: the full 1.5-point lift happens but at a \$6 family price in price-sensitive markets: $300{,}000 \times 72 = \$21.6\text{M}$. Alternative three: addressable families in launch markets are 10M, not 20M, halving the base case to 150,000 subscribers and \$14.4M.
+
+Now cost the creator side honestly. Suppose the quality bonus pool that replaces personalised-ad economics is \$10M a year, plus \$2M review and classifier operations: \$12M total. Break-even subscribers are $12{,}000{,}000 / 96 = 125{,}000$, a conversion lift of:
+
+$$\frac{125{,}000}{20{,}000{,}000} = 0.625 \text{ points}$$
+
+If the measured lift is under roughly 0.6 points, the subscription-funded bonus pool does not pay for itself and the recommendation flips: fund creator quality from contextual advertising with strict category bans and a smaller bonus pool, or narrow the launch to markets where family conversion is proven. Note what does not flip: safety review. Review cost break-even alone needs only $2{,}000{,}000/96 \approx 20{,}800$ subscribers, a 0.1-point lift — curation is cheap; it is the creator-economics promise that needs the bigger number. The other hard threshold is catalog breadth: if curation shrinks the 9–12 catalog so far that children migrate to main YouTube unsupervised or fake their age, measured "safety" inside the product improves while real-world safety worsens. Track age-faking signals and parent-reported escape behaviour as safety metrics, not growth metrics.
+
+### Failure drills
+
+Harmful video slips through: a channel passes classifier screening, then uploads borderline content that reaches children before audit sampling catches it. Detection: audit sampling stratified by reach, parent reports per 100,000 viewing hours, and time-to-removal from the kids' catalog. Mitigation: immediate removal from kids' eligibility, notification to parents of affected viewers, root-cause review, and published transparency reporting; roll back the channel's entire catalog, not just the flagged video, pending re-review.
+
+Stopping points backfire: "try drawing one?" prompts annoy 11-year-olds, who route around the product entirely. Detection: session abandonment at stopping points by age band, and parent survey items on children asking to use main YouTube. Mitigation: tune frequency by age band (gentler for 9–12), make prompts content-linked rather than generic, and never experiment with safety thresholds while tuning engagement mechanics.
+
+Parent dashboard nobody opens: trust tools exist but the weekly digest is ignored, so parents cannot shape anything. Detection: digest open rate and one-tap action rate; if under, say, 20% of families open it monthly, the control promise is theatre. Mitigation: shorten to a two-minute format with a single decision per week, move controls to the TV profile screen where shared viewing happens, and test subject lines with parents rather than adding more settings.
+
+### 30-60-90 days
+
+Days 1–30 (PM, Trust & Safety, Legal): define age bands 6–8 and 9–12, catalog eligibility criteria with educator advisors, and COPPA-aligned data-minimisation rules. Gate: Legal and child-safety review sign-off; baseline parent trust score and catalog breadth per age band measured.
+
+Days 31–60 (Eng lead, Design, Creator Ops): ship curated-plus-algorithmic catalog, satisfaction-and-variety ranking with stopping points, and the weekly parent digest to a limited family cohort. Gate: zero tolerance safety incidents, digest open rate at least 20%, session-length distribution shifting away from autoplay chains.
+
+Days 61–90 (Data, PM, Creator Partnerships): read trust score and subscription conversion against the 0.625-point funding threshold; launch contextual-ad category bans and the trust-based bonus pool sized to measured lift. Gate: creator earnings for audited quality channels stable or rising, age-graduation flow for 12–13 tested with parents before any wider rollout.
+
+### Sources
+
+- [Federal Trade Commission — Complying with COPPA: frequently asked questions](https://www.ftc.gov/business-guidance/resources/complying-coppa-frequently-asked-questions)
+- [YouTube Help](https://support.google.com/youtube/)
+
 ## Scoring rubric
 
 Strong answers change the ranking objective, fund creators without personalised ads, design parent tools for two minutes a week, and handle age graduation. Weak answers list filters and a parent PIN.

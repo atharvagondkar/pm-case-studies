@@ -4,6 +4,9 @@
 <title>SaaS: per-seat to usage-based pricing · PM Case Studies</title>
 <meta name="description" content="Product management case studies with detailed model solutions, alternates, follow-ups, traps and rubrics. Company numbers are hypothetical teaching data.">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
 </head><body data-prefix="">
 <header class="topbar">
@@ -77,7 +80,7 @@
 </ul></details></nav>
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
-<main><article><h1 id="saas-per-seat-to-usage-based-pricing">SaaS: per-seat to usage-based pricing</h1>
+<main><div id="progress"></div><nav class="crumbs"><a href="index.html">Home</a> &rsaquo; PM Cases &rsaquo; <span>SaaS: per-seat to usage-based pricing</span></nav><div class='page-meta'>PM Cases · 1,981 words · ~10 min read</div><article><h1 id="saas-per-seat-to-usage-based-pricing">SaaS: per-seat to usage-based pricing</h1>
 <blockquote>All figures below are hypothetical teaching data, invented for this case.</blockquote>
 <h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
 <p>Your B2B SaaS (document-automation workflow tool) charges $50/seat/month. AI features now do work that used to need seats, customers are cutting seat counts at renewal, and AI inference costs scale with usage, not seats. Move to usage-based pricing. Objective: net revenue retention (NRR) back above 110% within 4 quarters, gross margin ≥75%. Constraints: no customer bill may rise more than 20% in year one without an opt-in; enterprise contracts renew annually.</p>
@@ -91,20 +94,49 @@
 </tbody></table></div>
 <p>Total ARR: (600×400 + 300×2,000 + 100×7,500) × 12 = (240k + 600k + 750k) × 12 = <strong>$19.1M</strong>. The exhibit exposes the disease: heavy accounts are margin-negative because price tracks seats while cost tracks documents. Seat cuts at renewal (assumed −15% seats/year as AI automates roles) shrink revenue exactly where usage grows.</p>
 <h2 id="step-by-step-pricing-design">Step-by-step pricing design</h2>
-<p>Price per document must cover $0.08 cost at 75% margin → $0.32. But a pure per-document price makes light SMBs pay 2,000 × $0.32 = $640 vs $400 today (+60%, violates the 20% cap and churns them), while heavy accounts pay 120,000 × $0.32 = $38,400 vs $7,500 — a 5x bill shock no enterprise signs.</p>
+<p>Price per document must cover $0.08 cost at 75% margin → $0.32. But a pure per-document price makes light SMBs pay 2,000 × \(0.32 =\)640 vs $400 today (+60%, violates the 20% cap and churns them), while heavy accounts pay 120,000 × $0.32 = $38,400 vs $7,500 — a 5x bill shock no enterprise signs.</p>
 <p>So: <strong>hybrid</strong>. Platform fee (includes seats, SSO, support, a document allowance) + overage per document, tiered by volume commitment.</p>
 <div class='table-wrap'><table><thead><tr><th>Plan</th><th>Platform/mo</th><th>Included docs</th><th>Overage/doc</th><th>Light pays</th><th>Core pays</th><th>Heavy pays</th></tr></thead><tbody>
 <tr><td>Starter</td><td>$299</td><td>3,000</td><td>$0.20</td><td>$299</td><td>—</td><td>—</td></tr>
-<tr><td>Growth</td><td>$1,499</td><td>20,000</td><td>$0.14</td><td>—</td><td>$1,499+5,000×0.14=$2,199</td><td>—</td></tr>
-<tr><td>Enterprise</td><td>$5,999</td><td>80,000</td><td>$0.10</td><td>—</td><td>—</td><td>$5,999+40,000×0.10=$9,999</td></tr>
+<tr><td>Growth</td><td>$1,499</td><td>20,000</td><td>$0.14</td><td>—</td><td>\(1,499+5,000×0.14=\)2,199</td><td>—</td></tr>
+<tr><td>Enterprise</td><td>$5,999</td><td>80,000</td><td>$0.10</td><td>—</td><td>—</td><td>\(5,999+40,000×0.10=\)9,999</td></tr>
 </tbody></table></div>
-<p>Check margins: Light revenue $299, cost $160 → 46% margin (thin; acceptable, they grow into Growth). Core $2,199 vs cost $2,000 → 9% — still bad. The overage price is too low relative to cost because I anchored on today's bills. Fix by cutting cost, not just repricing: route 70% of documents to a small model at $0.03, 30% to large at $0.15 → blended $0.066. Core cost falls to $1,650, margin 25%. Still short of 75% — that target is unreachable at current willingness-to-pay; renegotiate the objective to 60% blended by year two via cost curve plus annual 8% overage escalator. Honesty about this trade-off is the point of the case.</p>
-<p>Revenue effect at migration: Light 600×$299 = $179k (was $240k, −$61k); Core 300×$2,199 = $660k (was $600k, +$60k); Heavy 100×$9,999 = $1,000k (was $750k, +$250k, but +33% per account breaches the 20% cap — phase: year-one cap at $9,000, full rate year two). Net monthly revenue at full rate ≈ $1.84M vs $1.59M today (+15.7%); with the year-one heavy-account cap at $9,000 it is ≈ $1.74M (+9.4%), and revenue now grows with document volume (assumed +25%/year) instead of shrinking with seats (−15%). NRR path: usage growth 25% × ~70% of revenue usage-linked ≈ +17 points, minus logo churn 6% → <strong>NRR ≈ 111%</strong>. Objective met on retention; margin reaches ~55–60% blended, not 75%, and I would say so.</p>
+<p>Check margins: Light revenue \(299, cost\)160 → 46% margin (thin; acceptable, they grow into Growth). Core $2,199 vs cost $2,000 → 9% — still bad. The overage price is too low relative to cost because I anchored on today's bills. Fix by cutting cost, not just repricing: route 70% of documents to a small model at $0.03, 30% to large at $0.15 → blended $0.066. Core cost falls to $1,650, margin 25%. Still short of 75% — that target is unreachable at current willingness-to-pay; renegotiate the objective to 60% blended by year two via cost curve plus annual 8% overage escalator. Honesty about this trade-off is the point of the case.</p>
+<p>Revenue effect at migration: Light 600×\(299 =\)179k (was \(240k, −\)61k); Core 300×\(2,199 =\)660k (was \(600k, +\)60k); Heavy 100×\(9,999 =\)1,000k (was \(750k, +\)250k, but +33% per account breaches the 20% cap — phase: year-one cap at $9,000, full rate year two). Net monthly revenue at full rate ≈ $1.84M vs $1.59M today (+15.7%); with the year-one heavy-account cap at $9,000 it is ≈ $1.74M (+9.4%), and revenue now grows with document volume (assumed +25%/year) instead of shrinking with seats (−15%). NRR path: usage growth 25% × ~70% of revenue usage-linked ≈ +17 points, minus logo churn 6% → <strong>NRR ≈ 111%</strong>. Objective met on retention; margin reaches ~55–60% blended, not 75%, and I would say so.</p>
 <p>Guardrails against bill shock: monthly spend alerts at 80%/100% of allowance, hard cap option at 120% of committed spend (queue non-urgent docs), and a true-up credit if usage falls below 70% of commitment two quarters running.</p>
 <h2 id="recommendation">Recommendation</h2>
 <p>Migrate at renewal, archetype by archetype, heavy accounts first with a named CSM and a 12-month price-protection cap. Grandfather light SMBs on Starter for 12 months. Publish a usage calculator; surprise bills are the top churn driver in usage pricing, ahead of price level.</p>
 <h2 id="diagram">Diagram</h2>
-<pre><code>[Per-seat $50] -&gt; heavy accounts pay $7,500, cost $9,600 (margin -28%)
+<figure class="diagram"><svg viewBox="0 0 860 404" role="img" aria-label="Diagram" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-arrowhead"/></marker></defs>
+<rect class="dg-node" x="14" y="14" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="38" text-anchor="middle">[Per-seat $50]</text>
+<line class="dg-arrow" x1="406" y1="34" x2="454" y2="34" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="14" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="38" text-anchor="middle">heavy accounts pay $7,500, cost $9,600 (margin -28%)</text>
+<line class="dg-arrow" x1="430" y1="58" x2="430" y2="92" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="98" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="122" text-anchor="middle">[Hybrid: platform fee + included docs + overage/doc]</text>
+<line class="dg-arrow" x1="430" y1="142" x2="430" y2="176" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="182" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="206" text-anchor="middle">Starter $299/3k Growth $1,499/20k Enterprise $5,999/80k</text>
+<line class="dg-arrow" x1="430" y1="226" x2="430" y2="260" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="266" width="240" height="40" rx="10"/>
+<text class="dg-text" x="134" y="290" text-anchor="middle">[Model routing cuts cost $0.08</text>
+<line class="dg-arrow" x1="258" y1="286" x2="306" y2="286" marker-end="url(#ah)"/>
+<rect class="dg-node" x="310" y="266" width="240" height="40" rx="10"/>
+<text class="dg-text" x="430" y="290" text-anchor="middle">$0.066/doc]</text>
+<line class="dg-arrow" x1="554" y1="286" x2="602" y2="286" marker-end="url(#ah)"/>
+<rect class="dg-node" x="606" y="266" width="240" height="40" rx="10"/>
+<text class="dg-text" x="726" y="290" text-anchor="middle">margin path to ~60%</text>
+<line class="dg-arrow" x1="430" y1="310" x2="430" y2="344" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="350" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="374" text-anchor="middle">[Bill-shock guardrails: alerts, caps, true-up]</text>
+<line class="dg-arrow" x1="406" y1="370" x2="454" y2="370" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="350" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="374" text-anchor="middle">NRR ~111%</text>
+</svg>
+<details class="diagram-src"><summary>Text version</summary><pre><code>[Per-seat $50] -&gt; heavy accounts pay $7,500, cost $9,600 (margin -28%)
       |
       v
 [Hybrid: platform fee + included docs + overage/doc]
@@ -114,11 +146,11 @@
 [Model routing cuts cost $0.08 -&gt; $0.066/doc] -&gt; margin path to ~60%
       |
       v
-[Bill-shock guardrails: alerts, caps, true-up] -&gt; NRR ~111%</code></pre>
+[Bill-shock guardrails: alerts, caps, true-up] -&gt; NRR ~111%</code></pre></details></figure>
 <h2 id="two-alternates-and-when-each-wins">Two alternates, and when each wins</h2>
 <div class='table-wrap'><table><thead><tr><th>Option</th><th>Maths</th><th>Wins when</th></tr></thead><tbody>
-<tr><td>Stay per-seat, add AI add-on $20/seat</td><td>Heavy: 150×$70=$10.5k vs cost $9.6k, margin 9%; seat shrinkage still erodes base</td><td>AI is a feature, not the product, and seat counts are stable</td></tr>
-<tr><td>Pure usage, $0.25/doc, no platform fee</td><td>Light $500, Core $6,250, Heavy $30,000 — revenue explodes, churn explodes faster</td><td>Usage is the value metric customers already budget by (e.g., API calls) and competitors price the same way</td></tr>
+<tr><td>Stay per-seat, add AI add-on $20/seat</td><td>Heavy: 150×\(70=\)10.5k vs cost $9.6k, margin 9%; seat shrinkage still erodes base</td><td>AI is a feature, not the product, and seat counts are stable</td></tr>
+<tr><td>Pure usage, $0.25/doc, no platform fee</td><td>Light \(500, Core\)6,250, Heavy $30,000 — revenue explodes, churn explodes faster</td><td>Usage is the value metric customers already budget by (e.g., API calls) and competitors price the same way</td></tr>
 </tbody></table></div>
 <h2 id="scaling">Scaling</h2>
 <p>Metering becomes critical infrastructure: idempotent usage events, near-real-time dashboards, dispute tooling. At 10x volume, model routing and caching decide margin more than price does — a 1-cent cost reduction on 500M docs/year is $5M. Enterprise procurement will demand committed-use discounts (20–30% for annual commits); build that into list price from day one.</p>
@@ -134,12 +166,35 @@
 <p><strong>Usage drops 40% in a recession — revenue?</strong> Platform fees are ~67% of revenue at full rate, so total falls ~13% (the usage-linked third drops 40%), vs per-seat where seat cuts lag then cliff at renewal. Hybrid is more cyclical monthly, less cliff-prone annually.</p>
 <p><strong>Why not charge per outcome (approved document)?</strong> Attractive but attribution disputes ("your AI flagged it, our human approved") delay invoicing. Pilot outcome pricing with 5 design partners; keep documents as the meter meanwhile.</p>
 <p><strong>Sales comp?</strong> Pay on committed platform + 50% of first-year overage, else reps stuff allowances to close.</p>
+<h2 id="deep-dive-sensitivity-failure-drills-and-operating-plan">Deep dive — sensitivity, failure drills and operating plan</h2>
+<h3 id="the-margin-target-is-a-cost-curve-claim-not-a-pricing-claim">The margin target is a cost-curve claim, not a pricing claim</h3>
+<p>Hybrid pricing — Starter $299/3,000 docs, Growth $1,499 plus $0.14 overage, Enterprise $5,999 plus $0.10 — makes a core account pay $2,199 for 25,000 documents and a heavy account $9,999 for 120,000. Margin then depends entirely on blended inference cost per document. At today's $0.08, core margin is \((2199 - 2000)/2199 \approx 9\%\) and heavy about \(4\%\). At the routed cost of $0.066 (70% small model at $0.03, 30% large at $0.15), core margin rises to about \(25\%\) and heavy to about \(21\%\). At $0.05 — better routing, caching, smaller models — core reaches about \(43\%\) and heavy about \(40\%\); at $0.10 (model prices rise, or quality forces more large-model traffic) both go negative, core about \(-14\%\) and heavy about \(-20\%\). Light SMBs are the mirror image: $299 against 2,000 documents is a healthy \(56\%\) margin at $0.066, so the archetype that looks subsidised on price is actually funding the others.</p>
+<p>For \(60\%\) gross margin on core, cost per document must satisfy:</p>
+<div class="math-display">\[c^{*} \leq \frac{2199 \times 0.40}{25{,}000} \approx \$0.035\]</div>
+<p>Heavy needs about $0.033. So the \(75\%\) objective was never reachable by repricing, and even \(60\%\) requires halving routed cost again — the recommendation flips from "migrate and margin follows" to "migrate for revenue alignment, but treat margin as an engineering programme with its own milestones" the moment routed cost stalls above roughly $0.05. The NRR side is similarly conditional: with about \(70\%\) of revenue usage-linked and \(6\%\) logo churn, \(\text{NRR} \approx 100 + 0.7g - 6\) for usage growth \(g\). At \(g = 25\%\), NRR is about \(111\%\); at \(g = 10\%\), about \(101\%\); at \(g = 0\), about \(94\%\). Break-even for the \(110\%\) objective is \(g \approx 23\%\) — if document growth slows below that, pricing reform alone misses the target and expansion products, not meters, must close the gap.</p>
+<h3 id="failure-drills">Failure drills</h3>
+<ul>
+<li><strong>Metering disputes poison enterprise renewals.</strong> A heavy account's first overage invoice counts retried/failed documents, or documents their team never knowingly submitted via an integration loop. Detection: invoice-dispute rate above 2% of migrated accounts, or usage spikes 3x baseline in a single day. Mitigation: idempotent usage events, bill only successfully processed documents, real-time usage dashboard with anomaly alerts, and automatic credit for platform-caused retries — agreed in contract before migration.</li>
+<li><strong>Customers suppress usage to control bills.</strong> Teams batch, delay or route documents around the tool, so usage growth \(g\) collapses and the product's value story dies with it. Detection: documents per active user falling 15% post-migration while seat logins hold steady. Rollback: enlarge included allowances at renewal, move alerts earlier (50%/80%), and sell committed-use discounts so marginal documents feel cheap.</li>
+<li><strong>Sales stuffs allowances to close.</strong> Reps discount platform fees or inflate included documents, recreating margin-negative heavy accounts inside the new model. Detection: realised overage price per document 20% below list in new enterprise deals, or included-allowance utilisation under 50% (over-sold allowance). Mitigation: comp on committed platform plus half of first-year overage, as the case proposes, plus deal-desk approval for allowance exceptions.</li>
+</ul>
+<h3 id="30-60-90">30-60-90</h3>
+<ul>
+<li><strong>Days 0–30.</strong> PM and Finance finalise archetype pricing and the 20% year-one cap; Eng lead ships metering (idempotent events, near-real-time dashboard) in shadow mode on current contracts. Gate: shadow usage reconciles with document logs within 0.5% for the top 100 accounts.</li>
+<li><strong>Days 31–60.</strong> Data validates model-routing quality: small-model accuracy on routed document types within 1 point of large-model; CSMs brief heavy accounts with cost-per-document versus manual processing. Gate: routed cost at or below $0.066 sustained for four weeks without quality regression.</li>
+<li><strong>Days 61–90.</strong> PM migrates first renewal cohort (heavy accounts with named CSMs, light SMBs grandfathered on Starter); Legal finalises cap, true-up and dispute terms; Sales comp changes take effect. Gate: migrated-cohort NRR tracking toward \(110\%\) annualised, dispute rate under 2%, and no account bill rising beyond the 20% cap without opt-in.</li>
+</ul>
+<h3 id="sources">Sources</h3>
+<ul>
+<li><a href="https://docs.stripe.com/billing/subscriptions/usage-based-legacy/pricing-models?locale=en-GB">Stripe Docs — Model usage-based pricing</a> — how metered, tiered and flat-plus-usage pricing models are structured.</li>
+<li><a href="https://docs.stripe.com/billing/subscriptions/usage-based/how-it-works?locale=en-GB">Stripe Docs — How usage-based billing works</a> — metering, ingestion and invoicing lifecycle for usage billing.</li>
+</ul>
 <h2 id="rubric">Rubric</h2>
 <p>Archetype exhibit exposing seat/cost mismatch 25 · hybrid design with margin maths 30 · migration caps and guardrails 20 · alternates 10 · honest margin-target renegotiation 15.</p>
 <h2 id="closing-60-90-seconds">Closing (60–90 seconds)</h2>
 <p>"Per-seat pricing now charges for the thing AI eliminates and gives away the thing that costs us money: heavy accounts pay $7,500 and cost $9,600. I would move to a platform fee plus tiered per-document overage, migrate at renewal with a 20% first-year cap, and cut inference cost by routing most documents to a small model. Revenue rises about 9% at migration and then grows with usage instead of shrinking with seats, taking NRR to roughly 111%. I will not promise 75% gross margin — 60% by year two is what the numbers support, and pretending otherwise sets the plan up to fail."</p></article><nav class='pager'><a href='0031-urban-company-take-rate-vs-pro-earnings.html'>&larr; Urban Company take rate vs pro earnings</a><a class='next' href='0033-food-delivery-fees-and-free-delivery-thresholds.html'>Food delivery fees and free-delivery thresholds &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions-and-assumed-answers'>Clarifying questions — and assumed answers</a><a class='toc-2' href='#exhibit-1-three-archetypes-today-hypothetical'>Exhibit 1: three archetypes today (hypothetical)</a><a class='toc-2' href='#step-by-step-pricing-design'>Step-by-step pricing design</a><a class='toc-2' href='#recommendation'>Recommendation</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#two-alternates-and-when-each-wins'>Two alternates, and when each wins</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-ups-with-answers'>Follow-ups, with answers</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#closing-60-90-seconds'>Closing (60–90 seconds)</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions-and-assumed-answers'>Clarifying questions — and assumed answers</a><a class='toc-2' href='#exhibit-1-three-archetypes-today-hypothetical'>Exhibit 1: three archetypes today (hypothetical)</a><a class='toc-2' href='#step-by-step-pricing-design'>Step-by-step pricing design</a><a class='toc-2' href='#recommendation'>Recommendation</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#two-alternates-and-when-each-wins'>Two alternates, and when each wins</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-ups-with-answers'>Follow-ups, with answers</a><a class='toc-2' href='#deep-dive-sensitivity-failure-drills-and-operating-plan'>Deep dive — sensitivity, failure drills and operating plan</a><a class='toc-3' href='#the-margin-target-is-a-cost-curve-claim-not-a-pricing-claim'>The margin target is a cost-curve claim, not a pricing claim</a><a class='toc-3' href='#failure-drills'>Failure drills</a><a class='toc-3' href='#30-60-90'>30-60-90</a><a class='toc-3' href='#sources'>Sources</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#closing-60-90-seconds'>Closing (60–90 seconds)</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

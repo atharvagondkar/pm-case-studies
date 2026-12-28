@@ -4,6 +4,9 @@
 <title>Slack's response to Microsoft Teams bundling · PM Case Studies</title>
 <meta name="description" content="Product management case studies with detailed model solutions, alternates, follow-ups, traps and rubrics. Company numbers are hypothetical teaching data.">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
 </head><body data-prefix="">
 <header class="topbar">
@@ -77,7 +80,7 @@
 </ul></details></nav>
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
-<main><article><h1 id="slack-s-response-to-microsoft-teams-bundling">Slack's response to Microsoft Teams bundling</h1>
+<main><div id="progress"></div><nav class="crumbs"><a href="index.html">Home</a> &rsaquo; PM Cases &rsaquo; <span>Slack's response to Microsoft Teams bundling</span></nav><div class='page-meta'>PM Cases · 1,318 words · ~7 min read</div><article><h1 id="slack-s-response-to-microsoft-teams-bundling">Slack's response to Microsoft Teams bundling</h1>
 <blockquote>All figures below are hypothetical teaching data, invented for this case.</blockquote>
 <h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
 <p>Microsoft bundles Teams into Microsoft 365; for many IT departments Teams is "free". Slack charges per seat. Decide Slack's response. Objective: hold enterprise win rate and NRR above 115% in target segments over 2 years. Constraints: cannot out-bundle Microsoft; sales cycle is bottom-up (teams adopt, IT ratifies); Salesforce ownership gives CRM distribution but not an OS.</p>
@@ -93,14 +96,37 @@
 <p>Total ARR ≈ $1.15B. The exhibit reframes the problem: IT-led enterprise is 28% of ARR with the worst win rate and rising churn; eng/product-led enterprise is the fortress. A uniform price cut defends the wrong segment at the expense of the right one: cutting price 30% across the board costs ~$345M ARR to contest deals where the opponent's price is zero and the decision-maker is IT standardisation, not user love.</p>
 <h2 id="step-by-step-strategy">Step-by-step strategy</h2>
 <p><strong>1. Segment the fight.</strong> In eng/product-led accounts, sell depth: huddles, canvas, workflow automation, Slack Connect with external partners, and AI search over channel history. Assumed willingness-to-pay evidence: these accounts expand seats 18%/year. Invest roadmap here; target NRR 120%.</p>
-<p><strong>2. Make Teams coexistence a feature, not a defeat.</strong> Many enterprises will run both. Build first-class interoperability: calendar, files, and meeting links that work across both; Slack Connect channels that include Teams-only partners via email bridge. If IT standardises on Teams for company-wide comms but engineering keeps Slack, that is a retained $405M segment, not a loss. Modelled: if ~$117M of IT-led ARR is genuinely at risk in a year and coexistence positioning saves 30% of it, that is 0.3 × $117M ≈ <strong>$35M ARR/year</strong> defended.</p>
+<p><strong>2. Make Teams coexistence a feature, not a defeat.</strong> Many enterprises will run both. Build first-class interoperability: calendar, files, and meeting links that work across both; Slack Connect channels that include Teams-only partners via email bridge. If IT standardises on Teams for company-wide comms but engineering keeps Slack, that is a retained $405M segment, not a loss. Modelled: if ~$117M of IT-led ARR is genuinely at risk in a year and coexistence positioning saves 30% of it, that is 0.3 × \(117M ≈ **\)35M ARR/year** defended.</p>
 <p><strong>3. Price where price is the issue: SMB.</strong> SMB churn 18% with Teams free in M365 Business. Introduce a $5.99 "Slack Essentials" tier (90-day history, no Connect) to hold the funnel: if it retains 8,000 SMB accounts that would churn, retained ARR = 8,000 × 25 × $5.99 × 12 ≈ <strong>$14.4M</strong>, and those accounts are tomorrow's mid-market. Cannibalisation: 10% of SMB downgrades from $8.75 → cost 6,000 × 25 × $2.76 × 12 ≈ $5M. Net positive, funnel protected.</p>
 <p><strong>4. Salesforce distribution.</strong> Bundle Slack into Salesforce enterprise agreements as the collaboration layer for CRM workflows (deal rooms, service swarms). Attach rate target 15% of top-2,000 Salesforce accounts: 300 accounts × 800 seats × $13 × 12 ≈ <strong>$37M ARR</strong> incremental, sold on workflow value Teams cannot replicate inside CRM.</p>
 <p><strong>5. AI differentiation with receipts.</strong> AI search/summaries priced as add-on $10/seat for enterprise: if 20% of enterprise seats attach, 0.2 × (900×2,500 + 600×3,000) × $10 × 12 ≈ <strong>$97M ARR</strong>. Cost: inference ~$2.50/seat/mo at assumed usage — margin-accretive and, crucially, a line item IT compares on capability, not bundle inclusion.</p>
 <h2 id="recommendation">Recommendation</h2>
 <p>Do not match free. Defend eng/product-led enterprise with depth and AI, coexist where IT standardises, hold SMB with an essentials tier, and use Salesforce CRM workflows as the distribution wedge Microsoft cannot copy. Metrics: win rate by segment (not blended), NRR in fortress segment, coexistence seat retention, AI attach rate.</p>
 <h2 id="diagram">Diagram</h2>
-<pre><code>[Segment the fight: SMB / mid / enterprise product-led / IT-led]
+<figure class="diagram"><svg viewBox="0 0 860 488" role="img" aria-label="Diagram" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-arrowhead"/></marker></defs>
+<rect class="dg-node" x="14" y="14" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="38" text-anchor="middle">[Segment the fight: SMB / mid / enterprise product-led / IT-led]</text>
+<line class="dg-arrow" x1="430" y1="58" x2="430" y2="92" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="98" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="122" text-anchor="middle">fortress (eng/product): deepen workflow + AI add-on</text>
+<line class="dg-arrow" x1="430" y1="142" x2="430" y2="176" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="182" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="206" text-anchor="middle">IT-led: Teams coexistence, sell the carve-out</text>
+<line class="dg-arrow" x1="430" y1="226" x2="430" y2="260" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="266" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="290" text-anchor="middle">SMB: $5.99 Essentials where price binds</text>
+<line class="dg-arrow" x1="430" y1="310" x2="430" y2="344" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="350" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="374" text-anchor="middle">Salesforce distribution: CRM workflow attach</text>
+<line class="dg-arrow" x1="430" y1="394" x2="430" y2="428" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="434" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="458" text-anchor="middle">[No uniform price war vs a $0 bundle]</text>
+<line class="dg-arrow" x1="406" y1="454" x2="454" y2="454" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="434" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="458" text-anchor="middle">defend $405M core + ~$134M new</text>
+</svg>
+<details class="diagram-src"><summary>Text version</summary><pre><code>[Segment the fight: SMB / mid / enterprise product-led / IT-led]
       |
       +-- fortress (eng/product): deepen workflow + AI add-on
       +-- IT-led: Teams coexistence, sell the carve-out
@@ -108,7 +134,7 @@
       +-- Salesforce distribution: CRM workflow attach
       |
       v
-[No uniform price war vs a $0 bundle] -&gt; defend $405M core + ~$134M new</code></pre>
+[No uniform price war vs a $0 bundle] -&gt; defend $405M core + ~$134M new</code></pre></details></figure>
 <h2 id="two-alternates-and-when-each-wins">Two alternates, and when each wins</h2>
 <div class='table-wrap'><table><thead><tr><th>Option</th><th>Maths</th><th>Wins when</th></tr></thead><tbody>
 <tr><td>Price war: $5/seat enterprise</td><td>ARR −$480M at current seats; Teams still $0 marginal</td><td>Never against a bundle; only if Microsoft unbundles Teams under regulatory pressure and price becomes the axis</td></tr>
@@ -129,12 +155,24 @@
 <p><strong>Why not free tier expansion to match?</strong> Free already exists as the funnel; expanding limits raises COGS without changing IT standardisation decisions. Essentials at $5.99 monetises the segment price actually binds.</p>
 <p><strong>Microsoft copies AI features.</strong> They will. Differentiation is AI over your workflow graph (channels, Connect, CRM objects), not generic summarisation. Ship where the data is unique.</p>
 <p><strong>What metric triggers a strategy rethink?</strong> Fortress-segment logo churn above 7% or win rate below 50% for two quarters — that means product depth stopped mattering.</p>
+<h2 id="deep-dive-sensitivity-failure-drills-and-operating-plan">Deep dive — sensitivity, failure drills and operating plan</h2>
+<p>Each lever in the response should be stress-tested on its own adoption assumption, because they fail independently. The AI add-on is the largest: enterprise seats total \(900 \times 2{,}500 + 600 \times 3{,}000 = 4.05\) million, so 20% attach at USD 10 a seat yields about USD 97M ARR. At 10% attach that halves to roughly USD 49M; at 30% it reaches about USD 146M. Inference cost is the paired risk — at USD 2.50 per seat the add-on is margin-accretive, but if heavy summarisation users push cost toward USD 6, the 20%-attach case still contributes, while a flat price with uncapped usage invites the heaviest users to self-select in. Usage-tiered pricing is therefore not a refinement; it protects the lever.</p>
+<p>Essentials is smaller and more fragile. Retaining 8,000 SMB accounts at \(25 \times 5.99 \times 12 \approx 1{,}797\) USD each gives USD 14.4M against USD 5M of downgrade cannibalisation. If only 4,000 accounts are retained, retained ARR is USD 7.2M and net gain shrinks to about USD 2.2M. Break-even retention is \(5{,}000{,}000 / 1{,}797 \approx 2{,}800\) accounts: below that, Essentials is simply a discount to SMBs who were staying anyway, and the tier should be withdrawn or repriced. Coexistence positioning has the widest range: saving 15% of the USD 117M at-risk IT-led ARR defends about USD 18M, saving 50% defends USD 59M, and the difference is sales execution in carve-out deals, not product. Salesforce attach at half the 15% target still adds roughly USD 19M. The strategy as a whole flips only on the fortress metric the case names — eng/product-led logo churn above 7% or win rate below 50% for two quarters — because every lever assumes that segment's 18% seat expansion continues.</p>
+<div class="math-display">\[\text{AI ARR} = 4.05\text{M seats} \times \text{attach rate} \times 10 \times 12, \qquad \text{Essentials break-even} \approx \frac{5.0\text{M}}{25 \times 5.99 \times 12} \approx 2{,}800 \text{ accounts}\]</div>
+<p><strong>Pre-mortem.</strong> (1) <em>Coexistence becomes a waiting room:</em> IT-led accounts keep Slack for engineering but seat counts shrink 10% a year as new hires default to Teams; detection is seat retention inside coexistence accounts, mitigation is Slack Connect external channels and workflow automation that make the carve-out load-bearing, plus multi-year carve-out pricing. (2) <em>AI answers leak across channels:</em> summaries surface content from private channels to non-members, an enterprise trust-ending defect; trigger is any confirmed permission-boundary incident, response is immediate feature-flag rollback for affected workspaces and an audit before re-enable. (3) <em>Essentials trains downgrading:</em> mid-market accounts split workspaces to qualify for USD 5.99 pricing, cannibalisation exceeds the modelled USD 5M by half; gate Essentials by company size and history limits, and grandfather only existing SMBs if abuse appears.</p>
+<p><strong>30-60-90.</strong> Days 0–30 (PM + Data): segment-level win/loss and churn reporting replacing blended win rate, baseline seat expansion in fortress accounts; gate is a dashboard sales leadership actually reviews weekly. Days 31–60 (Eng lead + Design): AI search add-on beta with permission-boundary tests, Essentials tier behind size gates; gates are AI attach intent above 15% of beta seats and zero permission incidents. Days 61–90 (Sales + PM + Salesforce partnerships): coexistence carve-out playbook in fifty IT-led accounts and CRM deal-room attach pilot; gates are carve-out retention offers accepted in at least a third of targeted accounts and Essentials retention tracking above the 2,800-account break-even pace.</p>
+<p>Mid-market is the segment this plan deliberately under-serves, and it should be watched as the canary. At 8,000 accounts, 220 seats and 9% churn, mid-market ARR of USD 264M is large enough that a two-point churn rise costs roughly USD 6M of ARR a year, yet small enough that neither Essentials pricing nor enterprise AI attach is designed for it. If mid-market win rate against Teams falls under 40%, a mid-tier bundle with Connect included is the next lever, funded from AI add-on margin rather than discounting the fortress.</p>
+<h3 id="sources">Sources</h3>
+<ul>
+<li><a href="https://slack.com/pricing">Slack — plans and pricing</a></li>
+<li><a href="https://www.microsoft.com/en-ie/microsoft-teams/">Microsoft Teams — official product page</a></li>
+</ul>
 <h2 id="rubric">Rubric</h2>
 <p>Segment exhibit 25 · refusal of price war with maths 20 · coexistence + Salesforce + AI levers quantified 30 · alternates incl. regulatory wildcard 15 · metrics 10.</p>
 <h2 id="closing-60-90-seconds">Closing (60–90 seconds)</h2>
 <p>"You cannot out-free a bundle. IT-led enterprise is where we lose, and discounting there burns $345M of ARR to fight a zero price. The fortress is engineering and product-led companies expanding 18% a year. So: deepen workflow and AI there, coexist gracefully where IT standardises on Teams, hold SMB with a $5.99 tier, and sell Slack inside Salesforce deal workflows Microsoft cannot replicate. That defends the $405M core, adds roughly $130M of AI and CRM-led ARR, and keeps a playbook ready if regulators ever unbundle Teams."</p></article><nav class='pager'><a href='0037-jiomart-vs-blinkit-quick-commerce-entry.html'>&larr; JioMart vs Blinkit: quick commerce entry</a><a class='next' href='0039-monetising-upi-phonepe-paytm-strategy.html'>Monetising UPI: PhonePe/Paytm strategy &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions-and-assumed-answers'>Clarifying questions — and assumed answers</a><a class='toc-2' href='#exhibit-1-segment-economics-hypothetical'>Exhibit 1: segment economics (hypothetical)</a><a class='toc-2' href='#step-by-step-strategy'>Step-by-step strategy</a><a class='toc-2' href='#recommendation'>Recommendation</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#two-alternates-and-when-each-wins'>Two alternates, and when each wins</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-ups-with-answers'>Follow-ups, with answers</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#closing-60-90-seconds'>Closing (60–90 seconds)</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions-and-assumed-answers'>Clarifying questions — and assumed answers</a><a class='toc-2' href='#exhibit-1-segment-economics-hypothetical'>Exhibit 1: segment economics (hypothetical)</a><a class='toc-2' href='#step-by-step-strategy'>Step-by-step strategy</a><a class='toc-2' href='#recommendation'>Recommendation</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#two-alternates-and-when-each-wins'>Two alternates, and when each wins</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-ups-with-answers'>Follow-ups, with answers</a><a class='toc-2' href='#deep-dive-sensitivity-failure-drills-and-operating-plan'>Deep dive — sensitivity, failure drills and operating plan</a><a class='toc-3' href='#sources'>Sources</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#closing-60-90-seconds'>Closing (60–90 seconds)</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

@@ -84,6 +84,29 @@ Host onboarding, pricing suggestions, regulatory rules engine per city, and trus
 
 **Q: When is the city "launched"?** Search-to-book conversion and booked nights per listing near mature-city benchmarks for two consecutive months.
 
+## Deep dive — sensitivity, failure drills and operating plan
+
+### Sensitivity: payback lives and dies on booked nights
+
+The case's unit economics — 1,500 listings at \$180 blended CAC, each yielding $8 \times \$110 \times 15\% \approx \$132$/month, payback about 1.4 months — are unusually sensitive to occupancy because CAC is paid up front while revenue trickles. Halve occupancy to 4 booked nights and monthly revenue per listing falls to \$66, stretching payback to about 2.7 months. Drop nightly price to \$85 as well (supply growth itself pressures price) and revenue becomes $4 \times 85 \times 0.15 = \$51$/month, payback roughly 3.5 months. Now add host churn: if 25% of acquired listings go dormant within six months, effective CAC per surviving listing rises to $180 / 0.75 = \$240$, and at \$51/month payback extends to about 4.7 months — before support, photography, and incentive costs.
+
+$$ \text{Payback (months)} = \frac{\text{CAC} / (1 - \text{dormancy})}{\text{nights} \times \text{price} \times \text{take rate}} $$
+
+The liquidity target is equally sensitive. Needing 12,000 booked nights/month requires 1,500 listings at 8 nights each, but 3,000 at 4 nights — double the acquisition budget (\$540k rather than \$270k) and double the neighbourhood-coverage problem. The flip thresholds follow: if early cohorts show under 5 booked nights per listing per month after 90 days, or six-month host retention below about 70%, the paid-acquisition-heavy plan stops clearing a sensible payback bar and the recommendation flips to slower, referral- and partnership-led growth concentrated in fewer neighbourhoods until conversion (the 2% to 3.5% search-to-book goal) proves demand depth. Conversely, if professional operators deliver 14 nights/month at \$95, revenue per listing is about \$200/month and even a \$300 operator CAC pays back in six weeks — justifying a heavier professional mix despite the community-story cost, provided regulation allows it.
+
+### Failure drills
+
+First, incentive-paid supply goes dormant or low-quality: listings created for first-booking bonuses, then calendars close. Detection: share of acquired listings with zero booked nights after 60 days above 20%, or response rate below 80% in new cohorts. Rollback: shift all incentive spend to completed-stay milestones, claw back photography subsidies for listings that never host, and pause the worst-performing acquisition channel. Second, regulatory backlash: professional conversion of long-term rentals triggers housing-affordability coverage and the city proposes registration caps or a night limit mid-launch. Detection: permit-application rejection rates, council agenda monitoring by the local policy lead, and share of supply from multi-unit operators exceeding an agreed ceiling, say 35% of listings. Mitigation: cap professional share proactively, enforce registration and night-cap tracking in onboarding, share aggregated data with the city, and foreground occasional-host stories. Third, quality incidents in a thin market destroy trust disproportionately: a few safety or cleanliness failures dominate early reviews because volume is low. Detection: rating distribution of first stays — alert if sub-4-star reviews exceed 8% of early stays or safety reports exceed a near-zero threshold. Mitigation: rapid removal and guest rebooking, pre-launch listing verification in the first neighbourhoods, and slower expansion until rating distribution matches mature-city benchmarks.
+
+### 30-60-90 day operating plan
+
+Days 0–30 (PM owns demand map and neighbourhood selection; Legal/Policy owns registration, tax, and cap requirements; Data owns failed-search analysis): launch zones chosen from search demand and conversion gaps, host-segment pitches and honest median-earnings calculators ready. Gate: regulatory requirements built into onboarding flow, target listings per neighbourhood set from booked-night maths. Days 31–60 (Growth/Ops own referrals, partnerships, and host meetups; Design owns onboarding and photo standards): acquire first cohorts with incentives on completed stays, co-host and cleaning partners live. Gate: at least 60% of acquired listings take a first booking within 45 days; response rates above 85%; search-to-book conversion moving from 2% toward 3%. Days 61–90 (PM with Finance and Community lead): cohort retention and earnings-versus-promise audit, neighbourhood expansion decision, professional-share check against the ceiling. Gate: booked nights per listing at or above 6/month trending to 8, host retention and rating distribution within mature-city ranges, payback recomputed with actual dormancy before scaling spend.
+
+### Sources
+
+- [Airbnb Help Centre](https://www.airbnb.com/help)
+- [Airbnb Newsroom](https://news.airbnb.com/)
+
 ## Scoring rubric
 
 Strong answers start from demand and liquidity maths, segment hosts, pay incentives on completed stays, and handle regulation. Weak answers propose ads and signup bonuses.

@@ -79,6 +79,35 @@ Demand forecasting per dark store, consumption-cycle models for usuals, inventor
 
 **Q: New user frequency versus power users?** Move median users from 2 to 4 orders; power users are near ceiling and subsidy there is waste.
 
+## Deep dive — sensitivity, failure drills and operating plan
+
+### Frequency is only worth what the extra basket contributes
+
+Base case: 5M monthly actives moving from $3.2$ to $3.8$ orders a month adds $5\text{M} \times 0.6 = 3\text{M}$ orders; at ₹35 contribution each, that is ₹10.5 crore a month. Stress contribution per added order first, because occasion expansion changes basket mix. If fresh and morning-essentials orders contribute only ₹15 after picking, cold-chain wastage and rider time, the same frequency gain is worth $3\text{M} \times 15 =$ ₹4.5 crore. If added orders are ₹180 top-ups contributing $-₹10$ each, frequency "success" destroys ₹3 crore monthly. Stress the lift second: $+0.3$ orders (usuals work, fresh does not) adds 1.5M orders and ₹5.25 crore at base contribution; $+0.9$ adds 4.5M orders and ₹15.75 crore — but only if dark stores absorb peak picking without cancellations.
+
+Now charge the programme its costs: suppose subscription subsidy, fresh wastage and feature upkeep run a hypothetical ₹2 crore a month. Break-even added orders are:
+
+$$N^{*} = \frac{₹2\ \text{crore}}{₹35} \approx 571{,}000\ \text{orders} \approx +0.11\ \text{orders/user/month}$$
+
+That looks easy, which is exactly the trap: at ₹15 contribution the threshold rises to about $+0.27$ orders per user, and at negative contribution no frequency lift clears it — the recommendation flips from "push occasions" to "raise minimums and consolidate baskets" the moment added-order contribution crosses below roughly ₹7 (where even the full $+0.6$ lift only just covers ₹2 crore of programme cost: $3\text{M} \times 7 \approx$ ₹2.1 crore). Contribution per *added* order, not orders per user, is the decision variable.
+
+### Pre-mortem
+
+1. **Subscription adverse selection.** The heaviest households subscribe, order small baskets daily, and free delivery turns contribution negative while headline frequency soars. Detection: subscriber contribution per order below ₹10, or subscriber basket value 20% under non-subscribers. Rollback: raise the free-delivery threshold for subscribers, cap free deliveries per month, or reprice the subscription at renewal with grandfathering for one cycle.
+2. **Fresh quality breaks the new habit.** Morning-essentials users forgive a late snack order, not spoiled milk before work. Detection: fresh-quality complaints above 1.5% of fresh orders in a store cluster, or repeat rate on the fresh occasion under 30% at week four. Mitigation: pull the fresh push from the worst-decile stores, tighten expiry picking rules, and re-launch store by store only after complaint rates normalise.
+3. **Usuals reminders become notification spam.** Consumption-cycle nudges mistime (festivals, travel, guests) and users mute or uninstall. Detection: notification opt-out up 2 points among exposed users, or reminder-to-order conversion under 3%. Rollback: halve reminder frequency, learn from dismissals, and restrict nudges to items with three or more past purchases.
+
+### 30-60-90 by store cluster
+
+- **Days 0–30.** PM picks matched dark-store clusters for experiment and control; Data baselines orders/user, added-basket contribution and cancellation rate per store; Ops fixes worst-decile in-stock accuracy. Gate: no frequency feature launches in stores with cancellation above 2%.
+- **Days 31–60.** Eng lead ships one-tap usuals and consumption-cycle lists; Design makes delivery-fee/threshold messaging visible before checkout; Category team expands fresh in reliable stores only. Gate: treated clusters show at least $+0.2$ orders/user with added-order contribution at or above ₹20.
+- **Days 61–90.** PM and Finance price the delivery subscription from observed subscriber baskets; Ops scales morning-essentials slots where rider capacity allows. Gate: subscription pilot members' contribution per order stays above ₹10 and overall frequency lift annualises toward $+0.6$; otherwise thresholds rise before any wider rollout.
+
+### Sources
+
+- [Blinkit official site](https://blinkit.com/) — the quick-commerce service whose order frequency is at issue.
+- [Zomato official site](https://www.zomato.com/) — Blinkit's parent-company platform, for corporate context.
+
 ## Scoring rubric
 
 Strong answers expand occasions, cut reorder friction, use subscription carefully, and guard contribution per order. Weak answers list offers and notification blasts.

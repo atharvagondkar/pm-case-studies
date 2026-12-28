@@ -84,6 +84,25 @@ At 500 enterprise accounts, bespoke gating must become productised tiers (Enterp
 
 **When does enterprise deserve 2 squads?** When platform-grade backlog exceeds a quarter and pipeline at risk exceeds $8M — measured, not lobbied.
 
+## Deep dive — sensitivity, failure drills and operating plan
+
+The allocation rests on SMB churn actually moving, so price the disappointment. Base case: churn 24% to 19% retains 1,000 of 20,000 logos, about USD 900k ARR plus USD 180k of avoided CAC, and activation rising 18% to 23% on 8,000 quarterly trials adds 400 customers a quarter. If onboarding work only cuts churn to 22%, retained logos fall to 400, worth $400 \times 900 = 360{,}000$ USD of ARR and about USD 72k of CAC saved — the SMB squad still pays for itself against a USD 180 CAC and USD 3,075 gross-profit LTV, but it no longer clearly outranks a second enterprise squad. The flip condition is therefore not SMB economics in isolation; it is enterprise pipeline at risk. The case sets that line at USD 8M: platform-grade backlog beyond a quarter plus pipeline at risk above USD 8M earns enterprise a second squad, measured rather than lobbied.
+
+Bespoke gating has its own arithmetic surprise. Pricing at USD 2,500 per engineer-week means a 3-week ask costs the customer USD 7,500 — trivial against a USD 233,000 ARR account, so the fee works as a seriousness test, not a profit centre. If half of 26 askers decline, 13 items at 3 weeks consume 39 of the enterprise squad's 52 weeks, which fits. If nearly all accept and pay, bespoke demand is 78 weeks against 52 available, and the queue itself becomes the negotiation: multi-year terms with uplift must then ration the squad, or fees must rise toward the true opportunity cost. Maintenance is the compounding term: 26 bespoke items at 20% annual maintenance is roughly 16 engineer-weeks a year forever, about 8% of quarterly capacity permanently mortgaged. Every bespoke yes should therefore be quoted with its tail: $3 + 0.6 \times \text{years}$ engineer-weeks, not just the build.
+
+$$ \text{SMB LTV} = \frac{900 \times 0.82}{0.24} \approx 3{,}075 \text{ USD vs CAC } 180, \qquad \text{bespoke true cost} = 3 \times (1 + 0.2 \times \text{years}) \text{ eng-weeks} $$
+
+**Pre-mortem.** (1) *Platform asks were bespoke in disguise:* audit logs and granular roles ship but only two enterprise accounts use them, while mid-market win rate does not move; detection is feature adoption by segment within a quarter, mitigation is requiring named pipeline accounts before classifying any future ask as platform-grade. (2) *Complexity tax on SMB:* enterprise roles and residency settings leak into SMB onboarding, trial-to-paid falls below the 18% baseline; rollback is progressive disclosure — enterprise controls hidden until an account enables them — owned by Design with activation as the guardrail metric. (3) *Top-10 concentration detonates:* two of the top ten accounts (USD 9M combined ARR) churn in one quarter over refused bespoke work; trigger is any top-10 account entering formal evaluation of a competitor, response is an executive save play funded from the enterprise squad's queue, explicitly displacing lower-value bespoke items.
+
+**30-60-90.** Days 0–30 (PM + Sales Ops): publish platform-versus-bespoke classification criteria, audit existing contractual roadmap commitments, baseline SMB activation and churn cohorts; gate is no new unpriced bespoke commitments signed. Days 31–60 (Platform squad + SMB squad): audit logs and roles in beta with named enterprise accounts, onboarding revamp and bulk import to new SMB trials; gates are enterprise beta adoption and trial-to-paid movement toward 23%. Days 61–90 (PM + Finance + Customer Success): first gated bespoke cohort priced and queued, concentration review of top-10 accounts, margin tracking against the 78% floor; gates are bespoke demand within the 52-week squad, SMB churn trending down, and a measured answer on whether enterprise has earned a second squad.
+
+Margin is the constraint that disciplines all of this: at 68% enterprise gross margin against 82% SMB, shifting roadmap share toward enterprise without pricing bespoke work drags blended margin under the 78% floor even while ARR grows. Report margin by segment quarterly alongside ARR, so growth bought with unpriced custom work is visible in the same review that celebrates the revenue.
+
+### Sources
+
+- [OpenID Foundation — how OpenID Connect works](https://openid.net/developers/how-connect-works/)
+- [NIST Computer Security Resource Center](https://csrc.nist.gov/)
+
 ## Rubric
 
 Segment exhibit with margin/concentration 25 · platform vs bespoke classification 25 · gated allocation maths 30 · alternates 10 · scaling/fork refusal 10.

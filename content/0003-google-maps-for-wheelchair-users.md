@@ -77,6 +77,41 @@ Routing graphs gain per-edge accessibility attributes; precompute step-free subg
 
 **Q: Indoor navigation?** Start with entrance-to-reception step-free confirmation and toilet location; full indoor routing only where venue maps exist.
 
+## Deep dive — sensitivity, failure drills and operating plan
+
+### Reliability is a product of links, not a badge
+
+The chain framing can be made literal. If a journey has six links — exit building, footpath, crossings, boarding, alighting, destination entrance — and each link is independently passable with probability $p$, end-to-end success is $p^6$. At $p=0.98$ per link, success is $0.98^6 \approx 88.6\%$, an 11.4% failure rate close to the case's assumed 9%. Raising each link to $p=0.995$ through verification gives $0.995^6 \approx 97.0\%$, roughly the 4%-failure world after allowing for incidents verification cannot prevent. This is why one unverified crossing matters more than ten verified cafés.
+
+Now stress the pilot-city numbers: 60,000 monthly users, 8 trips each, 480,000 trips, failures falling from 9% to 4% on verified coverage saves $480{,}000 \times 0.05 = 24{,}000$ trips monthly. Alternative one: coverage reaches only 40% of trips, so blended failure is $0.4 \times 4\% + 0.6 \times 9\% = 7.0\%$, saving $480{,}000 \times 0.02 = 9{,}600$ trips. Alternative two: the true baseline failure rate is 5%, not 9% (self-selection — users already avoid unknown routes), and verified routing achieves 4% on 80% coverage: blended $0.8 \times 4\% + 0.2 \times 5\% = 4.2\%$, saving only $480{,}000 \times 0.008 = 3{,}840$ trips. Against the hypothetical \$50k per-city verification cost, cost per avoided failed trip in the first month ranges from about \$2.08 in the base case to \$5.21 at 40% coverage to \$13.02 in the low-baseline world — before recurring freshness costs.
+
+If leadership values an avoided failed trip at, say, \$5 in trust and retention terms, the programme needs at least $50{,}000/5 = 10{,}000$ saved trips monthly, a failure-rate reduction of $10{,}000/480{,}000 \approx 2.08$ points. With reduction $= c \times (9\%-4\%)$ for coverage $c$:
+
+$$c \geq \frac{2.08\%}{5\%} \approx 41.7\%$$
+
+Below about 42% trip coverage, citywide verification does not clear that bar and the recommendation flips to corridor-only rollout — hospitals, universities, transit hubs — where coverage per dollar is highest. If the baseline failure rate turns out to be 5%, no coverage level clears it, and the honest move is cheaper data partnerships rather than paid verification at \$2 per attribute bundle.
+
+### Pre-mortem drills
+
+Stale lift data: a station lift verified last quarter is out of service, routing sends a powered-chair user there, and they are stranded. Detection: barrier reports mentioning lifts exceeding 1% of step-free transit trips in a week, or agency feed latency above 24 hours. Mitigation: decay lift confidence within days, not months; on a credible outage report, immediately mark the link unknown and reroute saved trips, even before confirmation — the asymmetry of harm justifies false alarms here.
+
+Owner-reported inflation: businesses claim step-free entrances that are actually through a locked service yard. Detection: mismatch rate above 10% between owner claims and post-trip user reports for audited places. Rollback: strip owner-only "verified" status, require photo evidence of the entrance, and demote repeat offenders to unknown.
+
+Router over-detouring: reliability optimisation adds so much distance that users abandon step-free mode entirely. Detection: step-free routes averaging more than 25% longer than standard routes, or mode opt-out above 15% of users who tried it. Mitigation: expose a reliability-versus-distance slider with honest labels, and cap default detour while still showing the safer alternative.
+
+### 30-60-90 days
+
+Days 1–30 (PM and Data, disability-org partners advising): pick two corridors, audit baseline barrier-encounter rate with paid local auditors, and define confidence-decay rules per attribute. Gate: baseline measured on at least 1,000 trips; no launch on assumed 9%.
+
+Days 31–60 (Eng lead, Ops): ship step-free routing on those corridors with hatched unknowns, lift-feed ingestion, and one-tap barrier reporting. Gate: barrier rate on covered trips at or below 4%, added journey time under 15% median, report-to-reroute warning under one hour.
+
+Days 61–90 (PM, Legal/Privacy, Ops): expand corridor by corridor only where coverage of local trips exceeds the 42% threshold; confirm accessibility preferences stay on-device and out of ads systems. Gate: re-verification backlog for lifts under 7 days and auditor agreement with user reports above 90%.
+
+### Sources
+
+- [Google Maps Help — Accessibility in Google Maps](https://support.google.com/accessibility/answer/6396990)
+- [ADA.gov — Americans with Disabilities Act information](https://www.ada.gov/)
+
 ## Scoring rubric
 
 Strong answers model the journey as a chain, handle uncertainty explicitly, price data verification, and respect the false-positive asymmetry. Weak answers add a filter and an icon.

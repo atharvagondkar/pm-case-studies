@@ -4,6 +4,9 @@
 <title>Watch time up, satisfaction down — YouTube · PM Case Studies</title>
 <meta name="description" content="Product management case studies with detailed model solutions, alternates, follow-ups, traps and rubrics. Company numbers are hypothetical teaching data.">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
 </head><body data-prefix="">
 <header class="topbar">
@@ -77,7 +80,7 @@
 </ul></details></nav>
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
-<main><article><h1 id="watch-time-up-satisfaction-down-youtube">Watch time up, satisfaction down — YouTube</h1>
+<main><div id="progress"></div><nav class="crumbs"><a href="index.html">Home</a> &rsaquo; PM Cases &rsaquo; <span>Watch time up, satisfaction down — YouTube</span></nav><div class='page-meta'>PM Cases · 1,804 words · ~9 min read</div><article><h1 id="watch-time-up-satisfaction-down-youtube">Watch time up, satisfaction down — YouTube</h1>
 <blockquote>All figures below are hypothetical teaching numbers, not internal data.</blockquote>
 <h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
 <p>YouTube watch time is up, but user satisfaction is down. Diagnose the divergence and recommend action. Objective: determine whether ranking is buying minutes with lower-quality, compulsive, or regretted viewing, and rebalance objectives before churn or regulation does it for you. Constraints: satisfaction measurement is survey-based and laggy; creators optimise to whatever ranking rewards; ads revenue follows watch time in the short run. Success: satisfaction recovered with watch time quality improved, even if raw minutes dip.</p>
@@ -100,7 +103,27 @@
 <p><strong>Worked check.</strong> Segment satisfaction by session length: if satisfaction falls only in sessions over 60 minutes, the problem is autoplay chains and stopping points; if it falls across all sessions, content quality or relevance broadly degraded. Each implies a different fix and owner.</p>
 <p><strong>Governance.</strong> Ranking launches above a traffic threshold require a satisfaction-impact statement: predicted effect on survey satisfaction, hide rate, and teen guardrails, reviewed by a team that does not own watch-time targets. Quarterly, publish internally a quality report sampling recommendations across cohorts, including borderline prevalence and creator concentration, with named owners for regressions. Creator communications explain objective changes before they bite, with examples of content that gains. This governance is what prevents the next quiet drift back to minutes — objectives change by decision, not by gradient pressure alone.</p>
 <h2 id="diagram">Diagram</h2>
-<pre><code>[Watch time +6%]  vs  [Satisfaction -4 pts]
+<figure class="diagram"><svg viewBox="0 0 860 404" role="img" aria-label="Diagram" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-arrowhead"/></marker></defs>
+<rect class="dg-node" x="14" y="14" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="38" text-anchor="middle">[Watch time +6%] vs [Satisfaction -4 pts]</text>
+<line class="dg-arrow" x1="430" y1="58" x2="430" y2="92" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="98" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="122" text-anchor="middle">[Decompose: users x sessions/user x session length] + regret signals</text>
+<line class="dg-arrow" x1="430" y1="142" x2="430" y2="176" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="182" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="206" text-anchor="middle">[Content inspection + ranking-objective audit] (minutes vs satisfaction)</text>
+<line class="dg-arrow" x1="430" y1="226" x2="430" y2="260" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="266" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="290" text-anchor="middle">[Multi-objective rebalance + diversity/stopping cues]</text>
+<line class="dg-arrow" x1="430" y1="310" x2="430" y2="344" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="350" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="374" text-anchor="middle">[90-day holdout: retention + satisfaction + revenue]</text>
+<line class="dg-arrow" x1="406" y1="370" x2="454" y2="370" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="350" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="374" text-anchor="middle">governance gate</text>
+</svg>
+<details class="diagram-src"><summary>Text version</summary><pre><code>[Watch time +6%]  vs  [Satisfaction -4 pts]
       |
       v
 [Decompose: users x sessions/user x session length] + regret signals
@@ -112,7 +135,7 @@
 [Multi-objective rebalance + diversity/stopping cues]
       |
       v
-[90-day holdout: retention + satisfaction + revenue] -&gt; governance gate</code></pre>
+[90-day holdout: retention + satisfaction + revenue] -&gt; governance gate</code></pre></details></figure>
 <h2 id="alternate-solutions">Alternate solutions</h2>
 <ul>
 <li><strong>Double down on watch time, dismiss surveys as noisy:</strong> wins short-term revenue; loses retention, creator diversity, advertiser trust, and invites regulation.</li>
@@ -133,12 +156,26 @@
 <p><strong>Q: How do you measure satisfaction at scale?</strong> Continuous sampled surveys, strong-signal ratios (shares/saves versus hides), and return-after-heavy-day behaviour.</p>
 <p><strong>Q: Creator backlash if minutes dip?</strong> Communicate objective change, show median creator outcomes, and reward satisfaction-driving content visibly.</p>
 <p><strong>Q: Shorts versus long-form?</strong> Segment everything; Shorts loops can inflate minutes while hollowing satisfaction fastest.</p>
+<h2 id="deep-dive-sensitivity-failure-drills-and-operating-plan">Deep dive — sensitivity, failure drills and operating plan</h2>
+<h3 id="pricing-the-trade-minutes-given-back-versus-users-retained">Pricing the trade: minutes given back versus users retained</h3>
+<p>The case frames rebalancing as costing \(2\%\) of a hypothetical 1B hours/day — 20M hours daily — against a possible \(1\)-point 90-day retention lift among 2B monthly users, or 20M retained users. Sensitivity analysis should ask how wrong those inputs can be before the recommendation flips. Suppose the watch-time cost is worse: 4% rather than 2%, i.e. 40M hours/day, and suppose ad yield is a hypothetical $15 per 1,000 hours, so foregone revenue is about $600k/day or roughly $219M annualised. Suppose simultaneously the retention gain is only 0.3 points, retaining 6M users; if each retained monthly user is worth a hypothetical $12/year in ad and subscription margin, that is $72M/year — the trade now loses on narrow financials, though satisfaction and regulatory risk may still justify it. Reverse the variants: watch-time cost 1% (10M hours, about $55M/year at the same yield) and retention gain 1.5 points (30M users, $360M/year) and the decision is overwhelming.</p>
+<div class="math-display">\[\text{Net value} \approx \Delta\text{retention} \times \text{users} \times \text{value/user} - \Delta\text{hours} \times \text{ad yield}\]</div>
+<p>Break-even retention gain at the case's 2% cost: foregone revenue is $20\text{M hours} \times $15/1000 = $300\text{k/day} \approx $110\text{M/year}$; at $12 per retained user-year, the rebalance must retain about 9.1M users, i.e. roughly 0.46 points of the 2B base. So the flip threshold is a retention lift below about half a point under these hypothetical yields — precisely what the proposed 90-day, 1% holdout is designed to measure. A second sensitivity cuts the other way: if satisfaction decline concentrates in new users (poor onboarding recommendations) rather than heavy users, a global rebalance sacrifices minutes from satisfied cohorts unnecessarily; segment-level satisfaction elasticity should decide scope. Likewise, if hides rose 18% from a tiny base, absolute regret may be small; always convert percentage moves to per-1,000-view rates before acting.</p>
+<h3 id="failure-drills">Failure drills</h3>
+<p>First, the satisfaction predictor becomes the new thing to game: creators optimise for survey-pleasing thumbnails and titles while content stays thin, and predicted satisfaction rises as real satisfaction flatlines. Detection: divergence between predicted satisfaction and sampled survey results, plus completion and share rates failing to follow. Mitigation: retrain on fresh survey labels, cap any single signal's weight, and keep human-rated recommendation sampling as ground truth. Second, diversity and stopping cues annoy satisfied long-form viewers — lecture and live-event audiences see irrelevant insertions — and their satisfaction falls. Detection: satisfaction and completion segmented by session intent and length; alert if sessions over 60 minutes with high completion show satisfaction down more than 2 points. Rollback: apply stopping cues only to autoplay chains, not user-selected queues. Third, teen protections are circumvented or misapplied: age misclassification leaves some teens unprotected while adults get restricted defaults and complain. Detection: teen late-night session share, age-signal audit samples, and adult false-restriction complaint rate. Mitigation: layered age signals, transparent controls, and appeal paths, reviewed with Policy rather than tuned silently by ranking.</p>
+<h3 id="30-60-90-day-operating-plan">30-60-90 day operating plan</h3>
+<p>Days 0–30 (PM owns objective audit; Data owns satisfaction measurement): decompose watch time and regret signals by surface, cohort, and session length; freeze a satisfaction-impact statement template for ranking launches. Gate: segment story explains at least the majority of the 4-point satisfaction fall, or the audit explicitly says it cannot yet. Days 31–60 (Ranking lead owns multi-objective model; Design owns controls and stopping cues): launch the satisfaction-weighted ranker to a 1% long-term holdout, strengthen "not interested" responsiveness. Gate: holdout instrumentation reports retention, satisfaction, hides per 1,000 views, and revenue together weekly; no launch ships with predicted satisfaction decline beyond the pre-set threshold. Days 61–90 (PM with Creator team and Policy): interim holdout read at 90 days, creator communication with median-creator impact, teen guardrail review. Gate: decision against the roughly 0.5-point retention break-even stated in advance — scale, iterate, or revert — with the evidence published internally either way.</p>
+<h3 id="sources">Sources</h3>
+<ul>
+<li><a href="https://www.youtube.com/howyoutubeworks/">How YouTube Works</a></li>
+<li><a href="https://support.google.com/youtube/">YouTube Help</a></li>
+</ul>
 <h2 id="scoring-rubric">Scoring rubric</h2>
 <p>Strong answers decompose watch time, find regret signals, audit ranking objectives, and propose holdout-proven rebalancing. Weak answers celebrate minutes or propose content bans.</p>
 <h2 id="60-90-second-closing">60–90 second closing</h2>
 <p>"Watch time up with satisfaction down usually means ranking is buying minutes users regret — longer autoplay chains, more hides, heavier late-night sessions that predict weaker return tomorrow. I would decompose watch time, segment satisfaction by cohort and session length, inspect which content gained the incremental minutes, and audit whether objective weights drifted toward predicted minutes over satisfaction. Then rebalance to multi-objective ranking with satisfaction guardrails that can block launches, strengthen user controls, and prove it with a 90-day holdout measuring retention and revenue together. Hypothetically, giving back 2% of minutes to retain one extra point of users is a trade worth making — borrowed time always comes due."</p></article><nav class='pager'><a href='0016-define-metrics-for-slack-huddles.html'>&larr; Define metrics for Slack Huddles</a><a class='next' href='0018-fintech-kyc-completion-fell-from-62-to-48.html'>Fintech KYC completion fell from 62% to 48% &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#deep-dive-sensitivity-failure-drills-and-operating-plan'>Deep dive — sensitivity, failure drills and operating plan</a><a class='toc-3' href='#pricing-the-trade-minutes-given-back-versus-users-retained'>Pricing the trade: minutes given back versus users retained</a><a class='toc-3' href='#failure-drills'>Failure drills</a><a class='toc-3' href='#30-60-90-day-operating-plan'>30-60-90 day operating plan</a><a class='toc-3' href='#sources'>Sources</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

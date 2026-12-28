@@ -86,6 +86,29 @@ Patterns scale harm: at 10x users, complaint volume and regulator attention scal
 
 **What if a pattern is legal in market A, banned in B?** Ship the honest design globally; maintaining two consent stacks costs more than the pattern earns and invites copy-paste violations.
 
+## Deep dive — sensitivity, failure drills and operating plan
+
+Silent trial conversion is the pattern whose verdict flips on measurable inputs, so stress that one first. The base case nets about ₹1.2M a month: ₹13.5M gross from 27k extra subscribers, minus roughly ₹10.5M of extra refunds and ₹1.8M of chargeback and support cost. Vary the refund rate on the 171k converted cohort. At $12\%$ instead of $19\%$, extra refunds are $0.12 \times 171\text{k} - 0.08 \times 144\text{k} = 9.0\text{k}$, costing $9{,}000 \times ₹499 \approx ₹4.5\text{M}$, and the pattern nets about ₹7.2M a month before reputational effects. At $25\%$, extra refunds are $42.75\text{k} - 11.52\text{k} = 31.2\text{k}$, costing about ₹15.6M, and the pattern loses roughly ₹3.9M a month outright. Solving for the refund rate $r$ that zeroes the gain:
+
+$$(r \times 171{,}000 - 11{,}520) \times ₹499 = ₹11.7\text{M} \;\Rightarrow\; r \approx 20.9\%$$
+
+**Break-even: silent conversion destroys cash directly once refunds exceed about 20.9% of conversions, before any fine or rating damage.** The rating channel is even more sensitive. A 0.3-star drop was assumed to cut organic installs by 120k a month, worth ₹16.8M at ₹140 LTV contribution — that is ₹5.6M per 0.1 star. Against a ₹1.2M monthly gain, a rating drop of barely $0.02$ stars flips the decision. Pre-ticked consent fails a similar test: even if engagement of the pre-ticked cohort doubled from $0.4\%$ to $0.8\%$, incremental engaged users only rise to about 6,200 a month, still trivial against a forced consent reset.
+
+### Failure drills
+
+Suppose the honest design ships but value copy lifts opt-in only to $24\%$, not $31\%$. Detection: opt-in below $26\%$ after two weeks with at least 500k impressions, while engagement holds near $3.1\%$. Mitigation is more copy testing on benefit framing, not reverting to pre-ticking; the rollback trigger is explicitly not "growth missed target." A second failure: the day-5 trial reminder is filtered as marketing mail and never seen, so refunds stay near $15\%$ despite honest intent. Detection: reminder open rate below $25\%$ or refund rate above $8\%$ in the reminder cohort. Fix by moving the reminder in-app and via push, with one-tap cancel there. Third, the single save offer in the cancel flow quietly becomes a dark pattern through copy drift. Detection: cancel completion below $90\%$ of starters, or complaints mentioning cancellation above 50 a month. Legal reviews the flow quarterly and can pull the save offer without a growth-team vote.
+
+### 30-60-90
+
+**First 30 days (PM, Design, Legal):** ship unticked consent with tested value copy, day-5 reminder, two-screen cancel; instrument refunds, complaints and rating impact per cohort. Gate: consent records capture copy version for 100% of opt-ins. **Days 31–60 (Growth, Data):** run the 28-day minimum trial test measuring revenue per trial start net of refunds at day 60; report growth net, never gross. Gate: honest cohort LTV per trial start at or above the modelled ₹760, or copy and reminder timing iterate. **Days 61–90 (Legal, PM):** audit every consent and subscription surface against dark-pattern lists, including partner and web flows; publish the design-review checklist. Gate: zero pre-ticked boxes anywhere, cancel completion above $92\%$, spam complaints back to genuine-cohort baseline.
+
+Confirm-shaming deserves the same arithmetic rather than a shrug: three points of opt-in on 2M monthly users is 60k extra opt-ins, but at genuine-cohort engagement of $3.1\%$ that is only about 1,860 engaged users a month, worth perhaps ₹0.24M at the campaign values implied above. A single viral screenshot costing even 2,000 organic installs at ₹140 LTV contribution wipes out a month of that gain. Small, fragile upside against unbounded reputational downside is exactly the profile to reject without needing a legal ban in every market.
+
+### Sources
+
+- [Apple App Store Review Guidelines — official rules including subscription and consent requirements](https://developer.apple.com/app-store/review/guidelines/)
+- [MeitY — Digital Personal Data Protection Act 2023, official Government of India page](https://www.meity.gov.in/content/digital-personal-data-protection-act-2023)
+
 ## Rubric
 
 Pattern economics incl. second-order costs 35 · honest alternative with LTV maths 30 · governance/measurement 20 · alternates 15.

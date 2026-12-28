@@ -4,6 +4,9 @@
 <title>Amazon payment success fell 3 points at peak · PM Case Studies</title>
 <meta name="description" content="Product management case studies with detailed model solutions, alternates, follow-ups, traps and rubrics. Company numbers are hypothetical teaching data.">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
 </head><body data-prefix="">
 <header class="topbar">
@@ -77,7 +80,7 @@
 </ul></details></nav>
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
-<main><article><h1 id="amazon-payment-success-fell-3-points-at-peak">Amazon payment success fell 3 points at peak</h1>
+<main><div id="progress"></div><nav class="crumbs"><a href="index.html">Home</a> &rsaquo; PM Cases &rsaquo; <span>Amazon payment success fell 3 points at peak</span></nav><div class='page-meta'>PM Cases · 1,746 words · ~9 min read</div><article><h1 id="amazon-payment-success-fell-3-points-at-peak">Amazon payment success fell 3 points at peak</h1>
 <blockquote>All figures below are hypothetical teaching numbers, not internal data.</blockquote>
 <h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
 <p>Amazon payment success rate fell 3 percentage points during peak (sale event). Diagnose, mitigate, and prevent recurrence. Objective: restore payment success without double-charging customers or creating reconciliation chaos. Constraints: peak traffic multiplies any defect; banks and gateways have their own limits; retries can duplicate charges; customer trust during a sale is fragile. Success: success rate back to baseline, zero duplicate-charge incidents, and a capacity plan for the next peak.</p>
@@ -99,7 +102,39 @@
 <p><strong>Prevention.</strong> Load-test payment paths at 2× expected peak including bank/gateway sandboxes where possible; capacity contracts with gateways for sale events; circuit breakers per bank/gateway; pre-peak freeze on payment config changes; game days simulating gateway loss. Alert on success rate by method/bank with 5-minute windows during peak, not hourly averages that hide the fire.</p>
 <p><strong>Customer recovery and seller impact.</strong> Customers who lost sale items due to payment failure get price-and-stock honouring where feasible, or priority access to restock; sellers see order-flow impact reporting so they do not misread demand. Support scripts distinguish bank declines, gateway timeouts, and authentication abandonment, because each needs a different customer action. After the peak, reconcile every failed attempt against orders and charges, refund duplicates proactively, and publish an internal timeline with capacity numbers: attempts per second, saturation point, and headroom required next sale. The goal is a payment system whose limits are known before customers discover them.</p>
 <h2 id="diagram">Diagram</h2>
-<pre><code>[Peak attempts 2M/hr] -&gt; payment success 92% -&gt; 89% (60k failures/hr)
+<figure class="diagram"><svg viewBox="0 0 860 404" role="img" aria-label="Diagram" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-arrowhead"/></marker></defs>
+<rect class="dg-node" x="14" y="14" width="240" height="40" rx="10"/>
+<text class="dg-text" x="134" y="38" text-anchor="middle">[Peak attempts 2M/hr]</text>
+<line class="dg-arrow" x1="258" y1="34" x2="306" y2="34" marker-end="url(#ah)"/>
+<rect class="dg-node" x="310" y="14" width="240" height="40" rx="10"/>
+<text class="dg-text" x="430" y="38" text-anchor="middle">payment success 92%</text>
+<line class="dg-arrow" x1="554" y1="34" x2="602" y2="34" marker-end="url(#ah)"/>
+<rect class="dg-node" x="606" y="14" width="240" height="40" rx="10"/>
+<text class="dg-text" x="726" y="38" text-anchor="middle">89% (60k failures/hr)</text>
+<line class="dg-arrow" x1="430" y1="58" x2="430" y2="92" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="98" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="122" text-anchor="middle">[Slice: bank x gateway x method x error code]</text>
+<line class="dg-arrow" x1="406" y1="118" x2="454" y2="118" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="98" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="122" text-anchor="middle">circuit breaker</text>
+<line class="dg-arrow" x1="430" y1="142" x2="430" y2="176" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="182" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="206" text-anchor="middle">failover to healthy gateway/bank routes</text>
+<line class="dg-arrow" x1="430" y1="226" x2="430" y2="260" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="266" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="290" text-anchor="middle">safe retries (idempotency keys, no duplicates)</text>
+<line class="dg-arrow" x1="430" y1="310" x2="430" y2="344" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="350" width="240" height="40" rx="10"/>
+<text class="dg-text" x="134" y="374" text-anchor="middle">[Comms + price/stock honouring]</text>
+<line class="dg-arrow" x1="258" y1="370" x2="306" y2="370" marker-end="url(#ah)"/>
+<rect class="dg-node" x="310" y="350" width="240" height="40" rx="10"/>
+<text class="dg-text" x="430" y="374" text-anchor="middle">reconcile</text>
+<line class="dg-arrow" x1="554" y1="370" x2="602" y2="370" marker-end="url(#ah)"/>
+<rect class="dg-node" x="606" y="350" width="240" height="40" rx="10"/>
+<text class="dg-text" x="726" y="374" text-anchor="middle">2x load test, game days</text>
+</svg>
+<details class="diagram-src"><summary>Text version</summary><pre><code>[Peak attempts 2M/hr] -&gt; payment success 92% -&gt; 89% (60k failures/hr)
       |
       v
 [Slice: bank x gateway x method x error code] -&gt; circuit breaker
@@ -108,7 +143,7 @@
       +-- safe retries (idempotency keys, no duplicates)
       |
       v
-[Comms + price/stock honouring] -&gt; reconcile -&gt; 2x load test, game days</code></pre>
+[Comms + price/stock honouring] -&gt; reconcile -&gt; 2x load test, game days</code></pre></details></figure>
 <h2 id="alternate-solutions">Alternate solutions</h2>
 <ul>
 <li><strong>Push everyone to COD/wallets during the incident:</strong> wins immediate order completion; loses on COD refusal rates, cash handling, and wallet balance limits, and may not suit high-value orders.</li>
@@ -129,12 +164,26 @@
 <p><strong>Q: One major bank failing — action?</strong> Route its cards via alternate gateway if possible, prompt alternate methods for that BIN range, engage bank NOC, communicate precisely.</p>
 <p><strong>Q: How do you test before next peak?</strong> Load tests at 2×, gateway failover drills, certificate/config audits, and success-rate alerts rehearsed.</p>
 <p><strong>Q: Duplicate charges found — response?</strong> Auto-refund, proactive customer message, root-cause on idempotency, and pause the retry path that caused them.</p>
+<h2 id="deep-dive-sensitivity-failure-drills-and-operating-plan">Deep dive — sensitivity, failure drills and operating plan</h2>
+<h3 id="stress-testing-the-6-5-crore-an-hour-claim">Stress-testing the ₹6.5 crore-an-hour claim</h3>
+<p>The case's sizing — 2M attempts/hour, success 92% to 89%, 40% retry recovery, ₹1,800 average order — yields \(60{,}000 \times 0.6 \times ₹1{,}800 \approx ₹6.5\) crore of GMV at risk hourly. Two assumptions do most of the work. First, retry recovery: during a sale, failed customers face stock-outs and expiring deals, so recovery may be far below 40%. At 15% recovery, lost orders rise to 51,000/hour and GMV at risk to about ₹9.2 crore/hour. At 70% recovery — plausible if alternate-method prompts work well — lost orders fall to 18,000 and GMV at risk to roughly ₹3.2 crore/hour. Second, order value among failing payments: EMI and high-value card orders fail authentication more often, so failing orders may average ₹2,600 rather than ₹1,800; combined with 40% recovery that gives \(36{,}000 \times 2{,}600 \approx ₹9.4\) crore/hour. Conversely, if failures concentrate in low-value UPI orders at ₹900, GMV at risk halves to about ₹3.2 crore.</p>
+<div class="math-display">\[\text{GMV at risk/hr} = \text{attempts} \times \Delta\text{success} \times (1 - \text{recovery}) \times \text{AOV}_{\text{failing}}\]</div>
+<p>The decision these numbers govern is incident severity and whether pausing the sale could ever be right. Pausing forfeits essentially all GMV for the pause duration, so it only wins if continuing causes integrity damage — duplicate charges, orders paid but unrecorded — whose trust and refund costs exceed several crore per hour. The flip threshold is therefore not a success-rate number but an error-type number: if duplicate-charge rate exceeds roughly 0.1% of attempts (2,000 customers/hour at peak) or reconciliation cannot account for paid orders, pause the affected payment path even at peak. Below that, routing and prompts dominate. Note also the per-attempt versus per-order trap in sensitivity form: aggressive retries can make per-attempt success fall further while per-order completion improves, so leadership must watch \(\text{orders paid} / \text{orders attempted}\) as the headline, not the attempt rate.</p>
+<h3 id="failure-drills">Failure drills</h3>
+<p>Drill one: timeouts are misread as declines, retries fire while the original charge later settles, and duplicate charges appear. Detection: duplicate-charge rate by idempotency-key audit, alerting above 0.02% of attempts in any 15-minute window, plus reconciliation lag. Rollback: disable automatic retry on timeout-class errors immediately, keep retries only for explicit declines, and auto-refund duplicates with proactive messaging. Drill two: success-rate routing stampedes the healthy gateway, saturating it and cascading the outage. Detection: per-gateway attempts per second versus contracted capacity, with circuit-breaker trips and p99 latency alerts at 80% of capacity. Mitigation: cap shifted traffic share per minute, shed non-essential synchronous fraud checks, and pre-negotiate burst capacity. Drill three: honouring sale price and stock for failed payments is exploited by bots creating failed attempts to reserve inventory. Detection: failed-attempt accounts with no successful payment history claiming price honouring at rates far above baseline, or reservation-to-purchase conversion below 20%. Mitigation: honour price only where a genuine gateway/bank error code exists, time-box reservations to a few hours, and require a successful payment method on file for stock holds.</p>
+<h3 id="30-60-90-day-operating-plan">30-60-90 day operating plan</h3>
+<p>Days 0–30 (incident commander and PM; Eng lead owns routing): complete reconciliation of every failed peak attempt, refund duplicates, publish the internal timeline with saturation points. Gate: zero unresolved duplicate charges older than 24 hours; per-order completion reported alongside per-attempt success. Days 31–60 (Payments Eng with bank/gateway partners; Data owns alerting): five-minute success alerts by method/bank, circuit breakers tuned, certificate and config audit, capacity contracts for the next sale. Gate: alert drill pages the right team within five minutes of an injected failure in staging. Days 61–90 (PM with Finance and Seller Ops): load-test at twice expected peak including gateway sandboxes, game-day simulating loss of the largest gateway, pre-peak config freeze policy signed off. Gate: sustained 2× load with success rate within 0.5 points of baseline and no connection-pool saturation; game-day failover with duplicate-charge rate at zero.</p>
+<h3 id="sources">Sources</h3>
+<ul>
+<li><a href="https://www.rbi.org.in/">Reserve Bank of India</a></li>
+<li><a href="https://www.npci.org.in/">National Payments Corporation of India</a></li>
+</ul>
 <h2 id="scoring-rubric">Scoring rubric</h2>
 <p>Strong answers segment by method/bank/error, size GMV at risk, mitigate with routing and idempotent retries, and protect customer pricing/trust. Weak answers say "scale servers" generically.</p>
 <h2 id="60-90-second-closing">60–90 second closing</h2>
 <p>"Three points at peak is not a blip: hypothetically 60,000 extra failures an hour and crores of GMV at risk. I would segment failures by method, bank, gateway, and error code to separate capacity saturation from a bank outage or a bad deployment, then mitigate with success-rate routing, circuit breakers, alternate-method prompts, and honouring sale prices for failed payments. Every retry carries an idempotency key so we never double-charge, and reconciliation auto-refunds any duplicate. Afterwards: load-test at twice peak, contract gateway capacity for sale days, freeze payment config before peak, and alert on five-minute success rates by bank. Restore trust first, then the metric."</p></article><nav class='pager'><a href='0014-define-success-metrics-for-instagram-reels.html'>&larr; Define success metrics for Instagram Reels</a><a class='next' href='0016-define-metrics-for-slack-huddles.html'>Define metrics for Slack Huddles &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#deep-dive-sensitivity-failure-drills-and-operating-plan'>Deep dive — sensitivity, failure drills and operating plan</a><a class='toc-3' href='#stress-testing-the-6-5-crore-an-hour-claim'>Stress-testing the ₹6.5 crore-an-hour claim</a><a class='toc-3' href='#failure-drills'>Failure drills</a><a class='toc-3' href='#30-60-90-day-operating-plan'>30-60-90 day operating plan</a><a class='toc-3' href='#sources'>Sources</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

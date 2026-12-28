@@ -82,6 +82,29 @@ Adaptive learning models, experiment platforms with cohort retention reads, and 
 
 **Q: AI conversation practice?** Promising for speaking confidence; test on D30 and efficacy, guard against cost per session and error reinforcement.
 
+## Deep dive — sensitivity, failure drills and operating plan
+
+### Sensitivity: what a D30 point is actually worth
+
+The case values a D30 lift from 18% to 20% on 10M monthly new users as 200,000 extra retained learners, about 14,000 Super subscribers at 7% conversion, and roughly \$1.2M annual revenue per monthly cohort ($14{,}000 \times \$7 \times 12 \approx \$1.18\text{M}$). Each input can move. If marginal retained users — the ones saved by streak repair rather than intrinsically motivated — convert at only 3% rather than 7%, subscribers fall to 6,000 and cohort value to about \$504k. If they also churn from Super faster, say average paid life of 6 months rather than 12, value halves again to roughly \$252k per cohort. Conversely, if D30 lift is 3 points rather than 2 (18% to 21%) at full conversion, retained users rise to 300,000 and cohort value to about \$1.76M.
+
+$$ \text{Cohort value} = \text{new users} \times \Delta D30 \times \text{conversion} \times \text{price} \times \text{paid months} $$
+
+Compare against the content alternative: 500 lessons at a hypothetical \$2M per quarter. For content to beat a retention-mechanics programme costing, say, \$500k per quarter and delivering the 2-point lift across three monthly cohorts ($3 \times \$1.2\text{M} = \$3.6\text{M}$ at case assumptions, or $3 \times \$252\text{k} \approx \$756\text{k}$ at pessimistic ones), content must produce a D30 lift of its own. Break-even: at case conversion, each D30 point per cohort is worth about \$588k, so \$2M of quarterly content must lift D30 by roughly 1.1 points sustained across the quarter's cohorts just to match its cost — before beating the cheaper mechanics programme. At pessimistic conversion, the required lift rises above 5 points, which no content drop plausibly delivers. The flip condition is segment-specific, as the case notes: a course whose D30 lags flagship by 6 points because it is genuinely thin can clear this bar with targeted content, because its users are reaching the end of material. Blanket volume cannot.
+
+### Failure drills
+
+First, streak repair teaches users that streaks do not matter: repair uptake is high, daily practice consistency falls, and D30 rises while learning efficacy and lesson completion decay. Detection: sessions per retained user and mistake-rate trends in repair cohorts versus control; alert if D30 lifts but weekly lessons per user fall more than 10%. Mitigation: limit repairs per month, require a comeback lesson, and shift emphasis to weekly goals. Second, adaptive difficulty makes lessons too easy: completion and D30 improve, but proficiency gains stall and advanced users churn from boredom — the aggregate hides both. Detection: placement-level mistake rates collapsing below 5%, proficiency milestone attainment flat, churn rising among high-placement cohorts. Rollback: recalibrate target mistake band (roughly 10–20%) per skill and re-test. Third, notification personalisation optimises opens, not returns: opt-outs climb, and the users who remain are notification-dependent rather than habitual. Detection: opt-out rate up more than 0.3 points, D30 lift concentrated in notification-openers with no lift in organic returners. Mitigation: cap notification frequency, judge tests on D7/D30 retention rather than opens, and build in-app habit cues (friend activity, league standings) that do not require a push.
+
+### 30-60-90 day operating plan
+
+Days 0–30 (PM owns cohort diagnostics; Learning Science owns wall-lesson analysis; Data owns D7-to-D30 validation): retention curves by course, goal, and placement level published; churn-after-streak-loss quantified. Gate: the largest single cliff (onboarding, grammar wall, or streak loss) identified with cohort sizes. Days 31–60 (Eng lead owns adaptive difficulty and streak-repair experiments; Content lead redirects to wall-lesson redesign): A/B streak repair and weekly goals, redesign the worst wall lessons, goal-based paths for travel learners. Gate: D7 lift in test cells with efficacy guardrails intact, read against the validated D7–D30 correlation. Days 61–90 (PM with Finance): D30 confirmation reads, investment reallocation decision using the break-even lift maths, content proposals required to name their retention segment. Gate: ship/kill decisions on each experiment based on D30 and efficacy jointly; content budget reallocated unless a course-specific thin-content case clears the break-even bar.
+
+### Sources
+
+- [Duolingo official site](https://www.duolingo.com/)
+- [Duolingo blog](https://blog.duolingo.com/)
+
 ## Scoring rubric
 
 Strong answers read cohort curves, segment by goal/course, find cliffs and walls, and reallocate investment from volume to mechanics. Weak answers propose even more content and notifications.

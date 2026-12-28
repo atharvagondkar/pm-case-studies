@@ -4,6 +4,9 @@
 <title>Amazon marketplace seller fee redesign · PM Case Studies</title>
 <meta name="description" content="Product management case studies with detailed model solutions, alternates, follow-ups, traps and rubrics. Company numbers are hypothetical teaching data.">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
 </head><body data-prefix="">
 <header class="topbar">
@@ -77,7 +80,7 @@
 </ul></details></nav>
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
-<main><article><h1 id="amazon-marketplace-seller-fee-redesign">Amazon marketplace seller fee redesign</h1>
+<main><div id="progress"></div><nav class="crumbs"><a href="index.html">Home</a> &rsaquo; PM Cases &rsaquo; <span>Amazon marketplace seller fee redesign</span></nav><div class='page-meta'>PM Cases · 2,012 words · ~10 min read</div><article><h1 id="amazon-marketplace-seller-fee-redesign">Amazon marketplace seller fee redesign</h1>
 <blockquote>All figures below are hypothetical teaching data, invented for this case.</blockquote>
 <h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
 <p>Sellers say total fees — referral fee plus fulfilment (FBA), storage, returns and ads — now consume too much of a low-priced item's price, and long-tail selection is thinning. Redesign seller fees. Objective: grow selection and GMV over 24 months without reducing fee revenue per order in year one by more than 1%. Constraints: no category-wide price rise for buyers, fees must be explainable on one seller-central page, and any change needs 90 days' seller notice.</p>
@@ -86,22 +89,51 @@
 <h2 id="exhibit-1-where-the-money-and-the-churn-sit-hypothetical">Exhibit 1: where the money and the churn sit (hypothetical)</h2>
 <div class='table-wrap'><table><thead><tr><th>Segment</th><th>Sellers</th><th>GMV/yr</th><th>Avg referral</th><th>Annual seller churn</th><th>SKUs per seller</th></tr></thead><tbody>
 <tr><td>Long-tail (&lt;$100k GMV)</td><td>70,000</td><td>$1.5B</td><td>15%</td><td>28%</td><td>40</td></tr>
-<tr><td>Mid ($100k–$2M)</td><td>25,000</td><td>$3.5B</td><td>14%</td><td>14%</td><td>300</td></tr>
+<tr><td>Mid (\(100k–\)2M)</td><td>25,000</td><td>$3.5B</td><td>14%</td><td>14%</td><td>300</td></tr>
 <tr><td>Large (&gt;$2M)</td><td>5,000</td><td>$5.0B</td><td>12%</td><td>5%</td><td>2,500</td></tr>
 <tr><td><strong>Total</strong></td><td><strong>100,000</strong></td><td><strong>$10.0B</strong></td><td><strong>13.15% blended</strong></td><td>—</td><td>—</td></tr>
 </tbody></table></div>
-<p>Blended referral revenue: 0.15×1.5 + 0.14×3.5 + 0.12×5.0 = 0.225 + 0.49 + 0.60 = <strong>$1.315B</strong>. Low-priced items (under $20) are $2.0B of GMV at an average $12 price — about 167M units. On a $12 item: referral $1.80, FBA pick/pack/ship $3.40, inbound placement $0.35, returns provision $0.50. Total Amazon fees $6.05, or 50% of price before the seller's product cost. That is the actual complaint; referral alone is not.</p>
+<p>Blended referral revenue: 0.15×1.5 + 0.14×3.5 + 0.12×5.0 = 0.225 + 0.49 + 0.60 = <strong>$1.315B</strong>. Low-priced items (under $20) are $2.0B of GMV at an average $12 price — about 167M units. On a \(12 item: referral\)1.80, FBA pick/pack/ship \(3.40, inbound placement\)0.35, returns provision $0.50. Total Amazon fees $6.05, or 50% of price before the seller's product cost. That is the actual complaint; referral alone is not.</p>
 <h2 id="step-by-step-calculation-of-the-redesign">Step-by-step calculation of the redesign</h2>
-<p><strong>Change 1 — low-price referral cap.</strong> Items under $20 pay the lesser of 15% or $1.32 (11% of the $12 average). Cost: $2.0B × (15% − 11%) = <strong>$80M/yr</strong> if volume is unchanged.</p>
+<p><strong>Change 1 — low-price referral cap.</strong> Items under $20 pay the lesser of 15% or $1.32 (11% of the \(12 average). Cost:\)2.0B × (15% − 11%) = <strong>$80M/yr</strong> if volume is unchanged.</p>
 <p><strong>Change 2 — inbound placement waiver for small, light items.</strong> Waiving the $0.35 fee on the 60% of low-price units that are under 500g costs 167M × 0.6 × $0.35 ≈ <strong>$35M</strong>, but removes the fee sellers cite most in exit surveys because it is unpredictable.</p>
-<p><strong>Change 3 — offset from high-value categories.</strong> Raise referral by 0.5 points on items over $200 in consumer electronics and appliances, a $6.0B GMV slice where sellers have pricing power and return rates are low: 0.005 × $6.0B = <strong>+$30M</strong>.</p>
+<p><strong>Change 3 — offset from high-value categories.</strong> Raise referral by 0.5 points on items over $200 in consumer electronics and appliances, a $6.0B GMV slice where sellers have pricing power and return rates are low: 0.005 × \(6.0B = **+\)30M**.</p>
 <p><strong>Change 4 — new-seller ramp.</strong> 0% referral on the first $10k of GMV in the first 90 days. If 20,000 new sellers qualify and average $7k in that window, forgone fees = 20,000 × $7,000 × 14% ≈ <strong>$20M</strong>, treated as acquisition spend.</p>
-<p><strong>Benefit side.</strong> Long-tail churn 28% → 22% retains 6% × 70,000 = 4,200 sellers averaging $21k GMV = $88M GMV, worth ~$13M referral. The bigger prize is selection: if the cap makes 15% more low-price SKUs viable and low-price GMV grows 12%, that is +$240M GMV × 11% capped rate = <strong>+$26M</strong>. Mid sellers expanding assortment into low-price lines add an estimated $150M GMV × 14% = <strong>+$21M</strong>. FBA volume on retained units adds contribution of roughly $0.80/unit on 20M incremental units = <strong>+$16M</strong>.</p>
-<p>Net year one: −80 − 35 − 20 + 30 + 13 + 26 + 21 + 16 = <strong>−$29M</strong>, about 2.2% of referral revenue — slightly outside the 1% guardrail. Trim: make the cap 12% not 11% (saves $20M) and phase the placement waiver to sellers under $500k GMV (saves $12M). Revised net ≈ <strong>+$3M</strong>, inside the guardrail, with GMV up roughly $478M (+4.8%).</p>
+<p><strong>Benefit side.</strong> Long-tail churn 28% → 22% retains 6% × 70,000 = 4,200 sellers averaging \(21k GMV =\)88M GMV, worth ~$13M referral. The bigger prize is selection: if the cap makes 15% more low-price SKUs viable and low-price GMV grows 12%, that is +$240M GMV × 11% capped rate = <strong>+$26M</strong>. Mid sellers expanding assortment into low-price lines add an estimated $150M GMV × 14% = <strong>+$21M</strong>. FBA volume on retained units adds contribution of roughly $0.80/unit on 20M incremental units = <strong>+$16M</strong>.</p>
+<p>Net year one: −80 − 35 − 20 + 30 + 13 + 26 + 21 + 16 = <strong>−$29M</strong>, about 2.2% of referral revenue — slightly outside the 1% guardrail. Trim: make the cap 12% not 11% (saves $20M) and phase the placement waiver to sellers under \(500k GMV (saves\)12M). Revised net ≈ <strong>+$3M</strong>, inside the guardrail, with GMV up roughly $478M (+4.8%).</p>
 <h2 id="recommendation">Recommendation</h2>
-<p>Ship the trimmed package: 12% low-price cap, placement waiver for sub-$500k sellers, +0.5pt over $200 in two categories, 90-day new-seller ramp. Announce with a per-SKU fee simulator so a seller can see old vs new fees before the 90-day clock starts. Success metrics: long-tail churn ≤23% within two quarters, low-price SKU count +10%, fee revenue per order within −1%, and buyer prices on capped items monitored weekly — if sellers pocket the cap without adding selection or cutting price, the cap sunsets at month 12.</p>
+<p>Ship the trimmed package: 12% low-price cap, placement waiver for sub-\(500k sellers, +0.5pt over\)200 in two categories, 90-day new-seller ramp. Announce with a per-SKU fee simulator so a seller can see old vs new fees before the 90-day clock starts. Success metrics: long-tail churn ≤23% within two quarters, low-price SKU count +10%, fee revenue per order within −1%, and buyer prices on capped items monitored weekly — if sellers pocket the cap without adding selection or cutting price, the cap sunsets at month 12.</p>
 <h2 id="diagram">Diagram</h2>
-<pre><code>[Seller segments: long-tail / mid / large]  blended referral 13.15%
+<figure class="diagram"><svg viewBox="0 0 860 572" role="img" aria-label="Diagram" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-arrowhead"/></marker></defs>
+<rect class="dg-node" x="14" y="14" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="38" text-anchor="middle">[Seller segments: long-tail / mid / large] blended referral 13.15%</text>
+<line class="dg-arrow" x1="430" y1="58" x2="430" y2="92" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="98" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="122" text-anchor="middle">[Problem: 50% fee stack on a $12 item]</text>
+<line class="dg-arrow" x1="406" y1="118" x2="454" y2="118" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="98" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="122" text-anchor="middle">long-tail churn 28%</text>
+<line class="dg-arrow" x1="430" y1="142" x2="430" y2="176" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="182" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="206" text-anchor="middle">cap low-price referral at 12%</text>
+<line class="dg-arrow" x1="430" y1="226" x2="430" y2="260" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="266" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="290" text-anchor="middle">waive inbound placement for sub-$500k sellers</text>
+<line class="dg-arrow" x1="430" y1="310" x2="430" y2="344" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="350" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="374" text-anchor="middle">0.5 pt on &gt;$200 electronics/appliances (offset)</text>
+<line class="dg-arrow" x1="430" y1="394" x2="430" y2="428" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="434" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="458" text-anchor="middle">new-seller ramp: 0% on first $10k / 90 days</text>
+<line class="dg-arrow" x1="430" y1="478" x2="430" y2="512" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="518" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="542" text-anchor="middle">[Net ~+$3M yr1, GMV +~$478M]</text>
+<line class="dg-arrow" x1="406" y1="538" x2="454" y2="538" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="518" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="542" text-anchor="middle">sunset cap if selection does not grow</text>
+</svg>
+<details class="diagram-src"><summary>Text version</summary><pre><code>[Seller segments: long-tail / mid / large]  blended referral 13.15%
       |
       v
 [Problem: 50% fee stack on a $12 item] -&gt; long-tail churn 28%
@@ -112,10 +144,10 @@
       +-- new-seller ramp: 0% on first $10k / 90 days
       |
       v
-[Net ~+$3M yr1, GMV +~$478M] -&gt; sunset cap if selection does not grow</code></pre>
+[Net ~+$3M yr1, GMV +~$478M] -&gt; sunset cap if selection does not grow</code></pre></details></figure>
 <h2 id="two-alternates-and-when-each-wins">Two alternates, and when each wins</h2>
 <div class='table-wrap'><table><thead><tr><th>Option</th><th>Year-1 fee impact</th><th>Selection effect</th><th>Wins when</th></tr></thead><tbody>
-<tr><td>Flat cut: all referral to 12%</td><td>−$115M (3pts × $1.5B + 2pts × $3.5B)</td><td>Broad but unfocused; large sellers bank most of it</td><td>A rival marketplace is poaching large sellers and share defence matters more than margin</td></tr>
+<tr><td>Flat cut: all referral to 12%</td><td>−\(115M (3pts ×\)1.5B + 2pts × $3.5B)</td><td>Broad but unfocused; large sellers bank most of it</td><td>A rival marketplace is poaching large sellers and share defence matters more than margin</td></tr>
 <tr><td>Raise fees +2pts, fund buyer discounts</td><td>+$200M gross, minus churn</td><td>Long-tail churn plausibly 28% → 38%; ~7,000 sellers and their 280k SKUs exit</td><td>Demand is supply-inelastic and selection is already deep in every category</td></tr>
 </tbody></table></div>
 <p>The flat cut spends $215M to give $100M of it to large sellers who churn at 5% anyway. The rise monetises today's GMV by shrinking tomorrow's catalogue. The targeted cap spends where churn elasticity is highest.</p>
@@ -133,12 +165,35 @@
 <p><strong>How do you know churn is fee-driven, not demand-driven?</strong> Exit surveys plus a gradient check: sellers whose fee stack exceeds 45% of price churn at 34%, vs 19% below 35%, controlling for category. If that gradient were flat, I would not cut fees.</p>
 <p><strong>What kills this after launch?</strong> Two quarters with low-price SKU growth under 4% or fee revenue per order down more than 2%. Either triggers the sunset clause.</p>
 <p><strong>Why not cut FBA fees instead?</strong> FBA fees track real pick/ship costs; cutting them below cost invites adverse selection of bulky low-value items. Referral is the margin lever.</p>
+<h2 id="deep-dive-sensitivity-failure-drills-and-operating-plan">Deep dive — sensitivity, failure drills and operating plan</h2>
+<h3 id="the-package-stands-on-one-growth-assumption">The package stands on one growth assumption</h3>
+<p>Revised package: 12% low-price referral cap, placement waiver for sub-$500k sellers, +0.5 points over $200 in electronics/appliances, new-seller ramp — net about +$3M in year one, inside the \(-1\%\) fee-revenue guardrail, with roughly $478M extra GMV. Decompose the fragility. The single largest benefit is low-price GMV growing \(12\%\) on the $2.0B base, worth $+$240\text{M} \times 12\% \approx +$26\text{M}$ at the capped rate (the case's figure). Vary that growth: at $6\%$, benefit halves to about +$13M and package net falls to roughly $-$10\text{M}\(; at\)20\%$, benefit rises to about +$43M and net reaches roughly +$20M. Vary the cost side instead: if low-price GMV is really $2.6B not $2.0B, the 3-point cap concession (15% to 12%) costs $0.03 \times 2.6\text{B} = $78\text{M}$ rather than $60M, an extra $18M that alone pushes net to about $-$15\text{M}$.</p>
+<p>Break-even low-price GMV growth, holding everything else at case values, is:</p>
+<div class="math-display">\[g^{*} \approx 12\% \times \frac{26 - 3}{26} \approx 10.6\%\]</div>
+<p>Below roughly \(10.6\%\) low-price GMV growth, the package breaches the year-one guardrail and the recommendation flips: narrow the cap to items under $15, or delay the placement waiver, until selection response is proven. Note what does <em>not</em> flip it: long-tail churn improving only to 25% instead of 22% costs roughly half the $13M retention benefit (about $6–7M) — material, but the growth assumption is still the swing factor, which is why the sunset clause keys on SKU/GMV response rather than churn alone.</p>
+<h3 id="failure-drills">Failure drills</h3>
+<ul>
+<li><strong>Price bunching and bundle-splitting under $20.</strong> Sellers split bundles or reprice $22 items to $19.99 to capture the cap, so fee revenue falls with no new selection. Detection: share of units priced $19–20 rising more than 3 points, or average low-price item price falling while SKU count is flat. Mitigation: cap applies per unit with anti-splitting rules on multipacks, and the month-12 sunset triggers early if bunching, not selection, explains the GMV mix shift.</li>
+<li><strong>Sellers pocket the cap; buyer prices and selection do not move.</strong> The concession becomes margin for incumbents, including large sellers' low-price lines. Detection: low-price SKU growth under 4% after two quarters (the case's own kill line) or buyer prices on capped items unchanged while seller margins rise. Rollback: sunset the cap as pre-announced, keeping only the placement waiver and new-seller ramp, which target the churn mechanism more directly.</li>
+<li><strong>The +0.5-point offset provokes the wrong exit.</strong> Electronics/appliance sellers over $200 shift hero SKUs to a rival or their own DTC channel, and the offset base shrinks. Detection: GMV in the taxed slice falling 5% versus matched untaxed categories, or listing deletions among top-100 sellers in those categories. Mitigation: cap the offset at one year with a published review, and exempt sellers who commit to assortment/price-parity terms.</li>
+</ul>
+<h3 id="30-60-90-inside-the-90-day-notice-window">30-60-90 (inside the 90-day notice window)</h3>
+<ul>
+<li><strong>Days 0–30.</strong> PM publishes the per-SKU fee simulator and segment impact statements; Data builds matched seller cohorts and a holdout category; Legal confirms 90-day notice language. Gate: simulator accuracy spot-checked against real fee statements for 500 SKUs with zero material errors.</li>
+<li><strong>Days 31–60.</strong> Eng lead implements item-based cap, seller-size-gated placement waiver and new-seller ramp in shadow billing; Seller Ops briefs long-tail and electronics sellers separately. Gate: shadow invoices reconcile to current billing within 0.1% before any seller sees new rates.</li>
+<li><strong>Days 61–90.</strong> PM reads early selection signals (new low-price listings, bunching share) and churn intent from exit surveys; Finance tracks fee revenue per order against the \(-1\%\) guardrail. Gate: go-live only if bunching indicators are flat and projected net stays inside guardrail at \(8\%\) growth, not just the \(12\%\) case.</li>
+</ul>
+<h3 id="sources">Sources</h3>
+<ul>
+<li><a href="https://sell.amazon.com/blog/ask/fees-selling-on-amazon">Sell on Amazon — selling fees overview</a> — Amazon's own explanation of referral and fulfilment fees.</li>
+<li><a href="https://sell.amazon.com/sell-online">Sell on Amazon — how to sell online</a> — official seller programme and cost guidance.</li>
+</ul>
 <h2 id="rubric">Rubric</h2>
 <p>Exhibit segmentation and fee-stack maths 25 · quantified package with offsets inside the guardrail 30 · alternates with win conditions 15 · gaming/scaling risks 15 · metrics, sunset and communication 15.</p>
 <h2 id="closing-60-90-seconds">Closing (60–90 seconds)</h2>
 <p>"The problem is not the average referral rate; it is a 50% fee stack on a $12 item, and that is where 28% long-tail churn lives. I would cap low-price referral at 12%, waive inbound placement for smaller sellers, fund it with half a point on items over $200 and a new-seller ramp, and land within $3M of revenue-neutral while adding roughly $480M of GMV and 10% more low-price selection. A flat cut wastes money on sellers who were staying; a rise trades the catalogue for one year of fees. If selection does not move in two quarters, the cap sunsets — sellers get predictability, and we keep the option to reverse."</p></article><nav class='pager'><a href='0028-uber-peak-hour-driver-incentives-design.html'>&larr; Uber peak-hour driver incentives design</a><a class='next' href='0030-convert-spotify-free-users-to-premium.html'>Convert Spotify free users to Premium &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions-and-the-answers-i-will-assume'>Clarifying questions — and the answers I will assume</a><a class='toc-2' href='#exhibit-1-where-the-money-and-the-churn-sit-hypothetical'>Exhibit 1: where the money and the churn sit (hypothetical)</a><a class='toc-2' href='#step-by-step-calculation-of-the-redesign'>Step-by-step calculation of the redesign</a><a class='toc-2' href='#recommendation'>Recommendation</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#two-alternates-and-when-each-wins'>Two alternates, and when each wins</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-ups-with-answers'>Follow-ups, with answers</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#closing-60-90-seconds'>Closing (60–90 seconds)</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions-and-the-answers-i-will-assume'>Clarifying questions — and the answers I will assume</a><a class='toc-2' href='#exhibit-1-where-the-money-and-the-churn-sit-hypothetical'>Exhibit 1: where the money and the churn sit (hypothetical)</a><a class='toc-2' href='#step-by-step-calculation-of-the-redesign'>Step-by-step calculation of the redesign</a><a class='toc-2' href='#recommendation'>Recommendation</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#two-alternates-and-when-each-wins'>Two alternates, and when each wins</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-ups-with-answers'>Follow-ups, with answers</a><a class='toc-2' href='#deep-dive-sensitivity-failure-drills-and-operating-plan'>Deep dive — sensitivity, failure drills and operating plan</a><a class='toc-3' href='#the-package-stands-on-one-growth-assumption'>The package stands on one growth assumption</a><a class='toc-3' href='#failure-drills'>Failure drills</a><a class='toc-3' href='#30-60-90-inside-the-90-day-notice-window'>30-60-90 (inside the 90-day notice window)</a><a class='toc-3' href='#sources'>Sources</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#closing-60-90-seconds'>Closing (60–90 seconds)</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

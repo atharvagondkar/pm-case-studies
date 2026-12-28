@@ -4,6 +4,9 @@
 <title>Urban Company take rate vs pro earnings · PM Case Studies</title>
 <meta name="description" content="Product management case studies with detailed model solutions, alternates, follow-ups, traps and rubrics. Company numbers are hypothetical teaching data.">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
 </head><body data-prefix="">
 <header class="topbar">
@@ -77,7 +80,7 @@
 </ul></details></nav>
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
-<main><article><h1 id="urban-company-take-rate-vs-pro-earnings">Urban Company take rate vs pro earnings</h1>
+<main><div id="progress"></div><nav class="crumbs"><a href="index.html">Home</a> &rsaquo; PM Cases &rsaquo; <span>Urban Company take rate vs pro earnings</span></nav><div class='page-meta'>PM Cases · 1,914 words · ~10 min read</div><article><h1 id="urban-company-take-rate-vs-pro-earnings">Urban Company take rate vs pro earnings</h1>
 <blockquote>All figures below are hypothetical teaching data, invented for this case.</blockquote>
 <h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
 <p>Urban Company takes a commission (take rate) from every home-service job. Finance wants take rate up 3 points; pros say earnings after travel, consumables and idle time are too thin, and churn is rising in repairs. Decide the take-rate policy. Objective: contribution per job up, without pro churn rising in scarce categories. Constraints: customer prices cannot rise more than 5% this year; pros are partners, not employees, so earnings floors must be framed as partner guarantees.</p>
@@ -103,7 +106,56 @@
 </ul>
 <p>Net: +5.6 + 1.4 − 2.4 − 1.5 ≈ <strong>+₹3.1M/month</strong> durable contribution. Present it to finance as trading ₹25M of fragile gain for ₹3M plus a supply moat; if more is needed, cleaning to 28% (+₹2.8M) before touching repair.</p>
 <h2 id="diagram">Diagram</h2>
-<pre><code>[Categories are not one market]
+<figure class="diagram"><svg viewBox="0 0 860 592" role="img" aria-label="Diagram" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-arrowhead"/></marker></defs>
+<rect class="dg-node" x="14" y="14" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="38" text-anchor="middle">[Categories are not one market]</text>
+<line class="dg-arrow" x1="430" y1="58" x2="430" y2="92" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="98" width="240" height="50" rx="10"/>
+<text class="dg-text" x="134" y="119" text-anchor="middle">Cleaning Rs37k net vs Rs28k</text>
+<text class="dg-text" x="134" y="136" text-anchor="middle">outside</text>
+<line class="dg-arrow" x1="258" y1="123" x2="306" y2="123" marker-end="url(#ah)"/>
+<rect class="dg-node" x="310" y="103" width="240" height="40" rx="10"/>
+<text class="dg-text" x="430" y="128" text-anchor="middle">take 25%</text>
+<line class="dg-arrow" x1="554" y1="123" x2="602" y2="123" marker-end="url(#ah)"/>
+<rect class="dg-node" x="606" y="103" width="240" height="40" rx="10"/>
+<text class="dg-text" x="726" y="128" text-anchor="middle">27%</text>
+<line class="dg-arrow" x1="430" y1="152" x2="430" y2="186" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="192" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="216" text-anchor="middle">Salon Rs572/job, supply OK</text>
+<line class="dg-arrow" x1="406" y1="212" x2="454" y2="212" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="192" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="216" text-anchor="middle">hold 28%, cut pro costs</text>
+<line class="dg-arrow" x1="430" y1="236" x2="430" y2="270" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="276" width="240" height="50" rx="10"/>
+<text class="dg-text" x="134" y="297" text-anchor="middle">Repair Rs32k net vs Rs35k</text>
+<text class="dg-text" x="134" y="314" text-anchor="middle">outside</text>
+<line class="dg-arrow" x1="258" y1="301" x2="306" y2="301" marker-end="url(#ah)"/>
+<rect class="dg-node" x="310" y="281" width="240" height="40" rx="10"/>
+<text class="dg-text" x="430" y="306" text-anchor="middle">take 22%</text>
+<line class="dg-arrow" x1="554" y1="301" x2="602" y2="301" marker-end="url(#ah)"/>
+<rect class="dg-node" x="606" y="281" width="240" height="40" rx="10"/>
+<text class="dg-text" x="726" y="306" text-anchor="middle">18% in peak</text>
+<line class="dg-arrow" x1="430" y1="330" x2="430" y2="364" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="370" width="240" height="40" rx="10"/>
+<text class="dg-text" x="134" y="394" text-anchor="middle">Plumbing/electrical</text>
+<line class="dg-arrow" x1="258" y1="390" x2="306" y2="390" marker-end="url(#ah)"/>
+<rect class="dg-node" x="310" y="370" width="240" height="40" rx="10"/>
+<text class="dg-text" x="430" y="394" text-anchor="middle">22%</text>
+<line class="dg-arrow" x1="554" y1="390" x2="602" y2="390" marker-end="url(#ah)"/>
+<rect class="dg-node" x="606" y="370" width="240" height="40" rx="10"/>
+<text class="dg-text" x="726" y="394" text-anchor="middle">24%, new-pro ramp</text>
+<line class="dg-arrow" x1="430" y1="414" x2="430" y2="448" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="454" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="478" text-anchor="middle">[Earnings floor Rs40k for available pros]</text>
+<line class="dg-arrow" x1="406" y1="474" x2="454" y2="474" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="454" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="478" text-anchor="middle">net +~Rs3.1M/mo durable</text>
+<line class="dg-arrow" x1="430" y1="498" x2="430" y2="532" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="538" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="562" text-anchor="middle">[Auto-revert if churn/fulfilment guardrails breach]</text>
+</svg>
+<details class="diagram-src"><summary>Text version</summary><pre><code>[Categories are not one market]
   Cleaning Rs37k net vs Rs28k outside  -&gt; take 25% -&gt; 27%
   Salon Rs572/job, supply OK           -&gt; hold 28%, cut pro costs
   Repair Rs32k net vs Rs35k outside    -&gt; take 22% -&gt; 18% in peak
@@ -113,7 +165,7 @@
 [Earnings floor Rs40k for available pros] -&gt; net +~Rs3.1M/mo durable
       |
       v
-[Auto-revert if churn/fulfilment guardrails breach]</code></pre>
+[Auto-revert if churn/fulfilment guardrails breach]</code></pre></details></figure>
 <h2 id="two-alternates-and-when-each-wins">Two alternates, and when each wins</h2>
 <div class='table-wrap'><table><thead><tr><th>Option</th><th>Maths</th><th>Wins when</th></tr></thead><tbody>
 <tr><td>Uniform +3 points</td><td>+₹25M/mo gross, ~₹7M drag, churn concentrated in repair</td><td>Supply is abundant everywhere and outside options are weak</td></tr>
@@ -133,12 +185,35 @@
 <p><strong>How do you test without angering pros?</strong> Randomise by city-category cell for new pros; existing pros keep terms for 6 months. Measure churn, rework, fulfilment — not just revenue.</p>
 <p><strong>What if cleaning pros churn at 27%?</strong> Pre-committed revert: churn above 7%/month or fulfilment below 96% automatically rolls the increase back.</p>
 <p><strong>Customer price +5% instead?</strong> Cleaning +₹35; at elasticity −0.8 volume falls 4% (16k jobs, ~₹1.9M contribution lost) while UC's 25% share of the rise on the remaining 384k jobs ≈ +₹3.4M, for a net of roughly +₹1.4M after the volume loss. Viable — but spend it on repair pro earnings, not margin.</p>
+<h2 id="deep-dive-sensitivity-failure-drills-and-operating-plan">Deep dive — sensitivity, failure drills and operating plan</h2>
+<h3 id="where-the-differentiated-package-breaks">Where the differentiated package breaks</h3>
+<p>The recommendation — cleaning \(25\% \to 27\%\), salon held at \(28\%\) with cheaper consumable kits, repair cut to \(18\%\) in peak with a ₹40k earnings floor, plumbing/electrical to \(24\%\) with a new-pro ramp — nets about +₹3.1M a month. Its largest single gain is cleaning: \(+2\% \times ₹280\text{M} = +₹5.6\text{M}\). Stress cleaning volume: at a \(27\%\) take, UC keeps \(0.27 \times 700 = ₹189\) per job, or ₹134 after the ₹55 support/refund/payment cost. If higher take (passed partly into pro behaviour: fewer slots, less availability) loses cleaning jobs, break-even job loss is \(5.6\text{M} / 134 \approx 41{,}800\) jobs, about \(10.4\%\) of 400,000 monthly cleaning jobs. A \(5\%\) volume loss (20,000 jobs) still leaves the cleaning move worth roughly \(5.6 - 2.7 = +₹2.9\text{M}\); a \(15\%\) loss makes it negative. Stress the repair side: the peak take cut costs \(4\% \times ₹180\text{M} = ₹7.2\text{M}\) in each peak month (₹2.4M averaged over the year) plus about ₹1.5M top-ups. If repair churn nevertheless rises from \(6\%\) to \(7.5\%\) monthly among 8,000 pros, that is 120 extra exits at ₹18k replacement cost, or ₹2.16M a month of drag the package did not budget for.</p>
+<p>The flip condition is therefore two-sided:</p>
+<div class="math-display">\[\text{keep package while cleaning volume loss} &lt; 10\%\ \text{and repair peak churn} \leq 6.5\%\]</div>
+<p>If cleaning volume falls beyond roughly \(10\%\), revert cleaning to \(25\%\) (the case's pre-committed guardrail uses churn above \(7\%\) or fulfilment below \(96\%\) — volume is the earlier signal). If repair churn stays above \(7\%\) despite the \(18\%\) peak take and floor, the problem is not take rate but job density/travel, and further take cuts just donate margin; spend instead on routing density and kit subsidies. Conversely, if cleaning holds volume at \(27\%\), cleaning to \(28\%\) (+₹2.8M) is the next lever — before touching repair, exactly as the case argues.</p>
+<h3 id="failure-drills">Failure drills</h3>
+<ul>
+<li><strong>Earnings-floor gaming.</strong> Repair pros stay "available" six days, accept \(90\%\) of jobs on paper, but reject far or low-value jobs through slow responses and rescheduling, collecting top-ups while fulfilment rots. Detection: top-up recipients' completed-jobs-per-available-day in the bottom quartile, or reschedule rate above 8%. Mitigation: eligibility keyed to completed jobs and response time, not acceptance alone; top-up paid only above a completed-jobs floor.</li>
+<li><strong>Salon kit subsidy becomes a resale channel.</strong> Consumable kits at cost-plus are resold outside the platform, so pro costs do not fall from ₹220 toward ₹185 and salon net does not rise. Detection: kit purchase volume per salon pro exceeding job-implied usage by 30%, with pro-reported consumable costs flat. Rollback: tie kit quantity to completed jobs, brand/portion kits for platform use, and audit the top decile of buyers.</li>
+<li><strong>New-pro ramp attracts churn-and-return.</strong> Plumbing/electrical pros quit after the 10-job \(10\%\)-take ramp and rejoin under a relative's account, harvesting the ramp repeatedly while months 2–4 churn never improves. Detection: new-pro accounts sharing device, bank account or address with exited pros; ramp-cohort month-3 retention no better than pre-ramp cohorts. Mitigation: identity deduplication at onboarding and ramp eligibility once per verified identity.</li>
+</ul>
+<h3 id="30-60-90-timed-before-summer-peak">30-60-90, timed before summer peak</h3>
+<ul>
+<li><strong>Days 0–30.</strong> PM and Data build category-city cells with bottom-decile pro earnings (not averages) baselined; Ops verifies repair pro counts and outside-option wages city by city. Gate: no take change in any cell where bottom-decile net is already below the local outside option.</li>
+<li><strong>Days 31–60.</strong> Eng lead implements differentiated take, peak repair rate and floor top-up calculation in shadow mode; Pro Ops communicates terms with worked earnings examples; Legal reviews partner-guarantee framing. Gate: shadow payouts reconcile to current payouts within 1% and pro comprehension checks pass in pilot cities.</li>
+<li><strong>Days 61–90.</strong> PM pilots cleaning \(27\%\) and plumbing \(24\%\) in matched cities, holding existing pros' terms where promised; Finance tracks contribution per job and replacement costs. Gate: scale only if cleaning volume loss stays under 5% and fulfilment at or above 96%; repair peak terms lock before March, with the auto-revert triggers armed.</li>
+</ul>
+<h3 id="sources">Sources</h3>
+<ul>
+<li><a href="https://www.urbancompany.com/">Urban Company official site</a> — the home-services platform whose take rate is being set.</li>
+<li><a href="https://investorrelations.urbancompany.com/">Urban Company investor relations</a> — official partner-earnings disclosures and company filings.</li>
+</ul>
 <h2 id="rubric">Rubric</h2>
 <p>Per-category unit economics incl. pro net 30 · churn/replacement costing 20 · differentiated recommendation with floor 25 · alternates 10 · guardrails and test design 15.</p>
 <h2 id="closing-60-90-seconds">Closing (60–90 seconds)</h2>
 <p>"A uniform three-point rise earns ₹25M a month on paper and spends it back on repair-pro churn, unfilled peak jobs and rework. These categories are not one market: cleaning pros net ₹37k against a ₹28k outside option, repair pros net ₹32k against ₹35k. So raise take where supply is plentiful, cut it in peak-season repair, and guarantee a ₹40k floor for available pros. That nets about ₹3M a month of durable contribution and protects the scarcest supply we have — which is what take rate is ultimately buying."</p></article><nav class='pager'><a href='0030-convert-spotify-free-users-to-premium.html'>&larr; Convert Spotify free users to Premium</a><a class='next' href='0032-saas-per-seat-to-usage-based-pricing.html'>SaaS: per-seat to usage-based pricing &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions-and-assumed-answers'>Clarifying questions — and assumed answers</a><a class='toc-2' href='#exhibit-1-unit-economics-per-job-hypothetical'>Exhibit 1: unit economics per job (hypothetical)</a><a class='toc-2' href='#step-by-step-what-a-uniform-3-points-does'>Step-by-step: what a uniform +3 points does</a><a class='toc-2' href='#recommendation-differentiated-take-with-an-earnings-floor'>Recommendation: differentiated take with an earnings floor</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#two-alternates-and-when-each-wins'>Two alternates, and when each wins</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-ups-with-answers'>Follow-ups, with answers</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#closing-60-90-seconds'>Closing (60–90 seconds)</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions-and-assumed-answers'>Clarifying questions — and assumed answers</a><a class='toc-2' href='#exhibit-1-unit-economics-per-job-hypothetical'>Exhibit 1: unit economics per job (hypothetical)</a><a class='toc-2' href='#step-by-step-what-a-uniform-3-points-does'>Step-by-step: what a uniform +3 points does</a><a class='toc-2' href='#recommendation-differentiated-take-with-an-earnings-floor'>Recommendation: differentiated take with an earnings floor</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#two-alternates-and-when-each-wins'>Two alternates, and when each wins</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-ups-with-answers'>Follow-ups, with answers</a><a class='toc-2' href='#deep-dive-sensitivity-failure-drills-and-operating-plan'>Deep dive — sensitivity, failure drills and operating plan</a><a class='toc-3' href='#where-the-differentiated-package-breaks'>Where the differentiated package breaks</a><a class='toc-3' href='#failure-drills'>Failure drills</a><a class='toc-3' href='#30-60-90-timed-before-summer-peak'>30-60-90, timed before summer peak</a><a class='toc-3' href='#sources'>Sources</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#closing-60-90-seconds'>Closing (60–90 seconds)</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

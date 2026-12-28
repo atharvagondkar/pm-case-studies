@@ -86,6 +86,25 @@ At 10x seats, search and AI inference over channel history dominate COGS; tier A
 
 **What metric triggers a strategy rethink?** Fortress-segment logo churn above 7% or win rate below 50% for two quarters — that means product depth stopped mattering.
 
+## Deep dive — sensitivity, failure drills and operating plan
+
+Each lever in the response should be stress-tested on its own adoption assumption, because they fail independently. The AI add-on is the largest: enterprise seats total $900 \times 2{,}500 + 600 \times 3{,}000 = 4.05$ million, so 20% attach at USD 10 a seat yields about USD 97M ARR. At 10% attach that halves to roughly USD 49M; at 30% it reaches about USD 146M. Inference cost is the paired risk — at USD 2.50 per seat the add-on is margin-accretive, but if heavy summarisation users push cost toward USD 6, the 20%-attach case still contributes, while a flat price with uncapped usage invites the heaviest users to self-select in. Usage-tiered pricing is therefore not a refinement; it protects the lever.
+
+Essentials is smaller and more fragile. Retaining 8,000 SMB accounts at $25 \times 5.99 \times 12 \approx 1{,}797$ USD each gives USD 14.4M against USD 5M of downgrade cannibalisation. If only 4,000 accounts are retained, retained ARR is USD 7.2M and net gain shrinks to about USD 2.2M. Break-even retention is $5{,}000{,}000 / 1{,}797 \approx 2{,}800$ accounts: below that, Essentials is simply a discount to SMBs who were staying anyway, and the tier should be withdrawn or repriced. Coexistence positioning has the widest range: saving 15% of the USD 117M at-risk IT-led ARR defends about USD 18M, saving 50% defends USD 59M, and the difference is sales execution in carve-out deals, not product. Salesforce attach at half the 15% target still adds roughly USD 19M. The strategy as a whole flips only on the fortress metric the case names — eng/product-led logo churn above 7% or win rate below 50% for two quarters — because every lever assumes that segment's 18% seat expansion continues.
+
+$$ \text{AI ARR} = 4.05\text{M seats} \times \text{attach rate} \times 10 \times 12, \qquad \text{Essentials break-even} \approx \frac{5.0\text{M}}{25 \times 5.99 \times 12} \approx 2{,}800 \text{ accounts} $$
+
+**Pre-mortem.** (1) *Coexistence becomes a waiting room:* IT-led accounts keep Slack for engineering but seat counts shrink 10% a year as new hires default to Teams; detection is seat retention inside coexistence accounts, mitigation is Slack Connect external channels and workflow automation that make the carve-out load-bearing, plus multi-year carve-out pricing. (2) *AI answers leak across channels:* summaries surface content from private channels to non-members, an enterprise trust-ending defect; trigger is any confirmed permission-boundary incident, response is immediate feature-flag rollback for affected workspaces and an audit before re-enable. (3) *Essentials trains downgrading:* mid-market accounts split workspaces to qualify for USD 5.99 pricing, cannibalisation exceeds the modelled USD 5M by half; gate Essentials by company size and history limits, and grandfather only existing SMBs if abuse appears.
+
+**30-60-90.** Days 0–30 (PM + Data): segment-level win/loss and churn reporting replacing blended win rate, baseline seat expansion in fortress accounts; gate is a dashboard sales leadership actually reviews weekly. Days 31–60 (Eng lead + Design): AI search add-on beta with permission-boundary tests, Essentials tier behind size gates; gates are AI attach intent above 15% of beta seats and zero permission incidents. Days 61–90 (Sales + PM + Salesforce partnerships): coexistence carve-out playbook in fifty IT-led accounts and CRM deal-room attach pilot; gates are carve-out retention offers accepted in at least a third of targeted accounts and Essentials retention tracking above the 2,800-account break-even pace.
+
+Mid-market is the segment this plan deliberately under-serves, and it should be watched as the canary. At 8,000 accounts, 220 seats and 9% churn, mid-market ARR of USD 264M is large enough that a two-point churn rise costs roughly USD 6M of ARR a year, yet small enough that neither Essentials pricing nor enterprise AI attach is designed for it. If mid-market win rate against Teams falls under 40%, a mid-tier bundle with Connect included is the next lever, funded from AI add-on margin rather than discounting the fortress.
+
+### Sources
+
+- [Slack — plans and pricing](https://slack.com/pricing)
+- [Microsoft Teams — official product page](https://www.microsoft.com/en-ie/microsoft-teams/)
+
 ## Rubric
 
 Segment exhibit 25 · refusal of price war with maths 20 · coexistence + Salesforce + AI levers quantified 30 · alternates incl. regulatory wildcard 15 · metrics 10.

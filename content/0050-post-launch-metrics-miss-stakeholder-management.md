@@ -92,6 +92,29 @@ Forecast discipline scales: every launch forecast must show funnel rates with so
 
 **What if activation fix does not move churn?** Then value communication or feature-market fit is the issue; day-180 criteria trigger the fold-in decision without another debate cycle.
 
+## Deep dive — sensitivity, failure drills and operating plan
+
+The revised forecast of roughly 750k subscribers by day 180 rests on trial starts recovering to 513k a month, conversion at $40\%$, and churn falling from $7.5\%$ to $6.0\%$. Push each input. If prompt expansion only lifts trial starts to 450k and conversion stays at $38\%$, adds are $450{,}000 \times 0.38 = 171\text{k}$ a month instead of 205k; over three months that is about 100k fewer gross adds, putting day-180 subscribers nearer 660k — still above the 600k kill line, but with no margin. If activation work fails and churn stays at $7.5\%$ while adds reach 205k, steady state is $205{,}000 / 0.075 \approx 2.73\text{M}$ rather than $205{,}000 / 0.06 \approx 3.42\text{M}$, and LTV per subscriber is $₹233 / 0.075 \approx ₹3{,}107$ instead of ₹3,883. The price test has its own threshold. At ₹249 with $78\%$ gross margin, contribution per subscriber-month falls to about ₹194, so volume must rise by
+
+$$\frac{₹233}{₹194} - 1 \approx 20.1\%$$
+
+**Break-even: ₹249 only beats ₹299 if it lifts trial-to-paid conversion (or retention equivalently) by more than about 20% in relative terms — from $38\%$ to roughly $45.6\%$.** A conversion lift to $42\%$ that looks like a win in a dashboard would actually destroy contribution. Similarly, doubling marketing at ₹650 CAC is only wasteful relative to sequencing: each subscriber bought now is worth ₹3,107 against ₹650, so the spend is positive, but the same rupee after the churn fix buys ₹3,883 of LTV — a $25\%$ efficiency gain for waiting one quarter, which flips only if the competitor's free tier is capturing users who will never return.
+
+### Pre-mortem
+
+Failure one: prompt expansion annoys the 40% of MAU who never reached the old paywall, and prompt dismissal becomes app abandonment. Detection: prompt-seen users' seven-day retention down more than one point versus holdout, or prompt dismiss rate above $85\%$. Rollback: cap prompt frequency and restrict to the highest-traffic surface. Failure two: onboarding drives flagship-feature first use, but as a checkbox — users tap once, churn unchanged. Detection: zero-use share falls to $25\%$ yet cohort churn stays above $7\%$, or flagship use in week two does not rise. Mitigation: redesign onboarding around a completed flagship outcome, not a first tap, and re-measure churn by week-two usage. Failure three: the stakeholder who wanted the tier killed relitigates at every weekly review because the range forecast lets them pick the low end. Detection is organisational, not metric: decision criteria being re-argued before day 180. Mitigation: the pre-agreed kill criteria, signed in the review, with weekly reporting against funnel stages only.
+
+### Operating plan
+
+**Days 0–30 (PM, Design, Data):** prompt on two additional surfaces with a holdout, funnel dashboard by stage, forecast restated as a 650k–850k range with assumptions. Gate: prompt-seen MAU at or above 7M with retention guardrail intact. **Days 31–60 (Eng lead, PM, Growth):** onboarding checklist targeting flagship use within 48 hours; marketing spend held flat. Gate: zero-use share of new subscribers at or below $30\%$ and cohort churn trending under $6.5\%$. **Days 61–90 (Data, PM, Finance):** price test read on revenue per trial start at day 60, sequenced marketing release if churn gate passes, day-180 kill/pivot review prepared. Gate: decision taken against the pre-agreed criteria — 600k subscribers and $7\%$ churn — without moving the goalposts.
+
+Churn composition is worth one more cut before the leadership review. If the $68\%$ of churners who never used the flagship feature churn at, say, $11\%$ while engaged subscribers churn at $3.1\%$, then moving zero-use share from $45\%$ to $25\%$ mechanically cuts blended churn by roughly $0.20 \times (11\% - 3.1\%) \approx 1.6$ points, close to the modelled fall to $6.0\%$. Presenting that identity in the room converts the activation fix from a hope into arithmetic the sceptic can audit.
+
+### Sources
+
+- [Apple Developer — auto-renewable subscriptions, official documentation](https://developer.apple.com/app-store/subscriptions/)
+- [Android Developers — Google Play subscriptions, official documentation](https://developer.android.com/google/play/billing/subscriptions)
+
 ## Rubric
 
 Funnel decomposition 30 · unit economics at actuals 25 · sequenced fix plan 25 · stakeholder/kill-criteria handling 20.

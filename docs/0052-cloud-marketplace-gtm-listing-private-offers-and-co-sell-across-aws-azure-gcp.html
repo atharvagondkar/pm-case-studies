@@ -4,6 +4,9 @@
 <title>Cloud marketplace GTM: listing, private offers and co-sell across AWS, Azure, GCP · PM Case Studies</title>
 <meta name="description" content="Product management case studies with detailed model solutions, alternates, follow-ups, traps and rubrics. Company numbers are hypothetical teaching data.">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
 </head><body data-prefix="">
 <header class="topbar">
@@ -77,24 +80,24 @@
 </ul></details></nav>
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
-<main><article><h1 id="cloud-marketplace-gtm-listing-private-offers-and-co-sell-across-aws-azure-gcp">Cloud marketplace GTM: listing, private offers and co-sell across AWS, Azure, GCP</h1>
+<main><div id="progress"></div><nav class="crumbs"><a href="index.html">Home</a> &rsaquo; Enterprise &amp; Cloud Deployment &rsaquo; <span>Cloud marketplace GTM: listing, private offers and co-sell across AWS, Azure, GCP</span></nav><div class='page-meta'>Enterprise &amp; Cloud Deployment · 1,693 words · ~8 min read</div><article><h1 id="cloud-marketplace-gtm-listing-private-offers-and-co-sell-across-aws-azure-gcp">Cloud marketplace GTM: listing, private offers and co-sell across AWS, Azure, GCP</h1>
 <blockquote>All figures below are hypothetical teaching data, invented for this case.</blockquote>
 <h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
 <p>Your B2B SaaS ($18M ARR, enterprise-leaning) is not listed on cloud marketplaces. Customers ask to buy through AWS/Azure/GCP marketplaces to burn down cloud commitments. Decide the marketplace GTM: which clouds, public listing vs private offers, co-sell investment. Objective: marketplace-sourced or marketplace-transacted revenue ≥25% of new ARR in 18 months without margin collapse. Constraints: marketplace fees 3–5% (assumed range); small partnerships team (2 people); product deploys on all three clouds already.</p>
 <h2 id="clarifying-questions-and-assumed-answers">Clarifying questions — and assumed answers</h2>
 <p>Where do customers hold commitments? Are deals marketplace-sourced (discovery) or marketplace-transacted (procurement route for deals we sourced)? What do cloud sellers need to co-sell? Assumed: 55% of enterprise customers on AWS, 30% Azure, 15% GCP; most value is transacted (commit burn-down), discovery is minor for our category.</p>
 <h2 id="exhibit-1-marketplace-economics-hypothetical">Exhibit 1: marketplace economics (hypothetical)</h2>
-<p>New ARR target next 12 months: $7M, of which enterprise (&gt;$100k) = $4.5M across ~30 deals.</p>
+<p>New ARR target next 12 months: \(7M, of which enterprise (&gt;\)100k) = $4.5M across ~30 deals.</p>
 <div class='table-wrap'><table><thead><tr><th>Line</th><th>Direct sale</th><th>Via marketplace private offer</th></tr></thead><tbody>
 <tr><td>Average enterprise deal</td><td>$150k</td><td>$150k</td></tr>
 <tr><td>Marketplace fee (3% assumed)</td><td>—</td><td>−$4.5k</td></tr>
 <tr><td>Sales cycle</td><td>6.5 months</td><td>5.0 months (procurement pre-approved)</td></tr>
 <tr><td>Discount given</td><td>18% avg</td><td>12% avg (commit burn-down value)</td></tr>
 <tr><td>Win rate</td><td>24%</td><td>31% (budget already committed)</td></tr>
-<tr><td>Net revenue per deal</td><td>$123k</td><td>$150k×0.88×0.97 = $128k</td></tr>
+<tr><td>Net revenue per deal</td><td>$123k</td><td>\(150k×0.88×0.97 =\)128k</td></tr>
 </tbody></table></div>
 <p>Private-offer maths: despite the 3% fee, lower discounting makes net revenue per deal higher, and win rate +7pts on 30-deal pipeline ≈ +2 deals ≈ <strong>+$256k net ARR</strong>, plus cycle shortening pulls revenue forward a quarter. Public listing (self-serve) assumed to generate small deals: 200 trials → 25 subs × $12k = $300k ARR at 5% fee — useful funnel, not the main event.</p>
-<p>Co-sell: cloud sellers register deals (ACE/partner portals) and bring account access. Assumed: 10 co-sell-sourced enterprise opportunities/year at 20% win rate × $150k = <strong>$300k ARR</strong>, cost = 1 partnerships FTE (~$180k loaded) plus seller enablement. Net positive year one, compounding as relationships mature. Requirement: listings live, competency/certification badges, and a product that actually runs on that cloud — sellers check.</p>
+<p>Co-sell: cloud sellers register deals (ACE/partner portals) and bring account access. Assumed: 10 co-sell-sourced enterprise opportunities/year at 20% win rate × \(150k = **\)300k ARR**, cost = 1 partnerships FTE (~$180k loaded) plus seller enablement. Net positive year one, compounding as relationships mature. Requirement: listings live, competency/certification badges, and a product that actually runs on that cloud — sellers check.</p>
 <p>Sequencing by customer commitment gravity: AWS first (55%), Azure second (30%, plus Microsoft co-sell machinery is strong), GCP third (15%). Listing effort each: ~6 weeks engineering/compliance (billing integration, metering, security review) + ongoing. Doing all three at once with 2 partnerships staff dilutes co-sell quality; sequence quarterly.</p>
 <h2 id="step-by-step-plan">Step-by-step plan</h2>
 <p><strong>Quarter 1 — AWS:</strong> public listing (SaaS subscription + private offers), integrate metering/billing, train AEs: every enterprise deal gets a "buy via AWS?" check at procurement stage. Target: 40% of AWS-committed customers transact via marketplace.</p>
@@ -105,7 +108,27 @@
 <h2 id="recommendation">Recommendation</h2>
 <p>List on all three sequentially, lead with private offers for enterprise commit burn-down, invest one FTE in co-sell, keep AE comp neutral. Marketplace is a procurement and distribution channel, not a pricing discount.</p>
 <h2 id="diagram">Diagram</h2>
-<pre><code>[Enterprise deals: direct net $123k] vs [private offer net ~$128k]
+<figure class="diagram"><svg viewBox="0 0 860 488" role="img" aria-label="Diagram" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-arrowhead"/></marker></defs>
+<rect class="dg-node" x="14" y="14" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="38" text-anchor="middle">[Enterprise deals: direct net $123k] vs [private offer net ~$128k]</text>
+<line class="dg-arrow" x1="430" y1="58" x2="430" y2="92" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="98" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="122" text-anchor="middle">[Q1 AWS listing + private offers + ACE co-sell] (55% of customers)</text>
+<line class="dg-arrow" x1="430" y1="142" x2="430" y2="176" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="182" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="206" text-anchor="middle">[Q2 Azure + MPO + co-sell] (30%)</text>
+<line class="dg-arrow" x1="430" y1="226" x2="430" y2="260" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="266" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="290" text-anchor="middle">[Q3 GCP + private offers + Partner Advantage] (15%)</text>
+<line class="dg-arrow" x1="430" y1="310" x2="430" y2="344" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="350" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="374" text-anchor="middle">[Commit burn-down is the value; public listing is the funnel]</text>
+<line class="dg-arrow" x1="430" y1="394" x2="430" y2="428" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="434" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="458" text-anchor="middle">[Target: &gt;=25% of new ARR marketplace-transacted in 18 months]</text>
+</svg>
+<details class="diagram-src"><summary>Text version</summary><pre><code>[Enterprise deals: direct net $123k] vs [private offer net ~$128k]
       |
       v
 [Q1 AWS listing + private offers + ACE co-sell]      (55% of customers)
@@ -120,7 +143,7 @@
 [Commit burn-down is the value; public listing is the funnel]
       |
       v
-[Target: &gt;=25% of new ARR marketplace-transacted in 18 months]</code></pre>
+[Target: &gt;=25% of new ARR marketplace-transacted in 18 months]</code></pre></details></figure>
 <h2 id="two-alternates-and-when-each-wins">Two alternates, and when each wins</h2>
 <div class='table-wrap'><table><thead><tr><th>Option</th><th>Maths</th><th>Wins when</th></tr></thead><tbody>
 <tr><td>AWS only, skip Azure/GCP</td><td>Saves ~12 weeks effort; abandons 45% of committed customers' preferred route</td><td>Customer base is &gt;80% one cloud</td></tr>
@@ -147,12 +170,26 @@
 <p><strong>Cloud seller asks what is in it for them.</strong> Our workload drives consumption on their cloud; registered co-sell deals count toward their targets. Bring account intelligence, not just asks.</p>
 <p><strong>Marketplace fee rises to 5%.</strong> Private-offer maths still holds while discount saving is 6pts; renegotiate via volume tiers, shift mix to the cheaper cloud where customer commits allow.</p>
 <p><strong>Security review for listing stalls.</strong> Start reviews quarter-ahead; reuse SOC 2 evidence across clouds. Sequence listing work before co-sell promises.</p>
+<h2 id="deep-dive-sensitivity-failure-drills-and-operating-plan">Deep dive — sensitivity, failure drills and operating plan</h2>
+<p>Private offers win on two numbers: the marketplace fee and the discount saving. The base case nets $$150\text{k} \times 0.88 \times 0.97 \approx $128\text{k}$ per enterprise deal against $123k direct. Vary the fee first. At \(5\%\), net is $$150\text{k} \times 0.88 \times 0.95 = $125.4\text{k}$, still ahead. At $8\%$, net falls to $$121.4\text{k}$, behind direct. The fee at which the channel stops paying, holding the 12% discount, is:</p>
+<div class="math-display">\[\$150\text{k} \times 0.88 \times (1-f) = \$123\text{k} \;\Rightarrow\; f \approx 6.8\%\]</div>
+<p><strong>Break-even: if marketplace fees rise above about 6.8% without a matching discount saving, private offers destroy value per deal and should be used only where commit burn-down is the customer's hard requirement.</strong> Now vary the discount saving at the \(3\%\) fee. If customers extract a 15% discount through marketplace instead of 12% — only three points saved versus direct's 18% — net is $$150\text{k} \times 0.85 \times 0.97 \approx $123.7\text{k}$, barely ahead. At a 16% discount, net is about $122.2k and the route loses. Solving, the discount must stay below roughly \(15.5\%\), i.e. at least 2.5 points of saving must survive negotiation. Win rate is the third lever: the assumed \(+7\) points on 30 deals adds about two deals and $256k net ARR; if win rate only improves by two points, that falls to roughly $73k, and the co-sell FTE at $180k loaded needs the sourced-pipeline term ($300k ARR at ten opportunities and \(20\%\) win rate) to carry the case.</p>
+<h3 id="failure-drills">Failure drills</h3>
+<p>Failure one: AEs steer deals direct despite comp neutrality, because private offers add procurement steps they do not control. Detection: marketplace share of enterprise deals below \(20\%\) in AWS-committed accounts after two quarters, or offer-creation cycle time above ten business days. Mitigation: partnerships team creates offers on the AE's behalf and cycle time becomes a tracked SLA. Failure two: a customer demands both commit burn-down and the full 18% direct discount, collapsing the discount saving below the 2.5-point floor. Detection: average private-offer discount drifting above \(15\%\). Response: trade multi-year term or expansion commitments for discount, and walk the deal back to direct contracting if the floor breaks. Failure three: co-sell registrations are filed but cloud sellers never engage because the product does not drive consumption on their cloud. Detection: registered opportunities with no seller touch within 30 days above \(50\%\). Mitigation: reposition around consumption attach, bring account intelligence to fewer, better-chosen accounts, and cut the target list.</p>
+<h3 id="30-60-90">30-60-90</h3>
+<p><strong>Days 0–30 (Partnerships lead, PM, Legal):</strong> AWS listing and private-offer playbook, AE comp neutrality confirmed in writing, "buy via AWS?" check added to procurement stage. Gate: first private offer issued end-to-end in under ten business days. <strong>Days 31–60 (Partnerships, Sales lead, Data):</strong> ACE co-sell registration discipline, discount and win-rate reporting by route. Gate: average private-offer discount at or below \(13\%\) and fee drag under \(1.2\%\) of revenue. <strong>Days 61–90 (Eng lead, Partnerships, PM):</strong> Azure listing preparation and security review started a quarter ahead, fifteen target accounts aligned with Microsoft sellers. Gate: at least \(25\%\) of enterprise ARR in AWS-committed accounts transacted via marketplace, on the path to \(25\%\) of new ARR in 18 months.</p>
+<p>Cycle shortening deserves a number too, because it is easy to hand-wave. Pulling a $128k net deal forward by 1.5 months at a hypothetical \(12\%\) annual cost of capital is worth only about $1.9k in present value — trivial beside the discount and win-rate effects. Its real value is forecast reliability and quarter-end attainment, not economics. That ordering matters in the room: defend private offers on discount saved and deals won, and treat faster procurement as a supporting benefit rather than the headline justification.</p>
+<h3 id="sources">Sources</h3>
+<ul>
+<li><a href="https://aws.amazon.com/marketplace/">AWS Marketplace — official marketplace for buying and selling software on AWS</a></li>
+<li><a href="https://cloud.google.com/marketplace">Google Cloud Marketplace — official marketplace for Google Cloud solutions</a></li>
+</ul>
 <h2 id="rubric">Rubric</h2>
 <p>Private-offer economics vs direct 35 · sequencing by commitment gravity 20 · co-sell and comp neutrality 25 · alternates 20.</p>
 <h2 id="closing-60-90-seconds">Closing (60–90 seconds)</h2>
 <p>"Enterprise customers hold cloud commitments they must burn down; buying through marketplace turns our deal into pre-approved spend. At a 3% fee, private offers still net more per deal than direct because discounting falls from 18 to 12%, win rate rises seven points, and cycles shorten by six weeks. So list AWS first, Azure second, GCP third, lead with private offers, fund one co-sell FTE, and keep AE commission identical by route. The target is a quarter of new ARR transacted through marketplaces within eighteen months — as a procurement advantage, not a discount channel."</p></article><nav class='pager'><a href='0051-saas-vs-customer-cloud-vs-on-prem-ai-document-platform-for-banks.html'>&larr; SaaS vs customer-cloud vs on-prem: AI document platform for banks</a><a class='next' href='0053-migrate-legacy-on-prem-customers-to-your-cloud-product-without-churn.html'>Migrate legacy on-prem customers to your cloud product without churn &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions-and-assumed-answers'>Clarifying questions — and assumed answers</a><a class='toc-2' href='#exhibit-1-marketplace-economics-hypothetical'>Exhibit 1: marketplace economics (hypothetical)</a><a class='toc-2' href='#step-by-step-plan'>Step-by-step plan</a><a class='toc-2' href='#recommendation'>Recommendation</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#two-alternates-and-when-each-wins'>Two alternates, and when each wins</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#deployment-aws-google-cloud-azure'>Deployment — AWS / Google Cloud / Azure</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-ups-with-answers'>Follow-ups, with answers</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#closing-60-90-seconds'>Closing (60–90 seconds)</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions-and-assumed-answers'>Clarifying questions — and assumed answers</a><a class='toc-2' href='#exhibit-1-marketplace-economics-hypothetical'>Exhibit 1: marketplace economics (hypothetical)</a><a class='toc-2' href='#step-by-step-plan'>Step-by-step plan</a><a class='toc-2' href='#recommendation'>Recommendation</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#two-alternates-and-when-each-wins'>Two alternates, and when each wins</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#deployment-aws-google-cloud-azure'>Deployment — AWS / Google Cloud / Azure</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-ups-with-answers'>Follow-ups, with answers</a><a class='toc-2' href='#deep-dive-sensitivity-failure-drills-and-operating-plan'>Deep dive — sensitivity, failure drills and operating plan</a><a class='toc-3' href='#failure-drills'>Failure drills</a><a class='toc-3' href='#30-60-90'>30-60-90</a><a class='toc-3' href='#sources'>Sources</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#closing-60-90-seconds'>Closing (60–90 seconds)</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

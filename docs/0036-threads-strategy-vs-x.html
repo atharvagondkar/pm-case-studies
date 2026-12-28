@@ -4,6 +4,9 @@
 <title>Threads strategy vs X · PM Case Studies</title>
 <meta name="description" content="Product management case studies with detailed model solutions, alternates, follow-ups, traps and rubrics. Company numbers are hypothetical teaching data.">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
 </head><body data-prefix="">
 <header class="topbar">
@@ -77,7 +80,7 @@
 </ul></details></nav>
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
-<main><article><h1 id="threads-strategy-vs-x">Threads strategy vs X</h1>
+<main><div id="progress"></div><nav class="crumbs"><a href="index.html">Home</a> &rsaquo; PM Cases &rsaquo; <span>Threads strategy vs X</span></nav><div class='page-meta'>PM Cases · 1,765 words · ~9 min read</div><article><h1 id="threads-strategy-vs-x">Threads strategy vs X</h1>
 <blockquote>All figures below are hypothetical teaching data, invented for this case.</blockquote>
 <h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
 <p>Threads launched off Instagram's graph and grew fast, but daily engagement trails X, which owns real-time news, sports and politics conversation. Decide Threads' strategy: chase X's use case or differentiate? Objective: DAU/MAU ratio and creator retention up within 18 months, ad revenue started without wrecking the product. Constraints: brand safety for advertisers is non-negotiable; moderation at scale is expensive; Instagram cross-promotion cannot be the only growth engine forever.</p>
@@ -95,14 +98,40 @@
 </tbody></table></div>
 <p>The exhibit says Threads is not a smaller X; it is a different product with weaker habit. Chasing live news means competing where X's network of journalists, teams and officials already lives, with higher moderation cost per post and lower advertiser CPMs. The CPM line is the tell: brand-safe, interest-based inventory monetises at more than double.</p>
 <h2 id="step-by-step-strategy-and-maths">Step-by-step strategy and maths</h2>
-<p><strong>Bet 1 — interest graph, not follower graph.</strong> Default feed ranked by topic affinity with explicit topic follows and "not interested" training. Modelled effect from similar ranking shifts: DAU/MAU 28% → 34% over 12 months = DAU 84M → 102M at flat MAU. Ad inventory at 8 impressions/DAU/day, 60% fill, $14 CPM: 102M × 8 × 0.6 × $14/1000 ≈ <strong>$6.9M/day ≈ $2.5B/year</strong> run-rate. Every DAU/MAU point is worth roughly $74M/year at these assumptions (3M DAU × 8 × 0.6 × $14/1000 × 365) — habit, not MAU, is the revenue lever.</p>
-<p><strong>Bet 2 — creator economics.</strong> Revenue share: 55% of ad revenue on a creator's posts to creators with 10k+ followers, plus subscription tools. Cost at full run-rate: if creator posts carry 40% of impressions, payout = 0.55 × 0.4 × $2.5B = <strong>$550M/year</strong>. Return: creator churn is the supply constraint; assume top-10k creator weekly posting rate 61% → 78%, which feeds Bet 1's feed quality. X pays creators from subscriptions; Threads paying from ads aligns creator income with brand-safe content — deliberately.</p>
+<p><strong>Bet 1 — interest graph, not follower graph.</strong> Default feed ranked by topic affinity with explicit topic follows and "not interested" training. Modelled effect from similar ranking shifts: DAU/MAU 28% → 34% over 12 months = DAU 84M → 102M at flat MAU. Ad inventory at 8 impressions/DAU/day, 60% fill, $14 CPM: 102M × 8 × 0.6 × $14/1000 ≈ <strong>\(6.9M/day ≈\)2.5B/year</strong> run-rate. Every DAU/MAU point is worth roughly $74M/year at these assumptions (3M DAU × 8 × 0.6 × $14/1000 × 365) — habit, not MAU, is the revenue lever.</p>
+<p><strong>Bet 2 — creator economics.</strong> Revenue share: 55% of ad revenue on a creator's posts to creators with 10k+ followers, plus subscription tools. Cost at full run-rate: if creator posts carry 40% of impressions, payout = 0.55 × 0.4 × \(2.5B = **\)550M/year**. Return: creator churn is the supply constraint; assume top-10k creator weekly posting rate 61% → 78%, which feeds Bet 1's feed quality. X pays creators from subscriptions; Threads paying from ads aligns creator income with brand-safe content — deliberately.</p>
 <p><strong>Bet 3 — live moments, selectively.</strong> Do not build a newsroom product. Do build live scores, watch-party threads and event pages for sports/entertainment, where conversation is brand-safe and Instagram's audience already cares. Cost: data licensing ~$40M/year assumed; return: session frequency on event days, the weakest DAU/MAU driver.</p>
-<p><strong>Explicitly not doing:</strong> politics-first ranking, anonymous accounts, paying for viral outrage. Each raises moderation cost per 1k posts toward X levels and cuts CPM toward $6 — at $6 CPM the Bet 1 revenue line falls from $2.5B to $1.07B. Differentiation is worth ~$1.4B/year in this model; that is the strategy in one number.</p>
+<p><strong>Explicitly not doing:</strong> politics-first ranking, anonymous accounts, paying for viral outrage. Each raises moderation cost per 1k posts toward X levels and cuts CPM toward \(6 — at\)6 CPM the Bet 1 revenue line falls from $2.5B to $1.07B. Differentiation is worth ~$1.4B/year in this model; that is the strategy in one number.</p>
 <h2 id="recommendation">Recommendation</h2>
 <p>Position Threads as "the interest conversation app": topic graph, creator revenue share, entertainment/sport live moments, brand-safe by design. Success metrics: DAU/MAU ≥34%, top-creator weekly posting ≥75%, CPM held ≥$12 as ad load rises, moderation cost per 1k posts flat. Report MAU last; it is the vanity metric that got us here.</p>
 <h2 id="diagram">Diagram</h2>
-<pre><code>[Threads: interest conversation, $14 CPM] vs [X: news/live, $6 CPM]
+<figure class="diagram"><svg viewBox="0 0 860 488" role="img" aria-label="Diagram" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-arrowhead"/></marker></defs>
+<rect class="dg-node" x="14" y="14" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="38" text-anchor="middle">[Threads: interest conversation, $14 CPM] vs [X: news/live, $6 CPM]</text>
+<line class="dg-arrow" x1="430" y1="58" x2="430" y2="92" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="98" width="240" height="40" rx="10"/>
+<text class="dg-text" x="134" y="122" text-anchor="middle">Bet 1: interest graph ranking</text>
+<line class="dg-arrow" x1="258" y1="118" x2="306" y2="118" marker-end="url(#ah)"/>
+<rect class="dg-node" x="310" y="98" width="240" height="40" rx="10"/>
+<text class="dg-text" x="430" y="122" text-anchor="middle">DAU/MAU 28%</text>
+<line class="dg-arrow" x1="554" y1="118" x2="602" y2="118" marker-end="url(#ah)"/>
+<rect class="dg-node" x="606" y="98" width="240" height="40" rx="10"/>
+<text class="dg-text" x="726" y="122" text-anchor="middle">34%</text>
+<line class="dg-arrow" x1="430" y1="142" x2="430" y2="176" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="182" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="206" text-anchor="middle">Bet 2: creator revenue share 55% on creator-post ads</text>
+<line class="dg-arrow" x1="430" y1="226" x2="430" y2="260" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="266" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="290" text-anchor="middle">Bet 3: live moments selectively (licensed, brand-safe)</text>
+<line class="dg-arrow" x1="430" y1="310" x2="430" y2="344" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="350" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="374" text-anchor="middle">[Explicitly not cloning news/politics ranking]</text>
+<line class="dg-arrow" x1="430" y1="394" x2="430" y2="428" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="434" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="458" text-anchor="middle">[Guardrails: CPM &gt;=$12, moderation cost flat, creator posting &gt;=75%]</text>
+</svg>
+<details class="diagram-src"><summary>Text version</summary><pre><code>[Threads: interest conversation, $14 CPM] vs [X: news/live, $6 CPM]
       |
       +-- Bet 1: interest graph ranking -&gt; DAU/MAU 28% -&gt; 34%
       +-- Bet 2: creator revenue share 55% on creator-post ads
@@ -112,7 +141,7 @@
 [Explicitly not cloning news/politics ranking]
       |
       v
-[Guardrails: CPM &gt;=$12, moderation cost flat, creator posting &gt;=75%]</code></pre>
+[Guardrails: CPM &gt;=$12, moderation cost flat, creator posting &gt;=75%]</code></pre></details></figure>
 <h2 id="two-alternates-and-when-each-wins">Two alternates, and when each wins</h2>
 <div class='table-wrap'><table><thead><tr><th>Option</th><th>Maths</th><th>Wins when</th></tr></thead><tbody>
 <tr><td>Clone X: news, politics, real-time ranking</td><td>DAU/MAU maybe 38%, CPM → $6–8, moderation cost doubles; revenue ≈ 114M DAU × 8 × 0.6 × $7/1000 ≈ $1.4B/yr</td><td>X collapses or is banned in major markets and its graph is suddenly contestable</td></tr>
@@ -132,12 +161,24 @@
 <p><strong>Breaking news happens and Threads looks slow.</strong> Accept it. Link out, show verified sources in topic pages, win the reaction conversation an hour later. Being second on news and first on interests is the position.</p>
 <p><strong>Advertisers ask for X-style reach.</strong> Sell incremental reach over Instagram plus brand safety; price on CPM premium, not volume.</p>
 <p><strong>What kills the creator share?</strong> If payout concentrates in the top 100 creators (&gt;50% of pool), broaden eligibility and weight by retained viewers, not impressions.</p>
+<h2 id="deep-dive-sensitivity-failure-drills-and-operating-plan">Deep dive — sensitivity, failure drills and operating plan</h2>
+<p>The interest-graph bet converts habit into inventory, so test habit and price separately. Base case: DAU/MAU rises from 28% to 34% on 300M MAU, giving 102M DAU and, at 8 impressions per DAU, 60% fill and USD 14 CPM, about USD 2.5B annual run-rate. If ranking only reaches 31% DAU/MAU, DAU is 93M and revenue becomes \(93\text{M} \times 8 \times 0.6 \times 14 / 1000 \times 365 \approx 2.28\) billion USD — a USD 220M shortfall, painful but not fatal. Price is the sharper variable. At USD 12 CPM the 34% scenario yields roughly USD 2.14B; at USD 8 CPM it yields \(102\text{M} \times 8 \times 0.6 \times 8 / 1000 \times 365 \approx 1.43\) billion, barely above the clone-X alternate's USD 1.4B despite X's higher assumed DAU/MAU of 38%.</p>
+<p>That gives a clean break-even: revenue per dollar of CPM at 102M DAU is about USD 179M a year, so matching the clone-X outcome needs CPM of only \(1400 / 179 \approx 7.8\) USD. The differentiation strategy therefore flips only if brand-safe CPM collapses below roughly USD 8 — meaning advertisers stop paying for the interest-conversation environment — or if DAU/MAU stalls under 25%, the fold-into-Instagram trigger. Creator share interacts with both: at USD 2.5B revenue the 55% share on creator-carried impressions costs about USD 550M, but if CPM fell to USD 8 the same formula pays out near USD 315M while revenue falls faster, squeezing the margin that funds moderation at USD 0.90 per 1,000 posts. Note also that \(8\) impressions is a choice, not a constant: each added impression per DAU at USD 14 CPM is worth roughly USD 310M a year, which is exactly why ad load must be capped before it eats the habit it monetises.</p>
+<div class="math-display">\[\text{Ad revenue} = \text{MAU} \times \frac{\text{DAU}}{\text{MAU}} \times \text{impressions} \times \text{fill} \times \frac{\text{CPM}}{1000} \times 365\]</div>
+<p><strong>Pre-mortem.</strong> (1) <em>Outrage drift:</em> topic ranking quietly rewards conflict, so politics share of time climbs from 8% toward 20% and CPM slides under USD 10 for two consecutive months; rollback is re-weighting ranking toward explicit topic follows and demoting quote-post pile-ons, accepting lower session time. (2) <em>Creator payout concentration:</em> the top 100 creators capture over 50% of the revenue-share pool, mid-tier posting rate falls below 60% weekly; mitigate by weighting payout toward retained viewers and broadening eligibility below 10k followers. (3) <em>Live-moments cost creep:</em> sports data licensing plus moderation on event days pushes cost per 1,000 posts above USD 1.20; cut licensed leagues to the two with proven session lift rather than subsidising a full calendar.</p>
+<p><strong>30-60-90.</strong> Days 0–30 (PM + Data): cohort baselines for DAU/MAU by acquisition source, creator weekly posting rate, and CPM by topic category; gate is separating Instagram-prompted MAU from organic habit. Days 31–60 (Eng lead + Design): topic follows, not-interested training and chronological tab to 25% of users; gates are DAU/MAU lift in exposed cohorts and moderation cost per 1,000 posts flat. Days 61–90 (PM + Partnerships + Ads): creator revenue-share pilot with the top 10k creators and first live sports moments; gates are creator posting at or above 75%, CPM held at or above USD 12 at pilot ad load, and payout concentration under the 50% ceiling.</p>
+<p>Fill rate is the assumption advertisers control. If brand-safety review or weak topic targeting holds fill at 45% instead of 60%, base-case revenue falls by a quarter to roughly USD 1.9B even at 34% DAU/MAU and USD 14 CPM, and creator payouts shrink proportionally, weakening the supply flywheel. That is why topic-level CPM and fill should be reported together: a high CPM on unsold inventory is a vanity number, and the sales team needs sellable topic packages, not just a safe environment.</p>
+<h3 id="sources">Sources</h3>
+<ul>
+<li><a href="https://www.threads.com/">Threads — official web app</a></li>
+<li><a href="https://about.meta.com/">Meta — company and product newsroom</a></li>
+</ul>
 <h2 id="rubric">Rubric</h2>
 <p>Exhibit contrasting habit/CPM/moderation 25 · DAU/MAU revenue maths 30 · creator economics 20 · explicit non-goals 15 · alternates 10.</p>
 <h2 id="closing-60-90-seconds">Closing (60–90 seconds)</h2>
 <p>"Threads will not out-X X: news and politics are 35% of their time and 8% of ours, and their graph already owns that habit. Our asset is brand-safe interest conversation monetising at $14 CPM against their $6. So I would build the topic graph, pay creators 55% of ad revenue on their posts, add live sport and entertainment moments, and refuse the outrage economy on purpose. Moving DAU/MAU from 28 to 34% is worth roughly $440M a year in ad run-rate. MAU got us the headline; habit is the business."</p></article><nav class='pager'><a href='0035-apple-services-bundling-strategy.html'>&larr; Apple services bundling strategy</a><a class='next' href='0037-jiomart-vs-blinkit-quick-commerce-entry.html'>JioMart vs Blinkit: quick commerce entry &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions-and-assumed-answers'>Clarifying questions — and assumed answers</a><a class='toc-2' href='#exhibit-1-the-two-products-in-numbers-hypothetical'>Exhibit 1: the two products in numbers (hypothetical)</a><a class='toc-2' href='#step-by-step-strategy-and-maths'>Step-by-step strategy and maths</a><a class='toc-2' href='#recommendation'>Recommendation</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#two-alternates-and-when-each-wins'>Two alternates, and when each wins</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-ups-with-answers'>Follow-ups, with answers</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#closing-60-90-seconds'>Closing (60–90 seconds)</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions-and-assumed-answers'>Clarifying questions — and assumed answers</a><a class='toc-2' href='#exhibit-1-the-two-products-in-numbers-hypothetical'>Exhibit 1: the two products in numbers (hypothetical)</a><a class='toc-2' href='#step-by-step-strategy-and-maths'>Step-by-step strategy and maths</a><a class='toc-2' href='#recommendation'>Recommendation</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#two-alternates-and-when-each-wins'>Two alternates, and when each wins</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-ups-with-answers'>Follow-ups, with answers</a><a class='toc-2' href='#deep-dive-sensitivity-failure-drills-and-operating-plan'>Deep dive — sensitivity, failure drills and operating plan</a><a class='toc-3' href='#sources'>Sources</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#closing-60-90-seconds'>Closing (60–90 seconds)</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

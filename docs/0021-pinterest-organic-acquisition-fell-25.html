@@ -4,6 +4,9 @@
 <title>Pinterest organic acquisition fell 25% · PM Case Studies</title>
 <meta name="description" content="Product management case studies with detailed model solutions, alternates, follow-ups, traps and rubrics. Company numbers are hypothetical teaching data.">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
 </head><body data-prefix="">
 <header class="topbar">
@@ -77,7 +80,7 @@
 </ul></details></nav>
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
-<main><article><h1 id="pinterest-organic-acquisition-fell-25">Pinterest organic acquisition fell 25%</h1>
+<main><div id="progress"></div><nav class="crumbs"><a href="index.html">Home</a> &rsaquo; PM Cases &rsaquo; <span>Pinterest organic acquisition fell 25%</span></nav><div class='page-meta'>PM Cases · 1,774 words · ~9 min read</div><article><h1 id="pinterest-organic-acquisition-fell-25">Pinterest organic acquisition fell 25%</h1>
 <blockquote>All figures below are hypothetical teaching numbers, not internal data.</blockquote>
 <h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
 <p>Pinterest organic acquisition fell 25%. Diagnose and recover. Objective: determine whether the loss is search-engine visibility, content supply/indexation, landing-page experience, or measurement — and restore qualified signups, not just clicks. Constraints: Google algorithm updates are opaque; Pinterest pages are image-heavy and crawl-sensitive; logged-out SEO traffic converts differently from app traffic. Success: organic signups recovered with activation quality intact.</p>
@@ -100,7 +103,40 @@
 <p><strong>Recovery governance.</strong> Assign one owner for technical SEO, one for content quality, and one for SERP presentation, each with lost-signup estimates and weekly reporting against the funnel split. Freeze risky template and internal-linking changes during diagnosis so cause and effect stay readable. Communicate a realistic recovery range to leadership with scenarios — technical recovery, partial CTR recovery, structural loss — and the acquisition plan under each. Organic channels recover on search-engine time, not sprint time; pretending otherwise produces thin-page panic that deepens the hole.</p>
 <p><strong>Creator and supply angle.</strong> Organic acquisition also depends on fresh, save-worthy content being indexable quickly: creator uploads, Idea Pins/video, and product pins need crawl priority and rich metadata. Audit time-from-upload to indexation for quality content, and whether login walls block crawlers from seeing full pin context. Supply-side fixes compound with technical fixes: better content, indexed faster, presented richly in results, landing on pages that convert. Measure each link separately so investment follows the weakest one.</p>
 <h2 id="diagram">Diagram</h2>
-<pre><code>[Organic sessions] -&gt; impressions x CTR x landing conversion -&gt; signups
+<figure class="diagram"><svg viewBox="0 0 860 498" role="img" aria-label="Diagram" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-arrowhead"/></marker></defs>
+<rect class="dg-node" x="14" y="19" width="240" height="40" rx="10"/>
+<text class="dg-text" x="134" y="44" text-anchor="middle">[Organic sessions]</text>
+<line class="dg-arrow" x1="258" y1="39" x2="306" y2="39" marker-end="url(#ah)"/>
+<rect class="dg-node" x="310" y="14" width="240" height="50" rx="10"/>
+<text class="dg-text" x="430" y="35" text-anchor="middle">impressions x CTR x landing</text>
+<text class="dg-text" x="430" y="52" text-anchor="middle">conversion</text>
+<line class="dg-arrow" x1="554" y1="39" x2="602" y2="39" marker-end="url(#ah)"/>
+<rect class="dg-node" x="606" y="19" width="240" height="40" rx="10"/>
+<text class="dg-text" x="726" y="44" text-anchor="middle">signups</text>
+<line class="dg-arrow" x1="430" y1="68" x2="430" y2="102" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="108" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="132" text-anchor="middle">10% -12% rel. -6% rel. = -25.6% total</text>
+<line class="dg-arrow" x1="430" y1="152" x2="430" y2="186" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="192" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="216" text-anchor="middle">[Technical audit: indexation, speed, structured data]</text>
+<line class="dg-arrow" x1="430" y1="236" x2="430" y2="270" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="276" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="300" text-anchor="middle">[Content/intent audit: page type x query intent]</text>
+<line class="dg-arrow" x1="430" y1="320" x2="430" y2="354" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="360" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="384" text-anchor="middle">[Fix fastest technical losses first]</text>
+<line class="dg-arrow" x1="406" y1="380" x2="454" y2="380" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="360" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="384" text-anchor="middle">verify by page cohort</text>
+<line class="dg-arrow" x1="430" y1="404" x2="430" y2="438" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="444" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="468" text-anchor="middle">[Creator/supply angle]</text>
+<line class="dg-arrow" x1="406" y1="464" x2="454" y2="464" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="444" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="468" text-anchor="middle">recovery governance, no programmatic spam</text>
+</svg>
+<details class="diagram-src"><summary>Text version</summary><pre><code>[Organic sessions] -&gt; impressions x CTR x landing conversion -&gt; signups
         -10%              -12% rel.        -6% rel.        = -25.6% total
       |
       v
@@ -111,7 +147,7 @@
 [Fix fastest technical losses first] -&gt; verify by page cohort
       |
       v
-[Creator/supply angle] -&gt; recovery governance, no programmatic spam</code></pre>
+[Creator/supply angle] -&gt; recovery governance, no programmatic spam</code></pre></details></figure>
 <h2 id="alternate-solutions">Alternate solutions</h2>
 <ul>
 <li><strong>Paid acquisition to fill the gap:</strong> wins immediate volume; loses margin and masks SEO decay, and paid users may activate worse.</li>
@@ -132,12 +168,26 @@
 <p><strong>Q: One country down, others flat?</strong> Local algorithm rollout, hreflang/localisation break, or regional competitor/regulation.</p>
 <p><strong>Q: Signup wall: conversion up, SEO down?</strong> Walls can raise short-term conversion while hurting indexation and user trust; test softer walls with content preview.</p>
 <p><strong>Q: Recovery timeline?</strong> Technical fixes: weeks. Quality/content recovery: a quarter or more. Say so plainly.</p>
+<h2 id="deep-dive-sensitivity-failure-drills-and-operating-plan">Deep dive — sensitivity, failure drills and operating plan</h2>
+<h3 id="sensitivity-recovery-value-under-structural-versus-technical-loss">Sensitivity: recovery value under structural versus technical loss</h3>
+<p>The case decomposes the 25% fall into impressions −10%, CTR −12% relatively, and landing conversion −6% relatively: \(1 - (0.90 \times 0.88 \times 0.94) \approx 25.6\%\). It values recovering half the 750,000 lost monthly signups at about $1.8M/month, using $12 first-year value per activated signup and 40% activation ($375{,}000 \times 0.40 \times $12 = $1.8\text{M}$). Stress the value inputs first: if organic signups from informational queries activate at only 25% rather than 40% — plausible for recipe and decor browsers with weak intent — each recovered signup is worth $3.00, and half-recovery is worth about $1.13M/month. If activated value is $8 rather than $12, half-recovery at 40% activation yields $1.2M. Combine both pessimistic variants and the prize falls to roughly $750k/month, which changes how much paid acquisition to buy as a bridge.</p>
+<div class="math-display">\[\text{Recovery value} = \text{signups recovered} \times \text{activation rate} \times \text{value per activated user}\]</div>
+<p>The deeper sensitivity is which funnel factor is recoverable. Suppose technical fixes fully restore impressions (0.90 back to 1.00) and landing conversion (0.94 to 1.00), but CTR loss is structural from AI overviews and stays at 0.88: signups recover to 88% of baseline, i.e. about 2.64M of the original 3M, recovering 390,000 of the 750,000 lost — slightly over half. If instead CTR is recoverable through richer SERP presentation but impressions are capped by indexation quality at 0.95, recovery reaches \(0.95 \times 1.00 \times 1.00 = 95\%\) of baseline. The flip threshold for strategy: if, after technical fixes, CTR remains more than about 8% below baseline for a full quarter, treat that share as structural and shift budget from SEO recovery to brand, app, and creator-led acquisition rather than funding ever more page production. Paid bridging has its own break-even: at $4.80 value per signup, paid acquisition only makes sense below roughly that cost per signup after activation adjustment — a bar most paid social cannot clear for this intent level.</p>
+<h3 id="failure-drills">Failure drills</h3>
+<p>First, the team "fixes" indexation by loosening login walls and rendering, but thin auto-generated pages flood back into the index and trigger a quality demotion. Detection: indexed-page count rising sharply while impressions per indexed page and average position fall; Search Console coverage anomalies by template. Rollback: re-apply pruning/consolidation rules, noindex low-quality templates, and resubmit sitemaps with only quality URLs. Second, landing-page conversion work — softer signup walls — lifts conversion but reduces signup quality, so activation falls even as signups recover. Detection: activation rate of organic cohorts by landing template, alerting if recovered-signup activation trails baseline cohorts by more than 5 points. Mitigation: judge recovery on activated signups, restore intent-qualifying elements (topic follows, save prompts) that predict activation. Third, seasonality is misread: holiday and wedding-season demand swings are credited to fixes or blamed on algorithm updates, corrupting every decision. Detection: year-over-year and category-trend comparisons diverging from week-on-week reads; control page types moving in parallel with treated ones. Mitigation: pre-commit to control-cohort and year-over-year reporting, and freeze conclusions until a full seasonal cycle or a clean control read exists.</p>
+<h3 id="30-60-90-day-operating-plan">30-60-90 day operating plan</h3>
+<p>Days 0–30 (PM owns funnel truth; Eng lead owns technical SEO audit; Data owns Search Console pipelines): impressions/CTR/conversion split by page type, query intent, and country; deployment-calendar alignment with onset; risky template changes frozen. Gate: the 25% loss attributed across the three factors with owners and lost-signup estimates per fix. Days 31–60 (Eng owns indexation, canonical, hreflang, and speed fixes; Content lead owns pruning and creator-content enrichment): ship technical fixes in controlled page cohorts, improve structured data and image metadata. Gate: indexed quality pages and impressions recovering in treated cohorts versus controls; Core Web Vitals back within thresholds on pin templates. Days 61–90 (PM with Growth and Finance): structural-versus-recoverable verdict on CTR against the 8% threshold, paid-bridge decision using activation-adjusted value, creator upload-to-indexation time audit. Gate: activated organic signups — not sessions — trending to the recovery scenario committed to leadership, with the acquisition mix rebalanced if the structural case holds.</p>
+<h3 id="sources">Sources</h3>
+<ul>
+<li><a href="https://developers.google.com/search">Google Search Central documentation</a></li>
+<li><a href="https://business.pinterest.com/">Pinterest for Business</a></li>
+</ul>
 <h2 id="scoring-rubric">Scoring rubric</h2>
 <p>Strong answers decompose impressions/CTR/conversion, audit technical causes first, segment by intent, and price recovery realistically. Weak answers propose more content and paid ads.</p>
 <h2 id="60-90-second-closing">60–90 second closing</h2>
 <p>"A 25% organic acquisition fall is rarely one problem. I would decompose it into impressions, click-through, and landing conversion by page type and query intent — hypothetically, three 6-to-12% losses compounding to 25%. Check technical causes first: index coverage, canonicals, robots, template or login-wall changes aligned to onset. Then content quality and SERP changes like AI overviews absorbing clicks. Recovering half the lost signups could be worth roughly $1.8M a month, with technical fixes fastest. If CTR loss is structural, I would say so and shift strategy rather than promising full recovery or flooding the index with thin pages."</p></article><nav class='pager'><a href='0020-duolingo-d30-retention-is-flat-despite-more-content.html'>&larr; Duolingo D30 retention is flat despite more content</a><a class='next' href='0022-grow-airbnb-host-supply-in-a-new-city.html'>Grow Airbnb host supply in a new city &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#deep-dive-sensitivity-failure-drills-and-operating-plan'>Deep dive — sensitivity, failure drills and operating plan</a><a class='toc-3' href='#sensitivity-recovery-value-under-structural-versus-technical-loss'>Sensitivity: recovery value under structural versus technical loss</a><a class='toc-3' href='#failure-drills'>Failure drills</a><a class='toc-3' href='#30-60-90-day-operating-plan'>30-60-90 day operating plan</a><a class='toc-3' href='#sources'>Sources</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

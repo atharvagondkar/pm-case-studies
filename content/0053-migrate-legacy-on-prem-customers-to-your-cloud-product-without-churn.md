@@ -98,6 +98,29 @@ Migration tooling is the scaling asset: each cohort's automation cuts the next c
 
 **Sales keeps selling legacy to new customers.** Stop: legacy closed to new logos from month 0, comp only on cloud. Every new legacy sale is tomorrow's migration problem.
 
+## Deep dive — sensitivity, failure drills and operating plan
+
+Two assumptions carry this programme: tooling actually cuts migration effort, and incentives actually halve churn. Stress effort first. The tooling target is 960 consultant-weeks (light 120, heavy 600, regulated 240). If light-cohort self-serve stalls and effort is one week per customer instead of half a week, that cohort costs 240 weeks and the total rises to 1,080. If heavy-cohort tooling only gets effort from ten weeks to eight, that cohort costs 800 weeks and the total reaches 1,280. Capacity is the constraint: 20 consultants over 30 months is roughly 2,600 consultant-weeks gross, and if business-as-usual support consumes half, about 1,300 weeks are available. So:
+
+$$\text{Required FTE} = \frac{960 \text{ weeks}}{2.5 \text{ years} \times 46 \text{ weeks/year}} \approx 8.3 \text{ consultants}$$
+
+**Break-even: the plan fits if total effort stays under about 1,300 consultant-weeks with half the services team on BAU; the heavy-cohort scenario at 1,280 weeks is right at that ceiling, so any further slippage flips the answer to hiring, partner-led migration, or extending the timeline.** Now churn: forced migration loses about \$3.7M ARR; halving churn rates saves roughly \$1.9M ARR recurring. Migration credits of $20\%$ of first-year cloud ARR, if offered to all 100 heavy customers at \$160k average, cost $100 \times \$160\text{k} \times 0.20 = \$3.2\text{M}$ one-off — payback of about $3.2 / 1.9 \approx 1.7$ years from saved ARR alone. But if credits leak to the whole migrated base (\$42.2M ARR), they cost \$8.4M and payback stretches past four years, which is why credits must stay targeted at heavy and regulated cohorts signing early.
+
+### Failure drills
+
+Drill one: data migrates cleanly but business processes break — approvals, integrations or reports behave differently in cloud and the customer demands rollback mid-dual-run. Detection: parallel-validation mismatch rate above $1\%$ of transactions, or integration error rate above baseline for three days. Mitigation: extend dual-run at our cost where tooling caused it, cut over only on a quiet weekend with a rehearsed revert. Drill two: the announced 15% annual legacy price rise from month 18 triggers competitive evaluations instead of migrations among heavy customers. Detection: heavy-cohort churn signals — executive sponsor disengagement, RFP mentions — or migration signings below plan for two consecutive quarters. Response: pull credits forward for that cohort and pause the next price step for customers with a signed migration date. Drill three: regulated customers' security reviews for customer-cloud take nine months, not six, compressing Phase 3 against the month-30 deadline. Detection: review cycle time above 120 days for the first five regulated customers. Mitigation: start paperwork at month 6 as planned, reuse evidence packs across banks, and price extended support as the honest tail.
+
+### 30-60-90
+
+**Days 0–30 (PM, Eng lead, Sales lead):** legacy closed to new logos, sunset and price-rise schedule announced, customisation telemetry audit started. Gate: every customer has a named cohort and migration window. **Days 31–60 (Eng lead, Services lead, Data):** migration toolkit v1 — data, config, role mapping, validation reports — piloted on five light customers. Gate: pilot effort at or below 0.5 weeks per customer and validation mismatches under $1\%$. **Days 61–90 (Services, PM, Finance):** light-cohort offers with two-year price lock, reference customers recruited per vertical, regulated paperwork started. Gate: at least 40 light customers signed or migrated, churn in the migrated cohort under $2\%$, and effort tracking inside the 960-week budget.
+
+The do-nothing comparator also moves over time, which strengthens the case each quarter. Legacy support at \$4.2M a year rising $12\%$ annually reaches about \$5.9M by year three, while the engineers who know the legacy codebase become scarcer and dearer. Every year of delay therefore raises both the cost of the tail and the eventual migration difficulty, because customisations keep accreting. Announcing the sunset now is partly about stopping that accretion: no new legacy customisations without executive approval, effective immediately.
+
+### Sources
+
+- [Azure Migrate — official Microsoft migration tooling page](https://azure.microsoft.com/products/azure-migrate)
+- [AWS Migration Hub — official AWS migration tracking and tooling](https://aws.amazon.com/migration-hub/)
+
 ## Rubric
 
 Cohort exhibit and churn maths 30 · capacity/tooling feasibility 25 · phased carrots-and-stick plan 30 · alternates 15.

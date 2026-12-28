@@ -79,6 +79,39 @@ Reach-range forecasting reuses ranking features; break-mode distribution guarant
 
 **Q: Viewer impact?** Guardrail watch time and follow-graph satisfaction; rested creators usually raise per-post quality.
 
+## Deep dive — sensitivity, failure drills and operating plan
+
+### Retention value is only as good as the guarantee
+
+Base case: 1.2M creators in the 10k–500k band, retaining an extra 3 points preserves $1.2\text{M} \times 0.03 = 36{,}000$ creators, worth $36{,}000 \times \$180 \approx \$6.5\text{M}$ a year in attributable ad value. Break mode's slice: 15% usage halving a 22% dormancy rate retains $1.2\text{M} \times 0.15 \times 0.11 \approx 19{,}800$ creators, about \$3.6M. Now vary the fragile inputs. Alternative one: break-mode usage is 7%, not 15%, because creators fear the reach penalty despite the promise. Retained creators fall to $1.2\text{M} \times 0.07 \times 0.11 = 9{,}240$, roughly \$1.7M. Alternative two: usage holds at 15% but a break only cuts dormancy by 3 points rather than halving it, because income pressure, not rest, was the binding constraint: $1.2\text{M} \times 0.15 \times 0.03 = 5{,}400$ creators, under \$1.0M. Alternative three: attributable value is \$90 per creator-year at the smaller end of the band, halving every figure — the 36,000-creator headline becomes \$3.2M, which changes how much ranking-team time this deserves versus viewer-facing work.
+
+Put a cost on the programme: reach forecasting, distribution-guarantee flags with audit logging, comment-load tooling, and creator research might run a hypothetical \$1.5M a year fully loaded. Break-even retained creators are $1{,}500{,}000 / 180 \approx 8{,}333$. If break mode is the main lever and each user’s dormancy risk falls by 11 points, required usage is:
+
+$$\text{usage} \geq \frac{8{,}333}{1{,}200{,}000 \times 0.11} \approx 6.3\%$$
+
+Below roughly 6% usage — or if auditing finds even a 10% post-break reach penalty, which the case warns collapses adoption — the recommendation flips: keep the cheap predictability layer (expected reach ranges, weekly digest) and comment filters, but do not market a guarantee the ranking system cannot honour. A broken promise here is worse than no feature, because mid-tier creators talk to each other.
+
+### Failure drills
+
+The guarantee leaks: first posts after a break underperform pre-break baseline because recency signals elsewhere in ranking were not frozen. Detection: audited post-break reach ratio below 0.95 of baseline for the returning cohort, reviewed weekly by Data with Ranking Eng. Mitigation: pause break-mode promotion immediately, publish the audit finding to participating creators, and compensate distribution on the next three posts; relaunch only after two clean audit cycles.
+
+Reach ranges become a new anxiety: creators obsess over the low end of the expected range, or ranges are so wide they are useless. Detection: analytics opens per creator rising rather than falling after launch, or range width exceeding, say, 5× between low and high for typical posts. Mitigation: default to weekly digest, show ranges as plain-language bands, and roll back hourly analytics entry points for this cohort.
+
+Comment filtering silences genuine audience: bulk-hide and slow-mode catch loyal commenters, creators feel the community went cold. Detection: hidden-comment appeal or undo rate above 5%, or supportive-comment volume falling in treated accounts versus control. Mitigation: creator-visible filter log with one-tap restore, thresholds tuned per account size band, and filters defaulting to "review" rather than "hide" for accounts under 50k followers.
+
+### 30-60-90 days
+
+Days 1–30 (PM, Creator Research, Data): run the 200-creator diary study across size bands; baseline dormancy at 22%, analytics-open frequency, and reach volatility. Gate: stressor ranking confirmed from diaries before building break mode; recruit an advisory panel willing to audit the guarantee.
+
+Days 31–60 (Design, Eng lead, Data): ship expected reach ranges, weekly digest, and comment-load controls to a randomised cohort showing burnout signals. Gate: analytics opens down, self-reported exhaustion improving in survey, viewer watch time within guardrail.
+
+Days 61–90 (Ranking Eng, PM, Brand Sales): launch break mode with published guarantee methodology and per-creator post-break reach reports; brief brand teams on scheduled-absence tooling. Gate: usage at least 6% of the eligible band and audited post-break reach ratio at or above 0.95; measure 90-day retained posting, not posts per week.
+
+### Sources
+
+- [Instagram for Creators](https://creators.instagram.com/)
+- [Instagram Help Center](https://help.instagram.com/)
+
 ## Scoring rubric
 
 Strong answers attack volatility and production cost, make rest mechanically safe, and quantify creator retention value. Weak answers propose meditation content and inspirational notifications.

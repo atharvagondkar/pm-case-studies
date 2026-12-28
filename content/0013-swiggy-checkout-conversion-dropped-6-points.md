@@ -79,6 +79,29 @@ Checkout needs payment-gateway redundancy, idempotent order creation, and real-t
 
 **Q: Prevent recurrence?** Step-level anomaly alerts, gateway health dashboards, canary releases with checkout conversion as a release gate.
 
+## Deep dive — sensitivity, failure drills and operating plan
+
+### Sensitivity: the ₹48.6 lakh figure hides two elastic assumptions
+
+Revenue at risk in the case is $60{,}000 \times ₹450 \times 0.18 = ₹48.6$ lakh per day, but both the lost-order count and the value per order deserve stress-testing before anyone approves an expensive remedy such as blanket free delivery. First, suppose many failed-checkout users retry and succeed later the same day — a recovery rate the case's customer-recovery section implicitly hopes for. If 35% of the 60,000 lost orders are recovered within 24 hours, true lost orders are $60{,}000 \times 0.65 = 39{,}000$, and daily revenue at risk falls to $39{,}000 \times ₹450 \times 0.18 \approx ₹31.6$ lakh. At a 60% same-day recovery rate, it falls further to about ₹19.4 lakh. Second, vary order value by segment: if the drop concentrates in new users whose average order value is ₹320 rather than ₹450, revenue at risk at full loss is $60{,}000 \times 320 \times 0.18 \approx ₹34.6$ lakh; conversely, if it concentrates in repeat users at ₹560, the figure rises to roughly ₹60.5 lakh.
+
+$$ \text{Daily loss} = \text{carts} \times \Delta\text{conversion} \times (1 - \text{recovery}) \times \text{AOV} \times \text{take} $$
+
+The decision this sensitivity governs is whether a costly mitigation — say free delivery at ₹35 per order across all 360,000 completed orders, costing ₹1.26 crore daily — could ever be rational. It cannot under any variant above: even the worst case (₹60.5 lakh) is half its cost. The flip threshold is instructive: free delivery only breaks even if it recovers orders worth more than its cost, requiring $\Delta\text{conversion}$ of roughly 15 points at baseline values, two and a half times the observed drop. By contrast, a targeted UPI-failure prompt costing almost nothing needs to recover barely 1% of lost orders to justify itself. So the recommendation is robust: fix the payment step, never mask with subsidy. What would flip it is evidence that checkout-view-to-payment abandonment (price balk) dominates payment failure — then fee-transparency experiments, not gateway failover, become the first move.
+
+### Failure drills
+
+Drill one: the team rolls back the Android release, but the true cause was a bank-side UPI outage, so conversion stays at 36% and a day is lost. Detection: payment success by method — if UPI success is depressed across app versions and iOS too, the release is exonerated; trigger threshold is UPI success more than 3 points below its 7-day median on versions that did not change. Rollback of the rollback: re-release, shift to gateway failover and alternate-method prompts, and engage the bank/NPCI status channel. Drill two: failover to the secondary gateway succeeds technically but its success rate is 4 points worse under load, quietly converting a visible incident into a chronic leak. Detection: gateway-level success and p95 latency dashboards with an alert if secondary-gateway success trails primary by over 2 points for 30 minutes. Mitigation: success-rate-based routing that continuously rebalances rather than a binary switch. Drill three: honouring coupons and prices for failed checkouts creates an abuse vector, with users deliberately failing payment to farm restored offers. Detection: repeat failed-checkout accounts claiming recovery benefits more than twice in a week, or recovery-claim rate above 5% of failed attempts. Mitigation: cap recovery benefits per account, tie them to a genuine gateway error code, and expire restored carts within 24 hours.
+
+### 30-60-90 day operating plan
+
+Days 0–30 (PM owns incident and funnel truth; Eng lead owns payment routing): step-level funnel alerting by method, version, and city live; failover and alternate-method prompts shipped behind flags. Gate: conversion within 0.5 points of the 42% baseline for 48 consecutive hours, verified per segment, and failed-checkout 24-hour recovery rate measured and reported. Days 31–60 (Data owns measurement; Design owns fee-transparency experiments): run the cart-level estimated-total test, publish gateway scorecards, and add checkout conversion as a release gate with automatic rollout halt. Gate: payment success by method within 1 point of baseline, experiment read on conversion and 28-day repeat rate. Days 61–90 (PM with Support and Finance): chaos-test payment paths before the next festival peak, renegotiate gateway SLAs using incident data, and close the loop on customer recovery costs. Gate: a simulated primary-gateway kill in staging with failover completing under five minutes and no conversion dip beyond 1 point in the drill.
+
+### Sources
+
+- [National Payments Corporation of India — UPI overview](https://www.npci.org.in/)
+- [Swiggy official site](https://www.swiggy.com/)
+
 ## Scoring rubric
 
 Strong answers define the funnel, decompose by step/method/version, quantify lost orders, and match fix to mechanism. Weak answers suggest coupons and UI tweaks.

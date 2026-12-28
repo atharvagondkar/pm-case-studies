@@ -87,6 +87,29 @@ Real-time media quality telemetry (WebRTC stats), event pipelines for huddle lif
 
 **Q: Quality threshold to block launch?** Join failure above 2% or p95 join latency above 5 seconds in any major region.
 
+## Deep dive — sensitivity, failure drills and operating plan
+
+### The resolved-huddle north-star, varied
+
+Take the case's hypothetical: 200,000 weekly active teams, 38% with 3+ resolved huddles, giving 76,000 north-star teams. The definition contains two thresholds, and both are load-bearing. Raise the bar to 5+ resolved huddles and suppose only 22% of teams clear it: the north-star drops to 44,000, and growth work suddenly looks like failure. Lower it to 2+ and suppose 52% qualify: 104,000 teams, and the same product looks triumphant. Neither change reflects user value, which is why the threshold should be chosen from outcome data — the point where huddle frequency starts predicting workspace retention — and then frozen.
+
+$$ \text{North-star} = \text{weekly teams} \times P(\text{resolved huddles} \geq 3) $$
+
+The sharper sensitivity is in the worked example: a thread prompt lifts starts 12% but resolution rate falls from 41% to 36%. Resolved huddles scale as $1.12 \times (36/41) \approx 0.983$, i.e. about 1.7% fewer resolved huddles despite 12% more starts — the case's "roughly flat" is, if anything, generous. The break-even resolution rate for a 12% start lift is $41\% / 1.12 \approx 36.6\%$; the observed 36% sits just below it, so the iterate-don't-ship verdict holds, but narrowly. If targeting improves resolution to 38% while keeping half the start lift ($1.06 \times 38/41 \approx 0.982$), it still fails; targeting must preserve nearly all the lift at 38% resolution ($1.12 \times 38/41 \approx 1.038$) to clear break-even with margin. A second sensitivity: if decision-artefact detection misses outcomes recorded outside Slack, measured resolution understates true resolution, perhaps by 5–10 points in engineering-heavy workspaces where decisions land in issue trackers. That bias argues for the one-tap "unblocked?" survey as a calibration sample, and for segmenting resolution by function before comparing teams.
+
+### Pre-mortem
+
+Failure one: prompts manufacture interruption — starts rise, decline rate climbs 4 points as in the example, and users disable huddle notifications entirely, killing organic adoption. Detection: invite decline rate above 25% or notification opt-outs up 2 points in prompted cohorts. Rollback: restrict prompts to threads with 3+ participants unresolved after 4 hours, cap prompts per user per day, and re-test. Failure two: enterprise admins perceive surveillance — aggregate dashboards with small team sizes let managers infer who huddles after hours — and regulated customers block rollout. Detection: admin complaints, dashboard access patterns, and any report cell with fewer than the minimum group size. Mitigation: enforce minimum aggregation thresholds technically, remove after-hours cuts below large-org level, and publish a plain-language data-use page. Failure three: join quality rots in a region — p95 join latency above 5 seconds or failed joins above 2% — and repeat rate collapses there while global averages look fine. Detection: region-level quality alerts tied to the launch-blocking thresholds in the case. Mitigation: regional media-routing fixes and a quality gate that pauses adoption prompts in degraded regions, because prompting users into a broken join experience burns trust.
+
+### 30-60-90 day operating plan
+
+Days 0–30 (PM owns definitions; Data owns lifecycle instrumentation): baseline resolution, replacement, and meeting-load metrics before any promotion; survey sampling live at low frequency. Gate: north-star reproducible from raw events, with segment cuts by company size and function. Days 31–60 (Design and Eng lead own prompt targeting and join quality; PM owns experiment pre-registration): test targeted thread prompts against the 36.6% break-even resolution bar, and ship join-latency improvements. Gate: prompt experiment reads on resolved huddles and decline rate jointly; p95 join latency under 3 seconds in major regions. Days 61–90 (PM with Enterprise Sales and Legal/Privacy): admin dashboard with aggregation safeguards, matched-workspace retention analysis, calendar-triangulated replacement estimate. Gate: retention difference reported with matching method stated, no dashboard cell below minimum group size, and a buyer-facing one-pager using resolved huddles per team with the meeting-load guardrail.
+
+### Sources
+
+- [Slack Help Center — use huddles in Slack](https://slack.com/intl/en-gb/help/articles/4402059015315-Use-huddles-in-Slack)
+- [Slack API documentation](https://api.slack.com/)
+
 ## Scoring rubric
 
 Strong answers measure resolution and replacement, include quality and interruption guardrails, and handle causality honestly. Weak answers list DAU, minutes, and number of huddles.

@@ -4,6 +4,9 @@
 <title>WhatsApp ordering for kirana stores · PM Case Studies</title>
 <meta name="description" content="Product management case studies with detailed model solutions, alternates, follow-ups, traps and rubrics. Company numbers are hypothetical teaching data.">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
 </head><body data-prefix="">
 <header class="topbar">
@@ -77,7 +80,7 @@
 </ul></details></nav>
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
-<main><article><h1 id="whatsapp-ordering-for-kirana-stores">WhatsApp ordering for kirana stores</h1>
+<main><div id="progress"></div><nav class="crumbs"><a href="index.html">Home</a> &rsaquo; PM Cases &rsaquo; <span>WhatsApp ordering for kirana stores</span></nav><div class='page-meta'>PM Cases · 1,881 words · ~9 min read</div><article><h1 id="whatsapp-ordering-for-kirana-stores">WhatsApp ordering for kirana stores</h1>
 <blockquote>All figures below are hypothetical teaching numbers, not internal data.</blockquote>
 <h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
 <p>Design WhatsApp ordering for kirana (neighbourhood grocery) stores in India. Objective: let a customer order their usual basket in under two minutes, and let a shopkeeper fulfil it without extra staff or a new app to learn. Constraints: customers and owners already live on WhatsApp; many orders are credit-based (udhaar/khata), pack sizes are loose and local, connectivity is patchy, and margins are 5–12%, so any per-order fee must be tiny. Success is repeat weekly orders per store, not downloads.</p>
@@ -98,7 +101,44 @@
 <p><strong>Trust and accuracy.</strong> Weight-based items (vegetables, loose dal) are billed on actual packed weight with a photo of the scale slip for orders above ₹1,000. Substitutions require one-tap customer approval; silent substitution is the fastest way to lose a neighbourhood customer forever. Delivery promise is honest slots ("by 8 pm"), not fake 10-minute claims the store cannot meet.</p>
 <p><strong>Rollout.</strong> Start with 50 stores in two neighbourhoods, owner onboarding in person, first 20 orders hand-held. Gate expansion on: ≥60% of first-order customers reordering within 14 days, order error rate &lt;3%, and owner weekly active usage &gt;80%.</p>
 <h2 id="diagram">Diagram</h2>
-<pre><code>[Customer scans QR] -&gt; WhatsApp buttons: reorder / browse / voice-photo list
+<figure class="diagram"><svg viewBox="0 0 860 340" role="img" aria-label="Diagram" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-arrowhead"/></marker></defs>
+<rect class="dg-node" x="14" y="19" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="44" text-anchor="middle">[Customer scans QR]</text>
+<line class="dg-arrow" x1="406" y1="39" x2="454" y2="39" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="14" width="388" height="50" rx="10"/>
+<text class="dg-text" x="652" y="35" text-anchor="middle">WhatsApp buttons: reorder / browse / voice-photo</text>
+<text class="dg-text" x="652" y="52" text-anchor="middle">list</text>
+<line class="dg-arrow" x1="430" y1="68" x2="430" y2="102" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="108" width="240" height="40" rx="10"/>
+<text class="dg-text" x="134" y="132" text-anchor="middle">[OCR + ~300-SKU store catalog]</text>
+<line class="dg-arrow" x1="258" y1="128" x2="306" y2="128" marker-end="url(#ah)"/>
+<rect class="dg-node" x="310" y="108" width="240" height="40" rx="10"/>
+<text class="dg-text" x="430" y="132" text-anchor="middle">itemised estimate</text>
+<line class="dg-arrow" x1="554" y1="128" x2="602" y2="128" marker-end="url(#ah)"/>
+<rect class="dg-node" x="606" y="108" width="240" height="40" rx="10"/>
+<text class="dg-text" x="726" y="132" text-anchor="middle">UPI / COD / khata</text>
+<line class="dg-arrow" x1="430" y1="152" x2="430" y2="186" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="192" width="166" height="40" rx="10"/>
+<text class="dg-text" x="97" y="216" text-anchor="middle">[Owner order queue]</text>
+<line class="dg-arrow" x1="184" y1="212" x2="232" y2="212" marker-end="url(#ah)"/>
+<rect class="dg-node" x="236" y="192" width="166" height="40" rx="10"/>
+<text class="dg-text" x="319" y="216" text-anchor="middle">confirm</text>
+<line class="dg-arrow" x1="406" y1="212" x2="454" y2="212" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="192" width="166" height="40" rx="10"/>
+<text class="dg-text" x="541" y="216" text-anchor="middle">pack (actual weight)</text>
+<line class="dg-arrow" x1="628" y1="212" x2="676" y2="212" marker-end="url(#ah)"/>
+<rect class="dg-node" x="680" y="192" width="166" height="40" rx="10"/>
+<text class="dg-text" x="763" y="216" text-anchor="middle">delivery slot</text>
+<line class="dg-arrow" x1="430" y1="236" x2="430" y2="270" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="281" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="306" text-anchor="middle">[Status in chat]</text>
+<line class="dg-arrow" x1="406" y1="301" x2="454" y2="301" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="276" width="388" height="50" rx="10"/>
+<text class="dg-text" x="652" y="297" text-anchor="middle">reorder loop; gate: &gt;=60% reorder in 14 days, errors</text>
+<text class="dg-text" x="652" y="314" text-anchor="middle">&lt;3%</text>
+</svg>
+<details class="diagram-src"><summary>Text version</summary><pre><code>[Customer scans QR] -&gt; WhatsApp buttons: reorder / browse / voice-photo list
       |
       v
 [OCR + ~300-SKU store catalog] -&gt; itemised estimate -&gt; UPI / COD / khata
@@ -107,7 +147,7 @@
 [Owner order queue] -&gt; confirm -&gt; pack (actual weight) -&gt; delivery slot
       |
       v
-[Status in chat] -&gt; reorder loop; gate: &gt;=60% reorder in 14 days, errors &lt;3%</code></pre>
+[Status in chat] -&gt; reorder loop; gate: &gt;=60% reorder in 14 days, errors &lt;3%</code></pre></details></figure>
 <h2 id="alternate-solutions">Alternate solutions</h2>
 <ul>
 <li><strong>Full marketplace app (quick-commerce style):</strong> wins on discovery and logistics control; loses because kirana customers are loyal to a store and a khata relationship, and customer acquisition cost dwarfs basket margin.</li>
@@ -128,12 +168,31 @@
 <p><strong>Q: Voice-note ordering accuracy?</strong> Speech-to-text tuned for grocery vocabulary plus a confirmation card; target &lt;5% line-item correction, and always confirm quantities above a value threshold.</p>
 <p><strong>Q: Competition from Blinkit/JioMart?</strong> Compete on trust, credit, and loose/local assortment, not speed; the store's regulars are the moat.</p>
 <p><strong>Q: What metric kills the project?</strong> If 14-day repeat rate stays under 35% after onboarding fixes, the habit is not forming and fees will not be paid.</p>
+<h2 id="deep-dive-sensitivity-failure-drills-and-operating-plan">Deep dive — sensitivity, failure drills and operating plan</h2>
+<h3 id="what-the-kirana-margin-can-actually-carry">What the kirana margin can actually carry</h3>
+<p>Rebuild the store maths with the fee as the variable, because that is where this product lives or dies. Base case: 400 households, 25% adoption, 3 orders a month at ₹650 gives monthly GMV of \(100 \times 3 \times 650 = ₹195{,}000\). If half is truly incremental and gross margin is 8%, incremental gross profit is \(195{,}000 \times 0.5 \times 0.08 = ₹7{,}800\). A 1.5% GMV fee takes ₹2,925 — already 37.5% of the incremental profit. Now stress it. If the store's real margin is 5% (loose staples, heavy discounting to regulars), incremental profit falls to \(195{,}000 \times 0.5 \times 0.05 = ₹4{,}875\), and the same ₹2,925 fee eats 60% of it; the owner will churn at the first quiet month. If instead adoption is only 10% — 40 households ordering — GMV drops to \(40 \times 3 \times 650 = ₹78{,}000\), incremental profit at 8% is ₹3,120, and even the gentler ₹999-plus-0.5% model charges \(999 + 390 = ₹1{,}389\), or 45% of the gain. Message costs bite too: at a hypothetical ₹2 per template message and 4 messages per order, messaging is ₹8 against ₹52 margin on a ₹650 basket at 8% — 15% of margin gone before delivery effort.</p>
+<p>Adopt a rule that the fee should stay under 30% of incremental gross profit. For the 1.5% fee, that requires incremental profit of at least \(2{,}925 / 0.30 = ₹9{,}750\), i.e. a margin of:</p>
+<div class="math-display">\[\text{margin} \geq \frac{9{,}750}{195{,}000 \times 0.5} = 10\%\]</div>
+<p>So the recommendation flips by store type: above roughly 10% margin, a GMV-linked fee is defensible; below it — most pure kirana — only the flat ₹999 fee survives, since it needs incremental profit of just \(999/0.30 = ₹3{,}330\), a margin near 3.4% in the base case. Price by segment, not one rate card.</p>
+<h3 id="failure-drills-at-the-counter">Failure drills at the counter</h3>
+<p>Khata dispute spiral: a customer insists the running balance is wrong, the owner loses face in the neighbourhood, and both abandon the ledger. Detection: khata-related support chats or balance-view-then-no-order behaviour in more than 5% of khata households weekly. Mitigation: append-only ledger entries with a one-tap "this looks wrong" flag that freezes reminders (not ordering) until the owner confirms; roll back automated month-end nudges if dispute rate crosses 8%.</p>
+<p>Voice/OCR misreads: "sarson tel" becomes the wrong oil, or a handwritten list photo drops quantities, and silent errors destroy trust faster than slow delivery. Detection: line-item correction rate above 5% at confirmation, or substitution complaints above 3% of orders. Mitigation: force confirmation cards for any item above ₹300 or with low recognition confidence, and disable auto-accept for weight-based items until error rates recover.</p>
+<p>Owner queue overload at peak: orders pile up between 7–9 p.m., acceptance latency stretches, customers revert to phoning. Detection: median accept time above 10 minutes in the evening peak, or unaccepted orders above 2%. Mitigation: cap concurrent open orders per store, show honest slots ("by 9:30 pm"), and pause new-store onboarding in that neighbourhood until staffing patterns are understood.</p>
+<h3 id="30-60-90-days">30-60-90 days</h3>
+<p>Days 1–30 (Ops lead with PM): onboard 50 stores in two neighbourhoods in person, place counter QR codes, seed each store's ~300-SKU price list. Gate: at least 80% of owners weekly-active and first-order completion above 70% for customers who scan.</p>
+<p>Days 31–60 (PM, Eng lead, Data): instrument reorder, error, and khata-dispute rates by store margin band; test flat fee versus GMV fee across matched stores. Gate: 60% of first-order customers reorder within 14 days and order errors stay under 3%; kill the GMV fee in low-margin stores if fee-to-incremental-profit exceeds 30%.</p>
+<p>Days 61–90 (Ops, PM, Finance/Legal): expand to the next neighbourhoods only where the gates held; formalise khata terms and UPI reconciliation; publish the distributor reorder summary. Gate: owner churn under 10% monthly and messaging cost per order under ₹3 through session-message discipline.</p>
+<h3 id="sources">Sources</h3>
+<ul>
+<li><a href="https://developers.facebook.com/docs/whatsapp/">Meta for Developers — WhatsApp Business Platform documentation</a></li>
+<li><a href="https://www.npci.org.in/">National Payments Corporation of India — UPI operator</a></li>
+</ul>
 <h2 id="scoring-rubric">Scoring rubric</h2>
 <p>Strong answers design for both sides of the counter, include khata, price against 5–12% margins, and quantify per-store GMV. Weak answers pitch a generic grocery app with WhatsApp as a notification channel.</p>
 <h2 id="60-90-second-closing">60–90 second closing</h2>
 <p>"Kirana ordering already happens on WhatsApp; it is just unstructured, disputable, and invisible. I would keep the chat, add a store-priced essentials catalog, voice and photo list ordering, and a transparent khata balance, while the owner gets a simple order queue and a daily summary. Hypothetically, 100 adopting households ordering thrice monthly at ₹650 is about ₹1.95 lakh GMV per store, which supports a roughly ₹1,000 monthly fee but never food-delivery commission. I would launch in 50 stores, hand-hold onboarding, and expand only if 60% of customers reorder within two weeks and errors stay under 3%. The moat is the neighbourhood trust relationship, digitised — not replaced."</p></article><nav class='pager'><a href='0001-spotify-for-listeners-over-65.html'>&larr; Spotify for listeners over 65</a><a class='next' href='0003-google-maps-for-wheelchair-users.html'>Google Maps for wheelchair users &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#deep-dive-sensitivity-failure-drills-and-operating-plan'>Deep dive — sensitivity, failure drills and operating plan</a><a class='toc-3' href='#what-the-kirana-margin-can-actually-carry'>What the kirana margin can actually carry</a><a class='toc-3' href='#failure-drills-at-the-counter'>Failure drills at the counter</a><a class='toc-3' href='#30-60-90-days'>30-60-90 days</a><a class='toc-3' href='#sources'>Sources</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

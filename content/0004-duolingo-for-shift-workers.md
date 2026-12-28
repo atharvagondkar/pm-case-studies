@@ -77,6 +77,39 @@ Wake-cycle logic is a per-user timezone-like offset in the streak service; remin
 
 **Q: Success metric if DAU falls?** Weekly active learners and D90 retention; DAU can dip as rest days legitimise days off while retention rises — agree this with leadership before launch.
 
+## Deep dive — sensitivity, failure drills and operating plan
+
+### How small can the retention lift be?
+
+The case's arithmetic is forgiving, but only up to a point worth naming. Base: 4M irregular-schedule monthly users, 50% enable wake-cycle streaks and roster reminders, D30 retention lifts 4 points, so extra retained learners per cohort month are $4\text{M} \times 0.5 \times 0.04 = 80{,}000$. At 6% Super conversion and \$7/month, that cohort is worth $80{,}000 \times 0.06 \times 84 \approx \$403{,}000$ annualised. Alternative one: enablement is the weak link — only 25% of nurses, drivers, and retail staff bother setting a sleep window — so retained learners halve to $4\text{M} \times 0.25 \times 0.04 = 40{,}000$, about \$202,000 annualised. Alternative two: enablement holds at 50% but the lift is 1.5 points rather than 4, because roster chaos also kills motivation, not just streak accounting: $4\text{M} \times 0.5 \times 0.015 = 30{,}000$ retained, roughly \$151,000. A third sensitivity cuts conversion to 3% — shift workers may be price-sensitive — halving every revenue figure above while leaving the retention story intact.
+
+Suppose the full build (wake-cycle streak service, reminder windows, micro-session splitting, shift leagues) costs a hypothetical \$250,000 a year to run and maintain. Annualised cohort value per retained learner is $0.06 \times 84 = \$5.04$, so break-even needs $250{,}000 / 5.04 \approx 49{,}600$ extra retained learners per cohort month:
+
+$$\text{enable rate} \times \text{lift} \geq \frac{49{,}600}{4{,}000{,}000} \approx 1.24\%$$
+
+At 50% enablement, the lift must be at least about 2.5 points; at a 4-point lift, enablement must reach about 31%. Below that frontier the recommendation flips in scope, not in direction: ship only the cheap, unambiguously humane pieces — never notify inside a declared sleep window, and rest-day framing — and defer leagues and micro-session re-architecture until enablement is proven. Note the asymmetry: sleep-window suppression is worth doing even at zero measured lift, because waking a post-night-shift nurse is a trust event, not a metric event.
+
+### Failure drills
+
+Reminder fires during sleep anyway. Causes: roster flips from days to nights, the inferred wake anchor drifts, or a timezone change on a driving route. Detection: sleep-window violations logged by the pre-send check — target zero, page the team above 0.1% of sends — plus notification opt-out rate among enabled users rising more than 2 points in a week. Mitigation: a hard pre-send suppression check independent of the scheduler, one notification maximum per wake cycle, and immediate rollback to "reminders off unless re-confirmed" for any user whose anchor changed twice in a week.
+
+Wake-cycle gaming and streak inflation: users shift their anchor to rescue streaks, leagues fill with implausible XP, and regular-schedule users call it unfair. Detection: anchor changes clustering just before streak expiry, or shift-league XP distributions diverging from XP caps. Mitigation: anchor changes limited to once weekly (already in the design), XP caps per wake cycle enforced server-side, and leagues ranked on weekly consistency rather than raw XP.
+
+Micro-sessions fragment learning: 90-second units keep the ring moving but listening and speaking skills stall because speaking is always deferred. Detection: deferred-speaking backlog growing beyond, say, 20 exercises per active user, or unit-completion up while checkpoint pass rates fall. Mitigation: a weekly "private moment" prompt timed to days off, and rebalancing unit mix so deferred types cannot accumulate indefinitely.
+
+### 30-60-90 days
+
+Days 1–30 (PM and Data): identify irregular-schedule users by self-report at onboarding plus erratic session-time inference; baseline their D30 at the assumed 18% versus 27% and measure current sleep-window notification violations. Gate: cohort definition validated against a 500-user survey before any streak logic changes.
+
+Days 31–60 (Eng lead, Design): ship wake-cycle anchoring, sleep-window suppression with pre-send checks, and the week ring to a randomised half of the cohort. Gate: zero-tolerance violation rate under 0.1%, enablement at least 31% of those offered, notification opt-outs not worse than control.
+
+Days 61–90 (PM, Data, Lifecycle Marketing): read D30 lift against the 2.5-point break-even at observed enablement; add 90-second resumable units and offline break-mode packs only if the frontier is cleared. Report weekly active learners and D90 alongside DAU so leadership sees rest days as retention, not decline. If lift is real but enablement is low, invest in onboarding prompts at the 3 a.m. break moment rather than more mechanics.
+
+### Sources
+
+- [Duolingo Help Center — What is a streak?](https://www.duolingo.com/help/what-is-a-streak)
+- [Occupational Safety and Health Administration — worker safety and health](https://www.osha.gov/)
+
 ## Scoring rubric
 
 Strong answers redefine "day", fix notifications around sleep, shrink session units, and quantify retention lift. Weak answers add a night-mode theme and more freezes.

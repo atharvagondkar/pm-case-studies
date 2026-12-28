@@ -4,6 +4,9 @@
 <title>Notion for field sales teams · PM Case Studies</title>
 <meta name="description" content="Product management case studies with detailed model solutions, alternates, follow-ups, traps and rubrics. Company numbers are hypothetical teaching data.">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
 </head><body data-prefix="">
 <header class="topbar">
@@ -77,7 +80,7 @@
 </ul></details></nav>
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
-<main><article><h1 id="notion-for-field-sales-teams">Notion for field sales teams</h1>
+<main><div id="progress"></div><nav class="crumbs"><a href="index.html">Home</a> &rsaquo; PM Cases &rsaquo; <span>Notion for field sales teams</span></nav><div class='page-meta'>PM Cases · 1,754 words · ~9 min read</div><article><h1 id="notion-for-field-sales-teams">Notion for field sales teams</h1>
 <blockquote>All figures below are hypothetical teaching numbers, not internal data.</blockquote>
 <h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
 <p>Adapt Notion for field sales teams who visit clients, often offline, and currently keep notes in WhatsApp threads and paper diaries while CRM data rots. Objective: capture a visit outcome in under 60 seconds on a phone, sync it to the team's workspace and CRM, and make the next visit smarter. Constraints: Notion is not a CRM and should not become one; reps resist data entry that only helps managers; connectivity and battery are real. Success: visit notes captured same-day and pipeline hygiene improving without rep resentment.</p>
@@ -98,7 +101,36 @@
 <p><strong>Quantification (hypothetical).</strong> A 40-rep team, 6 visits/day, 22 days/month = 5,280 visits monthly. If same-day capture rises from 45% to 85%, usable visit records rise from 2,376 to 4,488. If better follow-up on next steps lifts quote-to-close from 18% to 20% on a hypothetical 600 quotes/month at ₹80,000 average deal, incremental revenue is 600 × 0.02 × ₹80,000 = ₹9.6L/month. Against Notion seats at a hypothetical ₹800/rep/month (₹32,000), payback is overwhelming if the close-rate lift is real — so validate it in a pilot with two matched territories, not by assertion. Sensitivity: if capture rises but close rate does not, value is manager visibility only, worth far less; price and pitch accordingly.</p>
 <p><strong>CRM sync.</strong> Two-way sync for accounts, contacts, and next steps with Salesforce/HubSpot via API; Notion holds narrative and photos, CRM holds pipeline stages and forecasting. Clear ownership per field prevents sync wars. Rollout: pilot 2 territories, 4 weeks, gate on same-day capture ≥75% and rep satisfaction ≥4/5.</p>
 <h2 id="diagram">Diagram</h2>
-<pre><code>[Field rep visit ends] -&gt; 60-second capture: voice note -&gt; structured fields
+<figure class="diagram"><svg viewBox="0 0 860 320" role="img" aria-label="Diagram" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-arrowhead"/></marker></defs>
+<rect class="dg-node" x="14" y="14" width="240" height="40" rx="10"/>
+<text class="dg-text" x="134" y="38" text-anchor="middle">[Field rep visit ends]</text>
+<line class="dg-arrow" x1="258" y1="34" x2="306" y2="34" marker-end="url(#ah)"/>
+<rect class="dg-node" x="310" y="14" width="240" height="40" rx="10"/>
+<text class="dg-text" x="430" y="38" text-anchor="middle">60-second capture: voice note</text>
+<line class="dg-arrow" x1="554" y1="34" x2="602" y2="34" marker-end="url(#ah)"/>
+<rect class="dg-node" x="606" y="14" width="240" height="40" rx="10"/>
+<text class="dg-text" x="726" y="38" text-anchor="middle">structured fields</text>
+<line class="dg-arrow" x1="430" y1="58" x2="430" y2="92" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="98" width="240" height="40" rx="10"/>
+<text class="dg-text" x="134" y="122" text-anchor="middle">[Notion visit record]</text>
+<line class="dg-arrow" x1="258" y1="118" x2="306" y2="118" marker-end="url(#ah)"/>
+<rect class="dg-node" x="310" y="98" width="240" height="40" rx="10"/>
+<text class="dg-text" x="430" y="122" text-anchor="middle">next step + due date</text>
+<line class="dg-arrow" x1="554" y1="118" x2="602" y2="118" marker-end="url(#ah)"/>
+<rect class="dg-node" x="606" y="98" width="240" height="40" rx="10"/>
+<text class="dg-text" x="726" y="122" text-anchor="middle">CRM sync (no double entry)</text>
+<line class="dg-arrow" x1="430" y1="142" x2="430" y2="176" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="182" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="206" text-anchor="middle">[Rep give-back: route, follow-ups] [Manager layer: pipeline, coaching]</text>
+<line class="dg-arrow" x1="430" y1="226" x2="430" y2="260" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="266" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="290" text-anchor="middle">[Gate: same-day capture &gt;=75%]</text>
+<line class="dg-arrow" x1="406" y1="286" x2="454" y2="286" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="266" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="290" text-anchor="middle">quote-to-close in matched territories</text>
+</svg>
+<details class="diagram-src"><summary>Text version</summary><pre><code>[Field rep visit ends] -&gt; 60-second capture: voice note -&gt; structured fields
       |
       v
 [Notion visit record] -&gt; next step + due date -&gt; CRM sync (no double entry)
@@ -107,7 +139,7 @@
 [Rep give-back: route, follow-ups]   [Manager layer: pipeline, coaching]
       |
       v
-[Gate: same-day capture &gt;=75%] -&gt; quote-to-close in matched territories</code></pre>
+[Gate: same-day capture &gt;=75%] -&gt; quote-to-close in matched territories</code></pre></details></figure>
 <h2 id="alternate-solutions">Alternate solutions</h2>
 <ul>
 <li><strong>Build a full mobile CRM:</strong> wins on control of pipeline features; loses because Notion's strength is flexible docs/databases, and CRM incumbents are entrenched.</li>
@@ -128,12 +160,31 @@
 <p><strong>Q: Data quality of outcome chips?</strong> Few chips, defaults from context, manager spot-checks; trend data tolerates noise, individual punishment for honest "Lost" does not.</p>
 <p><strong>Q: Enterprise security review?</strong> SSO, SCIM, data residency, export controls, and CRM sync scoping answered up front — sales leadership buys only after IT clears it.</p>
 <p><strong>Q: Pricing?</strong> Per-seat workspace pricing plus a field add-on; tie expansion to territories, not features reps do not use.</p>
+<h2 id="deep-dive-sensitivity-failure-drills-and-operating-plan">Deep dive — sensitivity, failure drills and operating plan</h2>
+<h3 id="the-close-rate-lift-does-all-the-work-interrogate-it">The close-rate lift does all the work — interrogate it</h3>
+<p>The seat cost is trivially covered in the base case, which should make a good PM suspicious rather than triumphant. Base: 40 reps, 600 quotes a month, quote-to-close rising from 18% to 20% at ₹80,000 average deal gives \(600 \times 0.02 \times 80{,}000 = ₹960{,}000\) incremental monthly revenue against \(40 \times ₹800 = ₹32{,}000\) in seats. Alternative one: the lift is only 0.5 points because next-step follow-up was not actually the bottleneck — pricing was. Incremental revenue falls to \(600 \times 0.005 \times 80{,}000 = ₹240{,}000\), still 7.5× seat cost. Alternative two: this is a smaller-deal team, ₹30,000 average, with the full 2-point lift: \(600 \times 0.02 \times 30{,}000 = ₹360{,}000\). Alternative three: capture rises but close rate does not move at all; then value collapses to manager visibility and cleaner CRM data, which sales leadership may enjoy but rarely pays a field add-on for.</p>
+<p>Break-even on seats alone is a lift of \(32{,}000 / (600 \times 80{,}000) \approx 0.07\) points — uselessly low. Use a fuller cost: implementation, CRM sync maintenance, training, and rep time, say ₹200,000 a month amortised. Then:</p>
+<div class="math-display">\[\text{break-even lift} = \frac{200{,}000}{600 \times 80{,}000} \approx 0.42 \text{ points}\]</div>
+<p>Link lift to capture to make the pilot gate meaningful. If lift scales with same-day capture rising from 45% toward 85% — 2 points of lift at 85% capture — then each capture point is worth about 0.05 points of close rate, and break-even needs capture near \(45\% + 0.42/0.05 \approx 53\%\). The recommendation flips if the pilot's same-day capture stalls below roughly 55% despite the 60-second flow: at that point reps have voted that capture does not beat WhatsApp, and no dashboard will save the rollout. Fix capture friction or stop; do not mandate entry, which manufactures garbage data.</p>
+<h3 id="failure-drills">Failure drills</h3>
+<p>Sync wars with the CRM: a rep edits next-step date in Notion while a manager edits it in Salesforce, and the two systems overwrite each other until nobody trusts either. Detection: field-level conflict rate above 1% of synced records, or reps reporting "my notes disappeared" in pilot feedback. Mitigation: strict per-field ownership (Notion owns narrative and photos, CRM owns stage and forecast), append-only visit records, and a visible sync log; roll back two-way sync to one-way for contested fields until ownership is re-agreed.</p>
+<p>Surveillance creep: GPS-suggested accounts quietly become rep location trails that managers start reviewing. Detection: manager dashboard queries on location history, or rep satisfaction dropping below 4/5 with privacy named in comments. Mitigation: suggest accounts on-device, never store trails by default, publish exactly what managers can see, and remove any location report that was not in the pilot agreement.</p>
+<p>Voice-note graveyard: transcription quality is poor for regional accents and product names, so notes are captured but unsearchable, and the pre-visit brief is empty of substance. Detection: transcript edit rate or "note has no usable text" share above 20%, or brief open rate before visits below 30%. Mitigation: on-device transcription tuned with the team's vocabulary, outcome chips and next-step date mandatory even when audio fails, and photo OCR as a parallel record.</p>
+<h3 id="30-60-90-days">30-60-90 days</h3>
+<p>Days 1–30 (PM with two volunteer territory leads, Design): shadow reps on routes, baseline same-day capture at 45% and quote-to-close at 18% in matched territories, agree CRM field ownership with Sales Ops. Gate: capture flow tested under 60 seconds in the field, offline, one-handed.</p>
+<p>Days 31–60 (Eng lead, PM, Sales Ops): pilot in two territories with offline capture, pre-visit briefs, and two-way sync for accounts, contacts, and next steps. Gate: same-day capture at least 75%, rep satisfaction at least 4/5, sync conflicts under 1%.</p>
+<p>Days 61–90 (Data, PM, IT/Security): read close-rate difference against matched control territories against the 0.42-point break-even; complete SSO, SCIM, data-residency, and export-control review for wider rollout. Gate: expand territory by territory only where capture cleared 55% minimum; publish pilot results internally, including where capture failed.</p>
+<h3 id="sources">Sources</h3>
+<ul>
+<li><a href="https://www.notion.com/help">Notion Help Center</a></li>
+<li><a href="https://developers.salesforce.com/">Salesforce Developers</a></li>
+</ul>
 <h2 id="scoring-rubric">Scoring rubric</h2>
 <p>Strong answers design the 60-second offline capture, give value back to reps, define CRM field ownership, and quantify close-rate lift with a pilot. Weak answers add a sales template gallery.</p>
 <h2 id="60-90-second-closing">60–90 second closing</h2>
 <p>"Field reps already take notes — in WhatsApp and paper — because CRM entry helps managers, not them. I would make Notion capture a visit in 60 seconds: GPS-suggested account, outcome chips, transcribed voice note, photos, next-step date, fully offline. In return the rep gets a pre-visit brief and route view, while managers get dashboards from the same data with no extra entry, and the CRM keeps pipeline stages via two-way sync. Hypothetically, lifting same-day capture from 45% to 85% and quote-to-close by two points on 600 monthly quotes is worth about ₹9.6 lakh a month for a 40-rep team. Pilot two territories and expand only if capture and rep satisfaction clear the bar."</p></article><nav class='pager'><a href='0006-instagram-for-burned-out-creators.html'>&larr; Instagram for burned-out creators</a><a class='next' href='0008-zomato-for-office-lunch-groups.html'>Zomato for office lunch groups &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#deep-dive-sensitivity-failure-drills-and-operating-plan'>Deep dive — sensitivity, failure drills and operating plan</a><a class='toc-3' href='#the-close-rate-lift-does-all-the-work-interrogate-it'>The close-rate lift does all the work — interrogate it</a><a class='toc-3' href='#failure-drills'>Failure drills</a><a class='toc-3' href='#30-60-90-days'>30-60-90 days</a><a class='toc-3' href='#sources'>Sources</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

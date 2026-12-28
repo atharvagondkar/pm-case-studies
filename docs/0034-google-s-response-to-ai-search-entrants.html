@@ -4,6 +4,9 @@
 <title>Google's response to AI search entrants · PM Case Studies</title>
 <meta name="description" content="Product management case studies with detailed model solutions, alternates, follow-ups, traps and rubrics. Company numbers are hypothetical teaching data.">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
 </head><body data-prefix="">
 <header class="topbar">
@@ -77,7 +80,7 @@
 </ul></details></nav>
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
-<main><article><h1 id="google-s-response-to-ai-search-entrants">Google's response to AI search entrants</h1>
+<main><div id="progress"></div><nav class="crumbs"><a href="index.html">Home</a> &rsaquo; PM Cases &rsaquo; <span>Google's response to AI search entrants</span></nav><div class='page-meta'>PM Cases · 1,862 words · ~9 min read</div><article><h1 id="google-s-response-to-ai-search-entrants">Google's response to AI search entrants</h1>
 <blockquote>All figures below are hypothetical teaching data, invented for this case.</blockquote>
 <h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
 <p>AI answer engines are taking informational queries, especially from younger users. Search advertising funds the company. Decide the response: how aggressively to put AI answers on the results page. Objective: defend query share and user trust over 3 years without collapsing ad revenue per query. Constraints: answer quality must cite sources; latency budget for the results page is tight; publishers depend on referral traffic.</p>
@@ -89,19 +92,39 @@
 <tr><td>Informational</td><td>45%</td><td>$14</td><td>$0.40</td><td>$6.00</td><td>45%</td></tr>
 <tr><td>Commercial</td><td>20%</td><td>$150</td><td>$0.40</td><td>$6.00</td><td>60%</td></tr>
 </tbody></table></div>
-<p>Blended ad revenue per 1k queries = 0.35×18 + 0.45×14 + 0.20×150 = 6.3 + 6.3 + 30 = <strong>$42.60</strong>. AI answers cost 15x classic serving. If every query got an AI answer and ads inside answers monetise at 50% of classic rates, revenue per 1k falls toward ~$21 (50% of the $42.60 weighted classic rate) while cost rises $5.60 — a margin collapse. If AI answers go only on informational queries: cost +0.45 × $5.60 = +$2.52/1k, revenue at risk 0.45 × $14 × 50% = $3.15/1k. Manageable — if it stops share loss.</p>
-<p>Share-loss maths: assume entrants take 10% of informational queries in year one, growing to 25% by year three, and 5% of commercial by year three (shopping research). Revenue at risk by year three per 1k original queries: informational 0.45×0.25×$14 = $1.58; commercial 0.20×0.05×$150 = $1.50. Total ~$3.08/1k, about 7% of search revenue — before the habit effect: users who start informational queries elsewhere eventually start commercial ones there too. That second-order effect is the real threat and justifies spending $2.52/1k on informational AI answers now.</p>
+<p>Blended ad revenue per 1k queries = 0.35×18 + 0.45×14 + 0.20×150 = 6.3 + 6.3 + 30 = <strong>$42.60</strong>. AI answers cost 15x classic serving. If every query got an AI answer and ads inside answers monetise at 50% of classic rates, revenue per 1k falls toward ~$21 (50% of the $42.60 weighted classic rate) while cost rises $5.60 — a margin collapse. If AI answers go only on informational queries: cost +0.45 × \(5.60 = +\)2.52/1k, revenue at risk 0.45 × \(14 × 50% =\)3.15/1k. Manageable — if it stops share loss.</p>
+<p>Share-loss maths: assume entrants take 10% of informational queries in year one, growing to 25% by year three, and 5% of commercial by year three (shopping research). Revenue at risk by year three per 1k original queries: informational 0.45×0.25×\(14 =\)1.58; commercial 0.20×0.05×\(150 =\)1.50. Total ~$3.08/1k, about 7% of search revenue — before the habit effect: users who start informational queries elsewhere eventually start commercial ones there too. That second-order effect is the real threat and justifies spending $2.52/1k on informational AI answers now.</p>
 <h2 id="recommendation-step-by-step">Recommendation: step-by-step</h2>
 <ol>
-<li><strong>AI answers on informational queries by default</strong>, with citations and links prominent. Route by complexity: 70% of informational queries are simple facts — small model at $1.50/1k; 30% need synthesis — large model at $12/1k. Blended cost = 0.7×1.5 + 0.3×12 = <strong>$4.65/1k</strong> informational, saving $1.35 vs uniform large model.</li>
+<li><strong>AI answers on informational queries by default</strong>, with citations and links prominent. Route by complexity: 70% of informational queries are simple facts — small model at $1.50/1k; 30% need synthesis — large model at $12/1k. Blended cost = 0.7×1.5 + 0.3×12 = **\(4.65/1k** informational, saving\)1.35 vs uniform large model.</li>
 <li><strong>Commercial queries: classic results plus AI comparison module below ads.</strong> Protect the $150/1k class; test ads inside the module only where intent is explicit ("best X under $500"). Target: module ads reach 70% of classic monetisation within a year.</li>
-<li><strong>Navigational: no AI answer.</strong> Users want the site; an answer adds cost and latency for zero benefit. This alone saves 0.35 × $5.60 ≈ $1.96/1k vs blanket deployment.</li>
+<li><strong>Navigational: no AI answer.</strong> Users want the site; an answer adds cost and latency for zero benefit. This alone saves 0.35 × \(5.60 ≈\)1.96/1k vs blanket deployment.</li>
 <li><strong>Publisher deal:</strong> citation links with measurable referral; share a slice of answer-ad revenue with cited publishers. If referral traffic falls 20%+, publishers block crawling and answer quality dies — supply side matters.</li>
 <li><strong>Latency:</strong> stream the answer, show classic results instantly beneath. p95 time-to-first-result must not regress; assumed abandonment rises 3% per extra 500ms.</li>
 </ol>
 <p>Net year-one P&amp;L per 1k queries: cost +0.45×(4.65−0.40) ≈ +$1.91; informational ad dilution −$2.50 (assuming answer ads recover 60%); share defence worth +$1.20 in retained queries. Net ≈ <strong>−$3.2/1k (−7.5% of search revenue per query)</strong> in year one, narrowing as model costs fall ~30%/year and answer ads improve. That is the price of keeping the habit; present it as such, with the alternative — losing the informational front door — costed above at 7% by year three and compounding.</p>
 <h2 id="diagram">Diagram</h2>
-<pre><code>[Queries: navigational 35% / informational 45% / commercial 20%]
+<figure class="diagram"><svg viewBox="0 0 860 404" role="img" aria-label="Diagram" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-arrowhead"/></marker></defs>
+<rect class="dg-node" x="14" y="14" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="38" text-anchor="middle">[Queries: navigational 35% / informational 45% / commercial 20%]</text>
+<line class="dg-arrow" x1="430" y1="58" x2="430" y2="92" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="98" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="122" text-anchor="middle">[No AI answer: [AI answer by default: [Classic + AI module</text>
+<line class="dg-arrow" x1="430" y1="142" x2="430" y2="176" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="182" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="206" text-anchor="middle">speed + trust] routed small/large below ads: protect</text>
+<line class="dg-arrow" x1="430" y1="226" x2="430" y2="260" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="266" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="290" text-anchor="middle">model, $4.65/1k] $150/1k class]</text>
+<line class="dg-arrow" x1="430" y1="310" x2="430" y2="344" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="350" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="374" text-anchor="middle">[Publisher deal + latency guardrail]</text>
+<line class="dg-arrow" x1="406" y1="370" x2="454" y2="370" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="350" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="374" text-anchor="middle">net -~$3.2/1k yr1, share defended</text>
+</svg>
+<details class="diagram-src"><summary>Text version</summary><pre><code>[Queries: navigational 35% / informational 45% / commercial 20%]
       |                  |                         |
       v                  v                         v
 [No AI answer:    [AI answer by default:    [Classic + AI module
@@ -109,10 +132,10 @@
                    model, $4.65/1k]          $150/1k class]
       |
       v
-[Publisher deal + latency guardrail] -&gt; net -~$3.2/1k yr1, share defended</code></pre>
+[Publisher deal + latency guardrail] -&gt; net -~$3.2/1k yr1, share defended</code></pre></details></figure>
 <h2 id="two-alternates-and-when-each-wins">Two alternates, and when each wins</h2>
 <div class='table-wrap'><table><thead><tr><th>Option</th><th>Maths</th><th>Wins when</th></tr></thead><tbody>
-<tr><td>Full AI answers everywhere, ads inside</td><td>Revenue/1k → ~$21, cost +$5.60; margin collapse year one</td><td>Entrants are taking commercial queries fast and habit defence outweighs margin</td></tr>
+<tr><td>Full AI answers everywhere, ads inside</td><td>Revenue/1k → ~\(21, cost +\)5.60; margin collapse year one</td><td>Entrants are taking commercial queries fast and habit defence outweighs margin</td></tr>
 <tr><td>Hold classic, add AI tab only</td><td>Cost ~zero, revenue protected near-term; informational share bleeds 10%/yr</td><td>AI answer quality is unreliable in your languages/markets, or regulators restrict answer ads</td></tr>
 </tbody></table></div>
 <h2 id="scaling">Scaling</h2>
@@ -129,12 +152,24 @@
 <p><strong>Regulators ask about self-preferencing in answers.</strong> Citations ranked by relevance signals auditable by third parties; keep shopping module ads labelled and separable. Prepare the audit trail before launch, not after inquiry.</p>
 <p><strong>Entrant launches free, ad-free, better answers.</strong> Match on quality for informational, differentiate on commercial trust, local, and real-time data. Do not match ad-free — the model funds the index.</p>
 <p><strong>How do you know share defence is working?</strong> Cohort tracking: users exposed to AI answers vs holdout regions; measure 90-day query retention and commercial query share, not clicks on answers.</p>
+<h2 id="deep-dive-sensitivity-failure-drills-and-operating-plan">Deep dive — sensitivity, failure drills and operating plan</h2>
+<p>The year-one net of roughly USD 3.20 lost per 1,000 queries is not a point estimate to defend; it is a bundle of three guesses, and each guess moves the answer differently. Start with routing mix. The case assumes 70% of informational queries are simple facts served at USD 1.50 per 1,000 and 30% need synthesis at USD 12, giving \(0.7 \times 1.5 + 0.3 \times 12 = 4.65\). If synthesis is really 50% of informational volume — plausible once users learn to ask follow-ups — blended cost becomes \(0.5 \times 1.5 + 0.5 \times 12 = 6.75\), an extra USD 2.10 per informational thousand, or \(0.45 \times 2.10 \approx 0.95\) per thousand total queries. If better classifiers push synthesis down to 15%, cost falls to \(0.85 \times 1.5 + 0.15 \times 12 \approx 3.08\), saving about USD 0.71 per thousand overall. Routing quality is therefore worth roughly as much as a year of model price declines.</p>
+<p>Second, answer-ad recovery. Informational revenue at stake is \(0.45 \times 14 = 6.30\) USD per thousand total queries. At the assumed 60% recovery, dilution is USD 2.52. At 30% recovery it is \(6.30 \times 0.70 = 4.41\); at 80% it is only USD 1.26. Combine the pessimistic pair — 50% synthesis and 30% recovery — and the year-one net deteriorates from about \(-3.2\) to roughly \(-(1.91 + 0.95 + 4.41 - 1.20) \approx -6.07\) USD per thousand, about 14% of the USD 42.60 blended revenue. That is the flip zone: if, after two quarters of live data, synthesis share exceeds 45% <em>and</em> answer ads recover under 35% of classic informational yield, shrink default answers to simple-fact queries and put synthesis behind an explicit tap, because the habit being defended no longer pays for its own serving bill. Conversely, each 1% of commercial share defended is worth \(0.20 \times 0.01 \times 150 = 0.30\) USD per thousand, so preventing roughly eleven points of commercial migration covers the base-case year-one loss outright.</p>
+<div class="math-display">\[\text{Net}_{1k} \approx -\left[0.45 \times (c_{\text{route}} - 0.40) + 6.30 \times (1 - r_{\text{ads}}) - 0.30 \times s_{\text{commercial defended}}\right]\]</div>
+<p><strong>Pre-mortem.</strong> (1) <em>Citation rot:</em> answers cite pages that later change or block crawling, so factual error rate on sampled informational answers rises above 2% of audited answers; trigger a rollback to extractive snippets for the affected query clusters and re-crawl before re-enabling synthesis. (2) <em>Publisher referral collapse:</em> outbound clicks per informational session fall more than 20% against holdout regions for four consecutive weeks; mitigation is larger citation modules, revenue share on cited sources, and pausing answer expansion into news. (3) <em>Latency creep:</em> p95 time-to-first-result regresses by more than 300ms on mid-tier Android devices; stream partial answers, pre-render classic results first, and shed the large model to the small one under load rather than queueing.</p>
+<p><strong>30-60-90.</strong> Days 0–30 (PM + Data): instrument query-class holdouts by region, baseline referral traffic and commercial-query share per cohort; gate is a dashboard separating the three classes, not blended engagement. Days 31–60 (Eng lead + Design): ship routed answers to 10% of informational traffic with citation prominence tests; gates are error rate under 2%, p95 latency neutral, synthesis share measured against the 30% assumption. Days 61–90 (PM + Legal + Partnerships): publisher revenue-share pilot with twenty cited domains and the commercial comparison module test; gate is answer-ad recovery trending toward 60% and no publisher cohort losing over 20% referral traffic. Expand only if all three gates hold together.</p>
+<p>Caching is the lever that can rescue the pessimistic case without touching quality: if the top 1% of informational queries are 30% of volume and cacheable for hours, serving cost on that slice falls toward classic levels, trimming roughly a quarter of informational inference spend. That saving should be banked as margin protection, not spent immediately on expanding answers into navigational queries, where users never asked for synthesis in the first place.</p>
+<h3 id="sources">Sources</h3>
+<ul>
+<li><a href="https://developers.google.com/search">Google Search Central — how Search works and publisher guidance</a></li>
+<li><a href="https://www.google.com/search/howsearchworks/">Google — How Search Works</a></li>
+</ul>
 <h2 id="rubric">Rubric</h2>
 <p>Query-class exhibit 25 · cost/routing maths 25 · phased recommendation protecting commercial revenue 25 · publisher/latency risks 15 · alternates 10.</p>
 <h2 id="closing-60-90-seconds">Closing (60–90 seconds)</h2>
 <p>"Informational queries are 45% of volume and 15% of revenue; commercial queries are the reverse. So I would put AI answers where the entrants are winning — informational — route simple facts to a small model, keep navigational clean, and protect commercial results while testing ads in an AI module below them. That costs about 7% of revenue per query in year one and buys the habit that commercial revenue depends on. Blanket AI answers collapse margin; doing nothing loses the front door. The middle path is expensive, and it is still the cheapest option on the table."</p></article><nav class='pager'><a href='0033-food-delivery-fees-and-free-delivery-thresholds.html'>&larr; Food delivery fees and free-delivery thresholds</a><a class='next' href='0035-apple-services-bundling-strategy.html'>Apple services bundling strategy &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions-and-assumed-answers'>Clarifying questions — and assumed answers</a><a class='toc-2' href='#exhibit-1-economics-per-1-000-queries-hypothetical'>Exhibit 1: economics per 1,000 queries (hypothetical)</a><a class='toc-2' href='#recommendation-step-by-step'>Recommendation: step-by-step</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#two-alternates-and-when-each-wins'>Two alternates, and when each wins</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-ups-with-answers'>Follow-ups, with answers</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#closing-60-90-seconds'>Closing (60–90 seconds)</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions-and-assumed-answers'>Clarifying questions — and assumed answers</a><a class='toc-2' href='#exhibit-1-economics-per-1-000-queries-hypothetical'>Exhibit 1: economics per 1,000 queries (hypothetical)</a><a class='toc-2' href='#recommendation-step-by-step'>Recommendation: step-by-step</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#two-alternates-and-when-each-wins'>Two alternates, and when each wins</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-ups-with-answers'>Follow-ups, with answers</a><a class='toc-2' href='#deep-dive-sensitivity-failure-drills-and-operating-plan'>Deep dive — sensitivity, failure drills and operating plan</a><a class='toc-3' href='#sources'>Sources</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#closing-60-90-seconds'>Closing (60–90 seconds)</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

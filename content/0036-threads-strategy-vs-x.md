@@ -87,6 +87,25 @@ At 1B MAU, moderation and recommendation quality in 40+ languages decide retenti
 
 **What kills the creator share?** If payout concentrates in the top 100 creators (>50% of pool), broaden eligibility and weight by retained viewers, not impressions.
 
+## Deep dive — sensitivity, failure drills and operating plan
+
+The interest-graph bet converts habit into inventory, so test habit and price separately. Base case: DAU/MAU rises from 28% to 34% on 300M MAU, giving 102M DAU and, at 8 impressions per DAU, 60% fill and USD 14 CPM, about USD 2.5B annual run-rate. If ranking only reaches 31% DAU/MAU, DAU is 93M and revenue becomes $93\text{M} \times 8 \times 0.6 \times 14 / 1000 \times 365 \approx 2.28$ billion USD — a USD 220M shortfall, painful but not fatal. Price is the sharper variable. At USD 12 CPM the 34% scenario yields roughly USD 2.14B; at USD 8 CPM it yields $102\text{M} \times 8 \times 0.6 \times 8 / 1000 \times 365 \approx 1.43$ billion, barely above the clone-X alternate's USD 1.4B despite X's higher assumed DAU/MAU of 38%.
+
+That gives a clean break-even: revenue per dollar of CPM at 102M DAU is about USD 179M a year, so matching the clone-X outcome needs CPM of only $1400 / 179 \approx 7.8$ USD. The differentiation strategy therefore flips only if brand-safe CPM collapses below roughly USD 8 — meaning advertisers stop paying for the interest-conversation environment — or if DAU/MAU stalls under 25%, the fold-into-Instagram trigger. Creator share interacts with both: at USD 2.5B revenue the 55% share on creator-carried impressions costs about USD 550M, but if CPM fell to USD 8 the same formula pays out near USD 315M while revenue falls faster, squeezing the margin that funds moderation at USD 0.90 per 1,000 posts. Note also that $8$ impressions is a choice, not a constant: each added impression per DAU at USD 14 CPM is worth roughly USD 310M a year, which is exactly why ad load must be capped before it eats the habit it monetises.
+
+$$ \text{Ad revenue} = \text{MAU} \times \frac{\text{DAU}}{\text{MAU}} \times \text{impressions} \times \text{fill} \times \frac{\text{CPM}}{1000} \times 365 $$
+
+**Pre-mortem.** (1) *Outrage drift:* topic ranking quietly rewards conflict, so politics share of time climbs from 8% toward 20% and CPM slides under USD 10 for two consecutive months; rollback is re-weighting ranking toward explicit topic follows and demoting quote-post pile-ons, accepting lower session time. (2) *Creator payout concentration:* the top 100 creators capture over 50% of the revenue-share pool, mid-tier posting rate falls below 60% weekly; mitigate by weighting payout toward retained viewers and broadening eligibility below 10k followers. (3) *Live-moments cost creep:* sports data licensing plus moderation on event days pushes cost per 1,000 posts above USD 1.20; cut licensed leagues to the two with proven session lift rather than subsidising a full calendar.
+
+**30-60-90.** Days 0–30 (PM + Data): cohort baselines for DAU/MAU by acquisition source, creator weekly posting rate, and CPM by topic category; gate is separating Instagram-prompted MAU from organic habit. Days 31–60 (Eng lead + Design): topic follows, not-interested training and chronological tab to 25% of users; gates are DAU/MAU lift in exposed cohorts and moderation cost per 1,000 posts flat. Days 61–90 (PM + Partnerships + Ads): creator revenue-share pilot with the top 10k creators and first live sports moments; gates are creator posting at or above 75%, CPM held at or above USD 12 at pilot ad load, and payout concentration under the 50% ceiling.
+
+Fill rate is the assumption advertisers control. If brand-safety review or weak topic targeting holds fill at 45% instead of 60%, base-case revenue falls by a quarter to roughly USD 1.9B even at 34% DAU/MAU and USD 14 CPM, and creator payouts shrink proportionally, weakening the supply flywheel. That is why topic-level CPM and fill should be reported together: a high CPM on unsold inventory is a vanity number, and the sales team needs sellable topic packages, not just a safe environment.
+
+### Sources
+
+- [Threads — official web app](https://www.threads.com/)
+- [Meta — company and product newsroom](https://about.meta.com/)
+
 ## Rubric
 
 Exhibit contrasting habit/CPM/moderation 25 · DAU/MAU revenue maths 30 · creator economics 20 · explicit non-goals 15 · alternates 10.

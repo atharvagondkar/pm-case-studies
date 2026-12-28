@@ -92,6 +92,31 @@ Incident process must scale to the organisation: pre-written comms templates, pr
 
 **What do you change Monday morning?** Retry budgets, circuit breakers, hourly duplicate-debit reconciliation, peak release freeze — each with owner and date, reviewed in 2 weeks.
 
+## Deep dive — sensitivity, failure drills and operating plan
+
+### What the bleed rate really depends on
+
+The exhibit's ₹3.7M/minute assumes 9,400 attempts, a fall from $92\%$ to $61\%$, and ₹1,450 average order value. Recompute at two other success rates, holding attempts and basket fixed. At $75\%$, lost orders are $9{,}400 \times 0.17 = 1{,}598$ per minute, so GMV loss is $1{,}598 \times ₹1{,}450 \approx ₹2.32\text{M}$ per minute and contribution loss at $18\%$ is about ₹0.42M per minute. At $45\%$ — plausible if the retry storm saturates the remaining bank connections — lost orders reach $9{,}400 \times 0.47 = 4{,}418$ per minute, GMV loss ₹6.41M per minute, contribution loss ₹1.15M per minute. The decision to flag off rather than debug forward for 15 minutes can be priced as an expected-value bet:
+
+$$E[\text{wait}] \approx p \times 15 \times ₹0.67\text{M}, \qquad p^{*} = \frac{₹3\text{M}}{₹10\text{M}+₹3\text{M}} \approx 23\%$$
+
+Here ₹3M is a hypothetical cost of flagging off wrongly (losing the retry recovery benefit and re-enabling later), and $p$ is the probability the 6pm release is the cause. **Break-even: if the release is more than about 23% likely to be the culprit, flag off immediately; below that, a short diagnostic pause wins.** Given UPI at 88% on the untouched path, $p$ was plainly far above 23%. The duplicate-debit side is more fragile: at a $0.5\%$ double-charge rate, 47 customers a minute are harmed; at $2\%$ it is 188 a minute, and 25 minutes creates roughly 4,700 refunds plus ₹0.94M in ₹200 credits — at that rate, disabling card retries entirely, not merely the new logic, becomes correct even at some conversion cost.
+
+### Pre-mortem: three ways the recovery fails
+
+First, flag-off does not restore success because the connection pool is already exhausted and drains slowly. Detection: card success still below $75\%$ five minutes after flag-off, or pool wait-queue depth not falling. Mitigation: shed load by capping checkout attempts, shift prominence to UPI, and restart the saturated service tier in rotation. Second, refunds miss a cohort because gateway logs and order records use different identifiers for netbanking. Detection: debited-but-no-order reconciliation finds more than 0.1% unmatched after the midnight batch, or support contacts mentioning debits exceed 200 in an hour. Rollback step: freeze the "all refunded" message, run a second reconciliation keyed on bank reference numbers, and proactively SMS that cohort. Third, the 2am sale extension creates a second peak that re-triggers failure. Detection: attempts above 11,000 per minute with success slipping below $88\%$. Mitigation: stagger extension messaging by region and pre-scale payment services before announcing.
+
+### Operating plan
+
+**Days 0–30 (Eng lead, PM):** retry budgets and circuit breakers per bank, hourly duplicate-debit reconciliation as a standing job, pre-authorised goodwill budget. Gate: game-day at 1.5x peak with injected bank latency keeps success above $88\%$ and duplicates at zero. **Days 31–60 (Data, Ops):** payment-method health dashboard with automatic rail-shifting recommendations, support scripts tied to live success by method. Gate: rail shift executed in under five minutes in rehearsal; refund SLA of 24 hours met for 99% of cases. **Days 61–90 (PM, Eng lead, Legal):** peak release-freeze policy, error-budget rules, vendor liability review with gateway logs. Gate: load test at 2x forecast peak passed, postmortem actions 100% closed or explicitly re-dated by owners, and a second game-day run without Sev-1 declaration.
+
+One more sensitivity matters for the sale extension: it costs an estimated ₹25M of margin, which equals roughly 37 minutes of contribution bleed at ₹0.67M a minute. If recovery had instead taken until 9:30 with success stuck near $61\%$, the extension would have been cheap insurance; because success recovered by 8:40, its value is mostly goodwill and recovered carts. Track extension redemption separately — carts created before midnight completing by 2am — so next peak's extension decision uses observed recovery, not a guess made mid-incident.
+
+### Sources
+
+- [National Payments Corporation of India — official site for UPI and retail payment systems](https://www.npci.org.in/)
+- [Reserve Bank of India — official site of India's central bank and payment-system regulator](https://www.rbi.org.in/)
+
 ## Rubric
 
 Impact sizing under pressure 20 · mitigation-before-diagnosis decisions 30 · customer comms and remediation 25 · postmortem/prevention 15 · alternates 10.

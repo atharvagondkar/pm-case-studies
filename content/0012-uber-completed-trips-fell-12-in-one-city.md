@@ -79,6 +79,29 @@ Marketplace diagnosis needs near-real-time supply/demand heatmaps by zone and ho
 
 **Q: How fast must you act?** Leading indicators within 48 hours; incentive decisions within a week, with sunset clauses.
 
+## Deep dive — sensitivity, failure drills and operating plan
+
+### What the bonus arithmetic really assumes
+
+The case's retention-bonus sketch is more fragile than its headline suggests, because it quietly assumes the bonus recovers trips rather than merely subsidising drivers who would have stayed. Restate it with a recovery fraction $r$ — the share of the 60,000 lost weekly trips actually restored — and contribution $c$ per trip. The bonus costs ₹25 on 150,000 trips, i.e. ₹37.5 lakh weekly regardless of outcome, while recovered contribution is $60{,}000 \times r \times c$.
+
+$$ \text{Net weekly value} = 60{,}000 \times r \times c - 150{,}000 \times 25 $$
+
+At the case's $c = ₹70$ and full recovery ($r = 1$), net value is $₹42.0\text{L} - ₹37.5\text{L} = +₹4.5$ lakh — positive, but thin. Drop recovery to $r = 0.7$, plausible if the competitor's incentive targets multi-apping drivers whom ₹25 only partly wins back, and recovered contribution falls to $60{,}000 \times 0.7 \times 70 = ₹29.4$ lakh, a net loss of ₹8.1 lakh per week. Alternatively hold recovery at 90% but suppose average fare is ₹280 rather than ₹320, so contribution at a 22% take is about ₹62: recovered value is $60{,}000 \times 0.9 \times 62 \approx ₹33.5$ lakh, still below the ₹37.5 lakh cost. The break-even recovery rate at ₹70 contribution is $r^{*} = 37.5 / 42.0 \approx 89\%$; at ₹62 contribution it exceeds 100%, meaning the bonus cannot pay for itself at any recovery rate and the recommendation flips to a smaller, zone-targeted bonus (airport and IT-corridor peak hours only) or to fixing earnings per hour structurally. Equally, if targeting narrows the subsidised base from 150,000 to 80,000 trips, cost falls to ₹20 lakh and break-even recovery drops to about 48% — targeting precision, not bonus size, is the lever that decides viability.
+
+### Pre-mortem: three ways this intervention fails
+
+First, the diagnosis is wrong and requests, not supply, are binding in the zones that matter: bonus money flows, online hours rise, but completion barely moves because airport demand fell with flight schedules. Detection: driver online hours up at least 8% week-on-week while requests per online hour fall below 90% of baseline for three consecutive days. Rollback: halt the bonus at the next weekly cycle, redirect spend to demand investigation, and do not renew without a zone-level request recovery. Second, drivers game the bonus by logging on in low-demand hours or rejecting short trips to chase qualifying trips, so hours recover but acceptance and ETA do not. Detection: acceptance rate below 75% or median pickup ETA still above 7 minutes in target zones despite hours recovering. Mitigation: rebase eligibility on completed trips in deficit zones and hours, with acceptance-rate floors, rather than trips anywhere. Third, the competitor matches within a fortnight and the bonus becomes a permanent earnings supplement; sunset then triggers a second supply cliff. Detection: competitor incentive tracking plus driver earnings-per-hour dependence — if more than 15% of driver earnings come from the bonus by week three, dependence is forming. Mitigation: pre-announce the taper (₹25 → ₹15 → ₹8) at launch so expectations anchor on the glide path, and convert part of the spend into non-cash retention such as priority dispatch for consistent drivers.
+
+### 30-60-90 day operating plan
+
+Days 0–30 (PM owns diagnosis, Data owns peer-city difference-in-differences): hourly zone heatmaps live within 48 hours; bonus, if justified, launches only in deficit zones with the taper published. Gate: completion rate back within 2 points of the 80.6% baseline in target zones, and recovered trips per lakh of incentive reported weekly. Days 31–60 (Ops and driver-experience lead own supply quality; Eng lead owns matching-radius and pickup-distance instrumentation): interview churned and returned drivers, fix document-verification purge friction if that cohort is implicated, and A/B test acceptance-floor eligibility. Gate: median ETA at or below baseline plus 30 seconds, driver earnings per hour within 5% of peer cities, bonus cost per recovered trip below ₹45. Days 61–90 (PM with Finance): taper incentives to zero or convert to a standing peak-zone scheme only if break-even recovery above 89% was demonstrated; institutionalise completion-rate alerting at a 3% deviation versus peer cities so the next fall is caught early. Gate: two consecutive weeks at baseline completion with zero blanket incentive, and a written post-mortem naming the binding constraint and the evidence that identified it.
+
+### Sources
+
+- [Uber driver information and earnings resources](https://www.uber.com/us/en/drive/)
+- [Uber Help Centre](https://help.uber.com/)
+
 ## Scoring rubric
 
 Strong answers decompose trips, use peer cities as control, identify the binding constraint, and price interventions against contribution. Weak answers propose discounts and marketing.

@@ -81,6 +81,35 @@ Recommendation systems bridging sports to entertainment, cohort analytics, pause
 
 **Q: One leading indicator during IPL?** Non-cricket viewing among IPL cohort by playoff week predicts post-season retention.
 
+## Deep dive — sensitivity, failure drills and operating plan
+
+### What the bridge has to earn
+
+The headline case — 20M IPL subscribers, 90-day retention rising from $35\%$ to $45\%$, ₹149 monthly ARPU, a ₹40 crore bridge package — hides how much slack actually exists. Extra retained subscribers are $20\text{M} \times \Delta r$, so each retention point is worth $200{,}000 \times 149 \approx$ ₹2.98 crore per month. Test the two inputs an interviewer should distrust. First, the lift: at only $+3$ points (38% retention) the bridge preserves 600,000 subscribers and ₹8.94 crore a month, repaying ₹40 crore in about 4.5 months; at $+7$ points it preserves 1.4M and ₹20.86 crore monthly, repaying in under two months. Second, ARPU: if the retained mix skews to low-priced mobile plans at ₹99 rather than ₹149, the full $+10$-point lift yields $2\text{M} \times 99 =$ ₹19.8 crore a month, while a ₹199 family-heavy mix yields ₹39.8 crore. Combining the pessimistic pair — $+3$ points at ₹99 — gives just ₹5.94 crore monthly and a 6.7-month payback, still inside one IPL-to-IPL cycle but no longer obviously better than reacquiring those users next season.
+
+The flip condition, on a six-month payback rule, is:
+
+$$\Delta r^{*} = \frac{40\ \text{crore}}{20\text{M} \times 149 \times 6} \approx 2.24\ \text{retention points}$$
+
+Below roughly $+2.2$ points of *incremental* retention (38% would clear it; 36.5% would not), or below about $+3.4$ points if ARPU is really ₹99, the flagship-premiere spend loses to pause-plus-early-bird lock-in and next-season reacquisition. That is why the holdout on bridge promotion matters more than the premiere itself: without it, a 45% observed retention could be 43% who would have stayed anyway.
+
+### Pre-mortem: three ways this quietly fails
+
+1. **The bridge preaches to the converted.** Cricket-plus-entertainment users binge the premiere; cricket-only fans never open it. Detection: non-cricket hours among the cricket-only segment by playoff week, and holdout-vs-exposed retention gap under 1 point at day 30 post-final. Rollback: stop paid promotion of the flagship to that segment, redirect spend to other-cricket rights clips, documentaries and the pause offer, and renegotiate the next premiere as a smaller regional slate.
+2. **Pause becomes a waiting room nobody exits.** Users pause, forget, and next IPL they join whichever platform holds rights cheapest. Detection: paused-user reactivation below 25% in the fortnight before the next season, or pause take-up above 40% of cricket-only churners with near-zero interim opens. Mitigation: quarterly free live moments for paused accounts, early-bird price expiry reminders, and a hard cap — if reactivation misses, drop pause and push annual lock-in instead.
+3. **Regional bridge, metro execution.** Tamil/Telugu/Bengali dubbing ships late or badly, so Tier-2 retention collapses while metro numbers look fine. Detection: 90-day retention gap between Hindi/English and regional-language cohorts widening beyond 6 points. Mitigation: delay that language's premiere marketing until dub quality passes review, and commission regional originals rather than dubbed leftovers.
+
+### 30-60-90, anchored to the final
+
+- **Days 0–30 (playoffs to final).** PM owns cohort definitions and the promotion holdout; Data ships segment-level non-cricket-hours dashboards; Content locks the post-final premiere and regional dub QC. Gate: at least 20% of the IPL cohort has a non-cricket title in its watchlist before the final.
+- **Days 31–60.** Eng lead ships pause/resume billing and watchlist notifications; Design tests pause-vs-discount save flows; Marketing runs premiere promotion only to exposed cells. Gate: day-30 retention gap between exposed and holdout of at least 1.5 points, with downgrade-to-free under 8%.
+- **Days 61–90.** PM and Finance read 90-day retained revenue per segment against the $+2.2$-point break-even; Ops staffs win-back timed to the next cricket property. Gate: cost per incrementally retained subscriber below six months of ARPU (₹894 at ₹149), else the next bridge budget is halved and moved to rights/pause.
+
+### Sources
+
+- [Indian Premier League official site](https://www.iplt20.com/) — the tournament whose season creates the retention cliff.
+- [Board of Control for Cricket in India](https://www.bcci.tv/) — governing body for the domestic/international cricket that could anchor the off-season bridge.
+
 ## Scoring rubric
 
 Strong answers segment cohorts, bridge before the final, use pause/pricing intelligently, and quantify retained-subscriber value versus content cost. Weak answers propose post-season discounts.

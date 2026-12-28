@@ -80,6 +80,35 @@ Real-time supply/demand forecasting by zone-hour, incentive engine with caps and
 
 **Q: Regulation caps surge?** Incentives become the main supply lever; budget accordingly and document earnings transparency.
 
+## Deep dive — sensitivity, failure drills and operating plan
+
+### The incentive rupee has to buy more than the trip
+
+Evening peak: 30,000 requests an hour, 24,000 completed, target $92\%$ completion needs about 3,600 extra trips or 3,000 driver-hours at $1.2$ trips per driver-hour. At a blended ₹220 per incremental driver-hour the cost is ₹6.6 lakh per peak hour; trip contribution recovered is $3{,}600 \times ₹70 =$ ₹2.52 lakh. Per incremental trip, incentive cost is $220 / 1.2 \approx ₹183$ against ₹70 contribution — a ₹113 shortfall that rider-retention and surge-moderation value must fill. Vary the blended cost: at ₹150 per driver-hour, cost per trip falls to ₹125 (shortfall ₹55); at ₹300 — what happens if most quest payouts go to drivers who would have driven anyway — it rises to ₹250 (shortfall ₹180). Vary productivity: in congested zones at $0.9$ trips per driver-hour, even ₹220 buys trips at ₹244 each.
+
+Break-even on trip contribution alone requires incentive cost per driver-hour of at most $70 \times 1.2 = ₹84$, which no quest will achieve. The honest flip condition therefore includes the value $v$ of avoiding a failed peak request (rider churn, future trips, lower surge):
+
+$$\text{incentive/hour}^{*} = (70 + v) \times 1.2$$
+
+If a saved peak request is worth ₹80 in retention value, break-even is ₹180 per driver-hour — the ₹220 plan still loses, and the narrower top-10-zones version (1,200 hours, ₹2.64 lakh, 1,440 trips) or a cheaper quest design wins. If $v$ is ₹120, break-even rises to ₹228 and the full plan clears. So the decision hinges on measuring $v$ and true incrementality; if holdouts show cost per *incremental* driver-hour above roughly ₹230, stop scaling bonuses and fix base fares/earnings structure instead.
+
+### Failure drills
+
+- **Offline-before-peak scarcity manufacture.** Drivers learn that going offline at 5:30 p.m. raises surge and quest generosity, so supply dips before every peak. Detection: online driver-hours in the 30 minutes pre-peak falling more than 8% versus matched days, while peak payouts rise. Mitigation: reward early online time (streaks starting pre-peak), publish quest terms a day ahead so they cannot be gamed by withholding, and never raise offers mid-peak in response to a dip.
+- **Quest-chasing degrades trip quality.** Drivers rush, decline long trips that threaten the 12-trip count, or accept then cancel. Detection: cancellation rate among quest-active drivers 2 points above non-quest drivers, or average trip distance for quest completions shrinking 15%. Rollback: count only trips above a distance/duration floor, weight long trips as 1.5 quest credits, and exclude driver-cancelled trips retroactively.
+- **Zone boosts empty the neighbouring zone.** The +₹40 heatmap pulls drivers from adjacent areas, whose ETA then collapses — whack-a-mole supply. Detection: completion rate in donor zones falling 4 points while boosted zones gain less than 6. Mitigation: cap boost eligibility by origin zone, smooth boosts over larger zone clusters, and judge the programme on citywide completion, not boosted-zone completion.
+
+### 30-60-90
+
+- **Days 0–30.** PM and Data build zone-hour gap forecasts and randomise incentive levels across matched zones; Eng lead ships quest progress and heatmap transparency in the driver app. Gate: incrementality measurable — holdout zones running with cost per incremental trip reported weekly.
+- **Days 31–60.** Ops runs quests/zone boosts in the worst ten zones for evening peak; Policy/Legal reviews surge-cap and earnings-transparency compliance; Design tests plain-language quest terms with driver panels. Gate: peak completion in treated zones up at least 6 points with cost per incremental driver-hour at or below ₹200.
+- **Days 61–90.** PM and Finance estimate rider-retention value $v$ from failed-request cohorts and reprice quests; Eng adds anti-gaming audits (GPS plausibility, short-trip floors). Gate: scale citywide only if $(70+v) \times 1.2$ exceeds observed incentive cost per hour; otherwise keep the narrow-zone design and revisit base earnings.
+
+### Sources
+
+- [Uber official site](https://www.uber.com/) — the platform whose peak supply incentives are being designed.
+- [Uber Help](https://help.uber.com/) — official driver/rider help and policy pages.
+
 ## Scoring rubric
 
 Strong answers size the zone-hour gap, layer incentives by behaviour, anti-game the design, and measure cost per incremental trip with holdouts. Weak answers propose peak bonuses for everyone.

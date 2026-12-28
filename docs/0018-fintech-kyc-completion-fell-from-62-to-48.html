@@ -4,6 +4,9 @@
 <title>Fintech KYC completion fell from 62% to 48% · PM Case Studies</title>
 <meta name="description" content="Product management case studies with detailed model solutions, alternates, follow-ups, traps and rubrics. Company numbers are hypothetical teaching data.">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
 </head><body data-prefix="">
 <header class="topbar">
@@ -77,7 +80,7 @@
 </ul></details></nav>
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
-<main><article><h1 id="fintech-kyc-completion-fell-from-62-to-48">Fintech KYC completion fell from 62% to 48%</h1>
+<main><div id="progress"></div><nav class="crumbs"><a href="index.html">Home</a> &rsaquo; PM Cases &rsaquo; <span>Fintech KYC completion fell from 62% to 48%</span></nav><div class='page-meta'>PM Cases · 1,762 words · ~9 min read</div><article><h1 id="fintech-kyc-completion-fell-from-62-to-48">Fintech KYC completion fell from 62% to 48%</h1>
 <blockquote>All figures below are hypothetical teaching numbers, not internal data.</blockquote>
 <h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
 <p>Fintech KYC completion fell from 62% to 48%. Diagnose and recover it. Objective: restore completion without weakening compliance — every point of completion is acquired users, but a compliance failure can end the company. Constraints: regulator-mandated checks (identity, liveness, address), vendor APIs (OCR, PAN/Aadhaar verification, video KYC), and users on low-end phones with poor cameras and connectivity. Success: completion back above 60% with fraud and audit pass rates unchanged.</p>
@@ -100,7 +103,58 @@
 <p><strong>Compliance partnership.</strong> Bring compliance into diagnosis early; every threshold or fallback change needs their sign-off and audit trail. Document decisions for the regulator: what changed, why, and how fraud monitoring responded.</p>
 <p><strong>Vendor and release discipline.</strong> Contractually require advance notice of model/threshold changes, version identifiers on every verification response, and shadow-mode evaluation of new models against live traffic before enforcement. Your own releases touching camera, permissions, or upload paths pass a KYC funnel gate on low-end devices before full rollout. Maintain a labelled sample of genuine-user failures reviewed weekly with compliance, so false-reject patterns (skin tone, age, disability, lighting) are caught as fairness issues, not just conversion issues. Completion recovery that discriminates is not recovery.</p>
 <h2 id="diagram">Diagram</h2>
-<pre><code>[500k KYC starters] -&gt; upload -&gt; OCR -&gt; liveness -&gt; video-KYC -&gt; verified
+<figure class="diagram"><svg viewBox="0 0 860 498" role="img" aria-label="Diagram" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-arrowhead"/></marker></defs>
+<rect class="dg-node" x="14" y="14" width="92" height="50" rx="10"/>
+<text class="dg-text" x="60" y="35" text-anchor="middle">[500k KYC</text>
+<text class="dg-text" x="60" y="52" text-anchor="middle">starters]</text>
+<line class="dg-arrow" x1="110" y1="39" x2="158" y2="39" marker-end="url(#ah)"/>
+<rect class="dg-node" x="162" y="19" width="92" height="40" rx="10"/>
+<text class="dg-text" x="208" y="44" text-anchor="middle">upload</text>
+<line class="dg-arrow" x1="258" y1="39" x2="306" y2="39" marker-end="url(#ah)"/>
+<rect class="dg-node" x="310" y="19" width="92" height="40" rx="10"/>
+<text class="dg-text" x="356" y="44" text-anchor="middle">OCR</text>
+<line class="dg-arrow" x1="406" y1="39" x2="454" y2="39" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="19" width="92" height="40" rx="10"/>
+<text class="dg-text" x="504" y="44" text-anchor="middle">liveness</text>
+<line class="dg-arrow" x1="554" y1="39" x2="602" y2="39" marker-end="url(#ah)"/>
+<rect class="dg-node" x="606" y="19" width="92" height="40" rx="10"/>
+<text class="dg-text" x="652" y="44" text-anchor="middle">video-KYC</text>
+<line class="dg-arrow" x1="702" y1="39" x2="750" y2="39" marker-end="url(#ah)"/>
+<rect class="dg-node" x="754" y="19" width="92" height="40" rx="10"/>
+<text class="dg-text" x="800" y="44" text-anchor="middle">verified</text>
+<line class="dg-arrow" x1="430" y1="68" x2="430" y2="102" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="108" width="240" height="40" rx="10"/>
+<text class="dg-text" x="134" y="132" text-anchor="middle">62%</text>
+<line class="dg-arrow" x1="258" y1="128" x2="306" y2="128" marker-end="url(#ah)"/>
+<rect class="dg-node" x="310" y="108" width="240" height="40" rx="10"/>
+<text class="dg-text" x="430" y="132" text-anchor="middle">48% | | | 85%</text>
+<line class="dg-arrow" x1="554" y1="128" x2="602" y2="128" marker-end="url(#ah)"/>
+<rect class="dg-node" x="606" y="108" width="240" height="40" rx="10"/>
+<text class="dg-text" x="726" y="132" text-anchor="middle">71%</text>
+<line class="dg-arrow" x1="430" y1="152" x2="430" y2="186" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="192" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="216" text-anchor="middle">slice by device/vendor/error</text>
+<line class="dg-arrow" x1="430" y1="236" x2="430" y2="270" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="276" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="300" text-anchor="middle">abandonment</text>
+<line class="dg-arrow" x1="406" y1="296" x2="454" y2="296" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="276" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="300" text-anchor="middle">vernacular guidance, save-and-resume</text>
+<line class="dg-arrow" x1="430" y1="320" x2="430" y2="354" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="360" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="384" text-anchor="middle">false reject</text>
+<line class="dg-arrow" x1="406" y1="380" x2="454" y2="380" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="360" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="384" text-anchor="middle">threshold review + fallback (video/assisted)</text>
+<line class="dg-arrow" x1="430" y1="404" x2="430" y2="438" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="444" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="468" text-anchor="middle">[Guardrail: fraud catch rate]</text>
+<line class="dg-arrow" x1="406" y1="464" x2="454" y2="464" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="444" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="468" text-anchor="middle">compliance sign-off before tuning</text>
+</svg>
+<details class="diagram-src"><summary>Text version</summary><pre><code>[500k KYC starters] -&gt; upload -&gt; OCR -&gt; liveness -&gt; video-KYC -&gt; verified
      62% -&gt; 48%          |        |         | 85%-&gt;71%      |
                          +--------+---- slice by device/vendor/error
       |
@@ -108,7 +162,7 @@
       +-- false reject -&gt; threshold review + fallback (video/assisted)
       |
       v
-[Guardrail: fraud catch rate] -&gt; compliance sign-off before tuning</code></pre>
+[Guardrail: fraud catch rate] -&gt; compliance sign-off before tuning</code></pre></details></figure>
 <h2 id="alternate-solutions">Alternate solutions</h2>
 <ul>
 <li><strong>Outsource entire KYC to a vendor SDK:</strong> wins on speed and vendor-tuned models; loses on control, per-verification cost at scale, and debugging visibility when completion drops.</li>
@@ -129,12 +183,26 @@
 <p><strong>Q: Completion up, fraud up — trade?</strong> Quantify both in rupees per cohort with compliance; usually fraud and regulatory risk dominate.</p>
 <p><strong>Q: Users abandoning at address proof?</strong> Offer DigiLocker/utility-bill options, explain why it is needed, allow resume later.</p>
 <p><strong>Q: Prevent recurrence?</strong> Step-level alerts by device/vendor, canary vendor model updates, and release gates on KYC funnel.</p>
+<h2 id="deep-dive-sensitivity-failure-drills-and-operating-plan">Deep dive — sensitivity, failure drills and operating plan</h2>
+<h3 id="sensitivity-recovered-users-versus-imported-fraud">Sensitivity: recovered users versus imported fraud</h3>
+<p>The case estimates restoring liveness pass from 71% to 83% recovers about 41,000 verified users monthly: \(500{,}000 \times 0.90 \times 0.93 \times 0.12 \times 0.81 \approx 40{,}700\). Vary the recovery: if guidance and threshold fixes only reach 78% liveness pass, recovered users fall to \(500{,}000 \times 0.90 \times 0.93 \times 0.07 \times 0.81 \approx 23{,}700\) — still material, but the remaining gap then demands upload/OCR and video-connect work rather than more liveness tuning. Vary user value instead: at ₹2,400 first-year gross profit, 41,000 users are worth about ₹9.8 crore per cohort; if these marginal users — disproportionately low-end-device, low-connectivity — are worth only ₹1,200 in year one, value halves to roughly ₹4.9 crore, which changes how much assisted-KYC cost per user is justifiable but not whether the fix is worth doing.</p>
+<div class="math-display">\[\text{Recovered} = \text{starters} \times \prod \text{step pass rates} \times \Delta\text{liveness}\]</div>
+<p>The binding sensitivity is fraud. Suppose loosening liveness thresholds to hit 83% raises fraud incidence among newly verified users from 0.2% to 0.8%: on 41,000 recovered users that is about 246 extra fraud accounts monthly. If average fraud loss plus remediation is a hypothetical ₹40,000 per account, expected loss is roughly ₹98 lakh monthly — still below the ₹4.9–9.8 crore value range. The flip threshold: fraud cost would need to exceed about ₹12,000–24,000 per recovered user in expectation, e.g. fraud incidence near 3% at ₹40,000 loss, before loosening destroys value on pure economics. But regulatory and licence risk sit outside this arithmetic: a single audit finding on weakened verification can cost more than any cohort's profit, so compliance sign-off, not break-even maths, is the real gate. The honest statement is that economics favour recovery across plausible ranges, while compliance determines the permissible method.</p>
+<h3 id="failure-drills">Failure drills</h3>
+<p>Drill one: the vendor silently ships another model update and liveness pass drops 5 points overnight on low-end Android devices. Detection: step pass rate alerting by device tier and vendor model version, paging if any major segment falls more than 3 points day-on-day. Rollback: pin the previous model version via the abstraction layer, route affected segments to video-KYC fallback, and invoke the contractual change-notice clause. Drill two: save-and-resume deep links leak or are phished, letting attackers resume someone else's KYC session. Detection: resume-link redemption from new devices/IPs, support reports, and fraud-team monitoring of resumed-session anomalies. Mitigation: short-lived signed links bound to device and phone OTP, with step-up verification on resume. Drill three: progressive KYC with limited accounts is abused for mule accounts at scale, because limits are set per account rather than per identity. Detection: clusters of limited accounts sharing device, address, or funding source; transaction patterns just under limits. Mitigation: identity-level velocity checks, lower limits until full verification, and compliance review of the progressive tier's abuse rate monthly — with a pre-agreed trigger, such as abuse above 1% of limited accounts, to suspend the tier.</p>
+<h3 id="30-60-90-day-operating-plan">30-60-90 day operating plan</h3>
+<p>Days 0–30 (PM owns funnel recovery; Compliance co-owns every threshold change; Data owns segment alerting): error-code and device-tier decomposition published, vernacular liveness guidance and retry-without-restart shipped, vendor version pinning in place. Gate: liveness pass at or above 78% with fraud catch rate unchanged within statistical noise. Days 31–60 (Eng lead owns on-device document quality checks and DigiLocker pre-fill; Ops owns video-KYC queue staffing): A/B guidance variants, callback slots for video KYC, false-reject sample review with compliance weekly. Gate: overall completion at or above 57%, manual-review overturn rate tracked, no segment (device tier, language) lagging the average by more than 8 points. Days 61–90 (PM with Compliance and Vendor Management): shadow-mode evaluation of the next vendor model before enforcement, progressive-KYC decision with abuse thresholds, audit-ready decision log. Gate: completion back above 60%, fraud and audit pass rates at baseline, and a regulator-ready summary of what changed and how monitoring responded.</p>
+<h3 id="sources">Sources</h3>
+<ul>
+<li><a href="https://www.rbi.org.in/">Reserve Bank of India</a></li>
+<li><a href="https://uidai.gov.in/">Unique Identification Authority of India</a></li>
+</ul>
 <h2 id="scoring-rubric">Scoring rubric</h2>
 <p>Strong answers decompose by step, separate abandonment from rejection, protect compliance, and quantify recovered users. Weak answers propose removing KYC steps.</p>
 <h2 id="60-90-second-closing">60–90 second closing</h2>
 <p>"A fall from 62% to 48% on a hypothetical 500,000 monthly starters is 70,000 verified users lost per cohort, so I would decompose the funnel before touching thresholds. If liveness pass fell from 85% to 71% while other steps barely moved, I would slice failures by error code, device, app version, and vendor model version, and align onset with releases. Fix guidance and retry UX for abandonment, vendor thresholds and fallbacks for false rejects — always with compliance in the room and fraud as a guardrail. Add save-and-resume, on-device document quality checks, and progressive KYC where allowed. Restore completion without importing fraud."</p></article><nav class='pager'><a href='0017-watch-time-up-satisfaction-down-youtube.html'>&larr; Watch time up, satisfaction down — YouTube</a><a class='next' href='0019-cred-activation-signups-high-first-payment-low.html'>CRED activation: signups high, first payment low &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#deep-dive-sensitivity-failure-drills-and-operating-plan'>Deep dive — sensitivity, failure drills and operating plan</a><a class='toc-3' href='#sensitivity-recovered-users-versus-imported-fraud'>Sensitivity: recovered users versus imported fraud</a><a class='toc-3' href='#failure-drills'>Failure drills</a><a class='toc-3' href='#30-60-90-day-operating-plan'>30-60-90 day operating plan</a><a class='toc-3' href='#sources'>Sources</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

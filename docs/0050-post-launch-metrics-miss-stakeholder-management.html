@@ -4,6 +4,9 @@
 <title>Post-launch metrics miss: stakeholder management · PM Case Studies</title>
 <meta name="description" content="Product management case studies with detailed model solutions, alternates, follow-ups, traps and rubrics. Company numbers are hypothetical teaching data.">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
 </head><body data-prefix="">
 <header class="topbar">
@@ -77,7 +80,7 @@
 </ul></details></nav>
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
-<main><article><h1 id="post-launch-metrics-miss-stakeholder-management">Post-launch metrics miss: stakeholder management</h1>
+<main><div id="progress"></div><nav class="crumbs"><a href="index.html">Home</a> &rsaquo; PM Cases &rsaquo; <span>Post-launch metrics miss: stakeholder management</span></nav><div class='page-meta'>PM Cases · 1,875 words · ~9 min read</div><article><h1 id="post-launch-metrics-miss-stakeholder-management">Post-launch metrics miss: stakeholder management</h1>
 <blockquote>All figures below are hypothetical teaching data, invented for this case.</blockquote>
 <h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
 <p>You launched a subscription tier for a consumer app. Forecast: 500k subscribers in 90 days. Actual at day 90: 210k. Leadership review is next week; the team is demoralised; a stakeholder wants the tier killed, another wants double marketing spend. Diagnose the miss and manage the room. Objective: honest decomposition, revised forecast, decision with criteria. Constraints: no hiding behind vanity metrics; marketing budget is finite; churn data is still young.</p>
@@ -104,7 +107,30 @@
 <h2 id="recommendation">Recommendation</h2>
 <p>Do not kill; do not double spend yet. Fix reach and activation, test price, reforecast as a range, pre-agree kill criteria for day 180. Report weekly on funnel stages, not just subscriber count.</p>
 <h2 id="diagram">Diagram</h2>
-<pre><code>[Forecast 500k subs day 90] vs [actual 210k]
+<figure class="diagram"><svg viewBox="0 0 860 572" role="img" aria-label="Diagram" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-arrowhead"/></marker></defs>
+<rect class="dg-node" x="14" y="14" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="38" text-anchor="middle">[Forecast 500k subs day 90] vs [actual 210k]</text>
+<line class="dg-arrow" x1="430" y1="58" x2="430" y2="92" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="98" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="122" text-anchor="middle">[Decompose: reach 0.63x, conversion 0.84x, churn 1.5x worse]</text>
+<line class="dg-arrow" x1="430" y1="142" x2="430" y2="176" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="182" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="206" text-anchor="middle">Fix reach (wks 1-3): prompt on high-traffic surfaces</text>
+<line class="dg-arrow" x1="430" y1="226" x2="430" y2="260" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="266" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="290" text-anchor="middle">Fix activation (wks 2-6): flagship first use in 48 hrs</text>
+<line class="dg-arrow" x1="430" y1="310" x2="430" y2="344" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="350" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="374" text-anchor="middle">Price test (wks 4-8): Rs249 vs Rs299 vs annual anchor</text>
+<line class="dg-arrow" x1="430" y1="394" x2="430" y2="428" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="434" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="458" text-anchor="middle">[Revised forecast as range + kill criteria agreed now]</text>
+<line class="dg-arrow" x1="430" y1="478" x2="430" y2="512" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="518" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="542" text-anchor="middle">[Marketing spend gated on activation fix]</text>
+</svg>
+<details class="diagram-src"><summary>Text version</summary><pre><code>[Forecast 500k subs day 90] vs [actual 210k]
       |
       v
 [Decompose: reach 0.63x, conversion 0.84x, churn 1.5x worse]
@@ -117,7 +143,7 @@
 [Revised forecast as range + kill criteria agreed now]
       |
       v
-[Marketing spend gated on activation fix]</code></pre>
+[Marketing spend gated on activation fix]</code></pre></details></figure>
 <h2 id="two-alternates-and-when-each-wins">Two alternates, and when each wins</h2>
 <div class='table-wrap'><table><thead><tr><th>Option</th><th>Maths</th><th>Wins when</th></tr></thead><tbody>
 <tr><td>Kill tier now</td><td>Saves team cost ~₹8M/quarter; forfeits LTV/CAC 12 business</td><td>Engaged-user churn were also high — value itself absent</td></tr>
@@ -137,12 +163,26 @@
 <p><strong>Team morale after a public miss.</strong> Credit the engaged-churn finding — the team built something users who try it keep. The miss was reach and onboarding, both fixable, both now owned.</p>
 <p><strong>Competitor free tier — match it?</strong> No: our paid tier's engaged churn 3.1% shows differentiated value. Compete on flagship feature depth; use price test to find the point free-anchoring stops binding.</p>
 <p><strong>What if activation fix does not move churn?</strong> Then value communication or feature-market fit is the issue; day-180 criteria trigger the fold-in decision without another debate cycle.</p>
+<h2 id="deep-dive-sensitivity-failure-drills-and-operating-plan">Deep dive — sensitivity, failure drills and operating plan</h2>
+<p>The revised forecast of roughly 750k subscribers by day 180 rests on trial starts recovering to 513k a month, conversion at \(40\%\), and churn falling from \(7.5\%\) to \(6.0\%\). Push each input. If prompt expansion only lifts trial starts to 450k and conversion stays at \(38\%\), adds are \(450{,}000 \times 0.38 = 171\text{k}\) a month instead of 205k; over three months that is about 100k fewer gross adds, putting day-180 subscribers nearer 660k — still above the 600k kill line, but with no margin. If activation work fails and churn stays at \(7.5\%\) while adds reach 205k, steady state is \(205{,}000 / 0.075 \approx 2.73\text{M}\) rather than \(205{,}000 / 0.06 \approx 3.42\text{M}\), and LTV per subscriber is \(₹233 / 0.075 \approx ₹3{,}107\) instead of ₹3,883. The price test has its own threshold. At ₹249 with \(78\%\) gross margin, contribution per subscriber-month falls to about ₹194, so volume must rise by</p>
+<div class="math-display">\[\frac{₹233}{₹194} - 1 \approx 20.1\%\]</div>
+<p><strong>Break-even: ₹249 only beats ₹299 if it lifts trial-to-paid conversion (or retention equivalently) by more than about 20% in relative terms — from \(38\%\) to roughly \(45.6\%\).</strong> A conversion lift to \(42\%\) that looks like a win in a dashboard would actually destroy contribution. Similarly, doubling marketing at ₹650 CAC is only wasteful relative to sequencing: each subscriber bought now is worth ₹3,107 against ₹650, so the spend is positive, but the same rupee after the churn fix buys ₹3,883 of LTV — a \(25\%\) efficiency gain for waiting one quarter, which flips only if the competitor's free tier is capturing users who will never return.</p>
+<h3 id="pre-mortem">Pre-mortem</h3>
+<p>Failure one: prompt expansion annoys the 40% of MAU who never reached the old paywall, and prompt dismissal becomes app abandonment. Detection: prompt-seen users' seven-day retention down more than one point versus holdout, or prompt dismiss rate above \(85\%\). Rollback: cap prompt frequency and restrict to the highest-traffic surface. Failure two: onboarding drives flagship-feature first use, but as a checkbox — users tap once, churn unchanged. Detection: zero-use share falls to \(25\%\) yet cohort churn stays above \(7\%\), or flagship use in week two does not rise. Mitigation: redesign onboarding around a completed flagship outcome, not a first tap, and re-measure churn by week-two usage. Failure three: the stakeholder who wanted the tier killed relitigates at every weekly review because the range forecast lets them pick the low end. Detection is organisational, not metric: decision criteria being re-argued before day 180. Mitigation: the pre-agreed kill criteria, signed in the review, with weekly reporting against funnel stages only.</p>
+<h3 id="operating-plan">Operating plan</h3>
+<p><strong>Days 0–30 (PM, Design, Data):</strong> prompt on two additional surfaces with a holdout, funnel dashboard by stage, forecast restated as a 650k–850k range with assumptions. Gate: prompt-seen MAU at or above 7M with retention guardrail intact. <strong>Days 31–60 (Eng lead, PM, Growth):</strong> onboarding checklist targeting flagship use within 48 hours; marketing spend held flat. Gate: zero-use share of new subscribers at or below \(30\%\) and cohort churn trending under \(6.5\%\). <strong>Days 61–90 (Data, PM, Finance):</strong> price test read on revenue per trial start at day 60, sequenced marketing release if churn gate passes, day-180 kill/pivot review prepared. Gate: decision taken against the pre-agreed criteria — 600k subscribers and \(7\%\) churn — without moving the goalposts.</p>
+<p>Churn composition is worth one more cut before the leadership review. If the \(68\%\) of churners who never used the flagship feature churn at, say, \(11\%\) while engaged subscribers churn at \(3.1\%\), then moving zero-use share from \(45\%\) to \(25\%\) mechanically cuts blended churn by roughly \(0.20 \times (11\% - 3.1\%) \approx 1.6\) points, close to the modelled fall to \(6.0\%\). Presenting that identity in the room converts the activation fix from a hope into arithmetic the sceptic can audit.</p>
+<h3 id="sources">Sources</h3>
+<ul>
+<li><a href="https://developer.apple.com/app-store/subscriptions/">Apple Developer — auto-renewable subscriptions, official documentation</a></li>
+<li><a href="https://developer.android.com/google/play/billing/subscriptions">Android Developers — Google Play subscriptions, official documentation</a></li>
+</ul>
 <h2 id="rubric">Rubric</h2>
 <p>Funnel decomposition 30 · unit economics at actuals 25 · sequenced fix plan 25 · stakeholder/kill-criteria handling 20.</p>
 <h2 id="closing-60-90-seconds">Closing (60–90 seconds)</h2>
 <p>"We forecast 500,000 subscribers and got 210,000, and the decomposition matters more than the headline: prompt reach was 5.2 million users, not the 8 million we assumed, and churn is concentrated in subscribers who never used the flagship feature — those who do churn at 3.1%. At actuals, LTV to CAC is still about twelve, so this is a scale miss, not a dead product. I would fix reach and activation, test price, reforecast as a range to roughly 750,000 by day 180, and agree kill criteria now. Killing it wastes a working business; doubling marketing before fixing churn wastes the money."</p></article><nav class='pager'><a href='0049-migrate-banking-users-to-a-new-app.html'>&larr; Migrate banking users to a new app</a><a class='next' href='index.html'>Home &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions-and-assumed-answers'>Clarifying questions — and assumed answers</a><a class='toc-2' href='#exhibit-1-forecast-vs-actual-decomposition-hypothetical'>Exhibit 1: forecast vs actual decomposition (hypothetical)</a><a class='toc-2' href='#step-by-step-plan'>Step-by-step plan</a><a class='toc-2' href='#recommendation'>Recommendation</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#two-alternates-and-when-each-wins'>Two alternates, and when each wins</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-ups-with-answers'>Follow-ups, with answers</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#closing-60-90-seconds'>Closing (60–90 seconds)</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions-and-assumed-answers'>Clarifying questions — and assumed answers</a><a class='toc-2' href='#exhibit-1-forecast-vs-actual-decomposition-hypothetical'>Exhibit 1: forecast vs actual decomposition (hypothetical)</a><a class='toc-2' href='#step-by-step-plan'>Step-by-step plan</a><a class='toc-2' href='#recommendation'>Recommendation</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#two-alternates-and-when-each-wins'>Two alternates, and when each wins</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-ups-with-answers'>Follow-ups, with answers</a><a class='toc-2' href='#deep-dive-sensitivity-failure-drills-and-operating-plan'>Deep dive — sensitivity, failure drills and operating plan</a><a class='toc-3' href='#pre-mortem'>Pre-mortem</a><a class='toc-3' href='#operating-plan'>Operating plan</a><a class='toc-3' href='#sources'>Sources</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#closing-60-90-seconds'>Closing (60–90 seconds)</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

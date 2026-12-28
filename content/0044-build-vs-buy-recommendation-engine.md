@@ -87,6 +87,25 @@ At 5x sessions, inference latency and cost dominate: precompute embeddings, cach
 
 **What if lift is zero?** Holdout shows it in 4 weeks; termination clause at month 3 for <1% lift. Cap downside contractually before signing.
 
+## Deep dive — sensitivity, failure drills and operating plan
+
+Everything hinges on measured lift, so solve for the lift at which each option stops working. Under renegotiated terms — flat ₹45M, success fee 10% of incremental contribution, ₹4M integration — net year-one value is $0.9 \times 15.6\text{B} \times L \times 0.18 - 49\text{M}$, where $L$ is lift on touched sessions. Setting that to zero gives $L \approx 49 / 2{,}527 \approx 1.9\%$. At the reference-checked 3.5% lift, net is about +₹39M as modelled; at 2% lift it is roughly +₹2M, essentially break-even; at 5% it rises to about +₹77M. The vendor's list pricing is far less forgiving: a 1.2%-of-attributed-GMV fee of ₹187M plus integration needs incremental contribution above ₹191M, requiring lift of $191 / (15.6\text{B} \times 0.18) \approx 6.8\%$ — above even the vendor's claimed 6%. That single inequality is the negotiation: any fee structure whose break-even lift exceeds the vendor's own claim is a transfer, not a partnership.
+
+Build-side sensitivity runs the other way. Year-three in-house value assumes 4.5% lift on ₹22.5B touched GMV: contribution about ₹182M, net ₹137M after team and infra. If the in-house model plateaus at 3% lift, contribution is $22.5\text{B} \times 0.03 \times 0.18 \approx 121$ million rupees and net about ₹76M — below the buy option's roughly ₹82M at 3.5% vendor lift. So the month-12 gate is quantitative, not tribal: migrate only if the shadow model demonstrably reaches at least 80% of vendor lift in holdout tests, because at parity-minus the asset value must compensate for the contribution gap. Timing sensitivity compounds this: missing peak costs an assumed ₹30M of contribution, which is why a six-week vendor integration beats a seven-month build even before the crossover maths, and why contract length (18 months, exit at 12) is matched to the month 20–24 crossover rather than to the vendor's preferred three-year term.
+
+$$ L^{*}_{\text{renegotiated}} \approx \frac{45 + 4}{0.9 \times 15.6\text{B} \times 0.18} \approx 1.9\%, \qquad L^{*}_{\text{list price}} \approx \frac{187 + 4}{15.6\text{B} \times 0.18} \approx 6.8\% > 6\% \text{ claimed} $$
+
+**Failure drills.** (1) *Attribution creep:* vendor reports lift on attributed GMV while the 5% holdout shows under 1% incremental lift after four weeks; trigger the contractual termination-for-low-lift clause at month 3 rather than debating dashboards for a year. (2) *Latency breach at peak:* recommendation calls exceed the 80ms budget at 2.2x peak traffic, degrading the very sessions they monetise; mitigation is cached head-SKU recommendations, precomputed embeddings, and a circuit breaker that falls back to rule-based slots instead of queueing. (3) *Data leakage into vendor training:* clickstream shared for model training appears in the vendor's cross-retailer improvements; detection is contract audit rights plus canary catalogue items, response is suspending data feeds and invoking the no-training clause with data-export demands.
+
+**30-60-90.** Days 0–30 (PM + Legal + Data): negotiate flat-plus-success-fee terms with holdout measurement, data-residency and export clauses, baseline rule-based performance on the permanent 5% holdout; gate is a signed break-even lift under 2% on paper. Days 31–60 (Eng lead + Vendor team): integrate top three surfaces, latency testing at peak-shaped load, shadow in-house model training on the same interaction data; gates are p95 latency inside 80ms and holdout lift measurable weekly. Days 61–90 (Data Science + PM): first lift readout against the 1.9% break-even, placement-level analysis of where lift actually comes from, build-team staffing decision; gates are measured lift at or above 2.5% to continue, shadow model trajectory toward 80% of vendor lift, and peak-season freeze respected.
+
+Session growth cuts both ways in the vendor comparison. At 40M sessions a month growing with GMV, a percentage-of-GMV fee scales automatically with success, while the flat fee becomes relatively cheaper every quarter — another reason to cap fee escalation contractually. For the build option, growth raises inference cost but also training data volume, which is the asset that lets lift climb from 2.5% toward 4.5% instead of plateauing at vendor parity.
+
+### Sources
+
+- [Google Cloud — Recommendations AI](https://cloud.google.com/recommendations)
+- [AWS — Amazon Personalize documentation](https://docs.aws.amazon.com/personalize/)
+
 ## Rubric
 
 Attribution-fee trap identified 25 · 3-year crossover maths 30 · buy-with-exit recommendation 25 · measurement/holdout 10 · alternates 10.

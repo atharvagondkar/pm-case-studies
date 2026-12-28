@@ -89,6 +89,25 @@ At 1,000 fulfilment points, inventory accuracy inside live retail stores is the 
 
 **What metric proves the wedge works?** Repeat rate of stock-up baskets (AOV >₹700) at week 8, target 45%, and contribution per store trending to breakeven by month 12.
 
+## Deep dive — sensitivity, failure drills and operating plan
+
+The hybrid model's comfort margin is thinner than the 382-versus-870 breakeven gap suggests, because three of its inputs are rented from competitors' behaviour and rider markets. Contribution per order is modelled at ₹43.6: AOV ₹520 at an 18% margin including brand income, plus the ₹15 handling fee, minus ₹55 delivery and ₹10 wastage. Suppose the weekly stock-up basket does not materialise and AOV settles at ₹460. Contribution becomes $460 \times 0.18 + 15 - 55 - 10 = 32.8$ rupees, and breakeven rises to $500{,}000 / (32.8 \times 30) \approx 508$ orders a day — close to the 550 assumed starting density, leaving almost no room for a weak neighbourhood. Suppose instead that rider costs push net delivery from ₹55 to ₹70 per order during peak-hour bidding. Contribution falls to ₹28.6 and breakeven to about 583 orders a day, above the month-12 target's early months. Third, if the Reliance sourcing advantage proves to be 13% gross margin rather than 16% — the same as Blinkit — margin including ads is 15%, contribution is $520 \times 0.15 + 15 - 55 - 10 = 28$ rupees, and breakeven is roughly 595 orders a day.
+
+Combine any two of those and the store-as-dark-store is merely a slower Blinkit. The explicit flip line: at 550 orders a day, fixed costs of ₹0.50M a month require contribution of $500{,}000 / (550 \times 30) \approx 30.3$ rupees per order, so net delivery cost above about ₹68 per order, or AOV below roughly ₹445 at current margins, makes the hybrid loss-making at planned density and should trigger conversion back to pure retail in that catchment rather than more marketing spend. Kirana fulfilment has its own threshold: at ₹42 commission minus ₹12 support and ₹20 delivery subsidy, the ₹10 per order cushion vanishes if delivery subsidy must rise to ₹30 to hold the 30–60 minute promise.
+
+$$ \text{Breakeven orders/day} = \frac{\text{fixed cost per month}}{30 \times (\text{AOV} \times \text{margin} + \text{fee} - \text{delivery} - \text{wastage})} $$
+
+**Failure drills.** (1) *Shelf-picking stock-outs:* app orders promise items walk-in shoppers already took, so order fill rate drops under 92% or cancellations exceed 4% in a store for two weeks; mitigation is ring-fenced back-room inventory for the top 2,000 SKUs and pausing that store's delivery radius until accuracy recovers. (2) *Fresh wastage spiral:* wastage exceeds 2% of fresh GMV for a month, usually from over-broad fresh assortment in low-density stores; cut fresh SKUs by density tier and shift slow lines to kirana fulfilment. (3) *Kirana price resentment:* partner churn rises above 3% a month or on-time fulfilment falls under the 90% SLA, signalling partners feel undercut; freeze new-city kirana onboarding, audit app-versus-store staple prices, and publish the MRP-matching rule to partners.
+
+**30-60-90.** Days 0–30 (Ops + PM): pick the first 30 of 120 stores in Mumbai and Bengaluru by Reliance density, install picking zones, baseline fill rate and wastage; gate is inventory accuracy above 97% on the top 2,000 SKUs before marketing spend. Days 31–60 (Eng lead + Ops): launch the 20-minute promise to existing Jio/Reliance customers only, capacity-led; gates are 450 orders a day per store, delivery cost at or under ₹55 net, and repeat stock-up baskets tracked weekly. Days 61–90 (PM + Finance + Partnerships): first kirana cohort of 500 partners in overflow zones, 200-SKU price-wedge audit against Blinkit; gates are kirana on-time at or above 90%, contribution per store trending toward the 382-order breakeven, and CAC near the assumed ₹250 rather than open-market ₹600.
+
+Marketing efficiency quietly decides whether density arrives on schedule. At the assumed ₹250 CAC from existing Jio and Reliance customers, ₹300M buys 1.2M users; at open-market ₹600 it buys 500,000, and Phase-1 stores would run at roughly 40% of planned order density while fixed costs stay whole. Capacity-led marketing is therefore a cost-control measure as much as a growth choice: spend follows proven store throughput, catchment by catchment, rather than buying demand the picking zones cannot serve within the 20-minute promise.
+
+### Sources
+
+- [JioMart — official storefront](https://www.jiomart.com/)
+- [FSSAI — Food Safety and Standards Authority of India](https://www.fssai.gov.in/)
+
 ## Rubric
 
 Dark-store breakeven maths 35 · hybrid entry phased with capex 25 · kirana economics 15 · positioning wedge 15 · alternates/kill criteria 10.

@@ -4,6 +4,9 @@
 <title>Spotify for listeners over 65 · PM Case Studies</title>
 <meta name="description" content="Product management case studies with detailed model solutions, alternates, follow-ups, traps and rubrics. Company numbers are hypothetical teaching data.">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
 </head><body data-prefix="">
 <header class="topbar">
@@ -77,7 +80,7 @@
 </ul></details></nav>
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
-<main><article><h1 id="spotify-for-listeners-over-65">Spotify for listeners over 65</h1>
+<main><div id="progress"></div><nav class="crumbs"><a href="index.html">Home</a> &rsaquo; PM Cases &rsaquo; <span>Spotify for listeners over 65</span></nav><div class='page-meta'>PM Cases · 1,931 words · ~10 min read</div><article><h1 id="spotify-for-listeners-over-65">Spotify for listeners over 65</h1>
 <blockquote>All company figures below are hypothetical teaching numbers, not internal data.</blockquote>
 <h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
 <p>Design Spotify for listeners over 65. The objective is not a separate "senior app" but higher weekly retained listening and Premium conversion in a cohort with strong nostalgia demand, lower digital confidence, and higher churn after confusing updates. Constraints: one squad for two quarters, no fork of the playback stack, accessibility must meet WCAG 2.2 AA, and changes must not degrade the core app for younger users. Success means a 65+ listener can find a familiar song, resume it tomorrow, and understand what they are paying for without calling a family member.</p>
@@ -97,7 +100,34 @@
 <p><strong>Quantification (hypothetical).</strong> Suppose 8M monthly users are 65+, 55% free, and weekly retention is 41% versus 58% platform-wide. If Simple Home reaches 40% adoption among them and lifts their weekly retention by 6 points, retained weekly listeners rise by 8M × 0.40 × 0.06 = 192,000. If 12% of those incremental retained users eventually convert at a hypothetical $6/month, that is roughly 23,000 subscribers and about $1.7M annual recurring revenue. Sensitivity: if adoption is only 15%, the gain falls to 72,000 retained listeners, so onboarding discoverability, not the mode itself, is the swing factor. Test accordingly: randomise the onboarding offer, measure D28 retained listening, task success (find and play a named song unaided), and support contacts per 1,000 users as guardrail.</p>
 <p><strong>Rollout.</strong> Phase 1: usability lab with 30 users across the three segments; ship only if unaided task success exceeds 85%. Phase 2: 5% A/B on new 65+ signups plus existing users who enlarged system font — a strong intent signal. Phase 3: family-plan invite flow ("Add Mum, we set it up together") with shared playlists as the emotional hook.</p>
 <h2 id="diagram">Diagram</h2>
-<pre><code>[65+ listener] -&gt; segment by confidence (confident / radio / assisted)
+<figure class="diagram"><svg viewBox="0 0 860 330" role="img" aria-label="Diagram" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-arrowhead"/></marker></defs>
+<rect class="dg-node" x="14" y="14" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="38" text-anchor="middle">[65+ listener]</text>
+<line class="dg-arrow" x1="406" y1="34" x2="454" y2="34" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="14" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="38" text-anchor="middle">segment by confidence (confident / radio / assisted)</text>
+<line class="dg-arrow" x1="430" y1="58" x2="430" y2="92" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="98" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="122" text-anchor="middle">[Opt-in Simple Home]</text>
+<line class="dg-arrow" x1="406" y1="118" x2="454" y2="118" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="98" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="122" text-anchor="middle">4 large cards + one-tap familiar radio</text>
+<line class="dg-arrow" x1="430" y1="142" x2="430" y2="176" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="182" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="206" text-anchor="middle">[Voice/fuzzy search: original &gt; cover] [Plain billing + clear ad label]</text>
+<line class="dg-arrow" x1="430" y1="226" x2="430" y2="260" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="266" width="240" height="50" rx="10"/>
+<text class="dg-text" x="134" y="287" text-anchor="middle">[Gate: &gt;=85% unaided task</text>
+<text class="dg-text" x="134" y="304" text-anchor="middle">success]</text>
+<line class="dg-arrow" x1="258" y1="291" x2="306" y2="291" marker-end="url(#ah)"/>
+<rect class="dg-node" x="310" y="271" width="240" height="40" rx="10"/>
+<text class="dg-text" x="430" y="296" text-anchor="middle">A/B onboarding</text>
+<line class="dg-arrow" x1="554" y1="291" x2="602" y2="291" marker-end="url(#ah)"/>
+<rect class="dg-node" x="606" y="271" width="240" height="40" rx="10"/>
+<text class="dg-text" x="726" y="296" text-anchor="middle">D28 retention</text>
+</svg>
+<details class="diagram-src"><summary>Text version</summary><pre><code>[65+ listener] -&gt; segment by confidence (confident / radio / assisted)
       |
       v
 [Opt-in Simple Home] -&gt; 4 large cards + one-tap familiar radio
@@ -107,7 +137,7 @@
       |                         |
       +------------+------------+
                    v
-[Gate: &gt;=85% unaided task success] -&gt; A/B onboarding -&gt; D28 retention</code></pre>
+[Gate: &gt;=85% unaided task success] -&gt; A/B onboarding -&gt; D28 retention</code></pre></details></figure>
 <h2 id="alternate-solutions">Alternate solutions</h2>
 <ul>
 <li><strong>Voice-first companion (smart speaker / TV app):</strong> wins if research shows most listening already happens off-phone; loses because discovery, billing, and account recovery still need a screen, and hardware partnerships slow iteration.</li>
@@ -128,12 +158,31 @@
 <p><strong>Q: What if adoption is tiny?</strong> Then the font-size signal targeting failed; pivot distribution to family invites and carrier/retail onboarding rather than adding features.</p>
 <p><strong>Q: How do you price Premium for pensioners?</strong> Test a single-device, ad-free tier at ~40% below standard with annual billing framed monthly; watch cannibalisation from existing full-price older subscribers, capped by eligibility on new accounts first.</p>
 <p><strong>Q: Accessibility beyond vision?</strong> Hearing: loudness normalisation and mono option. Motor: no long-press-only actions. Cognitive: consistent placement, resume-where-you-left-off, and no autoplaying video.</p>
+<h2 id="deep-dive-sensitivity-failure-drills-and-operating-plan">Deep dive — sensitivity, failure drills and operating plan</h2>
+<h3 id="stress-testing-the-192-000-retained-listeners">Stress-testing the 192,000 retained listeners</h3>
+<p>The headline rests on three multiplied guesses, so treat it as a surface, not a point. With cohort \(N=8{,}000{,}000\), Simple Home adoption \(a\), and weekly-retention lift \(\Delta r\), incremental retained listeners are \(\Delta R = N \times a \times \Delta r\). The case assumes \(a=40\%\) and \(\Delta r=6\) points, giving \(8\text{M} \times 0.40 \times 0.06 = 192{,}000\). Now vary each lever alone. If the onboarding offer is buried and only \(a=15\%\) of radio refugees and assisted users ever find the toggle, the same 6-point lift yields \(8\text{M} \times 0.15 \times 0.06 = 72{,}000\) retained listeners; at 12% eventual conversion and $6/month, that is $72{,}000 \times 0.12 \times 72 \approx $0.62\text{M}$ annual recurring revenue, not $1.7M. Conversely, keep adoption at 40% but suppose the four-card Home only lifts retention by 2 points because covers still outrank originals in voice search: \(8\text{M} \times 0.40 \times 0.02 = 64{,}000\), or roughly $0.55M ARR on the same conversion maths. A third cut matters for the pensioner tier idea: if conversion among incremental retained users is 5% rather than 12% — plausible when billing fear, not price, is the blocker — even the base case falls to $192{,}000 \times 0.05 \times 72 \approx $0.69\text{M}$.</p>
+<p>Set a decision bar before building: say the squad needs at least 100,000 incremental retained weekly listeners to justify two quarters over other retention work. Then the flip condition is explicit:</p>
+<div class="math-display">\[a \times \Delta r \geq \frac{100{,}000}{8{,}000{,}000} = 1.25\%\]</div>
+<p>At a 6-point lift, adoption must reach about 20.8%; at 40% adoption, the lift must be at least 3.1 points. Below that frontier, the recommendation flips: stop adding Simple Home features and spend the quarter on distribution (family invites, font-size-triggered offers) or on search correctness, whichever the funnel shows is binding.</p>
+<h3 id="pre-mortem-how-this-quietly-fails">Pre-mortem: how this quietly fails</h3>
+<p>First, patronising framing. If copy or press coverage labels it a "senior mode," confident streamers aged 65–74 may refuse it and assisted users may feel singled out. Detection: offer-acceptance rate below 20% among users who enlarged system font, or qualitative complaints naming stigma in support tags. Mitigation: rename around benefit ("Simple Home," never age), A/B the offer copy, and roll back any age-based targeting in onboarding.</p>
+<p>Second, ad confusion persists despite the banner — for example a free-tier listener taps an advertisement styled like a play button, lands in a browser, and cannot get back. Detection: ad-tap-to-app-exit rate and "I was charged / I got lost" support contacts per 1,000 Simple Home users rising above the pre-launch baseline by more than 10%. Rollback: freeze ad formats in Simple Home to static, clearly bordered units until the exit path is retested with 75+ users.</p>
+<p>Third, voice search returns karaoke or cover versions for era requests, so "Play something familiar" feels broken. Detection: skip rate within 10 seconds on era stations above 25%, or original-recording share of first results below 90% for a fixed audit set of 200 classic tracks. Mitigation: pin originals in ranking for this surface and disable fuzzy matching that swaps artist identity.</p>
+<h3 id="30-60-90-days">30-60-90 days</h3>
+<p>Days 1–30 (PM and Design lead, Data supporting): recruit 30 usability participants across the three confidence segments; gate is at least 85% unaided success finding and resuming a named song, plus zero participants mistaking an ad for a control. Eng lead instruments adoption, task success, and support-contact tagging.</p>
+<p>Days 31–60 (Eng lead and PM): ship the 5% A/B to new 65+ signups and large-font users. Gate: adoption of at least 21% among those offered (the break-even frontier above) and no regression in skip rate for younger users exposed to original-over-cover ranking. Legal reviews plain-language billing and cancellation copy.</p>
+<p>Days 61–90 (PM, Data, Support Ops): read D28 retained listening; expand only if the \(a \times \Delta r\) frontier is cleared. Launch the family-plan invite ("set it up together") if assisted users lag, and publish a support guide in large print. If adoption clears but retention does not, pivot effort to search correctness before any pricing tier.</p>
+<h3 id="sources">Sources</h3>
+<ul>
+<li><a href="https://www.w3.org/WAI/standards-guidelines/wcag/">W3C Web Accessibility Initiative — WCAG standards and guidelines</a></li>
+<li><a href="http://support.spotify.com/ie/article/accessibility/">Spotify Support — Accessibility on Spotify</a></li>
+</ul>
 <h2 id="scoring-rubric">Scoring rubric</h2>
 <p>Strong answers segment behaviourally, name a wedge, quantify retention and conversion with stated assumptions, and include trust/billing design. Weak answers list bigger fonts and oldies playlists without adoption mechanics, metrics, or guardrails.</p>
 <h2 id="60-90-second-closing">60–90 second closing</h2>
 <p>"Older listeners do not need a different Spotify; they need the same catalog without the traps. I would segment by confidence, target radio-style listeners first, and ship an opt-in Simple Home: large targets, four clear cards, one-tap familiar radio, honest ad labelling, and billing a person can understand and cancel. Hypothetically, 40% adoption lifting weekly retention six points retains about 192,000 more weekly listeners from an 8M cohort, with family-plan attach as upside. I would gate launch on 85% unaided task success in usability tests, then A/B the onboarding offer against D28 retention and support contacts. If adoption stalls, distribution through family invites — not more features — is the fix."</p></article><nav class='pager'><a href='0055-multi-cloud-pricing-packaging-same-product-three-clouds-different-cogs.html'>&larr; Multi-cloud pricing &amp; packaging: same product, three clouds, different COGS</a><a class='next' href='0002-whatsapp-ordering-for-kirana-stores.html'>WhatsApp ordering for kirana stores &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#deep-dive-sensitivity-failure-drills-and-operating-plan'>Deep dive — sensitivity, failure drills and operating plan</a><a class='toc-3' href='#stress-testing-the-192-000-retained-listeners'>Stress-testing the 192,000 retained listeners</a><a class='toc-3' href='#pre-mortem-how-this-quietly-fails'>Pre-mortem: how this quietly fails</a><a class='toc-3' href='#30-60-90-days'>30-60-90 days</a><a class='toc-3' href='#sources'>Sources</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

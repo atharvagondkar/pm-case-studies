@@ -83,6 +83,29 @@ Crawl budget management for billions of pin pages, rendering pipelines, image CD
 
 **Q: Recovery timeline?** Technical fixes: weeks. Quality/content recovery: a quarter or more. Say so plainly.
 
+## Deep dive — sensitivity, failure drills and operating plan
+
+### Sensitivity: recovery value under structural versus technical loss
+
+The case decomposes the 25% fall into impressions −10%, CTR −12% relatively, and landing conversion −6% relatively: $1 - (0.90 \times 0.88 \times 0.94) \approx 25.6\%$. It values recovering half the 750,000 lost monthly signups at about \$1.8M/month, using \$12 first-year value per activated signup and 40% activation ($375{,}000 \times 0.40 \times \$12 = \$1.8\text{M}$). Stress the value inputs first: if organic signups from informational queries activate at only 25% rather than 40% — plausible for recipe and decor browsers with weak intent — each recovered signup is worth \$3.00, and half-recovery is worth about \$1.13M/month. If activated value is \$8 rather than \$12, half-recovery at 40% activation yields \$1.2M. Combine both pessimistic variants and the prize falls to roughly \$750k/month, which changes how much paid acquisition to buy as a bridge.
+
+$$ \text{Recovery value} = \text{signups recovered} \times \text{activation rate} \times \text{value per activated user} $$
+
+The deeper sensitivity is which funnel factor is recoverable. Suppose technical fixes fully restore impressions (0.90 back to 1.00) and landing conversion (0.94 to 1.00), but CTR loss is structural from AI overviews and stays at 0.88: signups recover to 88% of baseline, i.e. about 2.64M of the original 3M, recovering 390,000 of the 750,000 lost — slightly over half. If instead CTR is recoverable through richer SERP presentation but impressions are capped by indexation quality at 0.95, recovery reaches $0.95 \times 1.00 \times 1.00 = 95\%$ of baseline. The flip threshold for strategy: if, after technical fixes, CTR remains more than about 8% below baseline for a full quarter, treat that share as structural and shift budget from SEO recovery to brand, app, and creator-led acquisition rather than funding ever more page production. Paid bridging has its own break-even: at \$4.80 value per signup, paid acquisition only makes sense below roughly that cost per signup after activation adjustment — a bar most paid social cannot clear for this intent level.
+
+### Failure drills
+
+First, the team "fixes" indexation by loosening login walls and rendering, but thin auto-generated pages flood back into the index and trigger a quality demotion. Detection: indexed-page count rising sharply while impressions per indexed page and average position fall; Search Console coverage anomalies by template. Rollback: re-apply pruning/consolidation rules, noindex low-quality templates, and resubmit sitemaps with only quality URLs. Second, landing-page conversion work — softer signup walls — lifts conversion but reduces signup quality, so activation falls even as signups recover. Detection: activation rate of organic cohorts by landing template, alerting if recovered-signup activation trails baseline cohorts by more than 5 points. Mitigation: judge recovery on activated signups, restore intent-qualifying elements (topic follows, save prompts) that predict activation. Third, seasonality is misread: holiday and wedding-season demand swings are credited to fixes or blamed on algorithm updates, corrupting every decision. Detection: year-over-year and category-trend comparisons diverging from week-on-week reads; control page types moving in parallel with treated ones. Mitigation: pre-commit to control-cohort and year-over-year reporting, and freeze conclusions until a full seasonal cycle or a clean control read exists.
+
+### 30-60-90 day operating plan
+
+Days 0–30 (PM owns funnel truth; Eng lead owns technical SEO audit; Data owns Search Console pipelines): impressions/CTR/conversion split by page type, query intent, and country; deployment-calendar alignment with onset; risky template changes frozen. Gate: the 25% loss attributed across the three factors with owners and lost-signup estimates per fix. Days 31–60 (Eng owns indexation, canonical, hreflang, and speed fixes; Content lead owns pruning and creator-content enrichment): ship technical fixes in controlled page cohorts, improve structured data and image metadata. Gate: indexed quality pages and impressions recovering in treated cohorts versus controls; Core Web Vitals back within thresholds on pin templates. Days 61–90 (PM with Growth and Finance): structural-versus-recoverable verdict on CTR against the 8% threshold, paid-bridge decision using activation-adjusted value, creator upload-to-indexation time audit. Gate: activated organic signups — not sessions — trending to the recovery scenario committed to leadership, with the acquisition mix rebalanced if the structural case holds.
+
+### Sources
+
+- [Google Search Central documentation](https://developers.google.com/search)
+- [Pinterest for Business](https://business.pinterest.com/)
+
 ## Scoring rubric
 
 Strong answers decompose impressions/CTR/conversion, audit technical causes first, segment by intent, and price recovery realistically. Weak answers propose more content and paid ads.

@@ -4,6 +4,9 @@
 <title>Instagram for burned-out creators · PM Case Studies</title>
 <meta name="description" content="Product management case studies with detailed model solutions, alternates, follow-ups, traps and rubrics. Company numbers are hypothetical teaching data.">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
 </head><body data-prefix="">
 <header class="topbar">
@@ -77,7 +80,7 @@
 </ul></details></nav>
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
-<main><article><h1 id="instagram-for-burned-out-creators">Instagram for burned-out creators</h1>
+<main><div id="progress"></div><nav class="crumbs"><a href="index.html">Home</a> &rsaquo; PM Cases &rsaquo; <span>Instagram for burned-out creators</span></nav><div class='page-meta'>PM Cases · 1,754 words · ~9 min read</div><article><h1 id="instagram-for-burned-out-creators">Instagram for burned-out creators</h1>
 <blockquote>All figures below are hypothetical teaching numbers, not internal data.</blockquote>
 <h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
 <p>Improve Instagram for creators who are burned out. Objective: retain mid-tier creators (10k–500k followers) who post less, dread opening analytics, and consider quitting — without reducing content supply quality for viewers. Constraints: ranking still rewards consistency; brands demand predictable posting; any "take a break" feature must not quietly punish reach on return, or creators will not trust it. Success: 6-month creator retention and sustainable posting cadence, not raw posts per week.</p>
@@ -99,7 +102,27 @@
 <p><strong>Quantification (hypothetical).</strong> Suppose 1.2M creators in the 10k–500k band, 22% churn or go dormant yearly, and each active creator drives a hypothetical $180/year in attributable ad value. Retaining an extra 3 points of them (36,000 creators) preserves ~$6.5M annual value, before counting viewer retention from their content. If break mode is used by 15% and halves their dormancy rate, that alone retains 1.2M × 0.15 × 0.11 ≈ 19,800 creators. Sensitivity: if reach-guarantee auditing shows even a 10% post-break penalty, adoption collapses; the guarantee is the product. Experiment: randomise break-mode offer among creators showing burnout signals (posting gaps lengthening, analytics opens spiking), measure 90-day retained posting and self-reported exhaustion in a short survey, guardrail viewer watch time.</p>
 <p><strong>Sequencing and proof.</strong> Ship predictability first (reach ranges, weekly digest) because it requires no ranking guarantee and helps immediately; then comment-load reduction; then break mode once distribution auditing exists. Recruit 200 mid-tier creators for a diary study before building, so interventions target reported stressors rather than assumed ones. Report results by creator size band: a feature that helps 400k-follower creators while burdening 15k-follower creators is not a retention win. Finally, brief brand-sales teams early — predictable creator absence and steadier cadence are sellable reliability, and sales resistance discovered late can quietly kill the programme.</p>
 <h2 id="diagram">Diagram</h2>
-<pre><code>[Creator signals: posting cadence, comment load, dormancy risk]
+<figure class="diagram"><svg viewBox="0 0 860 320" role="img" aria-label="Diagram" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-arrowhead"/></marker></defs>
+<rect class="dg-node" x="14" y="14" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="38" text-anchor="middle">[Creator signals: posting cadence, comment load, dormancy risk]</text>
+<line class="dg-arrow" x1="430" y1="58" x2="430" y2="92" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="98" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="122" text-anchor="middle">[Predictable reach + planned break mode]</text>
+<line class="dg-arrow" x1="406" y1="118" x2="454" y2="118" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="98" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="122" text-anchor="middle">audience told, ranking held</text>
+<line class="dg-arrow" x1="430" y1="142" x2="430" y2="176" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="182" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="206" text-anchor="middle">[Lower production cost: templates, batching] + [comment filters/triage]</text>
+<line class="dg-arrow" x1="430" y1="226" x2="430" y2="260" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="266" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="290" text-anchor="middle">[Return without penalty]</text>
+<line class="dg-arrow" x1="406" y1="286" x2="454" y2="286" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="266" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="290" text-anchor="middle">measure dormancy/churn, not posts/week</text>
+</svg>
+<details class="diagram-src"><summary>Text version</summary><pre><code>[Creator signals: posting cadence, comment load, dormancy risk]
       |
       v
 [Predictable reach + planned break mode] -&gt; audience told, ranking held
@@ -108,7 +131,7 @@
 [Lower production cost: templates, batching] + [comment filters/triage]
       |
       v
-[Return without penalty] -&gt; measure dormancy/churn, not posts/week</code></pre>
+[Return without penalty] -&gt; measure dormancy/churn, not posts/week</code></pre></details></figure>
 <h2 id="alternate-solutions">Alternate solutions</h2>
 <ul>
 <li><strong>Creator wellness hub (resources, community, coaching):</strong> wins on low engineering cost and PR; loses because it does not change the ranking and income incentives causing burnout.</li>
@@ -129,12 +152,31 @@
 <p><strong>Q: Brands want constant posting — conflict?</strong> Break mode shows return date; brand tools can schedule around it. Predictable absence beats sudden disappearance mid-campaign.</p>
 <p><strong>Q: Who is "burned out" without surveillance creep?</strong> Self-selection plus coarse signals (gap lengthening) used only to offer help, never to rank or monetise.</p>
 <p><strong>Q: Viewer impact?</strong> Guardrail watch time and follow-graph satisfaction; rested creators usually raise per-post quality.</p>
+<h2 id="deep-dive-sensitivity-failure-drills-and-operating-plan">Deep dive — sensitivity, failure drills and operating plan</h2>
+<h3 id="retention-value-is-only-as-good-as-the-guarantee">Retention value is only as good as the guarantee</h3>
+<p>Base case: 1.2M creators in the 10k–500k band, retaining an extra 3 points preserves \(1.2\text{M} \times 0.03 = 36{,}000\) creators, worth $36{,}000 \times $180 \approx $6.5\text{M}$ a year in attributable ad value. Break mode's slice: 15% usage halving a 22% dormancy rate retains $1.2\text{M} \times 0.15 \times 0.11 \approx 19{,}800$ creators, about $3.6M. Now vary the fragile inputs. Alternative one: break-mode usage is 7%, not 15%, because creators fear the reach penalty despite the promise. Retained creators fall to \(1.2\text{M} \times 0.07 \times 0.11 = 9{,}240\), roughly $1.7M. Alternative two: usage holds at 15% but a break only cuts dormancy by 3 points rather than halving it, because income pressure, not rest, was the binding constraint: \(1.2\text{M} \times 0.15 \times 0.03 = 5{,}400\) creators, under $1.0M. Alternative three: attributable value is $90 per creator-year at the smaller end of the band, halving every figure — the 36,000-creator headline becomes $3.2M, which changes how much ranking-team time this deserves versus viewer-facing work.</p>
+<p>Put a cost on the programme: reach forecasting, distribution-guarantee flags with audit logging, comment-load tooling, and creator research might run a hypothetical $1.5M a year fully loaded. Break-even retained creators are \(1{,}500{,}000 / 180 \approx 8{,}333\). If break mode is the main lever and each user’s dormancy risk falls by 11 points, required usage is:</p>
+<div class="math-display">\[\text{usage} \geq \frac{8{,}333}{1{,}200{,}000 \times 0.11} \approx 6.3\%\]</div>
+<p>Below roughly 6% usage — or if auditing finds even a 10% post-break reach penalty, which the case warns collapses adoption — the recommendation flips: keep the cheap predictability layer (expected reach ranges, weekly digest) and comment filters, but do not market a guarantee the ranking system cannot honour. A broken promise here is worse than no feature, because mid-tier creators talk to each other.</p>
+<h3 id="failure-drills">Failure drills</h3>
+<p>The guarantee leaks: first posts after a break underperform pre-break baseline because recency signals elsewhere in ranking were not frozen. Detection: audited post-break reach ratio below 0.95 of baseline for the returning cohort, reviewed weekly by Data with Ranking Eng. Mitigation: pause break-mode promotion immediately, publish the audit finding to participating creators, and compensate distribution on the next three posts; relaunch only after two clean audit cycles.</p>
+<p>Reach ranges become a new anxiety: creators obsess over the low end of the expected range, or ranges are so wide they are useless. Detection: analytics opens per creator rising rather than falling after launch, or range width exceeding, say, 5× between low and high for typical posts. Mitigation: default to weekly digest, show ranges as plain-language bands, and roll back hourly analytics entry points for this cohort.</p>
+<p>Comment filtering silences genuine audience: bulk-hide and slow-mode catch loyal commenters, creators feel the community went cold. Detection: hidden-comment appeal or undo rate above 5%, or supportive-comment volume falling in treated accounts versus control. Mitigation: creator-visible filter log with one-tap restore, thresholds tuned per account size band, and filters defaulting to "review" rather than "hide" for accounts under 50k followers.</p>
+<h3 id="30-60-90-days">30-60-90 days</h3>
+<p>Days 1–30 (PM, Creator Research, Data): run the 200-creator diary study across size bands; baseline dormancy at 22%, analytics-open frequency, and reach volatility. Gate: stressor ranking confirmed from diaries before building break mode; recruit an advisory panel willing to audit the guarantee.</p>
+<p>Days 31–60 (Design, Eng lead, Data): ship expected reach ranges, weekly digest, and comment-load controls to a randomised cohort showing burnout signals. Gate: analytics opens down, self-reported exhaustion improving in survey, viewer watch time within guardrail.</p>
+<p>Days 61–90 (Ranking Eng, PM, Brand Sales): launch break mode with published guarantee methodology and per-creator post-break reach reports; brief brand teams on scheduled-absence tooling. Gate: usage at least 6% of the eligible band and audited post-break reach ratio at or above 0.95; measure 90-day retained posting, not posts per week.</p>
+<h3 id="sources">Sources</h3>
+<ul>
+<li><a href="https://creators.instagram.com/">Instagram for Creators</a></li>
+<li><a href="https://help.instagram.com/">Instagram Help Center</a></li>
+</ul>
 <h2 id="scoring-rubric">Scoring rubric</h2>
 <p>Strong answers attack volatility and production cost, make rest mechanically safe, and quantify creator retention value. Weak answers propose meditation content and inspirational notifications.</p>
 <h2 id="60-90-second-closing">60–90 second closing</h2>
 <p>"Creator burnout is a system: volatile reach forces compulsive checking and over-posting until the creator quits suddenly. I would make reach predictable with expected ranges and weekly explanations, cut production cost with batch editing from their own templates, reduce comment moderation load, and offer a planned break mode with an audited guarantee that returning posts are judged on pre-break baseline. Hypothetically, retaining three extra points of 1.2M mid-tier creators preserves about $6.5M in annual value, and break mode alone could retain roughly 20,000 creators. Measure 90-day sustainable posting and self-reported exhaustion, not posts per week — fewer, sustainable posts beat a quit."</p></article><nav class='pager'><a href='0005-airbnb-for-30-night-remote-workers.html'>&larr; Airbnb for 30+ night remote workers</a><a class='next' href='0007-notion-for-field-sales-teams.html'>Notion for field sales teams &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#deep-dive-sensitivity-failure-drills-and-operating-plan'>Deep dive — sensitivity, failure drills and operating plan</a><a class='toc-3' href='#retention-value-is-only-as-good-as-the-guarantee'>Retention value is only as good as the guarantee</a><a class='toc-3' href='#failure-drills'>Failure drills</a><a class='toc-3' href='#30-60-90-days'>30-60-90 days</a><a class='toc-3' href='#sources'>Sources</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

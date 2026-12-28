@@ -90,6 +90,23 @@ Phase 2 must be staffed before launch euphoria reallocates squads — ring-fence
 
 **What if buffer is consumed by week 6?** Pre-agreed cut order: languages to 1 (with support workaround), backfill to 1 year. Decide now, not under pressure.
 
+## Deep dive — sensitivity, failure drills and operating plan
+
+Capacity is the first sensitivity, because 75 engineer-weeks assumes 75% usable time from two squads over ten weeks. If BAU, reviews and incident load push usable time to 65%, capacity is $2 \times 10 \times 5 \times 0.65 = 65$ engineer-weeks — still above the 51-week kept scope, but the buffer shrinks from 24 to 14 weeks. At 55% usable, capacity is 55 weeks and buffer is 4 weeks, which is no buffer at all once inspectors start asking questions. Break-even usable fraction is $51 / 100 = 51\%$: below that, even the cut plan does not fit and the pre-agreed cuts (one language, one-year backfill) must fire immediately rather than in week 6.
+
+The second sensitivity is legal interpretation, and it is binary rather than gradual. The plan's largest saving is re-reading reporting as accurate daily batch files (4 weeks) instead of a real-time API (20 weeks). If legal or the regulator rejects that reading, kept scope rises by 16 weeks to 67 — feasible within 75, but buffer falls to 8 weeks and the partials become the shock absorber. If batch is rejected *and* phased backfill or languages are refused, scope climbs toward $67 + 11 + 6 = 84$ weeks against 75 available, and the recommendation flips: filing for a waiver or phased-compliance extension becomes rational despite assumed 30% odds, because the alternative is certain non-compliance on a hard requirement. Note the asymmetry in penalty maths: an onboarding freeze risks $40{,}000 \times 450 = 18$ million rupees of contribution a month plus fine exposure around ₹50M, while every gold-plated item deferred costs only manual effort — about 0.25 FTE for the admin console's absence. When the downside ratio is that skewed, buffer is not slack; it is insurance bought cheaply.
+
+$$ \text{Kept scope} = 56 - 16_{\text{batch swap}} + 11_{\text{partials}} = 51 \text{ eng-weeks}, \qquad \text{break-even usable fraction} = \frac{51}{2 \times 10 \times 5} = 51\% $$
+
+**Failure drills.** (1) *Batch report silently wrong:* a daily file passes format checks but under-reports consent revocations; detection is reconciliation totals against the consent audit trail with dual-control sign-off, trigger is any mismatch above 0.1% of records, response is same-day corrected resubmission with a proactive note to the regulator — discovered-by-us beats discovered-by-inspector. (2) *Manual compliance queue drowns:* compliance team's manual queries exceed 4 hours a day sustained, double the assumed 2, and audit evidence starts lagging; mitigation is pulling the admin console's read-only subset forward from phase 2 using buffer weeks, explicitly trading against backfill pace. (3) *Consent screens break a core journey:* revocation flow defects lock users out of payments or onboarding conversion drops more than 2 points after launch; feature-flag the new screens by cohort, keep the plain functional fallback ready, and treat journey metrics as compliance-adjacent, since a broken revocation path is itself a violation.
+
+**30-60-90.** Days 0–30 (PM + Legal + Eng lead): written hard-versus-gold-plated classification signed by Legal, batch-reporting interpretation confirmed in writing, consent capture and audit trail building; gate is no item entering the plan without a named regulatory clause or an explicit deferral date. Days 31–60 (Both squads + Compliance Ops): revocation flow, retention/deletion jobs, breach-notification workflow, two-language consent, manual operations runbook with dual controls; gates are end-to-end evidence pack drafted and manual error rate in rehearsal under 0.1%. Days 61–90 (PM + Legal + Security): inspection dry-run, penetration test fixes, filed phase-2 plan for backfill, languages, console and partner sync with ring-fenced squad for the following quarter; gate is a dry-run with zero hard-requirement findings, or buffer weeks spent fixing findings before the fixed date arrives.
+
+### Sources
+
+- [Ministry of Electronics and Information Technology, Government of India](https://www.meity.gov.in/)
+- [Reserve Bank of India — official site](https://www.rbi.org.in/)
+
 ## Rubric
 
 Hard vs gold-plated classification 30 · capacity maths and re-read saving 25 · manual-workaround costing 15 · buffer/evidence planning 20 · alternates 10.

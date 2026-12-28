@@ -4,6 +4,9 @@
 <title>Uber peak-hour driver incentives design · PM Case Studies</title>
 <meta name="description" content="Product management case studies with detailed model solutions, alternates, follow-ups, traps and rubrics. Company numbers are hypothetical teaching data.">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
 </head><body data-prefix="">
 <header class="topbar">
@@ -77,7 +80,7 @@
 </ul></details></nav>
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
-<main><article><h1 id="uber-peak-hour-driver-incentives-design">Uber peak-hour driver incentives design</h1>
+<main><div id="progress"></div><nav class="crumbs"><a href="index.html">Home</a> &rsaquo; PM Cases &rsaquo; <span>Uber peak-hour driver incentives design</span></nav><div class='page-meta'>PM Cases · 1,738 words · ~9 min read</div><article><h1 id="uber-peak-hour-driver-incentives-design">Uber peak-hour driver incentives design</h1>
 <blockquote>All figures below are hypothetical teaching numbers, not internal data.</blockquote>
 <h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
 <p>Design Uber peak-hour driver incentives. Objective: ensure enough drivers online in the right zones during peak demand to keep ETAs and surge acceptable, at minimum incentive cost and without distorting driver behaviour. Constraints: drivers multi-app and chase earnings per hour; incentives can be gamed; rider prices (surge) already signal scarcity; regulation may cap surge or require earnings transparency. Success: peak completion rate and ETA targets met with incentive cost per incremental trip below contribution.</p>
@@ -99,7 +102,33 @@
 <p><strong>Rider side coordination.</strong> Moderate surge as supply responds; communicate ETA honestly; offer scheduled rides and pooled options at peak to shape demand. Incentives and surge are two sides of one market-clearing system — design them together.</p>
 <p><strong>Driver communication and fairness.</strong> Publish incentive rules in plain language inside the driver app before the peak window, show progress toward quests in real time, and pay bonuses on a predictable schedule with itemised statements. Sudden rule changes mid-peak destroy trust faster than low pay. Consult driver representatives on incentive design where forums exist; drivers spot gaming loopholes and perverse effects earlier than analysts. Fairness audits check incentive earnings distribution by zone and driver tenure so the system does not quietly favour one group.</p>
 <h2 id="diagram">Diagram</h2>
-<pre><code>[Peak gap: 30k requests/hr, 24k completed = 80%]
+<figure class="diagram"><svg viewBox="0 0 860 488" role="img" aria-label="Diagram" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-arrowhead"/></marker></defs>
+<rect class="dg-node" x="14" y="14" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="38" text-anchor="middle">[Peak gap: 30k requests/hr, 24k completed = 80%]</text>
+<line class="dg-arrow" x1="430" y1="58" x2="430" y2="92" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="98" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="122" text-anchor="middle">[Target 92% = +3,600 trips/hr = ~3,000 driver-hours in right zones]</text>
+<line class="dg-arrow" x1="430" y1="142" x2="430" y2="176" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="182" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="206" text-anchor="middle">quest: 12 peak trips</text>
+<line class="dg-arrow" x1="406" y1="202" x2="454" y2="202" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="182" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="206" text-anchor="middle">bonus (stay through peak)</text>
+<line class="dg-arrow" x1="430" y1="226" x2="430" y2="260" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="266" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="290" text-anchor="middle">zone boost +Rs40/trip (relocate to undersupplied zones)</text>
+<line class="dg-arrow" x1="430" y1="310" x2="430" y2="344" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="350" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="374" text-anchor="middle">capped guarantee for returning drivers</text>
+<line class="dg-arrow" x1="430" y1="394" x2="430" y2="428" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="434" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="458" text-anchor="middle">[Anti-gaming + transparent heatmap]</text>
+<line class="dg-arrow" x1="406" y1="454" x2="454" y2="454" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="434" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="458" text-anchor="middle">cost vs contribution + ETA gain</text>
+</svg>
+<details class="diagram-src"><summary>Text version</summary><pre><code>[Peak gap: 30k requests/hr, 24k completed = 80%]
       |
       v
 [Target 92% = +3,600 trips/hr = ~3,000 driver-hours in right zones]
@@ -109,7 +138,7 @@
       +-- capped guarantee for returning drivers
       |
       v
-[Anti-gaming + transparent heatmap] -&gt; cost vs contribution + ETA gain</code></pre>
+[Anti-gaming + transparent heatmap] -&gt; cost vs contribution + ETA gain</code></pre></details></figure>
 <h2 id="alternate-solutions">Alternate solutions</h2>
 <ul>
 <li><strong>Higher surge only, no incentives:</strong> wins market-clearing purity and zero incentive cost; loses rider trust, regulatory goodwill, and demand from price-sensitive riders.</li>
@@ -130,12 +159,35 @@
 <p><strong>Q: Rain peak versus commute peak?</strong> Rain is forecastable hours ahead: pre-position incentives and communicate early; commute peaks are structural, needing base supply.</p>
 <p><strong>Q: Measure incrementality honestly?</strong> Zone/time holdouts and randomised incentive levels; report cost per incremental completed trip.</p>
 <p><strong>Q: Regulation caps surge?</strong> Incentives become the main supply lever; budget accordingly and document earnings transparency.</p>
+<h2 id="deep-dive-sensitivity-failure-drills-and-operating-plan">Deep dive — sensitivity, failure drills and operating plan</h2>
+<h3 id="the-incentive-rupee-has-to-buy-more-than-the-trip">The incentive rupee has to buy more than the trip</h3>
+<p>Evening peak: 30,000 requests an hour, 24,000 completed, target \(92\%\) completion needs about 3,600 extra trips or 3,000 driver-hours at \(1.2\) trips per driver-hour. At a blended ₹220 per incremental driver-hour the cost is ₹6.6 lakh per peak hour; trip contribution recovered is \(3{,}600 \times ₹70 =\) ₹2.52 lakh. Per incremental trip, incentive cost is \(220 / 1.2 \approx ₹183\) against ₹70 contribution — a ₹113 shortfall that rider-retention and surge-moderation value must fill. Vary the blended cost: at ₹150 per driver-hour, cost per trip falls to ₹125 (shortfall ₹55); at ₹300 — what happens if most quest payouts go to drivers who would have driven anyway — it rises to ₹250 (shortfall ₹180). Vary productivity: in congested zones at \(0.9\) trips per driver-hour, even ₹220 buys trips at ₹244 each.</p>
+<p>Break-even on trip contribution alone requires incentive cost per driver-hour of at most \(70 \times 1.2 = ₹84\), which no quest will achieve. The honest flip condition therefore includes the value \(v\) of avoiding a failed peak request (rider churn, future trips, lower surge):</p>
+<div class="math-display">\[\text{incentive/hour}^{*} = (70 + v) \times 1.2\]</div>
+<p>If a saved peak request is worth ₹80 in retention value, break-even is ₹180 per driver-hour — the ₹220 plan still loses, and the narrower top-10-zones version (1,200 hours, ₹2.64 lakh, 1,440 trips) or a cheaper quest design wins. If \(v\) is ₹120, break-even rises to ₹228 and the full plan clears. So the decision hinges on measuring \(v\) and true incrementality; if holdouts show cost per <em>incremental</em> driver-hour above roughly ₹230, stop scaling bonuses and fix base fares/earnings structure instead.</p>
+<h3 id="failure-drills">Failure drills</h3>
+<ul>
+<li><strong>Offline-before-peak scarcity manufacture.</strong> Drivers learn that going offline at 5:30 p.m. raises surge and quest generosity, so supply dips before every peak. Detection: online driver-hours in the 30 minutes pre-peak falling more than 8% versus matched days, while peak payouts rise. Mitigation: reward early online time (streaks starting pre-peak), publish quest terms a day ahead so they cannot be gamed by withholding, and never raise offers mid-peak in response to a dip.</li>
+<li><strong>Quest-chasing degrades trip quality.</strong> Drivers rush, decline long trips that threaten the 12-trip count, or accept then cancel. Detection: cancellation rate among quest-active drivers 2 points above non-quest drivers, or average trip distance for quest completions shrinking 15%. Rollback: count only trips above a distance/duration floor, weight long trips as 1.5 quest credits, and exclude driver-cancelled trips retroactively.</li>
+<li><strong>Zone boosts empty the neighbouring zone.</strong> The +₹40 heatmap pulls drivers from adjacent areas, whose ETA then collapses — whack-a-mole supply. Detection: completion rate in donor zones falling 4 points while boosted zones gain less than 6. Mitigation: cap boost eligibility by origin zone, smooth boosts over larger zone clusters, and judge the programme on citywide completion, not boosted-zone completion.</li>
+</ul>
+<h3 id="30-60-90">30-60-90</h3>
+<ul>
+<li><strong>Days 0–30.</strong> PM and Data build zone-hour gap forecasts and randomise incentive levels across matched zones; Eng lead ships quest progress and heatmap transparency in the driver app. Gate: incrementality measurable — holdout zones running with cost per incremental trip reported weekly.</li>
+<li><strong>Days 31–60.</strong> Ops runs quests/zone boosts in the worst ten zones for evening peak; Policy/Legal reviews surge-cap and earnings-transparency compliance; Design tests plain-language quest terms with driver panels. Gate: peak completion in treated zones up at least 6 points with cost per incremental driver-hour at or below ₹200.</li>
+<li><strong>Days 61–90.</strong> PM and Finance estimate rider-retention value \(v\) from failed-request cohorts and reprice quests; Eng adds anti-gaming audits (GPS plausibility, short-trip floors). Gate: scale citywide only if \((70+v) \times 1.2\) exceeds observed incentive cost per hour; otherwise keep the narrow-zone design and revisit base earnings.</li>
+</ul>
+<h3 id="sources">Sources</h3>
+<ul>
+<li><a href="https://www.uber.com/">Uber official site</a> — the platform whose peak supply incentives are being designed.</li>
+<li><a href="https://help.uber.com/">Uber Help</a> — official driver/rider help and policy pages.</li>
+</ul>
 <h2 id="scoring-rubric">Scoring rubric</h2>
 <p>Strong answers size the zone-hour gap, layer incentives by behaviour, anti-game the design, and measure cost per incremental trip with holdouts. Weak answers propose peak bonuses for everyone.</p>
 <h2 id="60-90-second-closing">60–90 second closing</h2>
 <p>"Peak incentives should buy specific driver-hours in specific zones, not subsidise the whole city. I would forecast the gap by zone and hour — hypothetically 3,000 extra driver-hours to lift evening completion from 80% toward 92% — then layer transparent quests for staying through peak, zone boosts for relocating, and capped guarantees for returning drivers, all with anti-gaming rules. The maths must be honest: incentive cost per incremental trip can exceed trip contribution, so justify spend with rider retention and surge moderation, target the worst zones first, and prove incrementality with zone holdouts. Design surge and incentives as one market-clearing system."</p></article><nav class='pager'><a href='0027-netflix-pricing-tiers-for-india.html'>&larr; Netflix pricing tiers for India</a><a class='next' href='0029-amazon-marketplace-seller-fee-redesign.html'>Amazon marketplace seller fee redesign &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#deep-dive-sensitivity-failure-drills-and-operating-plan'>Deep dive — sensitivity, failure drills and operating plan</a><a class='toc-3' href='#the-incentive-rupee-has-to-buy-more-than-the-trip'>The incentive rupee has to buy more than the trip</a><a class='toc-3' href='#failure-drills'>Failure drills</a><a class='toc-3' href='#30-60-90'>30-60-90</a><a class='toc-3' href='#sources'>Sources</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

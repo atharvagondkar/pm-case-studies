@@ -4,6 +4,9 @@
 <title>Retain Hotstar users after IPL season · PM Case Studies</title>
 <meta name="description" content="Product management case studies with detailed model solutions, alternates, follow-ups, traps and rubrics. Company numbers are hypothetical teaching data.">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
 </head><body data-prefix="">
 <header class="topbar">
@@ -77,7 +80,7 @@
 </ul></details></nav>
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
-<main><article><h1 id="retain-hotstar-users-after-ipl-season">Retain Hotstar users after IPL season</h1>
+<main><div id="progress"></div><nav class="crumbs"><a href="index.html">Home</a> &rsaquo; PM Cases &rsaquo; <span>Retain Hotstar users after IPL season</span></nav><div class='page-meta'>PM Cases · 1,761 words · ~9 min read</div><article><h1 id="retain-hotstar-users-after-ipl-season">Retain Hotstar users after IPL season</h1>
 <blockquote>All figures below are hypothetical teaching numbers, not internal data.</blockquote>
 <h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
 <p>Retain Hotstar users after the IPL season ends. Objective: convert seasonal cricket viewers into year-round subscribers by bridging them to other content and habits before the final, not after churn. Constraints: IPL drives huge acquisition with weak intent beyond cricket; content rights are expensive and fragmented; many users are on low-priced mobile plans with high price sensitivity. Success: post-IPL 90-day retained subscribers and non-cricket viewing hours, at sustainable content cost.</p>
@@ -100,7 +103,34 @@
 <p><strong>Content and calendar discipline.</strong> Map the twelve months after IPL before the season starts: other cricket, flagship premieres, regional releases, and weekly live moments, each assigned to the cohort it retains. Gaps longer than three weeks without a reason to open the app are churn invitations for seasonal users. Coordinate marketing spend to bridge moments rather than spreading it evenly. Review cohort retention after each bridge release and kill formats that retain only the already-loyal. The calendar, not any single show, is the retention product.</p>
 <p><strong>Pricing experiments.</strong> Test pause-versus-discount and annual-lock-in offers on matched IPL cohorts, reading 90-day retained revenue rather than immediate save rate. A discount that retains users who watch nothing merely delays churn to the next renewal. Segment price sensitivity by plan and city tier; mobile-plan users may need content value, premium users may need household value. Every retention rupee should be compared against reacquiring the same user next IPL, which is often the honest alternative.</p>
 <h2 id="diagram">Diagram</h2>
-<pre><code>[IPL cohort: 20M subs] -&gt; segment: cricket-only / general / price-led
+<figure class="diagram"><svg viewBox="0 0 860 330" role="img" aria-label="Diagram" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-arrowhead"/></marker></defs>
+<rect class="dg-node" x="14" y="14" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="38" text-anchor="middle">[IPL cohort: 20M subs]</text>
+<line class="dg-arrow" x1="406" y1="34" x2="454" y2="34" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="14" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="38" text-anchor="middle">segment: cricket-only / general / price-led</text>
+<line class="dg-arrow" x1="430" y1="58" x2="430" y2="92" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="98" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="122" text-anchor="middle">[Bridge before the final: premiere, next-season hook, habit content]</text>
+<line class="dg-arrow" x1="430" y1="142" x2="430" y2="176" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="182" width="240" height="50" rx="10"/>
+<text class="dg-text" x="134" y="203" text-anchor="middle">[Post-IPL calendar + pricing</text>
+<text class="dg-text" x="134" y="220" text-anchor="middle">ladder]</text>
+<line class="dg-arrow" x1="258" y1="207" x2="306" y2="207" marker-end="url(#ah)"/>
+<rect class="dg-node" x="310" y="187" width="240" height="40" rx="10"/>
+<text class="dg-text" x="430" y="212" text-anchor="middle">90-day retention 35%</text>
+<line class="dg-arrow" x1="554" y1="207" x2="602" y2="207" marker-end="url(#ah)"/>
+<rect class="dg-node" x="606" y="187" width="240" height="40" rx="10"/>
+<text class="dg-text" x="726" y="212" text-anchor="middle">45%</text>
+<line class="dg-arrow" x1="430" y1="236" x2="430" y2="270" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="276" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="300" text-anchor="middle">[Holdout-measured bridge promotion]</text>
+<line class="dg-arrow" x1="406" y1="296" x2="454" y2="296" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="276" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="300" text-anchor="middle">no blanket deep discount</text>
+</svg>
+<details class="diagram-src"><summary>Text version</summary><pre><code>[IPL cohort: 20M subs] -&gt; segment: cricket-only / general / price-led
       |
       v
 [Bridge before the final: premiere, next-season hook, habit content]
@@ -109,7 +139,7 @@
 [Post-IPL calendar + pricing ladder] -&gt; 90-day retention 35% -&gt; 45%
       |
       v
-[Holdout-measured bridge promotion] -&gt; no blanket deep discount</code></pre>
+[Holdout-measured bridge promotion] -&gt; no blanket deep discount</code></pre></details></figure>
 <h2 id="alternate-solutions">Alternate solutions</h2>
 <ul>
 <li><strong>Deep discounting post-IPL:</strong> wins short-term retention numbers; loses margin, trains users to wait for offers, and retains users who still watch nothing.</li>
@@ -130,12 +160,35 @@
 <p><strong>Q: Competitor wins next IPL rights?</strong> Retention becomes existential; entertainment/regional library and annual plans must carry the year — plan before rights auctions.</p>
 <p><strong>Q: Free ad tier cannibalising paid?</strong> Segment by price sensitivity; ad tier as churn fallback, with upgrade prompts tied to live sports.</p>
 <p><strong>Q: One leading indicator during IPL?</strong> Non-cricket viewing among IPL cohort by playoff week predicts post-season retention.</p>
+<h2 id="deep-dive-sensitivity-failure-drills-and-operating-plan">Deep dive — sensitivity, failure drills and operating plan</h2>
+<h3 id="what-the-bridge-has-to-earn">What the bridge has to earn</h3>
+<p>The headline case — 20M IPL subscribers, 90-day retention rising from \(35\%\) to \(45\%\), ₹149 monthly ARPU, a ₹40 crore bridge package — hides how much slack actually exists. Extra retained subscribers are \(20\text{M} \times \Delta r\), so each retention point is worth \(200{,}000 \times 149 \approx\) ₹2.98 crore per month. Test the two inputs an interviewer should distrust. First, the lift: at only \(+3\) points (38% retention) the bridge preserves 600,000 subscribers and ₹8.94 crore a month, repaying ₹40 crore in about 4.5 months; at \(+7\) points it preserves 1.4M and ₹20.86 crore monthly, repaying in under two months. Second, ARPU: if the retained mix skews to low-priced mobile plans at ₹99 rather than ₹149, the full \(+10\)-point lift yields \(2\text{M} \times 99 =\) ₹19.8 crore a month, while a ₹199 family-heavy mix yields ₹39.8 crore. Combining the pessimistic pair — \(+3\) points at ₹99 — gives just ₹5.94 crore monthly and a 6.7-month payback, still inside one IPL-to-IPL cycle but no longer obviously better than reacquiring those users next season.</p>
+<p>The flip condition, on a six-month payback rule, is:</p>
+<div class="math-display">\[\Delta r^{*} = \frac{40\ \text{crore}}{20\text{M} \times 149 \times 6} \approx 2.24\ \text{retention points}\]</div>
+<p>Below roughly \(+2.2\) points of <em>incremental</em> retention (38% would clear it; 36.5% would not), or below about \(+3.4\) points if ARPU is really ₹99, the flagship-premiere spend loses to pause-plus-early-bird lock-in and next-season reacquisition. That is why the holdout on bridge promotion matters more than the premiere itself: without it, a 45% observed retention could be 43% who would have stayed anyway.</p>
+<h3 id="pre-mortem-three-ways-this-quietly-fails">Pre-mortem: three ways this quietly fails</h3>
+<ol>
+<li><strong>The bridge preaches to the converted.</strong> Cricket-plus-entertainment users binge the premiere; cricket-only fans never open it. Detection: non-cricket hours among the cricket-only segment by playoff week, and holdout-vs-exposed retention gap under 1 point at day 30 post-final. Rollback: stop paid promotion of the flagship to that segment, redirect spend to other-cricket rights clips, documentaries and the pause offer, and renegotiate the next premiere as a smaller regional slate.</li>
+<li><strong>Pause becomes a waiting room nobody exits.</strong> Users pause, forget, and next IPL they join whichever platform holds rights cheapest. Detection: paused-user reactivation below 25% in the fortnight before the next season, or pause take-up above 40% of cricket-only churners with near-zero interim opens. Mitigation: quarterly free live moments for paused accounts, early-bird price expiry reminders, and a hard cap — if reactivation misses, drop pause and push annual lock-in instead.</li>
+<li><strong>Regional bridge, metro execution.</strong> Tamil/Telugu/Bengali dubbing ships late or badly, so Tier-2 retention collapses while metro numbers look fine. Detection: 90-day retention gap between Hindi/English and regional-language cohorts widening beyond 6 points. Mitigation: delay that language's premiere marketing until dub quality passes review, and commission regional originals rather than dubbed leftovers.</li>
+</ol>
+<h3 id="30-60-90-anchored-to-the-final">30-60-90, anchored to the final</h3>
+<ul>
+<li><strong>Days 0–30 (playoffs to final).</strong> PM owns cohort definitions and the promotion holdout; Data ships segment-level non-cricket-hours dashboards; Content locks the post-final premiere and regional dub QC. Gate: at least 20% of the IPL cohort has a non-cricket title in its watchlist before the final.</li>
+<li><strong>Days 31–60.</strong> Eng lead ships pause/resume billing and watchlist notifications; Design tests pause-vs-discount save flows; Marketing runs premiere promotion only to exposed cells. Gate: day-30 retention gap between exposed and holdout of at least 1.5 points, with downgrade-to-free under 8%.</li>
+<li><strong>Days 61–90.</strong> PM and Finance read 90-day retained revenue per segment against the \(+2.2\)-point break-even; Ops staffs win-back timed to the next cricket property. Gate: cost per incrementally retained subscriber below six months of ARPU (₹894 at ₹149), else the next bridge budget is halved and moved to rights/pause.</li>
+</ul>
+<h3 id="sources">Sources</h3>
+<ul>
+<li><a href="https://www.iplt20.com/">Indian Premier League official site</a> — the tournament whose season creates the retention cliff.</li>
+<li><a href="https://www.bcci.tv/">Board of Control for Cricket in India</a> — governing body for the domestic/international cricket that could anchor the off-season bridge.</li>
+</ul>
 <h2 id="scoring-rubric">Scoring rubric</h2>
 <p>Strong answers segment cohorts, bridge before the final, use pause/pricing intelligently, and quantify retained-subscriber value versus content cost. Weak answers propose post-season discounts.</p>
 <h2 id="60-90-second-closing">60–90 second closing</h2>
 <p>"IPL retention is won during the season, not after the final. I would segment cricket-only fans, cricket-plus-entertainment viewers, and family accounts, then bridge each group before attention leaves: other cricket and documentaries, a flagship premiere the week after the final promoted during playoffs, regional content, and personalised watchlists. Cricket-only users get a pause option with next-season lock-in instead of a hard cancel. Hypothetically, lifting 90-day retention from 35% to 45% on 20M IPL subscribers preserves 2M subscribers and about ₹30 crore monthly revenue. Measure cohort retention and non-cricket hours, and never let total subscriber counts hide cohort churn."</p></article><nav class='pager'><a href='0022-grow-airbnb-host-supply-in-a-new-city.html'>&larr; Grow Airbnb host supply in a new city</a><a class='next' href='0024-activate-new-graduates-on-linkedin.html'>Activate new graduates on LinkedIn &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#deep-dive-sensitivity-failure-drills-and-operating-plan'>Deep dive — sensitivity, failure drills and operating plan</a><a class='toc-3' href='#what-the-bridge-has-to-earn'>What the bridge has to earn</a><a class='toc-3' href='#pre-mortem-three-ways-this-quietly-fails'>Pre-mortem: three ways this quietly fails</a><a class='toc-3' href='#30-60-90-anchored-to-the-final'>30-60-90, anchored to the final</a><a class='toc-3' href='#sources'>Sources</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

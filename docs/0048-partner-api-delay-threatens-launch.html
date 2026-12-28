@@ -4,6 +4,9 @@
 <title>Partner API delay threatens launch · PM Case Studies</title>
 <meta name="description" content="Product management case studies with detailed model solutions, alternates, follow-ups, traps and rubrics. Company numbers are hypothetical teaching data.">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
 </head><body data-prefix="">
 <header class="topbar">
@@ -77,7 +80,7 @@
 </ul></details></nav>
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
-<main><article><h1 id="partner-api-delay-threatens-launch">Partner API delay threatens launch</h1>
+<main><div id="progress"></div><nav class="crumbs"><a href="index.html">Home</a> &rsaquo; PM Cases &rsaquo; <span>Partner API delay threatens launch</span></nav><div class='page-meta'>PM Cases · 1,803 words · ~9 min read</div><article><h1 id="partner-api-delay-threatens-launch">Partner API delay threatens launch</h1>
 <blockquote>All figures below are hypothetical teaching data, invented for this case.</blockquote>
 <h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
 <p>Your launch — instant insurance quotes inside a banking app — depends on a partner insurer's API. Six weeks before launch, the partner says their API slips by 10 weeks. Marketing has announced the date; the bank partner expects launch. Decide the response. Objective: launch something real on the announced date without misleading users or breaching compliance. Constraints: insurance quotes must be accurate and auditable; no selling without partner underwriting; contract has delay penalties but they do not fix the launch.</p>
@@ -104,7 +107,33 @@
 <h2 id="recommendation">Recommendation</h2>
 <p>Launch on date with file-based fulfilment and honest messaging (Option B), convert penalties into credits and a hard date, and build the shim as a permanent fallback. Recover ~₹27M of ₹48M at risk and keep the bank's trust.</p>
 <h2 id="diagram">Diagram</h2>
-<pre><code>[Partner API slips 10 weeks] launch date + bank trust at stake
+<figure class="diagram"><svg viewBox="0 0 860 572" role="img" aria-label="Diagram" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-arrowhead"/></marker></defs>
+<rect class="dg-node" x="14" y="14" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="38" text-anchor="middle">[Partner API slips 10 weeks] launch date + bank trust at stake</text>
+<line class="dg-arrow" x1="430" y1="58" x2="430" y2="92" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="98" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="122" text-anchor="middle">A delay: -Rs48M deferred (reject)</text>
+<line class="dg-arrow" x1="430" y1="142" x2="430" y2="176" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="182" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="206" text-anchor="middle">B file-based fulfilment: 4-hr quotes, ~55% capture (ship)</text>
+<line class="dg-arrow" x1="430" y1="226" x2="430" y2="260" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="266" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="290" text-anchor="middle">C sandbox in prod: compliance fail (reject)</text>
+<line class="dg-arrow" x1="430" y1="310" x2="430" y2="344" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="350" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="374" text-anchor="middle">D switch insurer: +4 wks, commission -22% (parallel track)</text>
+<line class="dg-arrow" x1="430" y1="394" x2="430" y2="428" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="434" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="458" text-anchor="middle">[Build secure file shim in 3 weeks] + honest 'quotes in hours' marketing</text>
+<line class="dg-arrow" x1="430" y1="478" x2="430" y2="512" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="518" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="542" text-anchor="middle">[API launch gate when partner ready]</text>
+<line class="dg-arrow" x1="406" y1="538" x2="454" y2="538" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="518" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="542" text-anchor="middle">recover ~Rs27M of Rs48M</text>
+</svg>
+<details class="diagram-src"><summary>Text version</summary><pre><code>[Partner API slips 10 weeks] launch date + bank trust at stake
       |
       +-- A delay: -Rs48M deferred (reject)
       +-- B file-based fulfilment: 4-hr quotes, ~55% capture (ship)
@@ -115,7 +144,7 @@
 [Build secure file shim in 3 weeks] + honest 'quotes in hours' marketing
       |
       v
-[API launch gate when partner ready] -&gt; recover ~Rs27M of Rs48M</code></pre>
+[API launch gate when partner ready] -&gt; recover ~Rs27M of Rs48M</code></pre></details></figure>
 <h2 id="two-alternates-and-when-each-wins">Two alternates, and when each wins</h2>
 <div class='table-wrap'><table><thead><tr><th>Option</th><th>Maths</th><th>Wins when</th></tr></thead><tbody>
 <tr><td>Delay launch (A)</td><td>−₹48M deferred, zero ops complexity</td><td>Product is unusable without real-time (e.g. payments); here 4-hour quotes still serve the need</td></tr>
@@ -135,12 +164,26 @@
 <p><strong>Bank partner demands instant quotes as promised.</strong> Show conversion maths: 4-hour honest quotes capture ₹10.8M/month vs delay zero; offer co-branded communication explaining the phased rollout. Credibility comes from early honesty.</p>
 <p><strong>Ops errors in file handling misquote a customer.</strong> Quotes carry validity and partner confirmation step before payment; no policy issues on an unconfirmed quote. Error budget: &lt;0.5% applications needing manual fix, monitored daily.</p>
 <p><strong>Why not build our own quote engine from partner rate tables?</strong> Rate tables change and underwriting rules are the partner's liability; stale-table quotes create mis-selling exposure. Revisit only with contractual rate-table guarantees.</p>
+<h2 id="deep-dive-sensitivity-failure-drills-and-operating-plan">Deep dive — sensitivity, failure drills and operating plan</h2>
+<p>Option B's case depends on one behavioural number: conversion when the quote takes four hours instead of arriving instantly. The plan assumes \(5\%\) against \(9\%\) instant, on 120k quote starts a month at ₹1,800 commission. Stress it both ways. If four hours feels like abandonment and conversion falls to \(3\%\), policies are \(120{,}000 \times 0.03 = 3{,}600\) a month and revenue is \(3{,}600 \times ₹1{,}800 = ₹6.48\text{M}\) a month. If the bank's in-app tracker and WhatsApp delivery keep intent warm and conversion reaches \(7\%\), policies are 8,400 and revenue is ₹15.12M a month, close to the ₹19.4M full-launch figure. The real contest is B against switching insurer (Option D): D starts four weeks late, then earns \(10{,}800 \times ₹1{,}400 = ₹15.12\text{M}\) a month, so over the ten-week window it operates about 1.5 months and collects roughly ₹22.7M, while B collects for 2.5 months minus ₹0.9M monthly ops cost. Setting them equal, with \(c\) as B's conversion rate:</p>
+<div class="math-display">\[2.5 \times (120{,}000 \times c \times ₹1{,}800 - ₹0.9\text{M}) = ₹22.7\text{M} \;\Rightarrow\; c \approx 4.6\%\]</div>
+<p><strong>Break-even: if file-based conversion falls below about 4.6%, switching to the second insurer wins within the delay window; above it, launching on files wins.</strong> The assumed \(5\%\) sits uncomfortably close to that line, which argues for measuring conversion in the first two weeks and keeping D warm. Turnaround is the lever: if the partner's file SLA slips from four to eight hours and conversion drops to a hypothetical \(3.5\%\), revenue falls to ₹7.56M a month and D should trigger immediately.</p>
+<h3 id="pre-mortem">Pre-mortem</h3>
+<p>Failure one: files arrive but error codes are ambiguous, so 8% of applications stall silently and users see "processing" for days. Detection: applications older than eight hours without a quote above \(2\%\) of daily volume, or manual-fix rate above the \(0.5\%\) error budget. Mitigation: daily reconciliation file becomes hourly, ops console escalates by age, and affected users get a proactive status message with a named callback. Failure two: quote validity expires before users act, because a four-hour quote plus a day of deliberation outlives the partner's rate window. Detection: expired-quote rate above \(15\%\) of quotes issued. Fix: negotiate a 72-hour validity window in the contract amendment and add one-tap re-quote. Failure three: the bank's front-line staff, briefed on "instant," keep promising instant quotes. Detection: complaint tags mentioning "instant" above 100 a week, or mystery-shopping failures. Rollback step: joint communication reset with the bank, updated scripts, and launch messaging pulled from any channel still saying instant.</p>
+<h3 id="30-60-90">30-60-90</h3>
+<p><strong>Days 0–30 (PM, Eng lead, Legal):</strong> signed file-transfer SLA with error-code dictionary, shim built with idempotency keys and status states, honest "quotes in hours" marketing approved by compliance. Gate: end-to-end test files reconcile at \(100\%\) for five consecutive days. <strong>Days 31–60 (Ops, Data, PM):</strong> launch, six-FTE exception desk, daily conversion and turnaround reporting against the \(4.6\%\) break-even. Gate: conversion at or above \(5\%\) and 95th-percentile turnaround under four hours, else trigger insurer D. <strong>Days 61–90 (Eng lead, PM):</strong> partner API shadow-mode comparison on live inputs, cutover only at \(\geq 99.5\%\) quote match; shim retained as fallback. Gate: two weeks of shadow parity and a rehearsed fallback drill.</p>
+<p>Quote-start volume is the quieter sensitivity. The 120k monthly starts assume the bank promotes the launch inside its app as planned; if placement slips and starts fall to 80k, Option B at \(5\%\) conversion yields \(80{,}000 \times 0.05 \times ₹1{,}800 = ₹7.2\text{M}\) a month, and the break-even against switching rises because ops cost is fixed while revenue scales down. That makes bank placement — banner position, push permission, branch referral — a contractual deliverable to confirm this week, not a marketing detail to discover after launch.</p>
+<h3 id="sources">Sources</h3>
+<ul>
+<li><a href="https://irdai.gov.in/">IRDAI — Insurance Regulatory and Development Authority of India, official regulator site</a></li>
+<li><a href="https://www.rbi.org.in/">Reserve Bank of India — official site of the banking regulator</a></li>
+</ul>
 <h2 id="rubric">Rubric</h2>
 <p>Options costed incl. delay cost 30 · shim design with honesty/compliance 30 · partner management 20 · alternates 20.</p>
 <h2 id="closing-60-90-seconds">Closing (60–90 seconds)</h2>
 <p>"Delaying costs about ₹48M in deferred revenue and the bank's confidence. The partner can still underwrite via secure files with a four-hour turnaround, so we launch on the announced date with honest 'quotes in hours' messaging, capture roughly ₹27M of the at-risk revenue, and staff a small ops team for exceptions. What we will not do is run their sandbox API in production and call it instant. The file shim stays as a permanent fallback, penalties become service credits with a hard API date, and we start dual-supplier work from live volume instead of desperation."</p></article><nav class='pager'><a href='0047-feature-flag-experiment-harmed-users-rollback-decision.html'>&larr; Feature flag experiment harmed users: rollback decision</a><a class='next' href='0049-migrate-banking-users-to-a-new-app.html'>Migrate banking users to a new app &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions-and-assumed-answers'>Clarifying questions — and assumed answers</a><a class='toc-2' href='#exhibit-1-options-costed-hypothetical'>Exhibit 1: options costed (hypothetical)</a><a class='toc-2' href='#step-by-step-plan'>Step-by-step plan</a><a class='toc-2' href='#recommendation'>Recommendation</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#two-alternates-and-when-each-wins'>Two alternates, and when each wins</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-ups-with-answers'>Follow-ups, with answers</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#closing-60-90-seconds'>Closing (60–90 seconds)</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions-and-assumed-answers'>Clarifying questions — and assumed answers</a><a class='toc-2' href='#exhibit-1-options-costed-hypothetical'>Exhibit 1: options costed (hypothetical)</a><a class='toc-2' href='#step-by-step-plan'>Step-by-step plan</a><a class='toc-2' href='#recommendation'>Recommendation</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#two-alternates-and-when-each-wins'>Two alternates, and when each wins</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-ups-with-answers'>Follow-ups, with answers</a><a class='toc-2' href='#deep-dive-sensitivity-failure-drills-and-operating-plan'>Deep dive — sensitivity, failure drills and operating plan</a><a class='toc-3' href='#pre-mortem'>Pre-mortem</a><a class='toc-3' href='#30-60-90'>30-60-90</a><a class='toc-3' href='#sources'>Sources</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#closing-60-90-seconds'>Closing (60–90 seconds)</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

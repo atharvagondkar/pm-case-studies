@@ -91,6 +91,35 @@ At 10x GMV the cap must be indexed: a fixed $20 threshold erodes with inflation,
 
 **Why not cut FBA fees instead?** FBA fees track real pick/ship costs; cutting them below cost invites adverse selection of bulky low-value items. Referral is the margin lever.
 
+## Deep dive — sensitivity, failure drills and operating plan
+
+### The package stands on one growth assumption
+
+Revised package: 12% low-price referral cap, placement waiver for sub-\$500k sellers, +0.5 points over \$200 in electronics/appliances, new-seller ramp — net about +\$3M in year one, inside the $-1\%$ fee-revenue guardrail, with roughly \$478M extra GMV. Decompose the fragility. The single largest benefit is low-price GMV growing $12\%$ on the \$2.0B base, worth $+\$240\text{M} \times 12\% \approx +\$26\text{M}$ at the capped rate (the case's figure). Vary that growth: at $6\%$, benefit halves to about +\$13M and package net falls to roughly $-\$10\text{M}$; at $20\%$, benefit rises to about +\$43M and net reaches roughly +\$20M. Vary the cost side instead: if low-price GMV is really \$2.6B not \$2.0B, the 3-point cap concession (15% to 12%) costs $0.03 \times 2.6\text{B} = \$78\text{M}$ rather than \$60M, an extra \$18M that alone pushes net to about $-\$15\text{M}$.
+
+Break-even low-price GMV growth, holding everything else at case values, is:
+
+$$g^{*} \approx 12\% \times \frac{26 - 3}{26} \approx 10.6\%$$
+
+Below roughly $10.6\%$ low-price GMV growth, the package breaches the year-one guardrail and the recommendation flips: narrow the cap to items under \$15, or delay the placement waiver, until selection response is proven. Note what does *not* flip it: long-tail churn improving only to 25% instead of 22% costs roughly half the \$13M retention benefit (about \$6–7M) — material, but the growth assumption is still the swing factor, which is why the sunset clause keys on SKU/GMV response rather than churn alone.
+
+### Failure drills
+
+- **Price bunching and bundle-splitting under \$20.** Sellers split bundles or reprice \$22 items to \$19.99 to capture the cap, so fee revenue falls with no new selection. Detection: share of units priced \$19–20 rising more than 3 points, or average low-price item price falling while SKU count is flat. Mitigation: cap applies per unit with anti-splitting rules on multipacks, and the month-12 sunset triggers early if bunching, not selection, explains the GMV mix shift.
+- **Sellers pocket the cap; buyer prices and selection do not move.** The concession becomes margin for incumbents, including large sellers' low-price lines. Detection: low-price SKU growth under 4% after two quarters (the case's own kill line) or buyer prices on capped items unchanged while seller margins rise. Rollback: sunset the cap as pre-announced, keeping only the placement waiver and new-seller ramp, which target the churn mechanism more directly.
+- **The +0.5-point offset provokes the wrong exit.** Electronics/appliance sellers over \$200 shift hero SKUs to a rival or their own DTC channel, and the offset base shrinks. Detection: GMV in the taxed slice falling 5% versus matched untaxed categories, or listing deletions among top-100 sellers in those categories. Mitigation: cap the offset at one year with a published review, and exempt sellers who commit to assortment/price-parity terms.
+
+### 30-60-90 (inside the 90-day notice window)
+
+- **Days 0–30.** PM publishes the per-SKU fee simulator and segment impact statements; Data builds matched seller cohorts and a holdout category; Legal confirms 90-day notice language. Gate: simulator accuracy spot-checked against real fee statements for 500 SKUs with zero material errors.
+- **Days 31–60.** Eng lead implements item-based cap, seller-size-gated placement waiver and new-seller ramp in shadow billing; Seller Ops briefs long-tail and electronics sellers separately. Gate: shadow invoices reconcile to current billing within 0.1% before any seller sees new rates.
+- **Days 61–90.** PM reads early selection signals (new low-price listings, bunching share) and churn intent from exit surveys; Finance tracks fee revenue per order against the $-1\%$ guardrail. Gate: go-live only if bunching indicators are flat and projected net stays inside guardrail at $8\%$ growth, not just the $12\%$ case.
+
+### Sources
+
+- [Sell on Amazon — selling fees overview](https://sell.amazon.com/blog/ask/fees-selling-on-amazon) — Amazon's own explanation of referral and fulfilment fees.
+- [Sell on Amazon — how to sell online](https://sell.amazon.com/sell-online) — official seller programme and cost guidance.
+
 ## Rubric
 
 Exhibit segmentation and fee-stack maths 25 · quantified package with offsets inside the guardrail 30 · alternates with win conditions 15 · gaming/scaling risks 15 · metrics, sunset and communication 15.

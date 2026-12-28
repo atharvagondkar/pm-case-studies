@@ -93,6 +93,25 @@ The portfolio method scales to annual planning if EV estimates are tracked again
 
 **How do you stop EV inflation next quarter?** Publish last quarter's estimates vs actuals; teams with inflated estimates get a haircut factor. Calibration is a culture, enforced by memory.
 
+## Deep dive — sensitivity, failure drills and operating plan
+
+An EV table is only as honest as its probabilities, so find the values at which the ranking breaks. Merchant credit is the portfolio's big swing: ₹180M at 60% over 45 engineer-weeks, EV per week ₹2.40M. If pilot delinquency doubles and success probability falls to 35%, EV drops to $180 \times 0.35 = 63$ million and EV per week to ₹1.40M — below bill-pay (₹1.79M), performance (₹1.75M) and even referral (₹1.50M). Portfolio EV falls by ₹45M to about ₹246M, and the correct response is not to cancel lending outright but to shrink it to a validation tranche and fund performance with the freed weeks. The precise flip point against the performance bet: merchant credit matches ₹1.75M per week when $180p / 45 = 1.75$, i.e. $p \approx 44\%$. Below roughly 44% confidence, performance work outranks expanding credit.
+
+Checkout retries are more robust. Halve the assumed gain — success rate up 1 point instead of 2, contribution ₹47.5M at 80% — and EV is ₹38M, still ₹1.90M per week, ahead of everything except merchant credit at base case. The card bet is the mirror image: it enters the portfolio only if a partner term sheet lifts success probability from 40% toward 60%, making EV $220 \times 0.6 = 132$ million and EV per week about ₹1.89M. Even then its 70 weeks displace roughly three funded bets, so the comparison is portfolio against portfolio, not rank against rank. Capacity itself is a sensitivity: if BAU and on-call consume 30% rather than 20%, usable capacity falls from 156 to about 137 engineer-weeks, and the funded set (153 weeks) no longer fits — referral and part of bill-pay are the pre-agreed cuts, in that order, before touching KYC or the fraud dependency.
+
+$$ \text{EV per eng-week} = \frac{\text{contribution if it works} \times p(\text{success})}{\text{eng-weeks}}, \qquad p^{*}_{\text{merchant credit}} = \frac{1.75 \times 45}{180} \approx 44\% $$
+
+**Pre-mortem.** (1) *Fraud dependency slips:* the fraud model upgrade misses its underwriting-signal milestone by week 6, leaving merchant credit building on stale features; detection is signal-quality metrics on pilot merchants, mitigation is descoping credit v2 to existing-score segments rather than launching blind. (2) *KYC scope expands:* the regulator adds reporting fields mid-quarter, eating the 3-week buffer and then referral's 15 weeks; the cut order is decided now precisely so this is an execution step, not a negotiation. (3) *Checkout retry double-charges:* retry logic creates duplicate debits, success rate rises while complaints and refunds spike; trigger is duplicate-transaction rate above 0.05% of retries, response is immediate flag-off of aggressive retries and idempotency-key audit before re-enable.
+
+**30-60-90.** Days 0–30 (PM + Squad leads): publish the EV table with probability sources, start KYC and fraud in Squad A, checkout retries in Squad B; gate is retry success-rate movement visible by week 3. Days 31–60 (Data + Lending PM): merchant-credit pilot readout on 2,000 merchants — approval-to-disbursal and 90-day delinquency against the 44% flip threshold; bill-pay expansion ships. Days 61–90 (PM + Compliance + Finance): KYC evidence pack for the regulator, referral launch, calibration review comparing estimates with outcomes; gates are KYC deadline met with buffer intact, portfolio EV re-forecast published, and card/remittance discovery spikes reporting the evidence that would revive them next quarter.
+
+The small bets deserve the same scrutiny as the headline ones. Referral at 50% success is the portfolio's designated cut, yet if referral mechanics prove stronger — say 70% probability — its EV per week rises to about ₹2.10M, matching the fraud upgrade, and it should be protected ahead of bill-pay instead. Publishing the cut order alongside the probabilities makes that revision a data update rather than a political reversal, which is the cultural point of the whole exercise.
+
+### Sources
+
+- [Reserve Bank of India — official site](https://www.rbi.org.in/)
+- [SEBI — Securities and Exchange Board of India](https://www.sebi.gov.in/)
+
 ## Rubric
 
 Capacity maths 15 · EV ranking with dependencies 35 · portfolio construction and squad allocation 25 · alternates and deferral logic 15 · calibration/risks 10.

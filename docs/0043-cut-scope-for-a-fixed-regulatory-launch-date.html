@@ -4,6 +4,9 @@
 <title>Cut scope for a fixed regulatory launch date · PM Case Studies</title>
 <meta name="description" content="Product management case studies with detailed model solutions, alternates, follow-ups, traps and rubrics. Company numbers are hypothetical teaching data.">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
 </head><body data-prefix="">
 <header class="topbar">
@@ -77,7 +80,7 @@
 </ul></details></nav>
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
-<main><article><h1 id="cut-scope-for-a-fixed-regulatory-launch-date">Cut scope for a fixed regulatory launch date</h1>
+<main><div id="progress"></div><nav class="crumbs"><a href="index.html">Home</a> &rsaquo; PM Cases &rsaquo; <span>Cut scope for a fixed regulatory launch date</span></nav><div class='page-meta'>PM Cases · 1,749 words · ~9 min read</div><article><h1 id="cut-scope-for-a-fixed-regulatory-launch-date">Cut scope for a fixed regulatory launch date</h1>
 <blockquote>All figures below are hypothetical teaching data, invented for this case.</blockquote>
 <h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
 <p>A regulator mandates new consent, reporting and data-retention behaviour for your fintech app in 10 weeks. The full spec as written needs 16 weeks. The date cannot move. Cut scope and still launch compliantly. Objective: pass regulatory inspection on day one, keep core user journeys working, defer everything deferrable with a dated plan. Constraints: penalties for non-compliance include fines and onboarding freeze; 2 squads available; legacy reporting system is fragile.</p>
@@ -107,7 +110,33 @@
 <h2 id="recommendation">Recommendation</h2>
 <p>Launch the compliant core: hard requirements, batch reporting, partial backfill and languages with filed plans, manual compliance operations for one quarter. Communicate deferrals to stakeholders as a dated phase-2, and to the regulator proactively — regulators reward filed plans and punish surprises.</p>
 <h2 id="diagram">Diagram</h2>
-<pre><code>[Capacity 75 eng-weeks] vs [full spec 138]  deadline fixed by regulation
+<figure class="diagram"><svg viewBox="0 0 860 488" role="img" aria-label="Diagram" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-arrowhead"/></marker></defs>
+<rect class="dg-node" x="14" y="14" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="38" text-anchor="middle">[Capacity 75 eng-weeks] vs [full spec 138] deadline fixed by regulation</text>
+<line class="dg-arrow" x1="430" y1="58" x2="430" y2="92" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="98" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="122" text-anchor="middle">Keep: hard requirements (56) with batch reporting swap (-16)</text>
+<line class="dg-arrow" x1="430" y1="142" x2="430" y2="176" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="182" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="206" text-anchor="middle">Partial: 2-yr backfill + 2 languages (11)</text>
+<line class="dg-arrow" x1="430" y1="226" x2="430" y2="260" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="266" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="290" text-anchor="middle">Cut/defer dated: console, dashboard, redesign, partner sync</text>
+<line class="dg-arrow" x1="430" y1="310" x2="430" y2="344" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="350" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="374" text-anchor="middle">[Total kept 51 eng-weeks]</text>
+<line class="dg-arrow" x1="406" y1="370" x2="454" y2="370" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="350" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="374" text-anchor="middle">24-week buffer for inspector questions</text>
+<line class="dg-arrow" x1="430" y1="394" x2="430" y2="428" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="434" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="458" text-anchor="middle">[Legal confirms batch = timely reporting]</text>
+<line class="dg-arrow" x1="406" y1="454" x2="454" y2="454" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="434" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="458" text-anchor="middle">launch compliant, plain</text>
+</svg>
+<details class="diagram-src"><summary>Text version</summary><pre><code>[Capacity 75 eng-weeks] vs [full spec 138]  deadline fixed by regulation
       |
       +-- Keep: hard requirements (56) with batch reporting swap (-16)
       +-- Partial: 2-yr backfill + 2 languages (11)
@@ -117,7 +146,7 @@
 [Total kept 51 eng-weeks] -&gt; 24-week buffer for inspector questions
       |
       v
-[Legal confirms batch = timely reporting] -&gt; launch compliant, plain</code></pre>
+[Legal confirms batch = timely reporting] -&gt; launch compliant, plain</code></pre></details></figure>
 <h2 id="two-alternates-and-when-each-wins">Two alternates, and when each wins</h2>
 <div class='table-wrap'><table><thead><tr><th>Option</th><th>Maths</th><th>Wins when</th></tr></thead><tbody>
 <tr><td>Ask for extension/waiver, build full spec</td><td>16 wks vs 10; waiver odds assumed 30%, freeze risk if refused late</td><td>Regulation is new, industry-wide unreadiness is documented, peers also filing</td></tr>
@@ -137,12 +166,23 @@
 <p><strong>Compliance team refuses manual operations.</strong> Price the alternative: admin console 14 wks means cutting backfill/languages and filing a weaker plan. Show the trade; usually manual-for-a-quarter wins.</p>
 <p><strong>Inspector asks for the dashboard you cut.</strong> Show the filed phase-2 plan and accurate batch reports. Inspectors test outcomes and honesty, not UI polish.</p>
 <p><strong>What if buffer is consumed by week 6?</strong> Pre-agreed cut order: languages to 1 (with support workaround), backfill to 1 year. Decide now, not under pressure.</p>
+<h2 id="deep-dive-sensitivity-failure-drills-and-operating-plan">Deep dive — sensitivity, failure drills and operating plan</h2>
+<p>Capacity is the first sensitivity, because 75 engineer-weeks assumes 75% usable time from two squads over ten weeks. If BAU, reviews and incident load push usable time to 65%, capacity is \(2 \times 10 \times 5 \times 0.65 = 65\) engineer-weeks — still above the 51-week kept scope, but the buffer shrinks from 24 to 14 weeks. At 55% usable, capacity is 55 weeks and buffer is 4 weeks, which is no buffer at all once inspectors start asking questions. Break-even usable fraction is \(51 / 100 = 51\%\): below that, even the cut plan does not fit and the pre-agreed cuts (one language, one-year backfill) must fire immediately rather than in week 6.</p>
+<p>The second sensitivity is legal interpretation, and it is binary rather than gradual. The plan's largest saving is re-reading reporting as accurate daily batch files (4 weeks) instead of a real-time API (20 weeks). If legal or the regulator rejects that reading, kept scope rises by 16 weeks to 67 — feasible within 75, but buffer falls to 8 weeks and the partials become the shock absorber. If batch is rejected <em>and</em> phased backfill or languages are refused, scope climbs toward \(67 + 11 + 6 = 84\) weeks against 75 available, and the recommendation flips: filing for a waiver or phased-compliance extension becomes rational despite assumed 30% odds, because the alternative is certain non-compliance on a hard requirement. Note the asymmetry in penalty maths: an onboarding freeze risks \(40{,}000 \times 450 = 18\) million rupees of contribution a month plus fine exposure around ₹50M, while every gold-plated item deferred costs only manual effort — about 0.25 FTE for the admin console's absence. When the downside ratio is that skewed, buffer is not slack; it is insurance bought cheaply.</p>
+<div class="math-display">\[\text{Kept scope} = 56 - 16_{\text{batch swap}} + 11_{\text{partials}} = 51 \text{ eng-weeks}, \qquad \text{break-even usable fraction} = \frac{51}{2 \times 10 \times 5} = 51\%\]</div>
+<p><strong>Failure drills.</strong> (1) <em>Batch report silently wrong:</em> a daily file passes format checks but under-reports consent revocations; detection is reconciliation totals against the consent audit trail with dual-control sign-off, trigger is any mismatch above 0.1% of records, response is same-day corrected resubmission with a proactive note to the regulator — discovered-by-us beats discovered-by-inspector. (2) <em>Manual compliance queue drowns:</em> compliance team's manual queries exceed 4 hours a day sustained, double the assumed 2, and audit evidence starts lagging; mitigation is pulling the admin console's read-only subset forward from phase 2 using buffer weeks, explicitly trading against backfill pace. (3) <em>Consent screens break a core journey:</em> revocation flow defects lock users out of payments or onboarding conversion drops more than 2 points after launch; feature-flag the new screens by cohort, keep the plain functional fallback ready, and treat journey metrics as compliance-adjacent, since a broken revocation path is itself a violation.</p>
+<p><strong>30-60-90.</strong> Days 0–30 (PM + Legal + Eng lead): written hard-versus-gold-plated classification signed by Legal, batch-reporting interpretation confirmed in writing, consent capture and audit trail building; gate is no item entering the plan without a named regulatory clause or an explicit deferral date. Days 31–60 (Both squads + Compliance Ops): revocation flow, retention/deletion jobs, breach-notification workflow, two-language consent, manual operations runbook with dual controls; gates are end-to-end evidence pack drafted and manual error rate in rehearsal under 0.1%. Days 61–90 (PM + Legal + Security): inspection dry-run, penetration test fixes, filed phase-2 plan for backfill, languages, console and partner sync with ring-fenced squad for the following quarter; gate is a dry-run with zero hard-requirement findings, or buffer weeks spent fixing findings before the fixed date arrives.</p>
+<h3 id="sources">Sources</h3>
+<ul>
+<li><a href="https://www.meity.gov.in/">Ministry of Electronics and Information Technology, Government of India</a></li>
+<li><a href="https://www.rbi.org.in/">Reserve Bank of India — official site</a></li>
+</ul>
 <h2 id="rubric">Rubric</h2>
 <p>Hard vs gold-plated classification 30 · capacity maths and re-read saving 25 · manual-workaround costing 15 · buffer/evidence planning 20 · alternates 10.</p>
 <h2 id="closing-60-90-seconds">Closing (60–90 seconds)</h2>
 <p>"The spec needs 138 engineer-weeks and we have 75, so the question is what the regulation actually demands. Eleven items are hard requirements; six are our own gold-plating, and the reporting API turns out to be a mechanism choice — accurate daily batch files satisfy the rule and save 16 weeks. I would launch the compliant core with partial backfill and languages under a filed plan, run compliance operations manually for one quarter, and keep 24 weeks of buffer for the inspection dry-run. An onboarding freeze puts ₹18M a month at risk; a plain consent screen puts nothing at risk."</p></article><nav class='pager'><a href='0042-enterprise-asks-vs-smb-roadmap.html'>&larr; Enterprise asks vs SMB roadmap</a><a class='next' href='0044-build-vs-buy-recommendation-engine.html'>Build vs buy: recommendation engine &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions-and-assumed-answers'>Clarifying questions — and assumed answers</a><a class='toc-2' href='#exhibit-1-scope-inventory-hypothetical'>Exhibit 1: scope inventory (hypothetical)</a><a class='toc-2' href='#step-by-step-cut-plan'>Step-by-step cut plan</a><a class='toc-2' href='#recommendation'>Recommendation</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#two-alternates-and-when-each-wins'>Two alternates, and when each wins</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-ups-with-answers'>Follow-ups, with answers</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#closing-60-90-seconds'>Closing (60–90 seconds)</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions-and-assumed-answers'>Clarifying questions — and assumed answers</a><a class='toc-2' href='#exhibit-1-scope-inventory-hypothetical'>Exhibit 1: scope inventory (hypothetical)</a><a class='toc-2' href='#step-by-step-cut-plan'>Step-by-step cut plan</a><a class='toc-2' href='#recommendation'>Recommendation</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#two-alternates-and-when-each-wins'>Two alternates, and when each wins</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-ups-with-answers'>Follow-ups, with answers</a><a class='toc-2' href='#deep-dive-sensitivity-failure-drills-and-operating-plan'>Deep dive — sensitivity, failure drills and operating plan</a><a class='toc-3' href='#sources'>Sources</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#closing-60-90-seconds'>Closing (60–90 seconds)</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

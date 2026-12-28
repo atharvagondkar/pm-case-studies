@@ -76,6 +76,35 @@ Pricing/billing systems with UPI autopay, ad insertion for ad tier, device/resol
 
 **Q: Measure tier health?** Retained revenue per cohort at 90/180 days by tier, downgrade/upgrade flows, payment-failure churn share.
 
+## Deep dive — sensitivity, failure drills and operating plan
+
+### Cannibalisation is not the risk you think; churn is
+
+Incremental revenue in the case is $2\text{M} \times ₹149 + 1\text{M} \times ₹259 = ₹55.7$ crore a month, against downgrade loss from the 3.2M Standard base. Vary downgrade share: at $5\%$ (160,000 households) the loss is $160{,}000 \times (499-259) \approx$ ₹3.84 crore; at $25\%$ (800,000) it is ₹19.2 crore — painful, yet still far below ₹55.7 crore. Break-even downgraders would be $55.7\ \text{crore} / ₹240 \approx 2.32\text{M}$, about $73\%$ of all Standard subscribers, which no plausible fence failure produces. So the ladder does not flip on cannibalisation; anyone killing it on that argument has not done the division.
+
+It flips on mobile-tier churn versus acquisition cost. Gross revenue lifetime at ₹149 is $149 / c$ for monthly churn $c$: at $3\%$ churn about ₹4,967, at the assumed $5\%$ about ₹2,980, at $8\%$ about ₹1,863. If contribution margin after content and delivery is a hypothetical $40\%$, contribution lifetime falls to roughly ₹1,987 / ₹1,192 / ₹745 respectively. Against a hypothetical ₹900 blended acquisition cost (ads, telco commissions, trial subsidies), the mobile tier only pays back if:
+
+$$c^{*} \leq \frac{149 \times 0.40}{900} \approx 6.6\%\ \text{monthly churn}$$
+
+Above roughly $6.6\%$ monthly mobile churn, each new mobile subscriber destroys value and the recommendation reverses: stop pushing ₹149 acquisition, spend on regional weekly-release content and UPI-autopay failure recovery to cut churn first, and let the ad tier carry family trial. A second sensitivity worth stating aloud: if ad revenue per basic user is ₹30 not ₹60, incremental revenue drops by ₹3 crore a month — noticeable, not decisive; churn is the decisive variable.
+
+### Pre-mortem
+
+1. **UPI autopay silently bleeds the entry tiers.** Mandate failures and insufficient-balance retries fail, and "churn" is really payment plumbing. Detection: involuntary churn above 30% of all mobile/ad-tier cancellations, or first-retry success under 70%. Mitigation: retry timing around salary dates, grace periods with download-only access, and prepaid packs sold through recharge channels; pause acquisition spend in cohorts where payment failure dominates.
+2. **Fences leak through casting and shared phones.** Mobile-tier users cast to TVs or share one phone across a household, so Standard households downgrade without feeling any loss. Detection: downgrade rate among Standard households with a smart TV above 15% in a quarter, or mobile accounts with TV-like viewing hours. Rollback: tighten casting/device fences, but grandfather existing downgraders for one cycle to avoid a churn spike.
+3. **Ad tier trains premium users to expect ads, then resentment.** Basic-with-ads viewers churn to free YouTube/JioCinema after ad load creeps up to chase the ₹60 assumption. Detection: ad-tier 90-day retained revenue falling while ad impressions per hour rise, or ad-tier churn crossing $7\%$ monthly. Mitigation: cap ad load contractually in the tier definition and make up revenue with sponsorship formats rather than more interruptions.
+
+### 30-60-90
+
+- **Days 0–30.** PM defines tier fences and elasticity test cells by city tier; Data baselines downgrade/upgrade flows and involuntary-churn share; Payments Eng audits UPI autopay retry success. Gate: payment-failure churn measured separately before any price test reads out.
+- **Days 31–60.** Eng lead ships mobile/ad tiers to test cohorts with casting fences; Design makes tier differences legible at upgrade/downgrade moments; Content schedules Hindi/regional weekly drops for entry tiers. Gate: mobile churn in test cohorts at or below $6\%$ monthly and Standard downgrade under 10%.
+- **Days 61–90.** PM and Finance read 90-day retained revenue by tier (not signups); Marketing shifts spend to cohorts clearing the churn threshold; Legal reviews ad-tier labelling and sharing/extra-member terms. Gate: scale tiers whose retained revenue per acquired user exceeds acquisition cost within two quarters; freeze acquisition for any tier above the $6.6\%$ churn line.
+
+### Sources
+
+- [Netflix Help Center](https://help.netflix.com/) — official plan, billing and account guidance.
+- [Netflix official site](https://www.netflix.com/) — the consumer service whose India tier ladder is being designed.
+
 ## Scoring rubric
 
 Strong answers build a fenced ladder by segment/device, model cannibalisation, fix payment churn, and test retained revenue. Weak answers pick prices by gut feel.

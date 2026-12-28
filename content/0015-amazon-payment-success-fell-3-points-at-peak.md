@@ -79,6 +79,29 @@ Payment orchestration with multi-gateway routing, idempotent APIs, and per-bank 
 
 **Q: Duplicate charges found — response?** Auto-refund, proactive customer message, root-cause on idempotency, and pause the retry path that caused them.
 
+## Deep dive — sensitivity, failure drills and operating plan
+
+### Stress-testing the ₹6.5 crore-an-hour claim
+
+The case's sizing — 2M attempts/hour, success 92% to 89%, 40% retry recovery, ₹1,800 average order — yields $60{,}000 \times 0.6 \times ₹1{,}800 \approx ₹6.5$ crore of GMV at risk hourly. Two assumptions do most of the work. First, retry recovery: during a sale, failed customers face stock-outs and expiring deals, so recovery may be far below 40%. At 15% recovery, lost orders rise to 51,000/hour and GMV at risk to about ₹9.2 crore/hour. At 70% recovery — plausible if alternate-method prompts work well — lost orders fall to 18,000 and GMV at risk to roughly ₹3.2 crore/hour. Second, order value among failing payments: EMI and high-value card orders fail authentication more often, so failing orders may average ₹2,600 rather than ₹1,800; combined with 40% recovery that gives $36{,}000 \times 2{,}600 \approx ₹9.4$ crore/hour. Conversely, if failures concentrate in low-value UPI orders at ₹900, GMV at risk halves to about ₹3.2 crore.
+
+$$ \text{GMV at risk/hr} = \text{attempts} \times \Delta\text{success} \times (1 - \text{recovery}) \times \text{AOV}_{\text{failing}} $$
+
+The decision these numbers govern is incident severity and whether pausing the sale could ever be right. Pausing forfeits essentially all GMV for the pause duration, so it only wins if continuing causes integrity damage — duplicate charges, orders paid but unrecorded — whose trust and refund costs exceed several crore per hour. The flip threshold is therefore not a success-rate number but an error-type number: if duplicate-charge rate exceeds roughly 0.1% of attempts (2,000 customers/hour at peak) or reconciliation cannot account for paid orders, pause the affected payment path even at peak. Below that, routing and prompts dominate. Note also the per-attempt versus per-order trap in sensitivity form: aggressive retries can make per-attempt success fall further while per-order completion improves, so leadership must watch $ \text{orders paid} / \text{orders attempted} $ as the headline, not the attempt rate.
+
+### Failure drills
+
+Drill one: timeouts are misread as declines, retries fire while the original charge later settles, and duplicate charges appear. Detection: duplicate-charge rate by idempotency-key audit, alerting above 0.02% of attempts in any 15-minute window, plus reconciliation lag. Rollback: disable automatic retry on timeout-class errors immediately, keep retries only for explicit declines, and auto-refund duplicates with proactive messaging. Drill two: success-rate routing stampedes the healthy gateway, saturating it and cascading the outage. Detection: per-gateway attempts per second versus contracted capacity, with circuit-breaker trips and p99 latency alerts at 80% of capacity. Mitigation: cap shifted traffic share per minute, shed non-essential synchronous fraud checks, and pre-negotiate burst capacity. Drill three: honouring sale price and stock for failed payments is exploited by bots creating failed attempts to reserve inventory. Detection: failed-attempt accounts with no successful payment history claiming price honouring at rates far above baseline, or reservation-to-purchase conversion below 20%. Mitigation: honour price only where a genuine gateway/bank error code exists, time-box reservations to a few hours, and require a successful payment method on file for stock holds.
+
+### 30-60-90 day operating plan
+
+Days 0–30 (incident commander and PM; Eng lead owns routing): complete reconciliation of every failed peak attempt, refund duplicates, publish the internal timeline with saturation points. Gate: zero unresolved duplicate charges older than 24 hours; per-order completion reported alongside per-attempt success. Days 31–60 (Payments Eng with bank/gateway partners; Data owns alerting): five-minute success alerts by method/bank, circuit breakers tuned, certificate and config audit, capacity contracts for the next sale. Gate: alert drill pages the right team within five minutes of an injected failure in staging. Days 61–90 (PM with Finance and Seller Ops): load-test at twice expected peak including gateway sandboxes, game-day simulating loss of the largest gateway, pre-peak config freeze policy signed off. Gate: sustained 2× load with success rate within 0.5 points of baseline and no connection-pool saturation; game-day failover with duplicate-charge rate at zero.
+
+### Sources
+
+- [Reserve Bank of India](https://www.rbi.org.in/)
+- [National Payments Corporation of India](https://www.npci.org.in/)
+
 ## Scoring rubric
 
 Strong answers segment by method/bank/error, size GMV at risk, mitigate with routing and idempotent retries, and protect customer pricing/trust. Weak answers say "scale servers" generically.

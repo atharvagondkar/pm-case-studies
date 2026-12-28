@@ -4,6 +4,9 @@
 <title>Increase Blinkit order frequency without discounts · PM Case Studies</title>
 <meta name="description" content="Product management case studies with detailed model solutions, alternates, follow-ups, traps and rubrics. Company numbers are hypothetical teaching data.">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
 </head><body data-prefix="">
 <header class="topbar">
@@ -77,7 +80,7 @@
 </ul></details></nav>
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
-<main><article><h1 id="increase-blinkit-order-frequency-without-discounts">Increase Blinkit order frequency without discounts</h1>
+<main><div id="progress"></div><nav class="crumbs"><a href="index.html">Home</a> &rsaquo; PM Cases &rsaquo; <span>Increase Blinkit order frequency without discounts</span></nav><div class='page-meta'>PM Cases · 1,675 words · ~8 min read</div><article><h1 id="increase-blinkit-order-frequency-without-discounts">Increase Blinkit order frequency without discounts</h1>
 <blockquote>All figures below are hypothetical teaching numbers, not internal data.</blockquote>
 <h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
 <p>Increase Blinkit order frequency without discounts. Objective: move users from, say, 3 orders/month to 5 by expanding use cases and reducing friction, while protecting contribution margin. Constraints: quick-commerce economics are thin; delivery cost per order is real; assortment is dark-store limited; competitors discount heavily. Success: orders per active user per month and contribution per user, not GMV bought with offers.</p>
@@ -100,14 +103,49 @@
 <p><strong>Dark-store execution.</strong> Frequency promises are kept or broken store by store: in-stock accuracy, fresh quality, picking speed, and rider availability at peak. Rank stores on cancellation rate and fresh-quality complaints, fix the worst decile before launching frequency features there, and tie store incentives to reliability, not just order count. Assortment localisation matters: regional brands and pack sizes that households actually reorder. A frequency feature launched into an unreliable store teaches users the opposite lesson, faster.</p>
 <p><strong>Basket-building without manipulation.</strong> Suggestions should complete missions — ingredients for a meal, refills running low, household staples due this week — with prices visible and one-tap removal. Track suggestion acceptance and subsequent repeat of suggested categories; if users accept once and never reorder, the suggestion was margin extraction, not value. Protect the feeling that Blinkit saves time and mental load. Frequency built on usefulness survives competitor discounts; frequency built on tricks does not.</p>
 <h2 id="diagram">Diagram</h2>
-<pre><code>[5M MAU x 3.2 orders] -&gt; frequency levers, no discounts:
+<figure class="diagram"><svg viewBox="0 0 860 488" role="img" aria-label="Diagram" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-arrowhead"/></marker></defs>
+<rect class="dg-node" x="14" y="14" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="38" text-anchor="middle">[5M MAU x 3.2 orders]</text>
+<line class="dg-arrow" x1="406" y1="34" x2="454" y2="34" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="14" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="38" text-anchor="middle">frequency levers, no discounts:</text>
+<line class="dg-arrow" x1="430" y1="58" x2="430" y2="92" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="98" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="122" text-anchor="middle">usuals/reorder (30% adopt, +0.4 each)</text>
+<line class="dg-arrow" x1="406" y1="118" x2="454" y2="118" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="98" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="122" text-anchor="middle">&gt; +0.12 avg</text>
+<line class="dg-arrow" x1="430" y1="142" x2="430" y2="176" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="182" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="206" text-anchor="middle">occasion expansion (fresh, breakfast)</text>
+<line class="dg-arrow" x1="406" y1="202" x2="454" y2="202" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="182" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="206" text-anchor="middle">&gt; +0.30 avg</text>
+<line class="dg-arrow" x1="430" y1="226" x2="430" y2="260" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="266" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="290" text-anchor="middle">subscription (15% penetration, 1.5x)</text>
+<line class="dg-arrow" x1="406" y1="286" x2="454" y2="286" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="266" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="290" text-anchor="middle">&gt; +0.24 avg</text>
+<line class="dg-arrow" x1="430" y1="310" x2="430" y2="344" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="350" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="374" text-anchor="middle">(overlap allowed; target +0.6 net)</text>
+<line class="dg-arrow" x1="430" y1="394" x2="430" y2="428" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="434" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="458" text-anchor="middle">[Reliability + dark-store execution]</text>
+<line class="dg-arrow" x1="406" y1="454" x2="454" y2="454" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="434" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="458" text-anchor="middle">basket/contribution guardrails</text>
+</svg>
+<details class="diagram-src"><summary>Text version</summary><pre><code>[5M MAU x 3.2 orders] -&gt; frequency levers, no discounts:
       |
       +-- usuals/reorder (30% adopt, +0.4 each) ---&gt; +0.12 avg
       +-- occasion expansion (fresh, breakfast) ----&gt; +0.30 avg
       +-- subscription (15% penetration, 1.5x) -----&gt; +0.24 avg
       |        (overlap allowed; target +0.6 net)
       v
-[Reliability + dark-store execution] -&gt; basket/contribution guardrails</code></pre>
+[Reliability + dark-store execution] -&gt; basket/contribution guardrails</code></pre></details></figure>
 <h2 id="alternate-solutions">Alternate solutions</h2>
 <ul>
 <li><strong>Discounts and free-delivery offers:</strong> wins frequency quickly; loses margin and trains waiting-for-offers behaviour — explicitly excluded here, and for good reason.</li>
@@ -128,12 +166,35 @@
 <p><strong>Q: Competitor discounting heavily?</strong> Compete on reliability, fresh quality, and usuals convenience; match selectively only where churn data proves necessity.</p>
 <p><strong>Q: Frequency up, contribution down?</strong> Basket guardrails and occasion mix review; kill levers that buy unprofitable orders.</p>
 <p><strong>Q: New user frequency versus power users?</strong> Move median users from 2 to 4 orders; power users are near ceiling and subsidy there is waste.</p>
+<h2 id="deep-dive-sensitivity-failure-drills-and-operating-plan">Deep dive — sensitivity, failure drills and operating plan</h2>
+<h3 id="frequency-is-only-worth-what-the-extra-basket-contributes">Frequency is only worth what the extra basket contributes</h3>
+<p>Base case: 5M monthly actives moving from \(3.2\) to \(3.8\) orders a month adds \(5\text{M} \times 0.6 = 3\text{M}\) orders; at ₹35 contribution each, that is ₹10.5 crore a month. Stress contribution per added order first, because occasion expansion changes basket mix. If fresh and morning-essentials orders contribute only ₹15 after picking, cold-chain wastage and rider time, the same frequency gain is worth \(3\text{M} \times 15 =\) ₹4.5 crore. If added orders are ₹180 top-ups contributing \(-₹10\) each, frequency "success" destroys ₹3 crore monthly. Stress the lift second: \(+0.3\) orders (usuals work, fresh does not) adds 1.5M orders and ₹5.25 crore at base contribution; \(+0.9\) adds 4.5M orders and ₹15.75 crore — but only if dark stores absorb peak picking without cancellations.</p>
+<p>Now charge the programme its costs: suppose subscription subsidy, fresh wastage and feature upkeep run a hypothetical ₹2 crore a month. Break-even added orders are:</p>
+<div class="math-display">\[N^{*} = \frac{₹2\ \text{crore}}{₹35} \approx 571{,}000\ \text{orders} \approx +0.11\ \text{orders/user/month}\]</div>
+<p>That looks easy, which is exactly the trap: at ₹15 contribution the threshold rises to about \(+0.27\) orders per user, and at negative contribution no frequency lift clears it — the recommendation flips from "push occasions" to "raise minimums and consolidate baskets" the moment added-order contribution crosses below roughly ₹7 (where even the full \(+0.6\) lift only just covers ₹2 crore of programme cost: \(3\text{M} \times 7 \approx\) ₹2.1 crore). Contribution per <em>added</em> order, not orders per user, is the decision variable.</p>
+<h3 id="pre-mortem">Pre-mortem</h3>
+<ol>
+<li><strong>Subscription adverse selection.</strong> The heaviest households subscribe, order small baskets daily, and free delivery turns contribution negative while headline frequency soars. Detection: subscriber contribution per order below ₹10, or subscriber basket value 20% under non-subscribers. Rollback: raise the free-delivery threshold for subscribers, cap free deliveries per month, or reprice the subscription at renewal with grandfathering for one cycle.</li>
+<li><strong>Fresh quality breaks the new habit.</strong> Morning-essentials users forgive a late snack order, not spoiled milk before work. Detection: fresh-quality complaints above 1.5% of fresh orders in a store cluster, or repeat rate on the fresh occasion under 30% at week four. Mitigation: pull the fresh push from the worst-decile stores, tighten expiry picking rules, and re-launch store by store only after complaint rates normalise.</li>
+<li><strong>Usuals reminders become notification spam.</strong> Consumption-cycle nudges mistime (festivals, travel, guests) and users mute or uninstall. Detection: notification opt-out up 2 points among exposed users, or reminder-to-order conversion under 3%. Rollback: halve reminder frequency, learn from dismissals, and restrict nudges to items with three or more past purchases.</li>
+</ol>
+<h3 id="30-60-90-by-store-cluster">30-60-90 by store cluster</h3>
+<ul>
+<li><strong>Days 0–30.</strong> PM picks matched dark-store clusters for experiment and control; Data baselines orders/user, added-basket contribution and cancellation rate per store; Ops fixes worst-decile in-stock accuracy. Gate: no frequency feature launches in stores with cancellation above 2%.</li>
+<li><strong>Days 31–60.</strong> Eng lead ships one-tap usuals and consumption-cycle lists; Design makes delivery-fee/threshold messaging visible before checkout; Category team expands fresh in reliable stores only. Gate: treated clusters show at least \(+0.2\) orders/user with added-order contribution at or above ₹20.</li>
+<li><strong>Days 61–90.</strong> PM and Finance price the delivery subscription from observed subscriber baskets; Ops scales morning-essentials slots where rider capacity allows. Gate: subscription pilot members' contribution per order stays above ₹10 and overall frequency lift annualises toward \(+0.6\); otherwise thresholds rise before any wider rollout.</li>
+</ul>
+<h3 id="sources">Sources</h3>
+<ul>
+<li><a href="https://blinkit.com/">Blinkit official site</a> — the quick-commerce service whose order frequency is at issue.</li>
+<li><a href="https://www.zomato.com/">Zomato official site</a> — Blinkit's parent-company platform, for corporate context.</li>
+</ul>
 <h2 id="scoring-rubric">Scoring rubric</h2>
 <p>Strong answers expand occasions, cut reorder friction, use subscription carefully, and guard contribution per order. Weak answers list offers and notification blasts.</p>
 <h2 id="60-90-second-closing">60–90 second closing</h2>
 <p>"Frequency without discounts comes from serving more occasions reliably, not from bribing the same order. I would expand from top-up groceries into daily fresh, monthly restock, and emergency occasions; make reordering usuals one tap with consumption-cycle reminders; offer a carefully priced delivery subscription; and fix in-stock and on-time reliability per dark store, because one cancelled dinner item kills trust. Hypothetically, lifting 5M users from 3.2 to 3.8 orders a month adds 3M orders and about ₹10.5 crore monthly contribution. Guard basket quality so frequency does not arrive as tiny loss-making orders."</p></article><nav class='pager'><a href='0024-activate-new-graduates-on-linkedin.html'>&larr; Activate new graduates on LinkedIn</a><a class='next' href='0026-improve-women-s-retention-on-bumble.html'>Improve women's retention on Bumble &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#deep-dive-sensitivity-failure-drills-and-operating-plan'>Deep dive — sensitivity, failure drills and operating plan</a><a class='toc-3' href='#frequency-is-only-worth-what-the-extra-basket-contributes'>Frequency is only worth what the extra basket contributes</a><a class='toc-3' href='#pre-mortem'>Pre-mortem</a><a class='toc-3' href='#30-60-90-by-store-cluster'>30-60-90 by store cluster</a><a class='toc-3' href='#sources'>Sources</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

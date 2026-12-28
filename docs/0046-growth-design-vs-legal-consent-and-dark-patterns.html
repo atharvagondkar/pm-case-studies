@@ -4,6 +4,9 @@
 <title>Growth design vs legal: consent and dark patterns · PM Case Studies</title>
 <meta name="description" content="Product management case studies with detailed model solutions, alternates, follow-ups, traps and rubrics. Company numbers are hypothetical teaching data.">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
 </head><body data-prefix="">
 <header class="topbar">
@@ -77,7 +80,7 @@
 </ul></details></nav>
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
-<main><article><h1 id="growth-design-vs-legal-consent-and-dark-patterns">Growth design vs legal: consent and dark patterns</h1>
+<main><div id="progress"></div><nav class="crumbs"><a href="index.html">Home</a> &rsaquo; PM Cases &rsaquo; <span>Growth design vs legal: consent and dark patterns</span></nav><div class='page-meta'>PM Cases · 1,821 words · ~9 min read</div><article><h1 id="growth-design-vs-legal-consent-and-dark-patterns">Growth design vs legal: consent and dark patterns</h1>
 <blockquote>All figures below are hypothetical teaching data, invented for this case.</blockquote>
 <h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
 <p>Growth team proposes consent and checkout designs that lift opt-ins and conversion: pre-ticked marketing consent, confirm-shaming ("No, I hate saving money"), subscription trial that converts silently, and a hard-to-find cancel flow. Legal objects. You are the PM: decide what ships. Objective: growth that survives regulatory scrutiny and does not torch trust. Constraints: data-protection law requires freely given, specific, informed consent; consumer-protection rules ban dark patterns; app-store policies also apply.</p>
@@ -103,7 +106,33 @@
 <h2 id="recommendation">Recommendation</h2>
 <p>Reject pre-ticked consent, confirm-shaming and buried cancel outright. Ship honest consent with tested value copy, trial reminders, and a clean cancel with one save offer. Report growth net of refunds and complaints so the team optimises the real number.</p>
 <h2 id="diagram">Diagram</h2>
-<pre><code>[Dark patterns priced honestly]
+<figure class="diagram"><svg viewBox="0 0 860 572" role="img" aria-label="Diagram" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-arrowhead"/></marker></defs>
+<rect class="dg-node" x="14" y="14" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="38" text-anchor="middle">[Dark patterns priced honestly]</text>
+<line class="dg-arrow" x1="430" y1="58" x2="430" y2="92" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="98" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="122" text-anchor="middle">pre-ticked consent / confirm-shaming / silent trial / buried cancel</text>
+<line class="dg-arrow" x1="430" y1="142" x2="430" y2="176" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="182" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="206" text-anchor="middle">[Net +Rs1.2M/mo before fines] vs [rating drop destroys ~Rs16.8M/mo]</text>
+<line class="dg-arrow" x1="430" y1="226" x2="430" y2="260" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="266" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="290" text-anchor="middle">Consent: specific value copy, genuine opt-in 22%</text>
+<line class="dg-arrow" x1="406" y1="286" x2="454" y2="286" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="266" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="290" text-anchor="middle">31%</text>
+<line class="dg-arrow" x1="430" y1="310" x2="430" y2="344" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="350" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="374" text-anchor="middle">Trial: day-5 reminder, one-tap cancel, LTV/trial rises</text>
+<line class="dg-arrow" x1="430" y1="394" x2="430" y2="428" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="434" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="458" text-anchor="middle">Cancel: clean flow + one honest save offer</text>
+<line class="dg-arrow" x1="430" y1="478" x2="430" y2="512" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="518" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="542" text-anchor="middle">[Governance: legal + growth review patterns before ship]</text>
+</svg>
+<details class="diagram-src"><summary>Text version</summary><pre><code>[Dark patterns priced honestly]
   pre-ticked consent / confirm-shaming / silent trial / buried cancel
       |
       v
@@ -114,7 +143,7 @@
       +-- Cancel: clean flow + one honest save offer
       |
       v
-[Governance: legal + growth review patterns before ship]</code></pre>
+[Governance: legal + growth review patterns before ship]</code></pre></details></figure>
 <h2 id="two-alternates-and-when-each-wins">Two alternates, and when each wins</h2>
 <div class='table-wrap'><table><thead><tr><th>Option</th><th>Maths</th><th>Wins when</th></tr></thead><tbody>
 <tr><td>Ship patterns, accept legal risk</td><td>+₹1.2M/mo net before fines/ratings; tail risk crores</td><td>Never on these numbers; only if enforcement were zero and brand worthless — neither holds</td></tr>
@@ -134,12 +163,26 @@
 <p><strong>Legal wants double opt-in everywhere.</strong> Show honest single opt-in meets the legal standard with records kept; reserve double opt-in for sensitive categories. Compliance beyond the standard has a real growth cost — price it jointly.</p>
 <p><strong>Trial reminder will cut conversion — prove LTV claim.</strong> Run 28-day test measuring revenue per trial start net of refunds at day 60. Pre-commit to the metric so the argument is settled by data.</p>
 <p><strong>What if a pattern is legal in market A, banned in B?</strong> Ship the honest design globally; maintaining two consent stacks costs more than the pattern earns and invites copy-paste violations.</p>
+<h2 id="deep-dive-sensitivity-failure-drills-and-operating-plan">Deep dive — sensitivity, failure drills and operating plan</h2>
+<p>Silent trial conversion is the pattern whose verdict flips on measurable inputs, so stress that one first. The base case nets about ₹1.2M a month: ₹13.5M gross from 27k extra subscribers, minus roughly ₹10.5M of extra refunds and ₹1.8M of chargeback and support cost. Vary the refund rate on the 171k converted cohort. At \(12\%\) instead of \(19\%\), extra refunds are \(0.12 \times 171\text{k} - 0.08 \times 144\text{k} = 9.0\text{k}\), costing \(9{,}000 \times ₹499 \approx ₹4.5\text{M}\), and the pattern nets about ₹7.2M a month before reputational effects. At \(25\%\), extra refunds are \(42.75\text{k} - 11.52\text{k} = 31.2\text{k}\), costing about ₹15.6M, and the pattern loses roughly ₹3.9M a month outright. Solving for the refund rate \(r\) that zeroes the gain:</p>
+<div class="math-display">\[(r \times 171{,}000 - 11{,}520) \times ₹499 = ₹11.7\text{M} \;\Rightarrow\; r \approx 20.9\%\]</div>
+<p><strong>Break-even: silent conversion destroys cash directly once refunds exceed about 20.9% of conversions, before any fine or rating damage.</strong> The rating channel is even more sensitive. A 0.3-star drop was assumed to cut organic installs by 120k a month, worth ₹16.8M at ₹140 LTV contribution — that is ₹5.6M per 0.1 star. Against a ₹1.2M monthly gain, a rating drop of barely \(0.02\) stars flips the decision. Pre-ticked consent fails a similar test: even if engagement of the pre-ticked cohort doubled from \(0.4\%\) to \(0.8\%\), incremental engaged users only rise to about 6,200 a month, still trivial against a forced consent reset.</p>
+<h3 id="failure-drills">Failure drills</h3>
+<p>Suppose the honest design ships but value copy lifts opt-in only to \(24\%\), not \(31\%\). Detection: opt-in below \(26\%\) after two weeks with at least 500k impressions, while engagement holds near \(3.1\%\). Mitigation is more copy testing on benefit framing, not reverting to pre-ticking; the rollback trigger is explicitly not "growth missed target." A second failure: the day-5 trial reminder is filtered as marketing mail and never seen, so refunds stay near \(15\%\) despite honest intent. Detection: reminder open rate below \(25\%\) or refund rate above \(8\%\) in the reminder cohort. Fix by moving the reminder in-app and via push, with one-tap cancel there. Third, the single save offer in the cancel flow quietly becomes a dark pattern through copy drift. Detection: cancel completion below \(90\%\) of starters, or complaints mentioning cancellation above 50 a month. Legal reviews the flow quarterly and can pull the save offer without a growth-team vote.</p>
+<h3 id="30-60-90">30-60-90</h3>
+<p><strong>First 30 days (PM, Design, Legal):</strong> ship unticked consent with tested value copy, day-5 reminder, two-screen cancel; instrument refunds, complaints and rating impact per cohort. Gate: consent records capture copy version for 100% of opt-ins. <strong>Days 31–60 (Growth, Data):</strong> run the 28-day minimum trial test measuring revenue per trial start net of refunds at day 60; report growth net, never gross. Gate: honest cohort LTV per trial start at or above the modelled ₹760, or copy and reminder timing iterate. <strong>Days 61–90 (Legal, PM):</strong> audit every consent and subscription surface against dark-pattern lists, including partner and web flows; publish the design-review checklist. Gate: zero pre-ticked boxes anywhere, cancel completion above \(92\%\), spam complaints back to genuine-cohort baseline.</p>
+<p>Confirm-shaming deserves the same arithmetic rather than a shrug: three points of opt-in on 2M monthly users is 60k extra opt-ins, but at genuine-cohort engagement of \(3.1\%\) that is only about 1,860 engaged users a month, worth perhaps ₹0.24M at the campaign values implied above. A single viral screenshot costing even 2,000 organic installs at ₹140 LTV contribution wipes out a month of that gain. Small, fragile upside against unbounded reputational downside is exactly the profile to reject without needing a legal ban in every market.</p>
+<h3 id="sources">Sources</h3>
+<ul>
+<li><a href="https://developer.apple.com/app-store/review/guidelines/">Apple App Store Review Guidelines — official rules including subscription and consent requirements</a></li>
+<li><a href="https://www.meity.gov.in/content/digital-personal-data-protection-act-2023">MeitY — Digital Personal Data Protection Act 2023, official Government of India page</a></li>
+</ul>
 <h2 id="rubric">Rubric</h2>
 <p>Pattern economics incl. second-order costs 35 · honest alternative with LTV maths 30 · governance/measurement 20 · alternates 15.</p>
 <h2 id="closing-60-90-seconds">Closing (60–90 seconds)</h2>
 <p>"Priced honestly, these patterns do not pay. Silent trial conversion nets about ₹1.2M a month before refunds fully land, and a 0.3-star rating drop destroys roughly ₹17M a month in organic installs. Pre-ticked consent adds 780,000 emails that engage at 0.4% and carry fine exposure. The honest versions grow better: specific value copy lifts genuine opt-in from 22 to 31%, trial reminders raise LTV per trial start from about ₹570 to ₹760, and a clean cancel with one save offer retains on value. Growth that survives an audit is the only growth we get to keep."</p></article><nav class='pager'><a href='0045-payment-outage-during-peak-incident-leadership.html'>&larr; Payment outage during peak: incident leadership</a><a class='next' href='0047-feature-flag-experiment-harmed-users-rollback-decision.html'>Feature flag experiment harmed users: rollback decision &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions-and-assumed-answers'>Clarifying questions — and assumed answers</a><a class='toc-2' href='#exhibit-1-pattern-by-pattern-economics-hypothetical'>Exhibit 1: pattern-by-pattern economics (hypothetical)</a><a class='toc-2' href='#step-by-step-the-honest-design-that-still-grows'>Step-by-step: the honest design that still grows</a><a class='toc-2' href='#recommendation'>Recommendation</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#two-alternates-and-when-each-wins'>Two alternates, and when each wins</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-ups-with-answers'>Follow-ups, with answers</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#closing-60-90-seconds'>Closing (60–90 seconds)</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions-and-assumed-answers'>Clarifying questions — and assumed answers</a><a class='toc-2' href='#exhibit-1-pattern-by-pattern-economics-hypothetical'>Exhibit 1: pattern-by-pattern economics (hypothetical)</a><a class='toc-2' href='#step-by-step-the-honest-design-that-still-grows'>Step-by-step: the honest design that still grows</a><a class='toc-2' href='#recommendation'>Recommendation</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#two-alternates-and-when-each-wins'>Two alternates, and when each wins</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-ups-with-answers'>Follow-ups, with answers</a><a class='toc-2' href='#deep-dive-sensitivity-failure-drills-and-operating-plan'>Deep dive — sensitivity, failure drills and operating plan</a><a class='toc-3' href='#failure-drills'>Failure drills</a><a class='toc-3' href='#30-60-90'>30-60-90</a><a class='toc-3' href='#sources'>Sources</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#closing-60-90-seconds'>Closing (60–90 seconds)</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

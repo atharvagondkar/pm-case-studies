@@ -4,6 +4,9 @@
 <title>JioMart vs Blinkit: quick commerce entry · PM Case Studies</title>
 <meta name="description" content="Product management case studies with detailed model solutions, alternates, follow-ups, traps and rubrics. Company numbers are hypothetical teaching data.">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
 </head><body data-prefix="">
 <header class="topbar">
@@ -77,7 +80,7 @@
 </ul></details></nav>
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
-<main><article><h1 id="jiomart-vs-blinkit-quick-commerce-entry">JioMart vs Blinkit: quick commerce entry</h1>
+<main><div id="progress"></div><nav class="crumbs"><a href="index.html">Home</a> &rsaquo; PM Cases &rsaquo; <span>JioMart vs Blinkit: quick commerce entry</span></nav><div class='page-meta'>PM Cases · 1,834 words · ~9 min read</div><article><h1 id="jiomart-vs-blinkit-quick-commerce-entry">JioMart vs Blinkit: quick commerce entry</h1>
 <blockquote>All figures below are hypothetical teaching data, invented for this case.</blockquote>
 <h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
 <p>You lead JioMart. Blinkit dominates 10-minute grocery delivery in metros with dark stores. JioMart has Reliance Retail stores, kirana partnerships and price strength, but slower delivery. Decide the quick-commerce entry strategy. Objective: profitable quick-commerce share in top-8 metros within 3 years, without torching the value positioning. Constraints: dark-store capex is heavy; kirana partners must not be undercut visibly; assortment must include fresh.</p>
@@ -104,7 +107,33 @@
 <h2 id="recommendation">Recommendation</h2>
 <p>Hybrid entry: store-as-dark-store in dense metros, kirana network beyond, price wedge on staples, 20-minute promise. Kill criteria: stores under 450 orders/day after 9 months convert back to pure retail; kirana fulfilment SLA under 90% on-time pauses expansion in that city.</p>
 <h2 id="diagram">Diagram</h2>
-<pre><code>[Blinkit-style dark store]        [JioMart store-as-dark-store]
+<figure class="diagram"><svg viewBox="0 0 860 488" role="img" aria-label="Diagram" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-arrowhead"/></marker></defs>
+<rect class="dg-node" x="14" y="14" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="38" text-anchor="middle">[Blinkit-style dark store] [JioMart store-as-dark-store]</text>
+<line class="dg-arrow" x1="430" y1="58" x2="430" y2="92" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="98" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="122" text-anchor="middle">900 orders/day, AOV Rs550 550 orders/day, AOV Rs520</text>
+<line class="dg-arrow" x1="430" y1="142" x2="430" y2="176" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="182" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="206" text-anchor="middle">breakeven ~870/day breakeven ~382/day</text>
+<line class="dg-arrow" x1="430" y1="226" x2="430" y2="260" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="266" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="290" text-anchor="middle">do not copy dark stores</text>
+<line class="dg-arrow" x1="430" y1="310" x2="430" y2="344" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="350" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="374" text-anchor="middle">[Phase 1: 120 stores, 4 metros]</text>
+<line class="dg-arrow" x1="406" y1="370" x2="454" y2="370" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="350" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="374" text-anchor="middle">[Phase 2: 5,000 kirana partners]</text>
+<line class="dg-arrow" x1="430" y1="394" x2="430" y2="428" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="434" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="458" text-anchor="middle">[Phase 3: 5% staple price wedge]</text>
+<line class="dg-arrow" x1="406" y1="454" x2="454" y2="454" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="434" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="458" text-anchor="middle">honest 20-minute promise</text>
+</svg>
+<details class="diagram-src"><summary>Text version</summary><pre><code>[Blinkit-style dark store]        [JioMart store-as-dark-store]
  900 orders/day, AOV Rs550          550 orders/day, AOV Rs520
  breakeven ~870/day                 breakeven ~382/day
       |                                  |
@@ -114,7 +143,7 @@
 [Phase 1: 120 stores, 4 metros] -&gt; [Phase 2: 5,000 kirana partners]
       |
       v
-[Phase 3: 5% staple price wedge] -&gt; honest 20-minute promise</code></pre>
+[Phase 3: 5% staple price wedge] -&gt; honest 20-minute promise</code></pre></details></figure>
 <h2 id="two-alternates-and-when-each-wins">Two alternates, and when each wins</h2>
 <div class='table-wrap'><table><thead><tr><th>Option</th><th>Maths</th><th>Wins when</th></tr></thead><tbody>
 <tr><td>Copy Blinkit: 500 greenfield dark stores</td><td>Capex ₹3B, breakeven ~870 orders/day/store — needs Blinkit-level density against Blinkit</td><td>Capital is unlimited and speed is the only criterion users reward</td></tr>
@@ -134,12 +163,24 @@
 <p><strong>Why not acquire a quick-commerce startup?</strong> Assumed price tags capitalise density we can build at ₹1.5M/store; acquisition buys speed in cities where we lack stores — revisit for Chennai/Kolkata specifically.</p>
 <p><strong>Fresh quality complaints?</strong> Fresh from store shelves with same-day sourcing is the wedge; publish freshness SLA and instant refund. Wastage budget 2% of fresh GMV is already in the model.</p>
 <p><strong>What metric proves the wedge works?</strong> Repeat rate of stock-up baskets (AOV &gt;₹700) at week 8, target 45%, and contribution per store trending to breakeven by month 12.</p>
+<h2 id="deep-dive-sensitivity-failure-drills-and-operating-plan">Deep dive — sensitivity, failure drills and operating plan</h2>
+<p>The hybrid model's comfort margin is thinner than the 382-versus-870 breakeven gap suggests, because three of its inputs are rented from competitors' behaviour and rider markets. Contribution per order is modelled at ₹43.6: AOV ₹520 at an 18% margin including brand income, plus the ₹15 handling fee, minus ₹55 delivery and ₹10 wastage. Suppose the weekly stock-up basket does not materialise and AOV settles at ₹460. Contribution becomes \(460 \times 0.18 + 15 - 55 - 10 = 32.8\) rupees, and breakeven rises to \(500{,}000 / (32.8 \times 30) \approx 508\) orders a day — close to the 550 assumed starting density, leaving almost no room for a weak neighbourhood. Suppose instead that rider costs push net delivery from ₹55 to ₹70 per order during peak-hour bidding. Contribution falls to ₹28.6 and breakeven to about 583 orders a day, above the month-12 target's early months. Third, if the Reliance sourcing advantage proves to be 13% gross margin rather than 16% — the same as Blinkit — margin including ads is 15%, contribution is \(520 \times 0.15 + 15 - 55 - 10 = 28\) rupees, and breakeven is roughly 595 orders a day.</p>
+<p>Combine any two of those and the store-as-dark-store is merely a slower Blinkit. The explicit flip line: at 550 orders a day, fixed costs of ₹0.50M a month require contribution of \(500{,}000 / (550 \times 30) \approx 30.3\) rupees per order, so net delivery cost above about ₹68 per order, or AOV below roughly ₹445 at current margins, makes the hybrid loss-making at planned density and should trigger conversion back to pure retail in that catchment rather than more marketing spend. Kirana fulfilment has its own threshold: at ₹42 commission minus ₹12 support and ₹20 delivery subsidy, the ₹10 per order cushion vanishes if delivery subsidy must rise to ₹30 to hold the 30–60 minute promise.</p>
+<div class="math-display">\[\text{Breakeven orders/day} = \frac{\text{fixed cost per month}}{30 \times (\text{AOV} \times \text{margin} + \text{fee} - \text{delivery} - \text{wastage})}\]</div>
+<p><strong>Failure drills.</strong> (1) <em>Shelf-picking stock-outs:</em> app orders promise items walk-in shoppers already took, so order fill rate drops under 92% or cancellations exceed 4% in a store for two weeks; mitigation is ring-fenced back-room inventory for the top 2,000 SKUs and pausing that store's delivery radius until accuracy recovers. (2) <em>Fresh wastage spiral:</em> wastage exceeds 2% of fresh GMV for a month, usually from over-broad fresh assortment in low-density stores; cut fresh SKUs by density tier and shift slow lines to kirana fulfilment. (3) <em>Kirana price resentment:</em> partner churn rises above 3% a month or on-time fulfilment falls under the 90% SLA, signalling partners feel undercut; freeze new-city kirana onboarding, audit app-versus-store staple prices, and publish the MRP-matching rule to partners.</p>
+<p><strong>30-60-90.</strong> Days 0–30 (Ops + PM): pick the first 30 of 120 stores in Mumbai and Bengaluru by Reliance density, install picking zones, baseline fill rate and wastage; gate is inventory accuracy above 97% on the top 2,000 SKUs before marketing spend. Days 31–60 (Eng lead + Ops): launch the 20-minute promise to existing Jio/Reliance customers only, capacity-led; gates are 450 orders a day per store, delivery cost at or under ₹55 net, and repeat stock-up baskets tracked weekly. Days 61–90 (PM + Finance + Partnerships): first kirana cohort of 500 partners in overflow zones, 200-SKU price-wedge audit against Blinkit; gates are kirana on-time at or above 90%, contribution per store trending toward the 382-order breakeven, and CAC near the assumed ₹250 rather than open-market ₹600.</p>
+<p>Marketing efficiency quietly decides whether density arrives on schedule. At the assumed ₹250 CAC from existing Jio and Reliance customers, ₹300M buys 1.2M users; at open-market ₹600 it buys 500,000, and Phase-1 stores would run at roughly 40% of planned order density while fixed costs stay whole. Capacity-led marketing is therefore a cost-control measure as much as a growth choice: spend follows proven store throughput, catchment by catchment, rather than buying demand the picking zones cannot serve within the 20-minute promise.</p>
+<h3 id="sources">Sources</h3>
+<ul>
+<li><a href="https://www.jiomart.com/">JioMart — official storefront</a></li>
+<li><a href="https://www.fssai.gov.in/">FSSAI — Food Safety and Standards Authority of India</a></li>
+</ul>
 <h2 id="rubric">Rubric</h2>
 <p>Dark-store breakeven maths 35 · hybrid entry phased with capex 25 · kirana economics 15 · positioning wedge 15 · alternates/kill criteria 10.</p>
 <h2 id="closing-60-90-seconds">Closing (60–90 seconds)</h2>
 <p>"Copying Blinkit's dark stores means needing about 870 orders a day to break even, against Blinkit, in their strongest neighbourhoods. Our cost base breaks even near 382 orders a day because the store already exists and sourcing gives us three to four margin points. So: 120 store-as-dark-stores in four metros, kirana fulfilment beyond them, a 5% price wedge on the staple basket, and an honest 20-minute promise. We win the weekly stock-up, they keep the emergency chocolate — and our stores reach contribution breakeven in year one."</p></article><nav class='pager'><a href='0036-threads-strategy-vs-x.html'>&larr; Threads strategy vs X</a><a class='next' href='0038-slack-s-response-to-microsoft-teams-bundling.html'>Slack's response to Microsoft Teams bundling &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions-and-assumed-answers'>Clarifying questions — and assumed answers</a><a class='toc-2' href='#exhibit-1-dark-store-unit-economics-hypothetical-per-store-per-month'>Exhibit 1: dark-store unit economics (hypothetical, per store per month)</a><a class='toc-2' href='#step-by-step-entry-plan'>Step-by-step entry plan</a><a class='toc-2' href='#recommendation'>Recommendation</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#two-alternates-and-when-each-wins'>Two alternates, and when each wins</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-ups-with-answers'>Follow-ups, with answers</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#closing-60-90-seconds'>Closing (60–90 seconds)</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions-and-assumed-answers'>Clarifying questions — and assumed answers</a><a class='toc-2' href='#exhibit-1-dark-store-unit-economics-hypothetical-per-store-per-month'>Exhibit 1: dark-store unit economics (hypothetical, per store per month)</a><a class='toc-2' href='#step-by-step-entry-plan'>Step-by-step entry plan</a><a class='toc-2' href='#recommendation'>Recommendation</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#two-alternates-and-when-each-wins'>Two alternates, and when each wins</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-ups-with-answers'>Follow-ups, with answers</a><a class='toc-2' href='#deep-dive-sensitivity-failure-drills-and-operating-plan'>Deep dive — sensitivity, failure drills and operating plan</a><a class='toc-3' href='#sources'>Sources</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#closing-60-90-seconds'>Closing (60–90 seconds)</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

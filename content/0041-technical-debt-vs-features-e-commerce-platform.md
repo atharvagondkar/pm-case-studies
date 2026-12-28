@@ -84,6 +84,25 @@ Debt interest compounds with traffic: at 2x GMV, downtime cost doubles while fea
 
 **Peak sale arrives early (competitor moves).** Freeze checkout changes immediately, staff war-room, defer debt items not yet merged. Reliability posture over roadmap pride.
 
+## Deep dive — sensitivity, failure drills and operating plan
+
+The debt programme's ₹101M annual value has three components with very different certainty, and the ranking against ₹90M of feature EV flips if the softest components disappoint. Downtime halving is worth about ₹16M of contribution at the assumed 0.35% peak-weighted GMV loss. If effective loss is really 0.20% — downtime spread evenly rather than concentrated at peak — annual GMV loss is $0.002 \times 52\text{B} = 104$ million rupees, contribution about ₹19M, and halving it returns only ₹9M. Capacity recovery is the largest and least certain term: returning half of the 32% unplanned work frees about 10 engineers valued at ₹60M a year. If the programme recovers only 5 engineers' worth — unplanned work falling to 24% instead of 16% — that term halves to ₹30M. Lead-time pull-forward, ₹25M, assumes features arriving a quarter earlier actually capture a quarter more value; for seasonal features that may be zero if the earlier date still misses the campaign window.
+
+Combine the pessimistic versions — ₹9M downtime, ₹30M capacity, no pull-forward — and debt returns ₹39M against ₹90M of features: the recommendation flips to features-first with only checkout reliability guardrails. The break-even is instructive: holding downtime and pull-forward at base case (₹41M combined), capacity recovery must contribute at least $90 - 41 = 49$ million rupees, which at roughly ₹6M per engineer-year means recovering about 8.2 engineers. So the real question for engineering leadership is not "is debt bad?" but "can you credibly return eight engineers of capacity in two quarters?" If postmortems show unplanned work concentrated in checkout and inventory, yes; if it is diffuse across forty services, the two-squad programme is mis-aimed. Peak risk remains the asymmetric term the averages hide: one 4-hour Sev-1 on a ₹1.2B GMV day costs about ₹36M contribution, so even a one-in-three chance of that event adds ₹12M of expected value to debt work before peak.
+
+$$ V_{\text{debt}} = \underbrace{16}_{\text{downtime}} + \underbrace{6 \times E_{\text{recovered}}}_{\text{capacity, ₹M}} + \underbrace{25}_{\text{pull-forward}} \;\geq\; 90 \iff E_{\text{recovered}} \gtrsim 8.2 $$
+
+**Failure drills.** (1) *Rewrite becomes the incident:* payment-orchestration strangler migration raises change failure rate above the current 24% for three consecutive weeks; halt cutover expansion, route traffic back to the legacy path via feature flag, and require contract-test coverage on the failing seam before resuming. (2) *Inventory split oversells:* during peak rehearsal, oversell rate exceeds 0.1% of orders or stock accuracy diverges between services; freeze the split, run dual-write reconciliation, and keep the old inventory service authoritative until divergence is explained. (3) *Growth squad blocked anyway:* Squad 3's top feature turns out to depend on checkout APIs being rewritten, so both programmes stall; detection is dependency mapping in week 1, mitigation is choosing a growth feature outside the blast radius or sequencing it after the API freeze.
+
+**30-60-90.** Days 0–30 (Eng lead + PM): postmortem audit of the last ten incidents, error budgets for checkout and inventory, dependency map for Squad 3's feature; gate is the debt list validated against recurring failure modes, not preferences. Days 31–60 (Platform squads + Data): payment orchestration strangler milestones, test automation toward 70% on critical paths; gates are change failure rate trending under 15% by week 8 and unplanned-work share measured weekly. Days 61–90 (PM + SRE + Growth squad): peak load rehearsal at 2.2x average traffic, feature freeze three weeks before peak, war-room staffing; gates are checkout uptime at 99.95% for six consecutive weeks or an explicit decision to extend debt work into the flip quarter.
+
+Feature value is not a fixed yardstick either. The top three growth features carry ₹140M of gross value probability-weighted to ₹90M; if competitive pressure raises their success probability or a rival launch makes one feature defensive, feature EV could plausibly reach ₹115M, at which point debt work must recover nearly 12 engineers to compete on maths alone and only the peak-risk argument keeps two squads on platform work. Revisit the split at week 6 with updated feature evidence rather than treating the quarter's allocation as irrevocable.
+
+### Sources
+
+- [Google SRE — books and resources](https://sre.google/books/)
+- [DORA — DevOps research and metrics](https://dora.dev/)
+
 ## Rubric
 
 Debt costed in downtime/capacity/velocity 35 · sequenced split with milestones 25 · peak-risk reasoning 20 · alternates 10 · institutionalising error budgets 10.

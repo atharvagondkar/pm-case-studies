@@ -79,6 +79,25 @@ At full query volume, inference capacity is a power and capex planning problem: 
 
 **How do you know share defence is working?** Cohort tracking: users exposed to AI answers vs holdout regions; measure 90-day query retention and commercial query share, not clicks on answers.
 
+## Deep dive — sensitivity, failure drills and operating plan
+
+The year-one net of roughly USD 3.20 lost per 1,000 queries is not a point estimate to defend; it is a bundle of three guesses, and each guess moves the answer differently. Start with routing mix. The case assumes 70% of informational queries are simple facts served at USD 1.50 per 1,000 and 30% need synthesis at USD 12, giving $0.7 \times 1.5 + 0.3 \times 12 = 4.65$. If synthesis is really 50% of informational volume — plausible once users learn to ask follow-ups — blended cost becomes $0.5 \times 1.5 + 0.5 \times 12 = 6.75$, an extra USD 2.10 per informational thousand, or $0.45 \times 2.10 \approx 0.95$ per thousand total queries. If better classifiers push synthesis down to 15%, cost falls to $0.85 \times 1.5 + 0.15 \times 12 \approx 3.08$, saving about USD 0.71 per thousand overall. Routing quality is therefore worth roughly as much as a year of model price declines.
+
+Second, answer-ad recovery. Informational revenue at stake is $0.45 \times 14 = 6.30$ USD per thousand total queries. At the assumed 60% recovery, dilution is USD 2.52. At 30% recovery it is $6.30 \times 0.70 = 4.41$; at 80% it is only USD 1.26. Combine the pessimistic pair — 50% synthesis and 30% recovery — and the year-one net deteriorates from about $-3.2$ to roughly $-(1.91 + 0.95 + 4.41 - 1.20) \approx -6.07$ USD per thousand, about 14% of the USD 42.60 blended revenue. That is the flip zone: if, after two quarters of live data, synthesis share exceeds 45% *and* answer ads recover under 35% of classic informational yield, shrink default answers to simple-fact queries and put synthesis behind an explicit tap, because the habit being defended no longer pays for its own serving bill. Conversely, each 1% of commercial share defended is worth $0.20 \times 0.01 \times 150 = 0.30$ USD per thousand, so preventing roughly eleven points of commercial migration covers the base-case year-one loss outright.
+
+$$ \text{Net}_{1k} \approx -\left[0.45 \times (c_{\text{route}} - 0.40) + 6.30 \times (1 - r_{\text{ads}}) - 0.30 \times s_{\text{commercial defended}}\right] $$
+
+**Pre-mortem.** (1) *Citation rot:* answers cite pages that later change or block crawling, so factual error rate on sampled informational answers rises above 2% of audited answers; trigger a rollback to extractive snippets for the affected query clusters and re-crawl before re-enabling synthesis. (2) *Publisher referral collapse:* outbound clicks per informational session fall more than 20% against holdout regions for four consecutive weeks; mitigation is larger citation modules, revenue share on cited sources, and pausing answer expansion into news. (3) *Latency creep:* p95 time-to-first-result regresses by more than 300ms on mid-tier Android devices; stream partial answers, pre-render classic results first, and shed the large model to the small one under load rather than queueing.
+
+**30-60-90.** Days 0–30 (PM + Data): instrument query-class holdouts by region, baseline referral traffic and commercial-query share per cohort; gate is a dashboard separating the three classes, not blended engagement. Days 31–60 (Eng lead + Design): ship routed answers to 10% of informational traffic with citation prominence tests; gates are error rate under 2%, p95 latency neutral, synthesis share measured against the 30% assumption. Days 61–90 (PM + Legal + Partnerships): publisher revenue-share pilot with twenty cited domains and the commercial comparison module test; gate is answer-ad recovery trending toward 60% and no publisher cohort losing over 20% referral traffic. Expand only if all three gates hold together.
+
+Caching is the lever that can rescue the pessimistic case without touching quality: if the top 1% of informational queries are 30% of volume and cacheable for hours, serving cost on that slice falls toward classic levels, trimming roughly a quarter of informational inference spend. That saving should be banked as margin protection, not spent immediately on expanding answers into navigational queries, where users never asked for synthesis in the first place.
+
+### Sources
+
+- [Google Search Central — how Search works and publisher guidance](https://developers.google.com/search)
+- [Google — How Search Works](https://www.google.com/search/howsearchworks/)
+
 ## Rubric
 
 Query-class exhibit 25 · cost/routing maths 25 · phased recommendation protecting commercial revenue 25 · publisher/latency risks 15 · alternates 10.

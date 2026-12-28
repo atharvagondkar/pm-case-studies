@@ -79,6 +79,39 @@ Shared-cart state with deadline locking, split payments with partial-failure han
 
 **Q: Metric that matters most?** Repeat group orders per office per week; GMV follows habit, not the reverse.
 
+## Deep dive — sensitivity, failure drills and operating plan
+
+### Habit maths: offices, group size, and the acquisition ceiling
+
+Base case first: 10,000 offices, 20% running group orders, 3 orders a week, 6 people spending ₹280 each. Monthly orders are $2{,}000 \times 3 \times 4.33 \approx 26{,}000$, order value is $6 \times 280 = ₹1{,}680$, GMV is about ₹4.37 crore, and at an 18% take rate revenue is roughly ₹78.6 lakh a month. Alternative one, the case's own downside: groups average 4 people and order twice weekly. Orders become $2{,}000 \times 2 \times 4.33 = 17{,}320$, value per order ₹1,120, GMV about ₹1.94 crore, revenue about ₹34.9 lakh. Alternative two: group behaviour is healthy but only 10% of offices adopt, because organiser-led invites stall at buildings with strict security desks. Orders halve to about 13,000 and revenue to roughly ₹39.3 lakh even at full group size. Alternative three: average spend is ₹200, not ₹280 — plausible outside metro tech parks — so order value is ₹1,200 and base-case revenue falls to $26{,}000 \times 1{,}200 \times 0.18 \approx ₹56.2$ lakh.
+
+Revenue per weekly-active office in the base case is $3 \times 4.33 \times 1{,}680 \times 0.18 \approx ₹3{,}927$ a month. If running the programme (ops, restaurant support, building partnerships) costs a hypothetical ₹15 lakh monthly, break-even needs:
+
+$$\text{active offices} \geq \frac{1{,}500{,}000}{3{,}927} \approx 382$$
+
+That is only 3.8% of the 10,000 offices — comfortable. But in the downside case revenue per office drops to $2 \times 4.33 \times 1{,}120 \times 0.18 \approx ₹1{,}746$, needing about 859 active offices, and paid acquisition quickly becomes the flip factor: with six-month office lifetime, base-case lifetime revenue is about ₹23,600, so acquisition cost per weekly-active office must stay well under that — say under ₹7,800 for a three-month payback. If organiser invites cannot acquire offices below that ceiling, the recommendation flips from citywide launch to dense building-by-building seeding where one organiser recruits neighbouring floors for free.
+
+### Failure drills
+
+Peak kitchen collapse: group carts all lock at 12:15, a popular restaurant receives six 12-item tickets at once, and lunch arrives at 1:40 to a group whose break ended at 1:30. Detection: on-time-to-building rate below 90% in the promised window, or restaurant rejection rate above 3% of group orders. Mitigation: capacity caps per restaurant per slot, staggered lock times incentivised before 11:30, and automatic split across two nearby restaurants with synchronised delivery; roll back a restaurant's group-order eligibility after repeated late slots.
+
+Dietary trust breach: veg and non-veg items packed together, or a Jain member's no-onion-garlic item arrives unlabelled and mixed. Detection: dietary complaint rate above 0.5% of group orders, tracked per restaurant, with any allergen incident treated as severity-one. Mitigation: name-labelled, separately sealed packaging enforced in the restaurant ticket, and immediate suspension from group orders for repeat offenders.
+
+Split-payment hostage and refund farming: one member never pays, or a group systematically claims missing items. Detection: unpaid-at-lock rate above 8% of members, or refund claims per office exceeding twice the city median. Mitigation: unpaid items drop automatically at lock (already designed), per-member accountability for refunds, and company-wallet caps where firms subsidise.
+
+### 30-60-90 days
+
+Days 1–30 (PM, Ops, Design): pick two office clusters, recruit organiser champions floor by floor, baseline solo-order patterns and building entry delays. Gate: at least 50 offices with a named organiser and a designated drop point before building repeat machinery.
+
+Days 31–60 (Eng lead, PM, Restaurant Ops): launch group cart with deadline lock, split payment, dietary filters, and capacity caps. Gate: on-time-to-building at least 90%, organiser repeat rate above 50% week over week, unpaid-at-lock under 8%.
+
+Days 61–90 (Data, Growth, Ops): add saved groups, one-tap reorder, rotating organiser suggestions, and building-level reliability badges. Gate: repeat group orders per office per week trending to 3 in mature offices and acquisition cost per weekly-active office under the ₹7,800 ceiling; expand cluster by cluster, not citywide.
+
+### Sources
+
+- [Zomato](https://www.zomato.com/)
+- [Food Safety and Standards Authority of India](https://fssai.gov.in/)
+
 ## Scoring rubric
 
 Strong answers fix coordination and split payment, respect the lunch deadline and kitchen peak, and quantify per-office habit value. Weak answers add a "group order" button with no deadline, payment, or operations design.

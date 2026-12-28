@@ -4,6 +4,9 @@
 <title>Duolingo D30 retention is flat despite more content · PM Case Studies</title>
 <meta name="description" content="Product management case studies with detailed model solutions, alternates, follow-ups, traps and rubrics. Company numbers are hypothetical teaching data.">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
 </head><body data-prefix="">
 <header class="topbar">
@@ -77,7 +80,7 @@
 </ul></details></nav>
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
-<main><article><h1 id="duolingo-d30-retention-is-flat-despite-more-content">Duolingo D30 retention is flat despite more content</h1>
+<main><div id="progress"></div><nav class="crumbs"><a href="index.html">Home</a> &rsaquo; PM Cases &rsaquo; <span>Duolingo D30 retention is flat despite more content</span></nav><div class='page-meta'>PM Cases · 1,777 words · ~9 min read</div><article><h1 id="duolingo-d30-retention-is-flat-despite-more-content">Duolingo D30 retention is flat despite more content</h1>
 <blockquote>All figures below are hypothetical teaching numbers, not internal data.</blockquote>
 <h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
 <p>Duolingo D30 retention is flat despite shipping more content. Diagnose why and recommend where to invest next. Objective: find whether the constraint is habit formation, difficulty calibration, motivation, or content relevance — and stop funding content volume if it is not the constraint. Constraints: retention is cohort-based and slow to read; new content may attract different users, masking effects; streaks complicate "retention" definitions. Success: D30 lift with learning outcomes intact, not empty opens.</p>
@@ -99,7 +102,43 @@
 <p><strong>Experiments.</strong> A/B streak repair offer after first loss; adaptive review sessions; goal-based paths (travel in 60 days) with countdown curriculum; notification timing personalisation. Primary metric D30 (with D7 as leading indicator validated against D30), guardrails learning efficacy and notification opt-outs. Run cohort-based reads; do not judge on weekly active users, which new-user inflow can inflate while retention rots.</p>
 <p><strong>What to stop, start, continue.</strong> Stop: volume content production without a named retention segment, and notification experiments judged on opens. Start: wall-lesson redesign sprints, streak-repair and weekly-goal tests, and goal-based paths with visible milestones. Continue: flagship course quality where D30 already leads, using it as the control benchmark for other courses. Review cohort curves monthly with content, learning science, and growth in one room, because retention is where their incentives collide. Flat D30 is information: the system is telling you where the constraint is not.</p>
 <h2 id="diagram">Diagram</h2>
-<pre><code>[D1 45% -&gt; D7 28% -&gt; D30 18%]  content +30%, retention flat
+<figure class="diagram"><svg viewBox="0 0 860 498" role="img" aria-label="Diagram" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-arrowhead"/></marker></defs>
+<rect class="dg-node" x="14" y="19" width="240" height="40" rx="10"/>
+<text class="dg-text" x="134" y="44" text-anchor="middle">[D1 45%</text>
+<line class="dg-arrow" x1="258" y1="39" x2="306" y2="39" marker-end="url(#ah)"/>
+<rect class="dg-node" x="310" y="19" width="240" height="40" rx="10"/>
+<text class="dg-text" x="430" y="44" text-anchor="middle">D7 28%</text>
+<line class="dg-arrow" x1="554" y1="39" x2="602" y2="39" marker-end="url(#ah)"/>
+<rect class="dg-node" x="606" y="14" width="240" height="50" rx="10"/>
+<text class="dg-text" x="726" y="35" text-anchor="middle">D30 18%] content +30%, retention</text>
+<text class="dg-text" x="726" y="52" text-anchor="middle">flat</text>
+<line class="dg-arrow" x1="430" y1="68" x2="430" y2="102" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="108" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="132" text-anchor="middle">[Diagnose: habit loop? difficulty wall? progress visibility?]</text>
+<line class="dg-arrow" x1="430" y1="152" x2="430" y2="186" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="192" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="216" text-anchor="middle">mistake-rate jump at grammar units</text>
+<line class="dg-arrow" x1="406" y1="212" x2="454" y2="212" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="192" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="216" text-anchor="middle">recalibrate difficulty</text>
+<line class="dg-arrow" x1="430" y1="236" x2="430" y2="270" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="276" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="300" text-anchor="middle">streak break</text>
+<line class="dg-arrow" x1="406" y1="296" x2="454" y2="296" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="276" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="300" text-anchor="middle">repair path, not more content</text>
+<line class="dg-arrow" x1="430" y1="320" x2="430" y2="354" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="360" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="384" text-anchor="middle">[Experiments on calibration + habit]</text>
+<line class="dg-arrow" x1="406" y1="380" x2="454" y2="380" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="360" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="384" text-anchor="middle">D30 lift per cohort</text>
+<line class="dg-arrow" x1="430" y1="404" x2="430" y2="438" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="444" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="468" text-anchor="middle">[Stop: undifferentiated content volume]</text>
+</svg>
+<details class="diagram-src"><summary>Text version</summary><pre><code>[D1 45% -&gt; D7 28% -&gt; D30 18%]  content +30%, retention flat
       |
       v
 [Diagnose: habit loop? difficulty wall? progress visibility?]
@@ -111,7 +150,7 @@
 [Experiments on calibration + habit] -&gt; D30 lift per cohort
       |
       v
-[Stop: undifferentiated content volume]</code></pre>
+[Stop: undifferentiated content volume]</code></pre></details></figure>
 <h2 id="alternate-solutions">Alternate solutions</h2>
 <ul>
 <li><strong>More gamification (leagues, quests, characters):</strong> wins engagement among competitive users; loses if difficulty walls and streak-loss shame are the true churn drivers.</li>
@@ -132,12 +171,26 @@
 <p><strong>Q: How fast can you read experiments?</strong> D7 leading indicator plus D30 confirmation; validate correlation historically before trusting early reads.</p>
 <p><strong>Q: Content team morale if paused?</strong> Redirect to wall-lesson redesign and goal-based paths — higher-impact craft, not less craft.</p>
 <p><strong>Q: AI conversation practice?</strong> Promising for speaking confidence; test on D30 and efficacy, guard against cost per session and error reinforcement.</p>
+<h2 id="deep-dive-sensitivity-failure-drills-and-operating-plan">Deep dive — sensitivity, failure drills and operating plan</h2>
+<h3 id="sensitivity-what-a-d30-point-is-actually-worth">Sensitivity: what a D30 point is actually worth</h3>
+<p>The case values a D30 lift from 18% to 20% on 10M monthly new users as 200,000 extra retained learners, about 14,000 Super subscribers at 7% conversion, and roughly $1.2M annual revenue per monthly cohort ($14{,}000 \times $7 \times 12 \approx $1.18\text{M}$). Each input can move. If marginal retained users — the ones saved by streak repair rather than intrinsically motivated — convert at only 3% rather than 7%, subscribers fall to 6,000 and cohort value to about $504k. If they also churn from Super faster, say average paid life of 6 months rather than 12, value halves again to roughly $252k per cohort. Conversely, if D30 lift is 3 points rather than 2 (18% to 21%) at full conversion, retained users rise to 300,000 and cohort value to about $1.76M.</p>
+<div class="math-display">\[\text{Cohort value} = \text{new users} \times \Delta D30 \times \text{conversion} \times \text{price} \times \text{paid months}\]</div>
+<p>Compare against the content alternative: 500 lessons at a hypothetical $2M per quarter. For content to beat a retention-mechanics programme costing, say, $500k per quarter and delivering the 2-point lift across three monthly cohorts ($3 \times $1.2\text{M} = $3.6\text{M}$ at case assumptions, or $3 \times $252\text{k} \approx $756\text{k}$ at pessimistic ones), content must produce a D30 lift of its own. Break-even: at case conversion, each D30 point per cohort is worth about $588k, so $2M of quarterly content must lift D30 by roughly 1.1 points sustained across the quarter's cohorts just to match its cost — before beating the cheaper mechanics programme. At pessimistic conversion, the required lift rises above 5 points, which no content drop plausibly delivers. The flip condition is segment-specific, as the case notes: a course whose D30 lags flagship by 6 points because it is genuinely thin can clear this bar with targeted content, because its users are reaching the end of material. Blanket volume cannot.</p>
+<h3 id="failure-drills">Failure drills</h3>
+<p>First, streak repair teaches users that streaks do not matter: repair uptake is high, daily practice consistency falls, and D30 rises while learning efficacy and lesson completion decay. Detection: sessions per retained user and mistake-rate trends in repair cohorts versus control; alert if D30 lifts but weekly lessons per user fall more than 10%. Mitigation: limit repairs per month, require a comeback lesson, and shift emphasis to weekly goals. Second, adaptive difficulty makes lessons too easy: completion and D30 improve, but proficiency gains stall and advanced users churn from boredom — the aggregate hides both. Detection: placement-level mistake rates collapsing below 5%, proficiency milestone attainment flat, churn rising among high-placement cohorts. Rollback: recalibrate target mistake band (roughly 10–20%) per skill and re-test. Third, notification personalisation optimises opens, not returns: opt-outs climb, and the users who remain are notification-dependent rather than habitual. Detection: opt-out rate up more than 0.3 points, D30 lift concentrated in notification-openers with no lift in organic returners. Mitigation: cap notification frequency, judge tests on D7/D30 retention rather than opens, and build in-app habit cues (friend activity, league standings) that do not require a push.</p>
+<h3 id="30-60-90-day-operating-plan">30-60-90 day operating plan</h3>
+<p>Days 0–30 (PM owns cohort diagnostics; Learning Science owns wall-lesson analysis; Data owns D7-to-D30 validation): retention curves by course, goal, and placement level published; churn-after-streak-loss quantified. Gate: the largest single cliff (onboarding, grammar wall, or streak loss) identified with cohort sizes. Days 31–60 (Eng lead owns adaptive difficulty and streak-repair experiments; Content lead redirects to wall-lesson redesign): A/B streak repair and weekly goals, redesign the worst wall lessons, goal-based paths for travel learners. Gate: D7 lift in test cells with efficacy guardrails intact, read against the validated D7–D30 correlation. Days 61–90 (PM with Finance): D30 confirmation reads, investment reallocation decision using the break-even lift maths, content proposals required to name their retention segment. Gate: ship/kill decisions on each experiment based on D30 and efficacy jointly; content budget reallocated unless a course-specific thin-content case clears the break-even bar.</p>
+<h3 id="sources">Sources</h3>
+<ul>
+<li><a href="https://www.duolingo.com/">Duolingo official site</a></li>
+<li><a href="https://blog.duolingo.com/">Duolingo blog</a></li>
+</ul>
 <h2 id="scoring-rubric">Scoring rubric</h2>
 <p>Strong answers read cohort curves, segment by goal/course, find cliffs and walls, and reallocate investment from volume to mechanics. Weak answers propose even more content and notifications.</p>
 <h2 id="60-90-second-closing">60–90 second closing</h2>
 <p>"Flat D30 despite more content tells me content volume is not the constraint — users churn before depth matters. I would read cohort curves by course and goal: flat D1 means onboarding, a D7-to-D30 cliff at grammar walls means difficulty calibration, churn after streak loss means the habit mechanic breaks itself. Hypothetically, lifting D30 from 18% to 20% on 10M monthly new users retains 200,000 more learners per cohort, worth far more than another 500 lessons. Pause blanket content production, fund streak repair, adaptive difficulty, and visible progress milestones, and make every content proposal name the retention segment it serves."</p></article><nav class='pager'><a href='0019-cred-activation-signups-high-first-payment-low.html'>&larr; CRED activation: signups high, first payment low</a><a class='next' href='0021-pinterest-organic-acquisition-fell-25.html'>Pinterest organic acquisition fell 25% &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#deep-dive-sensitivity-failure-drills-and-operating-plan'>Deep dive — sensitivity, failure drills and operating plan</a><a class='toc-3' href='#sensitivity-what-a-d30-point-is-actually-worth'>Sensitivity: what a D30 point is actually worth</a><a class='toc-3' href='#failure-drills'>Failure drills</a><a class='toc-3' href='#30-60-90-day-operating-plan'>30-60-90 day operating plan</a><a class='toc-3' href='#sources'>Sources</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

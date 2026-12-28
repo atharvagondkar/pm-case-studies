@@ -77,6 +77,39 @@ Offline-first mobile sync with append-only visit records; transcription and phot
 
 **Q: Pricing?** Per-seat workspace pricing plus a field add-on; tie expansion to territories, not features reps do not use.
 
+## Deep dive — sensitivity, failure drills and operating plan
+
+### The close-rate lift does all the work — interrogate it
+
+The seat cost is trivially covered in the base case, which should make a good PM suspicious rather than triumphant. Base: 40 reps, 600 quotes a month, quote-to-close rising from 18% to 20% at ₹80,000 average deal gives $600 \times 0.02 \times 80{,}000 = ₹960{,}000$ incremental monthly revenue against $40 \times ₹800 = ₹32{,}000$ in seats. Alternative one: the lift is only 0.5 points because next-step follow-up was not actually the bottleneck — pricing was. Incremental revenue falls to $600 \times 0.005 \times 80{,}000 = ₹240{,}000$, still 7.5× seat cost. Alternative two: this is a smaller-deal team, ₹30,000 average, with the full 2-point lift: $600 \times 0.02 \times 30{,}000 = ₹360{,}000$. Alternative three: capture rises but close rate does not move at all; then value collapses to manager visibility and cleaner CRM data, which sales leadership may enjoy but rarely pays a field add-on for.
+
+Break-even on seats alone is a lift of $32{,}000 / (600 \times 80{,}000) \approx 0.07$ points — uselessly low. Use a fuller cost: implementation, CRM sync maintenance, training, and rep time, say ₹200,000 a month amortised. Then:
+
+$$\text{break-even lift} = \frac{200{,}000}{600 \times 80{,}000} \approx 0.42 \text{ points}$$
+
+Link lift to capture to make the pilot gate meaningful. If lift scales with same-day capture rising from 45% toward 85% — 2 points of lift at 85% capture — then each capture point is worth about 0.05 points of close rate, and break-even needs capture near $45\% + 0.42/0.05 \approx 53\%$. The recommendation flips if the pilot's same-day capture stalls below roughly 55% despite the 60-second flow: at that point reps have voted that capture does not beat WhatsApp, and no dashboard will save the rollout. Fix capture friction or stop; do not mandate entry, which manufactures garbage data.
+
+### Failure drills
+
+Sync wars with the CRM: a rep edits next-step date in Notion while a manager edits it in Salesforce, and the two systems overwrite each other until nobody trusts either. Detection: field-level conflict rate above 1% of synced records, or reps reporting "my notes disappeared" in pilot feedback. Mitigation: strict per-field ownership (Notion owns narrative and photos, CRM owns stage and forecast), append-only visit records, and a visible sync log; roll back two-way sync to one-way for contested fields until ownership is re-agreed.
+
+Surveillance creep: GPS-suggested accounts quietly become rep location trails that managers start reviewing. Detection: manager dashboard queries on location history, or rep satisfaction dropping below 4/5 with privacy named in comments. Mitigation: suggest accounts on-device, never store trails by default, publish exactly what managers can see, and remove any location report that was not in the pilot agreement.
+
+Voice-note graveyard: transcription quality is poor for regional accents and product names, so notes are captured but unsearchable, and the pre-visit brief is empty of substance. Detection: transcript edit rate or "note has no usable text" share above 20%, or brief open rate before visits below 30%. Mitigation: on-device transcription tuned with the team's vocabulary, outcome chips and next-step date mandatory even when audio fails, and photo OCR as a parallel record.
+
+### 30-60-90 days
+
+Days 1–30 (PM with two volunteer territory leads, Design): shadow reps on routes, baseline same-day capture at 45% and quote-to-close at 18% in matched territories, agree CRM field ownership with Sales Ops. Gate: capture flow tested under 60 seconds in the field, offline, one-handed.
+
+Days 31–60 (Eng lead, PM, Sales Ops): pilot in two territories with offline capture, pre-visit briefs, and two-way sync for accounts, contacts, and next steps. Gate: same-day capture at least 75%, rep satisfaction at least 4/5, sync conflicts under 1%.
+
+Days 61–90 (Data, PM, IT/Security): read close-rate difference against matched control territories against the 0.42-point break-even; complete SSO, SCIM, data-residency, and export-control review for wider rollout. Gate: expand territory by territory only where capture cleared 55% minimum; publish pilot results internally, including where capture failed.
+
+### Sources
+
+- [Notion Help Center](https://www.notion.com/help)
+- [Salesforce Developers](https://developers.salesforce.com/)
+
 ## Scoring rubric
 
 Strong answers design the 60-second offline capture, give value back to reps, define CRM field ownership, and quantify close-rate lift with a pilot. Weak answers add a sales template gallery.

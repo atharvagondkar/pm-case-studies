@@ -4,6 +4,9 @@
 <title>SaaS vs customer-cloud vs on-prem: AI document platform for banks · PM Case Studies</title>
 <meta name="description" content="Product management case studies with detailed model solutions, alternates, follow-ups, traps and rubrics. Company numbers are hypothetical teaching data.">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
 </head><body data-prefix="">
 <header class="topbar">
@@ -77,7 +80,7 @@
 </ul></details></nav>
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
-<main><article><h1 id="saas-vs-customer-cloud-vs-on-prem-ai-document-platform-for-banks">SaaS vs customer-cloud vs on-prem: AI document platform for banks</h1>
+<main><div id="progress"></div><nav class="crumbs"><a href="index.html">Home</a> &rsaquo; Enterprise &amp; Cloud Deployment &rsaquo; <span>SaaS vs customer-cloud vs on-prem: AI document platform for banks</span></nav><div class='page-meta'>Enterprise &amp; Cloud Deployment · 1,885 words · ~9 min read</div><article><h1 id="saas-vs-customer-cloud-vs-on-prem-ai-document-platform-for-banks">SaaS vs customer-cloud vs on-prem: AI document platform for banks</h1>
 <blockquote>All figures below are hypothetical teaching data, invented for this case.</blockquote>
 <h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
 <p>You sell an AI document-processing platform (KYC docs, loan files, statements) to banks. Prospects ask for three deployment modes: your SaaS, their cloud account (customer-cloud / BYOC), or on-premises. Decide what to offer and how to price it. Objective: win bank deals without fragmenting the product into three codebases; gross margin ≥70% blended. Constraints: bank regulators require data-residency, audit and exit plans; sales cycles already run 9–14 months; your team is 40 engineers.</p>
@@ -85,7 +88,7 @@
 <p>Which banks demand which mode, and is it regulation or preference? Document volumes and sensitivity? Who operates the system in each mode? Assumed: tier-1 banks demand customer-cloud or on-prem for core documents; mid-tier banks accept SaaS with residency guarantees; volumes 2–20M documents/year per bank.</p>
 <h2 id="exhibit-1-deployment-modes-compared-hypothetical-per-bank-per-year">Exhibit 1: deployment modes compared (hypothetical, per bank per year)</h2>
 <div class='table-wrap'><table><thead><tr><th>Dimension</th><th>SaaS (our cloud)</th><th>Customer-cloud (their AWS/Azure/GCP)</th><th>On-prem</th></tr></thead><tbody>
-<tr><td>Typical deal size</td><td>$600k ARR</td><td>$900k ARR</td><td>$1.2M licence + $300k support</td></tr>
+<tr><td>Typical deal size</td><td>$600k ARR</td><td>$900k ARR</td><td>\(1.2M licence +\)300k support</td></tr>
 <tr><td>Our COGS</td><td>$150k (infra+support)</td><td>$220k (support, remote ops)</td><td>$380k (field engineers, version sprawl)</td></tr>
 <tr><td>Gross margin</td><td>75%</td><td>76%</td><td>~75% yr1 (licence-flattered); support alone loses money</td></tr>
 <tr><td>Sales cycle</td><td>7 months</td><td>11 months</td><td>14 months</td></tr>
@@ -93,19 +96,45 @@
 <tr><td>Data leaves bank</td><td>Yes (residency-pinned)</td><td>No</td><td>No</td></tr>
 <tr><td>Our operational control</td><td>Full</td><td>Shared (their IAM/network)</td><td>Minimal</td></tr>
 </tbody></table></div>
-<p>Pipeline reality (assumed): 30 qualified bank prospects — 12 accept SaaS, 13 require customer-cloud, 5 insist on-prem. SaaS-only strategy addresses 40% of pipeline: expected wins at 25% close rate = 3 banks × $600k = $1.8M ARR. Adding customer-cloud: 13 × 25% ≈ 3.25 banks × $900k ≈ $2.9M additional ARR at similar margin. On-prem: 5 × 20% = 1 bank, $1.5M first-year revenue at ~75% margin only because the licence flatters year one — recurring support ($300k) does not cover COGS ($380k) — and it consumes ~6 engineers permanently (15% of team) for version support and on-site work.</p>
+<p>Pipeline reality (assumed): 30 qualified bank prospects — 12 accept SaaS, 13 require customer-cloud, 5 insist on-prem. SaaS-only strategy addresses 40% of pipeline: expected wins at 25% close rate = 3 banks × \(600k =\)1.8M ARR. Adding customer-cloud: 13 × 25% ≈ 3.25 banks × \(900k ≈\)2.9M additional ARR at similar margin. On-prem: 5 × 20% = 1 bank, $1.5M first-year revenue at ~75% margin only because the licence flatters year one — recurring support ($300k) does not cover COGS ($380k) — and it consumes ~6 engineers permanently (15% of team) for version support and on-site work.</p>
 <p>Engineering cost of modes: one containerised codebase with deployment adapters. SaaS = our Kubernetes. Customer-cloud = same containers deployed via Terraform/Helm into bank account, control plane phones home for licensing/telemetry (metadata only, no document data). On-prem = same containers on bank Kubernetes/OpenShift, air-gapped update bundles. Build cost: customer-cloud adapter ~2 engineers × 2 quarters; on-prem air-gap tooling ~3 engineers × 3 quarters plus ongoing. The codebase stays one; the operational surface triples.</p>
 <h2 id="recommendation-step-by-step">Recommendation: step-by-step</h2>
 <p><strong>Offer SaaS + customer-cloud as standard; on-prem only as priced exception.</strong></p>
 <ul>
 <li>SaaS for mid-tier and non-core document types; residency-pinned regions, customer-managed encryption keys, audit log export to bank SIEM.</li>
 <li>Customer-cloud as the tier-1 wedge: data never leaves bank account; we operate via scoped cross-account roles with bank-approved change windows; price at 1.5x SaaS to reflect support load and longer cycle. Deployment parity across AWS (EKS), Azure (AKS), GCP (GKE) via Helm + Terraform modules; model serving inside bank account (Bedrock/Azure OpenAI/Vertex endpoints in their tenant where policy requires, or self-hosted models on their GPU nodes).</li>
-<li>On-prem: quote honestly — licence + support at margin-covering price ($1.2M + $450k support), quarterly releases, customer operates. If they balk, customer-cloud usually satisfies the underlying concern (data control) at lower cost to both. Expected on-prem takers after honest pricing: 1–2, which the team can absorb.</li>
+<li>On-prem: quote honestly — licence + support at margin-covering price (\(1.2M +\)450k support), quarterly releases, customer operates. If they balk, customer-cloud usually satisfies the underlying concern (data control) at lower cost to both. Expected on-prem takers after honest pricing: 1–2, which the team can absorb.</li>
 <li>Contractual: exit plan (data export formats, model-output logs), audit rights, sub-processor list, breach notification 24h. These clauses close bank deals as much as features do.</li>
 </ul>
-<p>Blended outcome: addressable pipeline 100%, expected ARR year 2 ≈ $1.8M + $2.9M + ~$1.5M ≈ $6.2M at ~75% blended margin in year one, falling as on-prem support renews below cost unless repriced, vs SaaS-only $1.8M at 75%. Margin points traded for 3.4x revenue — correct trade at this stage.</p>
+<p>Blended outcome: addressable pipeline 100%, expected ARR year 2 ≈ \(1.8M +\)2.9M + ~\(1.5M ≈\)6.2M at ~75% blended margin in year one, falling as on-prem support renews below cost unless repriced, vs SaaS-only $1.8M at 75%. Margin points traded for 3.4x revenue — correct trade at this stage.</p>
 <h2 id="diagram">Diagram</h2>
-<pre><code>[One containerised codebase] -&gt; three deployment adapters
+<figure class="diagram"><svg viewBox="0 0 860 488" role="img" aria-label="Diagram" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-arrowhead"/></marker></defs>
+<rect class="dg-node" x="14" y="14" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="38" text-anchor="middle">[One containerised codebase]</text>
+<line class="dg-arrow" x1="406" y1="34" x2="454" y2="34" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="14" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="38" text-anchor="middle">three deployment adapters</text>
+<line class="dg-arrow" x1="430" y1="58" x2="430" y2="92" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="98" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="122" text-anchor="middle">[SaaS: our cloud [Customer-cloud: [On-prem: bank</text>
+<line class="dg-arrow" x1="430" y1="142" x2="430" y2="176" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="182" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="206" text-anchor="middle">residency-pinned, bank AWS/Azure/GCP, Kubernetes,</text>
+<line class="dg-arrow" x1="430" y1="226" x2="430" y2="260" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="266" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="290" text-anchor="middle">weekly releases] data stays, monthly] quarterly, exception]</text>
+<line class="dg-arrow" x1="430" y1="310" x2="430" y2="344" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="350" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="374" text-anchor="middle">[Control plane: licence/telemetry metadata only, no document data]</text>
+<line class="dg-arrow" x1="430" y1="394" x2="430" y2="428" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="434" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="458" text-anchor="middle">[Price on-prem honestly]</text>
+<line class="dg-arrow" x1="406" y1="454" x2="454" y2="454" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="434" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="458" text-anchor="middle">most banks choose customer-cloud</text>
+</svg>
+<details class="diagram-src"><summary>Text version</summary><pre><code>[One containerised codebase] -&gt; three deployment adapters
       |                    |                       |
       v                    v                       v
 [SaaS: our cloud     [Customer-cloud:        [On-prem: bank
@@ -116,7 +145,7 @@
 [Control plane: licence/telemetry metadata only, no document data]
       |
       v
-[Price on-prem honestly] -&gt; most banks choose customer-cloud</code></pre>
+[Price on-prem honestly] -&gt; most banks choose customer-cloud</code></pre></details></figure>
 <h2 id="two-alternates-and-when-each-wins">Two alternates, and when each wins</h2>
 <div class='table-wrap'><table><thead><tr><th>Option</th><th>Maths</th><th>Wins when</th></tr></thead><tbody>
 <tr><td>SaaS-only, refuse other modes</td><td>$1.8M ARR expected, 75% margin, fastest roadmap</td><td>Target segment is mid-tier/neobanks and tier-1 is a later phase</td></tr>
@@ -143,12 +172,26 @@
 <p><strong>Regulator asks who can access documents in customer-cloud.</strong> Bank IAM controls access; our operators use just-in-time scoped roles, all actions logged to bank SIEM. Data plane never leaves their account — that sentence closes audits.</p>
 <p><strong>Model quality updates need bank validation each time.</strong> Ship validation pack with golden document set and accuracy report; bank approves promotion in their window. Monthly cadence is the compromise.</p>
 <p><strong>Exit plan if we are acquired/fail.</strong> Source-code escrow for on-prem/customer-cloud, data export in open formats, 12-month run-off support clause. Banks ask; having the answer wins deals.</p>
+<h2 id="deep-dive-sensitivity-failure-drills-and-operating-plan">Deep dive — sensitivity, failure drills and operating plan</h2>
+<p>Customer-cloud is the swing decision, so vary its close rate. The pipeline holds 13 banks requiring it at $900k ARR. At the assumed \(25\%\) close rate that is about 3.25 banks and $2.9M ARR. At \(15\%\) — if bank security reviews stall — it is \(13 \times 0.15 \approx 1.95\) banks and roughly $1.76M ARR, still above SaaS-only's $1.8M total when combined with mid-tier wins. At \(35\%\), it is 4.55 banks and about $4.1M ARR. Against this, the adapter build is two engineers for two quarters; at a hypothetical $150k loaded cost per engineer-quarter, that is $600k. Contribution per customer-cloud bank is $$900\text{k} - $220\text{k} = $680\text{k}$ a year, so the build pays back with under one bank-year of contribution. The flip condition is therefore about close rate, not build cost:</p>
+<div class="math-display">\[13 \times p \times \$680\text{k} = \$600\text{k} \;\Rightarrow\; p \approx 6.8\%\]</div>
+<p><strong>Break-even: customer-cloud is worth building if the close rate on those 13 banks exceeds roughly 7%; below that, stay SaaS-only and revisit.</strong> On-prem has the opposite profile. Support repriced to $450k against $380k COGS leaves only \(15.6\%\) margin on support, and if field costs rise to $550k — one extra dedicated engineer per two banks — support loses $100k per bank per year even at the honest price. Year-one licence flatters this: $($1.2\text{M} + $450\text{k} - $380\text{k}) / $1.65\text{M} \approx 77\%$ margin, which collapses at renewal. Any on-prem deal must therefore carry support-price indexation and a version cap, or the second year quietly eats the first.</p>
+<h3 id="failure-drills">Failure drills</h3>
+<p>Drill one: a bank's change window slips repeatedly, leaving customer-cloud tenants two versions behind and a security patch unapplied. Detection: any tenant more than one version behind for over 45 days, or patch age above 30 days. Mitigation: contractual right to apply security patches outside windows, priced extended support beyond current-plus-one versions. Drill two: telemetry from customer-cloud accidentally includes document metadata that a bank auditor classifies as content. Detection: egress inspection or audit finding; treat any confirmed content in telemetry as Sev-1. Rollback: disable phone-home entirely for that tenant, disclose per contract within 24 hours, and ship a metadata allowlist with tests. Drill three: model updates degrade accuracy on a bank's specific document mix, and the bank blocks promotion, freezing them on an old model. Detection: validation-pack accuracy drop above one point on the bank's golden set. Mitigation: per-bank promotion gates with rollback to the prior model version, never a forced upgrade.</p>
+<h3 id="30-60-90">30-60-90</h3>
+<p><strong>Days 0–30 (PM, Eng lead, Legal):</strong> deployment-mode decision documented, on-prem exception pricing and version cap approved, exit-plan and audit clauses templated. Gate: sales can quote all three modes from one price sheet with COGS-backed margins. <strong>Days 31–60 (Eng lead, Security, PM):</strong> customer-cloud adapter on one cloud first (EKS, Helm, Terraform), metadata-only telemetry with allowlist tests, validation pack for model promotion. Gate: a design-partner bank deploys in its account with data-plane egress verified at zero. <strong>Days 61–90 (Ops, PM, Sales lead):</strong> second cloud adapter, fleet drift detection, support runbooks per mode. Gate: blended gross margin on signed deals at or above \(70\%\) and no on-prem deal signed below the $450k support floor without executive sign-off.</p>
+<p>Document volume is a further sensitivity inside each mode. At 20M documents a year, a SaaS bank's inference and storage COGS could double the $150k assumed, cutting margin from \(75\%\) toward \(50\%\) unless pricing has a per-document tier; at 2M documents, the same fixed support allocation makes customer-cloud look expensive relative to deal size. Mode pricing therefore needs a volume band, not a single ARR number, and the $600k/$900k/$1.2M ladder should be quoted at a stated document volume with overage beyond it.</p>
+<h3 id="sources">Sources</h3>
+<ul>
+<li><a href="https://aws.amazon.com/compliance/">AWS Compliance Programs — official overview of AWS compliance and audit resources</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/compliance/">Microsoft Azure compliance documentation — official compliance offerings for Azure</a></li>
+</ul>
 <h2 id="rubric">Rubric</h2>
 <p>Mode economics exhibit 30 · SaaS+BYOC standard, on-prem exception 30 · one-codebase architecture 20 · alternates 20.</p>
 <h2 id="closing-60-90-seconds">Closing (60–90 seconds)</h2>
 <p>"SaaS-only addresses 40% of our bank pipeline. Customer-cloud — our containers in the bank's AWS, Azure or GCP account, data never leaving their boundary — unlocks the tier-1 segment at 1.5 times SaaS price and similar margin. On-prem we offer only at honest prices that cover field-engineer costs, which usually steers banks to customer-cloud anyway. One codebase, three deployment adapters, metadata-only telemetry. That takes expected ARR from $1.8M to about $6M at roughly 75% blended margin in year one, instead of protecting 75% margin on a third of the market."</p></article><nav class='pager'><a class='next' href='0052-cloud-marketplace-gtm-listing-private-offers-and-co-sell-across-aws-azure-gcp.html'>Cloud marketplace GTM: listing, private offers and co-sell across AWS, Azure, GCP &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions-and-assumed-answers'>Clarifying questions — and assumed answers</a><a class='toc-2' href='#exhibit-1-deployment-modes-compared-hypothetical-per-bank-per-year'>Exhibit 1: deployment modes compared (hypothetical, per bank per year)</a><a class='toc-2' href='#recommendation-step-by-step'>Recommendation: step-by-step</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#two-alternates-and-when-each-wins'>Two alternates, and when each wins</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#deployment-aws-google-cloud-azure'>Deployment — AWS / Google Cloud / Azure</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-ups-with-answers'>Follow-ups, with answers</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#closing-60-90-seconds'>Closing (60–90 seconds)</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions-and-assumed-answers'>Clarifying questions — and assumed answers</a><a class='toc-2' href='#exhibit-1-deployment-modes-compared-hypothetical-per-bank-per-year'>Exhibit 1: deployment modes compared (hypothetical, per bank per year)</a><a class='toc-2' href='#recommendation-step-by-step'>Recommendation: step-by-step</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#two-alternates-and-when-each-wins'>Two alternates, and when each wins</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#deployment-aws-google-cloud-azure'>Deployment — AWS / Google Cloud / Azure</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-ups-with-answers'>Follow-ups, with answers</a><a class='toc-2' href='#deep-dive-sensitivity-failure-drills-and-operating-plan'>Deep dive — sensitivity, failure drills and operating plan</a><a class='toc-3' href='#failure-drills'>Failure drills</a><a class='toc-3' href='#30-60-90'>30-60-90</a><a class='toc-3' href='#sources'>Sources</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#closing-60-90-seconds'>Closing (60–90 seconds)</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

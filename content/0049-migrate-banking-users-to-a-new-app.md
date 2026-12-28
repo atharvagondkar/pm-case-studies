@@ -90,6 +90,31 @@ Migration machinery — cohort targeting, assisted flows, completion analytics �
 
 **Vendor offers 6-month extension at ₹90M.** Buy it as insurance if Phase 2 gates are missed; cheaper than deposit attrition. Decide at month 6 gate, not month 8 panic.
 
+## Deep dive — sensitivity, failure drills and operating plan
+
+### Sensitivity: contact rate and deposit attrition run this programme
+
+Phasing exists because support capacity is 250k contacts a month. The maximum safe monthly migration cohort is capacity divided by contact rate. At a $10\%$ contact rate, $250{,}000 / 0.10 = 2.5\text{M}$ users a month could move; at the assumed $20\%$, only 1.25M; and if the low-confidence segment contacts at $35\%$ — plausible for device-binding failures among elderly users — the ceiling drops to about 714k a month, so their 1.0M segment alone needs roughly six weeks of the entire support budget. That is the arithmetic behind branch desks: 800 branches at 25 migrations a day absorb 20k users daily without touching phone queues. Deposit attrition is the second sensitivity. Losing $2\%$ of the 1.0M low-confidence users at ₹400k average deposits is $20{,}000 \times ₹400\text{k} = ₹8\text{B}$; losing $10\%$ is ₹40B. Price the vendor's six-month extension (₹90M) against that: at a hypothetical $1.5\%$ annual margin on deposits, the extension pays for itself if it prevents deposit loss of
+
+$$D^{*} = \frac{₹90\text{M}}{0.015} = ₹6\text{B} \;\approx\; 15{,}000 \text{ low-confidence customers} \;\approx\; 1.5\% \text{ of the segment}$$
+
+**Break-even: buy the ₹90M extension if missing the Phase 2 gate plausibly costs more than about 1.5% of low-confidence customers; otherwise enforce on schedule.** Symmetrically, big-bang migration only becomes supportable if the overall contact rate falls below $250{,}000 / 5{,}000{,}000 = 5\%$, far under anything observed for device re-binding.
+
+### Failure drills
+
+Drill one: payees and standing instructions migrate silently wrong for a subset — a duplicated standing instruction or a missing payee discovered at rent day. Detection: standing-instruction execution failures above $0.2\%$ in the migrated cohort, or payee-count mismatch in post-migration validation. Mitigation: pause the next cohort, run a full payee reconciliation, and notify affected users before their next scheduled payment, not after. Drill two: phishing exploits migration messaging and elderly users share OTPs with callers. Detection: fraud reports mentioning migration above 50 a week, or OTP-failure spikes in the low-confidence segment. Response: freeze outbound migration SMS, push the "we will never call you" message inside the old app and at branches, and require branch or in-app initiation only. Drill three: branch desks become the bottleneck because 25 migrations a day assumed ten minutes each and reality is twenty-five. Detection: branch queue times above 45 minutes or daily assisted migrations below 12k. Mitigation: extend Phase 2, add video-call capacity, and delay view-only enforcement for this segment rather than forcing the calendar.
+
+### 30-60-90 (first quarter of the nine-month programme)
+
+**Days 0–30 (PM, Eng lead, Ops):** feature-parity sign-off on the top 20 journeys, payee and standing-instruction migration tested on 50k pilot users, fraud-safety messaging live. Gate: pilot completion at or above $85\%$ and zero standing-instruction mismatches. **Days 31–60 (Design, Data, Support lead):** power-user volunteers, voice-OTP for login failures, cohort dashboard tracking completion, contacts per user and seven-day transaction recovery. Gate: contacts per migrated user under $0.15$ outside the assisted segment. **Days 61–90 (Ops, PM, Legal):** mainstream ramp, branch-desk staffing and training for Phase 2, regulatory update on uninterrupted access. Gate: migrated cohort transacting at $\geq 95\%$ of its old baseline and low-confidence deposit attrition under $0.5\%$ monthly.
+
+Device fragmentation adds a final sensitivity: the assumed $8\%$ of users on unsupported operating systems is about 400k monthly actives, concentrated plausibly in the low-confidence segment. If that share is really $15\%$, some 750k users cannot install the new app at all, and branch desks cannot fix a handset. The lightweight PWA or USSD/IVR fallback then moves from scaling nicety to a Phase 1 requirement, and the month-9 shutdown gate must count fallback-channel transacting users, not only new-app installs, or the 92% target is unreachable by construction.
+
+### Sources
+
+- [Reserve Bank of India — official site of India's banking regulator](https://www.rbi.org.in/)
+- [National Payments Corporation of India — official site for UPI and retail payment systems](https://www.npci.org.in/)
+
 ## Rubric
 
 Segment/support-capacity maths 30 · phased assisted plan 30 · safety-net and fraud handling 20 · alternates 20.

@@ -84,6 +84,25 @@ At 2x volume, fraud and dispute operations scale super-linearly unless automated
 
 **What if MDR returns?** Treat as windfall: reinvest half into merchant pricing to gain share, bank half. Do not build fixed costs on policy-dependent revenue.
 
+## Deep dive — sensitivity, failure drills and operating plan
+
+The ₹25.5 per MAU stack looks diversified until you notice credit is ₹10.1 of it — about 40% — and credit is the lever most exposed to partner appetite and the economic cycle. Halve consumer-loan disbursal from 1.2% of eligible users monthly to 0.6% and that lever falls from ₹4.3 to about ₹2.2 per MAU. Halve merchant-loan take-up similarly and ₹5.8 becomes ₹2.9. Together those two disappointments cut the stack to roughly ₹20.4 per MAU: still above the ₹10.5 payment cost, but the three-year target is missed and fixed costs must be covered from a thinner surplus. Soundbox penetration is the second swing factor. At 12.5% of 12M merchants instead of 25%, soundbox margin falls from ₹210M to ₹105M a month, about ₹1.05 per MAU, and — more importantly — the churn advantage assumed for soundbox merchants (1.8% versus 4.5% monthly) applies to half as many merchants, weakening merchant-credit scoring data too.
+
+Cost side next. If fully-loaded cost per transaction rises from ₹0.35 to ₹0.50 — fraud operations and dispute handling scaling super-linearly, as the case warns — payment cost per MAU at 30 transactions becomes $30 \times 0.50 = 15$ rupees instead of ₹10.5. The stack must then achieve $15 / 25.5 \approx 59\%$ of plan merely to cover the rail, versus $10.5 / 25.5 \approx 41\%$ at base cost. That is the flip threshold in one line: below about 41% achievement of the lever stack at current costs, or below 59% if unit costs drift to ₹0.50, the app is subsidising payments without a path to contribution, and sequencing should change — merchant services and cost-per-transaction reduction first, consumer credit and ads deferred. Conversely, cost falling toward ₹0.22 lowers the bar to about 26% achievement, which is why infra efficiency is a monetisation lever, not an engineering nicety.
+
+$$ \text{Required stack achievement} = \frac{30 \times \text{cost per transaction}}{25.5}, \qquad \text{at } ₹0.35 \Rightarrow 41\%, \quad \text{at } ₹0.50 \Rightarrow 59\% $$
+
+**Failure drills.** (1) *Credit conduct event:* sourced-cohort 90-day delinquency exceeds partner-agreed bands by 150 basis points, or mis-selling complaints per 10,000 loans double in a quarter; tighten EMI-to-inflow caps, pause the worst-performing sourcing segment, and show total cost of credit more prominently before partners tighten for you. (2) *Ad-load trust erosion:* payment share or success-rate perception drops while ad opt-outs climb above the budgeted cap; detection is opt-out rate plus transaction share among exposed users versus holdout, mitigation is cutting impressions back toward the ₹200M budget line rather than the ₹360M gross temptation. (3) *Merchant device economics rot:* soundbox churn rises above 2.5% monthly or device failure rates push net margin under ₹40 a month; renegotiate device and connectivity costs, and bundle soundbox with SaaS so the relationship is software, not hardware rental.
+
+**30-60-90.** Days 0–30 (PM + Data + Risk): per-MAU contribution dashboard separating rail cost from each lever, credit cohort delinquency baselines with partners; gate is reporting contribution per MAU, not GMV, in the weekly review. Days 31–60 (Ops + Partnerships): soundbox and POS push to the highest-inflow QR merchants, merchant SaaS pilot with GST-report value proof; gates are soundbox penetration trending toward 25% and merchant churn gap visible between device and QR-only cohorts. Days 61–90 (PM + Legal + Compliance): consumer-credit eligibility tightening tools, insurance and SIP journeys with consent-first design, capped ad pilot with holdout; gates are complaint rate per 10,000 transactions flat, delinquency inside partner bands, and stack achievement tracking above the 41% rail-coverage line.
+
+Insurance and SIP trails are the only levers that compound without new selling: renewal commissions and a growing SIP book mean year-three revenue per MAU can rise even if monthly conversion stays flat. The sensitivity runs through persistency — if first-year insurance lapse rates are high, the ₹324M monthly figure at maturity never arrives because the renewal base keeps resetting. Persistency by cohort, not policies sold, is therefore the metric that decides whether this lever deserves more app surface.
+
+### Sources
+
+- [NPCI — UPI product overview](https://www.npci.org.in/product/upi/about-upi)
+- [Reserve Bank of India — official site](https://www.rbi.org.in/)
+
 ## Rubric
 
 Cost-base exhibit 20 · lever sizing per MAU 35 · sequencing and conduct guardrails 20 · alternates incl. MDR scenario 15 · scaling risks 10.

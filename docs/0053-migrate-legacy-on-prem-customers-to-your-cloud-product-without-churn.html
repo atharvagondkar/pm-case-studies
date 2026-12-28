@@ -4,6 +4,9 @@
 <title>Migrate legacy on-prem customers to your cloud product without churn · PM Case Studies</title>
 <meta name="description" content="Product management case studies with detailed model solutions, alternates, follow-ups, traps and rubrics. Company numbers are hypothetical teaching data.">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
 </head><body data-prefix="">
 <header class="topbar">
@@ -77,7 +80,7 @@
 </ul></details></nav>
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
-<main><article><h1 id="migrate-legacy-on-prem-customers-to-your-cloud-product-without-churn">Migrate legacy on-prem customers to your cloud product without churn</h1>
+<main><div id="progress"></div><nav class="crumbs"><a href="index.html">Home</a> &rsaquo; Enterprise &amp; Cloud Deployment &rsaquo; <span>Migrate legacy on-prem customers to your cloud product without churn</span></nav><div class='page-meta'>Enterprise &amp; Cloud Deployment · 1,937 words · ~10 min read</div><article><h1 id="migrate-legacy-on-prem-customers-to-your-cloud-product-without-churn">Migrate legacy on-prem customers to your cloud product without churn</h1>
 <blockquote>All figures below are hypothetical teaching data, invented for this case.</blockquote>
 <h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
 <p>You have 400 on-premises enterprise customers on a legacy product; the cloud version is where investment goes. Legacy maintenance ends in 30 months. Migrate customers without churn. Objective: ≥85% of legacy ARR migrated by month 30, logo churn during migration ≤5%/year. Constraints: customers have customisations and integrations; some are regulated and cannot use multi-tenant SaaS; migration effort competes with new-feature work.</p>
@@ -97,11 +100,55 @@
 <p><strong>Phase 2 (months 6–20): heavy cohort.</strong> Customisation audit per customer: assumed 40% of customisations are obsolete or now standard features — retire them with customer sign-off. Remaining customisations rebuilt as extensions on cloud APIs, not core forks. Migration credits: up to 20% of first-year cloud ARR as services credit for customers signing by month 15. Dual-run period 60 days with parallel validation; cutover on customer's quiet weekend.</p>
 <p><strong>Phase 3 (months 12–30): regulated cohort to customer-cloud</strong> (single-tenant in their AWS/Azure/GCP account). Longer security reviews; start paperwork month 6. Price at 1.4x legacy ARR reflecting single-tenant costs; most regulated customers accept when data-control story is clear.</p>
 <p><strong>Legacy sunset discipline:</strong> maintenance price rises 15%/year from month 18 for non-migrated (announced month 0 — no surprises); security patches continue to month 30; after that, extended support at 2x price, which funds the tail honestly instead of pretending it is free.</p>
-<p>ARR bridge: migrate 85% of $49.6M = $42.2M retained, plus cloud expansion (assumed +12% from new modules) ≈ $47.2M; of the remaining ~$7.4M base ARR, churn/loss ~$3.0M and ~$4.4M stays on extended support (base ARR, before the 2x premium pricing). Compare do-nothing: legacy ARR decays as competitors pick off customers, support cost rises 12%/year, product investment splits across two codebases indefinitely.</p>
+<p>ARR bridge: migrate 85% of \(49.6M =\)42.2M retained, plus cloud expansion (assumed +12% from new modules) ≈ $47.2M; of the remaining ~$7.4M base ARR, churn/loss ~$3.0M and ~$4.4M stays on extended support (base ARR, before the 2x premium pricing). Compare do-nothing: legacy ARR decays as competitors pick off customers, support cost rises 12%/year, product investment splits across two codebases indefinitely.</p>
 <h2 id="recommendation">Recommendation</h2>
 <p>Cohort-phased migration with tooling investment first, price locks and credits as carrots, announced legacy price rises as the stick, customer-cloud for regulated customers. Gate phases on migrated ARR and churn, not customer count alone.</p>
 <h2 id="diagram">Diagram</h2>
-<pre><code>Hypothetical cohorts (400 logos, $49.6M ARR) -&gt; forced churn ~$3.7M ARR
+<figure class="diagram"><svg viewBox="0 0 860 908" role="img" aria-label="Diagram" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-arrowhead"/></marker></defs>
+<rect class="dg-node" x="14" y="14" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="38" text-anchor="middle">Hypothetical cohorts (400 logos, $49.6M ARR)</text>
+<line class="dg-arrow" x1="406" y1="34" x2="454" y2="34" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="14" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="38" text-anchor="middle">forced churn ~$3.7M ARR</text>
+<line class="dg-arrow" x1="430" y1="58" x2="430" y2="92" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="98" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="122" text-anchor="middle">Light 240 / $21.6M</text>
+<line class="dg-arrow" x1="430" y1="142" x2="430" y2="176" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="182" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="206" text-anchor="middle">Heavy 100 / $16.0M</text>
+<line class="dg-arrow" x1="406" y1="202" x2="454" y2="202" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="182" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="206" text-anchor="middle">&gt; Migration toolkit first</text>
+<line class="dg-arrow" x1="430" y1="226" x2="430" y2="260" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="266" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="290" text-anchor="middle">Regulated 60 / $12.0M-+ data + config + roles + validation</text>
+<line class="dg-arrow" x1="430" y1="310" x2="430" y2="344" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="350" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="374" text-anchor="middle">Phase 1 mo 0-9 Phase 2 mo 6-20 Phase 3 mo 12-30</text>
+<line class="dg-arrow" x1="430" y1="394" x2="430" y2="428" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="434" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="458" text-anchor="middle">Light self-serve Heavy: audit customs, Regulated: single</text>
+<line class="dg-arrow" x1="430" y1="478" x2="430" y2="512" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="518" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="542" text-anchor="middle">0.5 wk/customer rebuild as extensions tenant customer-cloud</text>
+<line class="dg-arrow" x1="430" y1="562" x2="430" y2="596" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="602" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="626" text-anchor="middle">price lock +5%, 2 yrs 6 wk/customer, credits 4 wk/customer, 1.4x ARR</text>
+<line class="dg-arrow" x1="430" y1="646" x2="430" y2="680" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="686" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="710" text-anchor="middle">Effort 1,840</text>
+<line class="dg-arrow" x1="406" y1="706" x2="454" y2="706" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="686" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="710" text-anchor="middle">960 consultant-weeks (~7-8 consultants)</text>
+<line class="dg-arrow" x1="430" y1="730" x2="430" y2="764" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="770" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="794" text-anchor="middle">Target: &gt;=85% ARR migrated, churn ~half forced rate</text>
+<line class="dg-arrow" x1="430" y1="814" x2="430" y2="848" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="854" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="878" text-anchor="middle">Non-migrated: +15%/yr from mo 18, then 2x extended support</text>
+</svg>
+<details class="diagram-src"><summary>Text version</summary><pre><code>Hypothetical cohorts (400 logos, $49.6M ARR) -&gt; forced churn ~$3.7M ARR
   Light 240 / $21.6M --+
   Heavy 100 / $16.0M --+--&gt; Migration toolkit first
   Regulated 60 / $12.0M-+    data + config + roles + validation
@@ -116,7 +163,7 @@
                                   v
         Effort 1,840 -&gt; 960 consultant-weeks (~7-8 consultants)
         Target: &gt;=85% ARR migrated, churn ~half forced rate
-        Non-migrated: +15%/yr from mo 18, then 2x extended support</code></pre>
+        Non-migrated: +15%/yr from mo 18, then 2x extended support</code></pre></details></figure>
 <h2 id="two-alternates-and-when-each-wins">Two alternates, and when each wins</h2>
 <div class='table-wrap'><table><thead><tr><th>Option</th><th>Maths</th><th>Wins when</th></tr></thead><tbody>
 <tr><td>Hard deadline: migrate in 12 months or lose support</td><td>Churn modelled 15%+ logos, ~$7.4M ARR lost (15% of $49.6M), legal exposure on contracts</td><td>Legacy platform has unfixable security risk</td></tr>
@@ -142,12 +189,26 @@
 <p><strong>Customisation cannot be replicated in cloud.</strong> Audit whether it is used (telemetry often shows dead customisations). If truly needed, extension API or partner build; if impossible, customer stays on extended support — do not fork cloud core for one account.</p>
 <p><strong>Migration project overruns for a flagship customer.</strong> Dual-run extension at our cost if our tooling caused it; executive sponsor joint steering weekly. Flagship reference value exceeds overrun cost.</p>
 <p><strong>Sales keeps selling legacy to new customers.</strong> Stop: legacy closed to new logos from month 0, comp only on cloud. Every new legacy sale is tomorrow's migration problem.</p>
+<h2 id="deep-dive-sensitivity-failure-drills-and-operating-plan">Deep dive — sensitivity, failure drills and operating plan</h2>
+<p>Two assumptions carry this programme: tooling actually cuts migration effort, and incentives actually halve churn. Stress effort first. The tooling target is 960 consultant-weeks (light 120, heavy 600, regulated 240). If light-cohort self-serve stalls and effort is one week per customer instead of half a week, that cohort costs 240 weeks and the total rises to 1,080. If heavy-cohort tooling only gets effort from ten weeks to eight, that cohort costs 800 weeks and the total reaches 1,280. Capacity is the constraint: 20 consultants over 30 months is roughly 2,600 consultant-weeks gross, and if business-as-usual support consumes half, about 1,300 weeks are available. So:</p>
+<div class="math-display">\[\text{Required FTE} = \frac{960 \text{ weeks}}{2.5 \text{ years} \times 46 \text{ weeks/year}} \approx 8.3 \text{ consultants}\]</div>
+<p><strong>Break-even: the plan fits if total effort stays under about 1,300 consultant-weeks with half the services team on BAU; the heavy-cohort scenario at 1,280 weeks is right at that ceiling, so any further slippage flips the answer to hiring, partner-led migration, or extending the timeline.</strong> Now churn: forced migration loses about $3.7M ARR; halving churn rates saves roughly $1.9M ARR recurring. Migration credits of \(20\%\) of first-year cloud ARR, if offered to all 100 heavy customers at $160k average, cost $100 \times $160\text{k} \times 0.20 = $3.2\text{M}$ one-off — payback of about $3.2 / 1.9 \approx 1.7$ years from saved ARR alone. But if credits leak to the whole migrated base ($42.2M ARR), they cost $8.4M and payback stretches past four years, which is why credits must stay targeted at heavy and regulated cohorts signing early.</p>
+<h3 id="failure-drills">Failure drills</h3>
+<p>Drill one: data migrates cleanly but business processes break — approvals, integrations or reports behave differently in cloud and the customer demands rollback mid-dual-run. Detection: parallel-validation mismatch rate above \(1\%\) of transactions, or integration error rate above baseline for three days. Mitigation: extend dual-run at our cost where tooling caused it, cut over only on a quiet weekend with a rehearsed revert. Drill two: the announced 15% annual legacy price rise from month 18 triggers competitive evaluations instead of migrations among heavy customers. Detection: heavy-cohort churn signals — executive sponsor disengagement, RFP mentions — or migration signings below plan for two consecutive quarters. Response: pull credits forward for that cohort and pause the next price step for customers with a signed migration date. Drill three: regulated customers' security reviews for customer-cloud take nine months, not six, compressing Phase 3 against the month-30 deadline. Detection: review cycle time above 120 days for the first five regulated customers. Mitigation: start paperwork at month 6 as planned, reuse evidence packs across banks, and price extended support as the honest tail.</p>
+<h3 id="30-60-90">30-60-90</h3>
+<p><strong>Days 0–30 (PM, Eng lead, Sales lead):</strong> legacy closed to new logos, sunset and price-rise schedule announced, customisation telemetry audit started. Gate: every customer has a named cohort and migration window. <strong>Days 31–60 (Eng lead, Services lead, Data):</strong> migration toolkit v1 — data, config, role mapping, validation reports — piloted on five light customers. Gate: pilot effort at or below 0.5 weeks per customer and validation mismatches under \(1\%\). <strong>Days 61–90 (Services, PM, Finance):</strong> light-cohort offers with two-year price lock, reference customers recruited per vertical, regulated paperwork started. Gate: at least 40 light customers signed or migrated, churn in the migrated cohort under \(2\%\), and effort tracking inside the 960-week budget.</p>
+<p>The do-nothing comparator also moves over time, which strengthens the case each quarter. Legacy support at $4.2M a year rising \(12\%\) annually reaches about $5.9M by year three, while the engineers who know the legacy codebase become scarcer and dearer. Every year of delay therefore raises both the cost of the tail and the eventual migration difficulty, because customisations keep accreting. Announcing the sunset now is partly about stopping that accretion: no new legacy customisations without executive approval, effective immediately.</p>
+<h3 id="sources">Sources</h3>
+<ul>
+<li><a href="https://azure.microsoft.com/products/azure-migrate">Azure Migrate — official Microsoft migration tooling page</a></li>
+<li><a href="https://aws.amazon.com/migration-hub/">AWS Migration Hub — official AWS migration tracking and tooling</a></li>
+</ul>
 <h2 id="rubric">Rubric</h2>
 <p>Cohort exhibit and churn maths 30 · capacity/tooling feasibility 25 · phased carrots-and-stick plan 30 · alternates 15.</p>
 <h2 id="closing-60-90-seconds">Closing (60–90 seconds)</h2>
 <p>"Four hundred legacy customers hold $49.6M of ARR, and forcing them would churn about $3.7M of it. The migration workload is 1,840 consultant-weeks raw, so tooling comes first — that cuts it to a feasible 960. Light customers migrate self-serve with a price lock, heavy customers get customisation audits and credits, regulated customers land in single-tenant customer-cloud, and legacy prices rise on an announced schedule. Target: 85% of ARR migrated in 30 months with churn held near half the forced-migration rate. Carrots, a path, and a deadline — in that order."</p></article><nav class='pager'><a href='0052-cloud-marketplace-gtm-listing-private-offers-and-co-sell-across-aws-azure-gcp.html'>&larr; Cloud marketplace GTM: listing, private offers and co-sell across AWS, Azure, GCP</a><a class='next' href='0054-data-residency-sovereignty-strategy-for-eu-and-india-expansion.html'>Data residency &amp; sovereignty strategy for EU and India expansion &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions-and-assumed-answers'>Clarifying questions — and assumed answers</a><a class='toc-2' href='#exhibit-1-customer-cohorts-hypothetical'>Exhibit 1: customer cohorts (hypothetical)</a><a class='toc-2' href='#step-by-step-migration-programme'>Step-by-step migration programme</a><a class='toc-2' href='#recommendation'>Recommendation</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#two-alternates-and-when-each-wins'>Two alternates, and when each wins</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#deployment-aws-google-cloud-azure'>Deployment — AWS / Google Cloud / Azure</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-ups-with-answers'>Follow-ups, with answers</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#closing-60-90-seconds'>Closing (60–90 seconds)</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions-and-assumed-answers'>Clarifying questions — and assumed answers</a><a class='toc-2' href='#exhibit-1-customer-cohorts-hypothetical'>Exhibit 1: customer cohorts (hypothetical)</a><a class='toc-2' href='#step-by-step-migration-programme'>Step-by-step migration programme</a><a class='toc-2' href='#recommendation'>Recommendation</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#two-alternates-and-when-each-wins'>Two alternates, and when each wins</a><a class='toc-2' href='#scaling'>Scaling</a><a class='toc-2' href='#deployment-aws-google-cloud-azure'>Deployment — AWS / Google Cloud / Azure</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#follow-ups-with-answers'>Follow-ups, with answers</a><a class='toc-2' href='#deep-dive-sensitivity-failure-drills-and-operating-plan'>Deep dive — sensitivity, failure drills and operating plan</a><a class='toc-3' href='#failure-drills'>Failure drills</a><a class='toc-3' href='#30-60-90'>30-60-90</a><a class='toc-3' href='#sources'>Sources</a><a class='toc-2' href='#rubric'>Rubric</a><a class='toc-2' href='#closing-60-90-seconds'>Closing (60–90 seconds)</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

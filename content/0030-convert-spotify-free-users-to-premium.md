@@ -84,6 +84,35 @@ At 10x, per-stream royalty minimums make the heaviest Premium listeners margin-n
 
 **Labels push for less free music — response?** Free produces ~1M converts/month; shrinking it cuts their future royalty base. Offer friction moments, not catalogue removal.
 
+## Deep dive — sensitivity, failure drills and operating plan
+
+### Heavy converts are the easiest and the least valuable — check both edges
+
+Premium contribution is \$3.10 a month; a heavy free user surrenders \$1.90 of ad revenue, netting \$1.20, worth about \$40 over a 33-month expected life at $3\%$ churn. A core convert nets \$2.15 and about \$71. Now stress the two inputs that can invert the lever ranking. Ad revenue first: if heavy-user ad revenue rises to \$2.60 (better targeting, higher CPMs), net gain per heavy convert falls to \$0.50 and LTV to about \$16.50 — friction prompts aimed at heavy users then mostly convert Spotify's best ad inventory into thin Premium margin. Churn second: if friction converts churn at $4.5\%$ monthly rather than $3\%$, expected life drops to about 22 months and heavy-convert LTV to $1.20 / 0.045 \approx \$26.70$; at $2\%$ churn it rises to \$60. Lever 1's volume is equally sensitive: conversion lift of $+0.3$ points on 15M heavy users adds 45,000 converts a month, half the case's 90,000; $+1.0$ point adds 150,000.
+
+The Lite tier has the cleanest flip line. With new converts netting +\$0.73 a month and downgraders $-\$1.42$, break-even downgrade share $x$ solves:
+
+$$(1-x) \times 0.73 - x \times 1.42 = 0 \;\Rightarrow\; x^{*} \approx 34\%$$
+
+Above roughly $34\%$ downgraders, Lite destroys contribution however many subscribers it adds, and the recommendation flips from pilot to kill — subscriber count toward the +2M objective must not be bought at negative contribution. Symmetrically, Lever 1 flips if heavy free MAU falls more than about $2\%$ sustained: expulsion losses ($300{,}000 \times \$1.90 \times 12 \approx \$6.8\text{M}$ a year) approach the lever's entire first-year contribution of \$7.8M.
+
+### Failure drills
+
+- **Friction teaches ad-avoidance, not payment.** Heavy users learn to mute, switch apps during ad breaks, or migrate listening to a rival's free tier; prompts after the third ad break become the churn trigger. Detection: session starts per heavy user down 5% in test versus holdout, or heavy MAU down 2% sustained — the case's kill rule. Rollback: remove skip caps first (the most resented lever), keep only intent-moment prompts, and re-test at half ad-break frequency.
+- **Lite cannibalisation is invisible until renewal.** Downgraders identify themselves slowly because annual Premium plans renew months later, so the pilot looks clean while the downgrade wave is still in flight. Detection: downgrade share among monthly-billed Premium users in the pilot market above 30% — the leading indicator, since annual users lag. Mitigation: judge the pilot on monthly-billed cohorts only, cap Lite marketing to free users (no in-app promotion to Premium), and pre-commit the $34\%$ kill line before launch.
+- **Telco bundle churn cliff.** 800,000 bundle subscribers arrive cheaply, then cancel en masse when the telco promo ends, taking the +2M objective with them. Detection: bundle cohort month-6 retention 10 points below direct Premium, or payment-method absence (no card on file) above 60% of bundle subs. Mitigation: capture a backup payment method at activation, stagger promo end dates by cohort, and offer a step-up price rather than a cliff to full \$11.
+
+### 30-60-90
+
+- **Days 0–30.** PM segments free users by listening and ad value; Data sets the 5% heavy-user holdout and baselines session starts; Eng lead instruments prompt exposure so converts are attributable. Gate: holdout live before any friction ships — without it, the organic $2.5\%$ baseline will be claimed as lever impact.
+- **Days 31–60.** Eng ships intent-moment prompts and skip caps to test cells; Partnerships signs two telco bundles with payment-capture terms; Ops begins student re-verification with grace messaging. Gate: heavy conversion lift at least $+0.4$ points with heavy MAU within 1% of holdout.
+- **Days 61–90.** PM pilots Lite in one price-sensitive market, reading downgrade share on monthly-billed users; Finance reports net contribution per convert by segment, after lost ads. Gate: scale Lite only if downgrade share stays under 30%; kill friction variants breaching the MAU guardrail, whatever their conversion.
+
+### Sources
+
+- [Spotify Premium](https://www.spotify.com/us/premium/) — official Premium plan and pricing page.
+- [Spotify official site](https://www.spotify.com/) — the service whose free-to-Premium funnel is being redesigned.
+
 ## Rubric
 
 Segment economics incl. lost ad revenue 30 · lever maths with breakevens 25 · cannibalisation and guardrails 20 · alternates 10 · measurement/holdouts 15.

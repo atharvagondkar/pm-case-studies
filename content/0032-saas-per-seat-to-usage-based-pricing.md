@@ -91,6 +91,35 @@ Metering becomes critical infrastructure: idempotent usage events, near-real-tim
 
 **Sales comp?** Pay on committed platform + 50% of first-year overage, else reps stuff allowances to close.
 
+## Deep dive — sensitivity, failure drills and operating plan
+
+### The margin target is a cost-curve claim, not a pricing claim
+
+Hybrid pricing — Starter \$299/3,000 docs, Growth \$1,499 plus \$0.14 overage, Enterprise \$5,999 plus \$0.10 — makes a core account pay \$2,199 for 25,000 documents and a heavy account \$9,999 for 120,000. Margin then depends entirely on blended inference cost per document. At today's \$0.08, core margin is $(2199 - 2000)/2199 \approx 9\%$ and heavy about $4\%$. At the routed cost of \$0.066 (70% small model at \$0.03, 30% large at \$0.15), core margin rises to about $25\%$ and heavy to about $21\%$. At \$0.05 — better routing, caching, smaller models — core reaches about $43\%$ and heavy about $40\%$; at \$0.10 (model prices rise, or quality forces more large-model traffic) both go negative, core about $-14\%$ and heavy about $-20\%$. Light SMBs are the mirror image: \$299 against 2,000 documents is a healthy $56\%$ margin at \$0.066, so the archetype that looks subsidised on price is actually funding the others.
+
+For $60\%$ gross margin on core, cost per document must satisfy:
+
+$$c^{*} \leq \frac{2199 \times 0.40}{25{,}000} \approx \$0.035$$
+
+Heavy needs about \$0.033. So the $75\%$ objective was never reachable by repricing, and even $60\%$ requires halving routed cost again — the recommendation flips from "migrate and margin follows" to "migrate for revenue alignment, but treat margin as an engineering programme with its own milestones" the moment routed cost stalls above roughly \$0.05. The NRR side is similarly conditional: with about $70\%$ of revenue usage-linked and $6\%$ logo churn, $\text{NRR} \approx 100 + 0.7g - 6$ for usage growth $g$. At $g = 25\%$, NRR is about $111\%$; at $g = 10\%$, about $101\%$; at $g = 0$, about $94\%$. Break-even for the $110\%$ objective is $g \approx 23\%$ — if document growth slows below that, pricing reform alone misses the target and expansion products, not meters, must close the gap.
+
+### Failure drills
+
+- **Metering disputes poison enterprise renewals.** A heavy account's first overage invoice counts retried/failed documents, or documents their team never knowingly submitted via an integration loop. Detection: invoice-dispute rate above 2% of migrated accounts, or usage spikes 3x baseline in a single day. Mitigation: idempotent usage events, bill only successfully processed documents, real-time usage dashboard with anomaly alerts, and automatic credit for platform-caused retries — agreed in contract before migration.
+- **Customers suppress usage to control bills.** Teams batch, delay or route documents around the tool, so usage growth $g$ collapses and the product's value story dies with it. Detection: documents per active user falling 15% post-migration while seat logins hold steady. Rollback: enlarge included allowances at renewal, move alerts earlier (50%/80%), and sell committed-use discounts so marginal documents feel cheap.
+- **Sales stuffs allowances to close.** Reps discount platform fees or inflate included documents, recreating margin-negative heavy accounts inside the new model. Detection: realised overage price per document 20% below list in new enterprise deals, or included-allowance utilisation under 50% (over-sold allowance). Mitigation: comp on committed platform plus half of first-year overage, as the case proposes, plus deal-desk approval for allowance exceptions.
+
+### 30-60-90
+
+- **Days 0–30.** PM and Finance finalise archetype pricing and the 20% year-one cap; Eng lead ships metering (idempotent events, near-real-time dashboard) in shadow mode on current contracts. Gate: shadow usage reconciles with document logs within 0.5% for the top 100 accounts.
+- **Days 31–60.** Data validates model-routing quality: small-model accuracy on routed document types within 1 point of large-model; CSMs brief heavy accounts with cost-per-document versus manual processing. Gate: routed cost at or below \$0.066 sustained for four weeks without quality regression.
+- **Days 61–90.** PM migrates first renewal cohort (heavy accounts with named CSMs, light SMBs grandfathered on Starter); Legal finalises cap, true-up and dispute terms; Sales comp changes take effect. Gate: migrated-cohort NRR tracking toward $110\%$ annualised, dispute rate under 2%, and no account bill rising beyond the 20% cap without opt-in.
+
+### Sources
+
+- [Stripe Docs — Model usage-based pricing](https://docs.stripe.com/billing/subscriptions/usage-based-legacy/pricing-models?locale=en-GB) — how metered, tiered and flat-plus-usage pricing models are structured.
+- [Stripe Docs — How usage-based billing works](https://docs.stripe.com/billing/subscriptions/usage-based/how-it-works?locale=en-GB) — metering, ingestion and invoicing lifecycle for usage billing.
+
 ## Rubric
 
 Archetype exhibit exposing seat/cost mismatch 25 · hybrid design with margin maths 30 · migration caps and guardrails 20 · alternates 10 · honest margin-target renegotiation 15.

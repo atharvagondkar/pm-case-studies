@@ -88,6 +88,25 @@ At 2B devices, content fixed costs amortise beautifully but music royalties scal
 
 **How do you prove Pick-3 incrementality?** Geo-holdout launch; compare revenue/account and churn vs control regions for two quarters, including downgraders.
 
+## Deep dive — sensitivity, failure drills and operating plan
+
+Pick-3 lives or dies on two flows moving in opposite directions: two-service households upgrading, and three-service full-price households downgrading into the discount. The case nets USD 79M a month of upgrades against USD 21M of cannibalisation. Stress the upgrade rate first. At 20% uptake instead of 40%, only 6M of the 30M two-sub accounts move, contributing $6\text{M} \times (24.95 - 18.40) = 39.3$ USD million, so net gain falls to $39.3 - 21 = 18.3$ million a month — still positive, but no longer funding the rest of the plan. At 60% uptake, 18M accounts contribute USD 117.9M and net reaches about USD 96.9M. Now stress the other flow: if 6M existing three-service payers downgrade rather than 3M, cannibalisation doubles to $6\text{M} \times 7 = 42$ million and the base case nets USD 37M instead of 58M.
+
+The break-evens are worth stating plainly. Holding cannibalisation at USD 21M, upgrades must cover it at USD 6.55 per account, so break-even uptake is $21 / 6.55 \approx 3.2$ million accounts, roughly 11% of the two-sub base. Holding uptake at 40%, downgrades can rise to $79 / 7 \approx 11.3$ million accounts before Pick-3 destroys revenue. The recommendation flips only outside those bounds — for instance, uptake under 11% with downgrade behaviour unchanged, which would mean the bundle is a discount for the already-converted rather than a ladder for the two-sub majority. Churn is the quieter sensitivity: bundle life at 1.6% monthly churn is $1/0.016 \approx 63$ months and LTV about USD 2,391, but at 2.4% churn life shrinks to about 42 months and LTV to roughly $37.95 \times 41.7 \approx 1{,}581$ USD. The bundle still beats a Music-only account, yet the family-sharing push matters more than another dollar of discount.
+
+$$ \Delta \text{Revenue} = U \times 6.55 - D \times 7.00 \quad \text{(USD millions/month, } U, D \text{ in millions of accounts)} $$
+
+**Failure drills.** (1) *Filler resentment:* Arcade and News+ picks inside Pick-3 show under 10% monthly active use among choosers by month three, signalling renewal shock; mitigate by allowing one free swap per quarter and surfacing usage before renewal rather than at cancellation. (2) *Storage margin squeeze:* iCloud+ included at 200GB pushes average stored data up so storage variable cost rises from 25% toward 40% of the anchor's implied price; trigger is cost per bundled account rising two quarters running, answered by tiering included storage (200GB base, paid 2TB step) instead of raising bundle price. (3) *Tying complaint:* regulator or press framing that standalone services are being degraded; detection is standalone price/feature parity audits plus complaint volume, mitigation is keeping standalone tiers visibly maintained and publishing the parity commitment.
+
+**30-60-90.** Days 0–30 (PM + Data): geo-holdout design, baseline downgrade propensity among three-service payers, and instrumentation for revenue per paying account rather than subscription counts. Days 31–60 (Design + Eng lead): Pick-3 picker with iCloud+ pre-included, family-setup prompt at checkout; gate is picker completion above 70% and family attach measured against solo baseline. Days 61–90 (PM + Finance + Legal): read holdout uptake and cannibalisation against the 11% and 11.3M break-evens, decide the standalone USD 1 price rise only if net monthly gain exceeds USD 30M in holdout regions, and confirm standalone parity for the regulatory file.
+
+The standalone price rise carries its own threshold. Adding USD 1 to Music and TV+ across 110M subscriptions is worth USD 110M a month before churn response; if the rise lifts monthly churn by 0.3 points on those services, roughly 330,000 extra cancellations a month begin eroding the base, and within a year the lost subscribers' revenue rivals the price gain. Sequence therefore matters: establish Pick-3 as the obvious refuge first, so price-sensitive households downgrade into the bundle rather than leaving Apple services altogether.
+
+### Sources
+
+- [Apple — Apple One bundle plans](https://www.apple.com/apple-one/)
+- [Apple — Services overview](https://www.apple.com/services/)
+
 ## Rubric
 
 Exhibit with churn/LTV by service 25 · Pick-3 maths incl. cannibalisation 30 · anchor/family logic 20 · alternates 10 · regulatory and measurement guardrails 15.

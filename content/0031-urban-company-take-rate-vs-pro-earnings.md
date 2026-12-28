@@ -85,6 +85,35 @@ At 5x jobs, take rates need category-by-city granularity: repair scarcity in Del
 
 **Customer price +5% instead?** Cleaning +₹35; at elasticity −0.8 volume falls 4% (16k jobs, ~₹1.9M contribution lost) while UC's 25% share of the rise on the remaining 384k jobs ≈ +₹3.4M, for a net of roughly +₹1.4M after the volume loss. Viable — but spend it on repair pro earnings, not margin.
 
+## Deep dive — sensitivity, failure drills and operating plan
+
+### Where the differentiated package breaks
+
+The recommendation — cleaning $25\% \to 27\%$, salon held at $28\%$ with cheaper consumable kits, repair cut to $18\%$ in peak with a ₹40k earnings floor, plumbing/electrical to $24\%$ with a new-pro ramp — nets about +₹3.1M a month. Its largest single gain is cleaning: $+2\% \times ₹280\text{M} = +₹5.6\text{M}$. Stress cleaning volume: at a $27\%$ take, UC keeps $0.27 \times 700 = ₹189$ per job, or ₹134 after the ₹55 support/refund/payment cost. If higher take (passed partly into pro behaviour: fewer slots, less availability) loses cleaning jobs, break-even job loss is $5.6\text{M} / 134 \approx 41{,}800$ jobs, about $10.4\%$ of 400,000 monthly cleaning jobs. A $5\%$ volume loss (20,000 jobs) still leaves the cleaning move worth roughly $5.6 - 2.7 = +₹2.9\text{M}$; a $15\%$ loss makes it negative. Stress the repair side: the peak take cut costs $4\% \times ₹180\text{M} = ₹7.2\text{M}$ in each peak month (₹2.4M averaged over the year) plus about ₹1.5M top-ups. If repair churn nevertheless rises from $6\%$ to $7.5\%$ monthly among 8,000 pros, that is 120 extra exits at ₹18k replacement cost, or ₹2.16M a month of drag the package did not budget for.
+
+The flip condition is therefore two-sided:
+
+$$\text{keep package while cleaning volume loss} < 10\%\ \text{and repair peak churn} \leq 6.5\%$$
+
+If cleaning volume falls beyond roughly $10\%$, revert cleaning to $25\%$ (the case's pre-committed guardrail uses churn above $7\%$ or fulfilment below $96\%$ — volume is the earlier signal). If repair churn stays above $7\%$ despite the $18\%$ peak take and floor, the problem is not take rate but job density/travel, and further take cuts just donate margin; spend instead on routing density and kit subsidies. Conversely, if cleaning holds volume at $27\%$, cleaning to $28\%$ (+₹2.8M) is the next lever — before touching repair, exactly as the case argues.
+
+### Failure drills
+
+- **Earnings-floor gaming.** Repair pros stay "available" six days, accept $90\%$ of jobs on paper, but reject far or low-value jobs through slow responses and rescheduling, collecting top-ups while fulfilment rots. Detection: top-up recipients' completed-jobs-per-available-day in the bottom quartile, or reschedule rate above 8%. Mitigation: eligibility keyed to completed jobs and response time, not acceptance alone; top-up paid only above a completed-jobs floor.
+- **Salon kit subsidy becomes a resale channel.** Consumable kits at cost-plus are resold outside the platform, so pro costs do not fall from ₹220 toward ₹185 and salon net does not rise. Detection: kit purchase volume per salon pro exceeding job-implied usage by 30%, with pro-reported consumable costs flat. Rollback: tie kit quantity to completed jobs, brand/portion kits for platform use, and audit the top decile of buyers.
+- **New-pro ramp attracts churn-and-return.** Plumbing/electrical pros quit after the 10-job $10\%$-take ramp and rejoin under a relative's account, harvesting the ramp repeatedly while months 2–4 churn never improves. Detection: new-pro accounts sharing device, bank account or address with exited pros; ramp-cohort month-3 retention no better than pre-ramp cohorts. Mitigation: identity deduplication at onboarding and ramp eligibility once per verified identity.
+
+### 30-60-90, timed before summer peak
+
+- **Days 0–30.** PM and Data build category-city cells with bottom-decile pro earnings (not averages) baselined; Ops verifies repair pro counts and outside-option wages city by city. Gate: no take change in any cell where bottom-decile net is already below the local outside option.
+- **Days 31–60.** Eng lead implements differentiated take, peak repair rate and floor top-up calculation in shadow mode; Pro Ops communicates terms with worked earnings examples; Legal reviews partner-guarantee framing. Gate: shadow payouts reconcile to current payouts within 1% and pro comprehension checks pass in pilot cities.
+- **Days 61–90.** PM pilots cleaning $27\%$ and plumbing $24\%$ in matched cities, holding existing pros' terms where promised; Finance tracks contribution per job and replacement costs. Gate: scale only if cleaning volume loss stays under 5% and fulfilment at or above 96%; repair peak terms lock before March, with the auto-revert triggers armed.
+
+### Sources
+
+- [Urban Company official site](https://www.urbancompany.com/) — the home-services platform whose take rate is being set.
+- [Urban Company investor relations](https://investorrelations.urbancompany.com/) — official partner-earnings disclosures and company filings.
+
 ## Rubric
 
 Per-category unit economics incl. pro net 30 · churn/replacement costing 20 · differentiated recommendation with floor 25 · alternates 10 · guardrails and test design 15.

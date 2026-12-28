@@ -4,6 +4,9 @@
 <title>Netflix pricing tiers for India · PM Case Studies</title>
 <meta name="description" content="Product management case studies with detailed model solutions, alternates, follow-ups, traps and rubrics. Company numbers are hypothetical teaching data.">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
 </head><body data-prefix="">
 <header class="topbar">
@@ -77,7 +80,7 @@
 </ul></details></nav>
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
-<main><article><h1 id="netflix-pricing-tiers-for-india">Netflix pricing tiers for India</h1>
+<main><div id="progress"></div><nav class="crumbs"><a href="index.html">Home</a> &rsaquo; PM Cases &rsaquo; <span>Netflix pricing tiers for India</span></nav><div class='page-meta'>PM Cases · 1,720 words · ~9 min read</div><article><h1 id="netflix-pricing-tiers-for-india">Netflix pricing tiers for India</h1>
 <blockquote>All figures below are hypothetical teaching numbers, not internal data.</blockquote>
 <h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
 <p>Design Netflix pricing tiers for India. Objective: grow subscribers and revenue in a price-sensitive market with strong local competitors, without destroying premium positioning or training users to wait for discounts. Constraints: willingness to pay varies hugely by city tier and household; mobile-first viewing; UPI payments; password sharing norms; content costs in dollars, revenue in rupees. Success: subscriber growth with ARPU and retention healthy by tier, not signups that churn in month two.</p>
@@ -99,13 +102,39 @@
 <p><strong>Content-tier fit.</strong> Each tier needs content reasons to stay: mobile users need Hindi/regional series with weekly drops and downloads for commutes; premium families need kids' profiles, 4K films, and simultaneous screens without conflict. Release cadence smooths churn better than one flagship a quarter. Track viewing hours and completion by tier; a cheap tier with low viewing is a churn queue, not a growth engine. Local originals should be judged on acquisition and retention in their language segment, not global viewing alone.</p>
 <p><strong>Household and device reality.</strong> Indian households share televisions and phones across generations; profiles, parental controls, and language preferences per profile determine whether one subscription serves the family or frustrates it. Download quality on low storage phones, data-saver modes, and casting reliability matter as much as headline resolution. Tier design that ignores device reality will misread churn as price sensitivity when the actual cause is a poor viewing experience on the family's only screen.</p>
 <h2 id="diagram">Diagram</h2>
-<pre><code>[Mobile Rs149] -&gt; [Basic+ads Rs199] -&gt; [Standard Rs499] -&gt; [Premium Rs649]
+<figure class="diagram"><svg viewBox="0 0 860 320" role="img" aria-label="Diagram" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-arrowhead"/></marker></defs>
+<rect class="dg-node" x="14" y="14" width="166" height="40" rx="10"/>
+<text class="dg-text" x="97" y="38" text-anchor="middle">[Mobile Rs149]</text>
+<line class="dg-arrow" x1="184" y1="34" x2="232" y2="34" marker-end="url(#ah)"/>
+<rect class="dg-node" x="236" y="14" width="166" height="40" rx="10"/>
+<text class="dg-text" x="319" y="38" text-anchor="middle">[Basic+ads Rs199]</text>
+<line class="dg-arrow" x1="406" y1="34" x2="454" y2="34" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="14" width="166" height="40" rx="10"/>
+<text class="dg-text" x="541" y="38" text-anchor="middle">[Standard Rs499]</text>
+<line class="dg-arrow" x1="628" y1="34" x2="676" y2="34" marker-end="url(#ah)"/>
+<rect class="dg-node" x="680" y="14" width="166" height="40" rx="10"/>
+<text class="dg-text" x="763" y="38" text-anchor="middle">[Premium Rs649]</text>
+<line class="dg-arrow" x1="430" y1="58" x2="430" y2="92" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="98" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="122" text-anchor="middle">phone, 480p TV+mobile, ads 1080p, 2 screens 4K, 4 screens</text>
+<line class="dg-arrow" x1="430" y1="142" x2="430" y2="176" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="182" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="206" text-anchor="middle">fences: device / quality / ads / screens prevent downgrade</text>
+<line class="dg-arrow" x1="430" y1="226" x2="430" y2="260" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="266" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="290" text-anchor="middle">[Elasticity tests per tier]</text>
+<line class="dg-arrow" x1="406" y1="286" x2="454" y2="286" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="266" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="290" text-anchor="middle">ARPU + churn, not subscriber count alone</text>
+</svg>
+<details class="diagram-src"><summary>Text version</summary><pre><code>[Mobile Rs149] -&gt; [Basic+ads Rs199] -&gt; [Standard Rs499] -&gt; [Premium Rs649]
  phone, 480p       TV+mobile, ads       1080p, 2 screens    4K, 4 screens
       |                  |                    |                  |
       +---- fences: device / quality / ads / screens prevent downgrade --+
       |
       v
-[Elasticity tests per tier] -&gt; ARPU + churn, not subscriber count alone</code></pre>
+[Elasticity tests per tier] -&gt; ARPU + churn, not subscriber count alone</code></pre></details></figure>
 <h2 id="alternate-solutions">Alternate solutions</h2>
 <ul>
 <li><strong>Single low price for everyone:</strong> wins simplicity and growth; loses premium revenue from affluent households and content budget sustainability.</li>
@@ -126,12 +155,35 @@
 <p><strong>Q: Ad tier brand damage?</strong> Clear labelling, limited ad load, premium tiers ad-free; monitor premium churn among exposed users.</p>
 <p><strong>Q: Price increase timing?</strong> After content-value moments, grandfather existing users briefly, communicate with added value.</p>
 <p><strong>Q: Measure tier health?</strong> Retained revenue per cohort at 90/180 days by tier, downgrade/upgrade flows, payment-failure churn share.</p>
+<h2 id="deep-dive-sensitivity-failure-drills-and-operating-plan">Deep dive — sensitivity, failure drills and operating plan</h2>
+<h3 id="cannibalisation-is-not-the-risk-you-think-churn-is">Cannibalisation is not the risk you think; churn is</h3>
+<p>Incremental revenue in the case is \(2\text{M} \times ₹149 + 1\text{M} \times ₹259 = ₹55.7\) crore a month, against downgrade loss from the 3.2M Standard base. Vary downgrade share: at \(5\%\) (160,000 households) the loss is \(160{,}000 \times (499-259) \approx\) ₹3.84 crore; at \(25\%\) (800,000) it is ₹19.2 crore — painful, yet still far below ₹55.7 crore. Break-even downgraders would be \(55.7\ \text{crore} / ₹240 \approx 2.32\text{M}\), about \(73\%\) of all Standard subscribers, which no plausible fence failure produces. So the ladder does not flip on cannibalisation; anyone killing it on that argument has not done the division.</p>
+<p>It flips on mobile-tier churn versus acquisition cost. Gross revenue lifetime at ₹149 is \(149 / c\) for monthly churn \(c\): at \(3\%\) churn about ₹4,967, at the assumed \(5\%\) about ₹2,980, at \(8\%\) about ₹1,863. If contribution margin after content and delivery is a hypothetical \(40\%\), contribution lifetime falls to roughly ₹1,987 / ₹1,192 / ₹745 respectively. Against a hypothetical ₹900 blended acquisition cost (ads, telco commissions, trial subsidies), the mobile tier only pays back if:</p>
+<div class="math-display">\[c^{*} \leq \frac{149 \times 0.40}{900} \approx 6.6\%\ \text{monthly churn}\]</div>
+<p>Above roughly \(6.6\%\) monthly mobile churn, each new mobile subscriber destroys value and the recommendation reverses: stop pushing ₹149 acquisition, spend on regional weekly-release content and UPI-autopay failure recovery to cut churn first, and let the ad tier carry family trial. A second sensitivity worth stating aloud: if ad revenue per basic user is ₹30 not ₹60, incremental revenue drops by ₹3 crore a month — noticeable, not decisive; churn is the decisive variable.</p>
+<h3 id="pre-mortem">Pre-mortem</h3>
+<ol>
+<li><strong>UPI autopay silently bleeds the entry tiers.</strong> Mandate failures and insufficient-balance retries fail, and "churn" is really payment plumbing. Detection: involuntary churn above 30% of all mobile/ad-tier cancellations, or first-retry success under 70%. Mitigation: retry timing around salary dates, grace periods with download-only access, and prepaid packs sold through recharge channels; pause acquisition spend in cohorts where payment failure dominates.</li>
+<li><strong>Fences leak through casting and shared phones.</strong> Mobile-tier users cast to TVs or share one phone across a household, so Standard households downgrade without feeling any loss. Detection: downgrade rate among Standard households with a smart TV above 15% in a quarter, or mobile accounts with TV-like viewing hours. Rollback: tighten casting/device fences, but grandfather existing downgraders for one cycle to avoid a churn spike.</li>
+<li><strong>Ad tier trains premium users to expect ads, then resentment.</strong> Basic-with-ads viewers churn to free YouTube/JioCinema after ad load creeps up to chase the ₹60 assumption. Detection: ad-tier 90-day retained revenue falling while ad impressions per hour rise, or ad-tier churn crossing \(7\%\) monthly. Mitigation: cap ad load contractually in the tier definition and make up revenue with sponsorship formats rather than more interruptions.</li>
+</ol>
+<h3 id="30-60-90">30-60-90</h3>
+<ul>
+<li><strong>Days 0–30.</strong> PM defines tier fences and elasticity test cells by city tier; Data baselines downgrade/upgrade flows and involuntary-churn share; Payments Eng audits UPI autopay retry success. Gate: payment-failure churn measured separately before any price test reads out.</li>
+<li><strong>Days 31–60.</strong> Eng lead ships mobile/ad tiers to test cohorts with casting fences; Design makes tier differences legible at upgrade/downgrade moments; Content schedules Hindi/regional weekly drops for entry tiers. Gate: mobile churn in test cohorts at or below \(6\%\) monthly and Standard downgrade under 10%.</li>
+<li><strong>Days 61–90.</strong> PM and Finance read 90-day retained revenue by tier (not signups); Marketing shifts spend to cohorts clearing the churn threshold; Legal reviews ad-tier labelling and sharing/extra-member terms. Gate: scale tiers whose retained revenue per acquired user exceeds acquisition cost within two quarters; freeze acquisition for any tier above the \(6.6\%\) churn line.</li>
+</ul>
+<h3 id="sources">Sources</h3>
+<ul>
+<li><a href="https://help.netflix.com/">Netflix Help Center</a> — official plan, billing and account guidance.</li>
+<li><a href="https://www.netflix.com/">Netflix official site</a> — the consumer service whose India tier ladder is being designed.</li>
+</ul>
 <h2 id="scoring-rubric">Scoring rubric</h2>
 <p>Strong answers build a fenced ladder by segment/device, model cannibalisation, fix payment churn, and test retained revenue. Weak answers pick prices by gut feel.</p>
 <h2 id="60-90-second-closing">60–90 second closing</h2>
 <p>"India needs a ladder, not a price cut: a ₹149 mobile tier for phone-first users, an ad-supported basic tier for family trial, and Standard and Premium tiers fenced by TV access, quality, ads, and screens — illustrative numbers, tested for elasticity. Hypothetically, adding 2M mobile and 1M ad-tier subscribers could add about ₹56 crore monthly revenue, even after allowing for downgrade cannibalisation if fences hold. Fix UPI autopay involuntary churn, convert sharing into paid extra members, and judge every tier on 90-day retained revenue. Compete with local bundles on content quality and regional depth, not by becoming the cheapest."</p></article><nav class='pager'><a href='0026-improve-women-s-retention-on-bumble.html'>&larr; Improve women's retention on Bumble</a><a class='next' href='0028-uber-peak-hour-driver-incentives-design.html'>Uber peak-hour driver incentives design &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#deep-dive-sensitivity-failure-drills-and-operating-plan'>Deep dive — sensitivity, failure drills and operating plan</a><a class='toc-3' href='#cannibalisation-is-not-the-risk-you-think-churn-is'>Cannibalisation is not the risk you think; churn is</a><a class='toc-3' href='#pre-mortem'>Pre-mortem</a><a class='toc-3' href='#30-60-90'>30-60-90</a><a class='toc-3' href='#sources'>Sources</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

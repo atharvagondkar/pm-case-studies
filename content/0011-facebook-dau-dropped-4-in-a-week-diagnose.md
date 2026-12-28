@@ -81,6 +81,41 @@ Diagnosis depends on pre-built slicing: DAU decomposition dashboards, version/co
 
 **Q: Prevent recurrence?** Segment anomaly alerts, launch markers, logging change reviews, and canary analysis by version before full rollout.
 
+## Deep dive — sensitivity, failure drills and operating plan
+
+### Decomposition arithmetic: what could even explain 4%?
+
+Before slicing dashboards, check which components are arithmetically capable of causing the drop. Hypothetical baseline: 2.0B DAU, so 4% is 80M users. At a hypothetical \$0.15 revenue per DAU per day in affected markets, that is $80\text{M} \times 0.15 = \$12\text{M}$ a day at risk. Vary the inputs: if the true base is 1.5B DAU, the drop is 60M users and \$9M a day; if affected markets monetise at \$0.05 per DAU per day, the base-case drop risks \$4M a day, while at \$0.30 it risks \$24M. Escalation urgency should follow the segment's monetisation, not the global headline.
+
+Now decompose. Suppose retained users are 80% of DAU, resurrected users (inactive 7+ days) 15%, and new signups 5% on a given day — illustrative shares to be replaced with real ones. For each component alone to explain a 4-point DAU fall, it must fall by $4\% / \text{share}$: retained by 5%, resurrected by about 26.7%, new signups by 80%. That immediately disciplines the search: a signup-channel problem cannot plausibly explain the whole drop unless signups nearly vanished, whereas a modest retained-user fall or a sharp resurrection fall can. The case's example pattern — push opens down 18% — also needs this test. If push-triggered opens drive, say, 35% of DAU, an 18% fall in push opens could remove up to $0.35 \times 0.18 = 6.3\%$ of DAU before overlap with users who would have opened anyway; with half overlapping, about 3.2 points, close to the observed 4. Plausible, but only after the overlap correction.
+
+The rollback decision gets a threshold too. Suppose a suspect app version is at 30% adoption and its login failure rate rose 6 points. Affected DAU share is at most:
+
+$$0.30 \times 0.06 = 1.8\% \text{ of DAU} \approx 36\text{M users}$$
+
+That explains under half the 80M drop, so rolling back that version alone will not restore DAU; keep hunting for a second cause. For that version to explain everything, login failure would need to have risen by $4\% / 0.30 \approx 13.3$ points among its users. Flip rule: roll back immediately when a launch matches in time, segment, and mechanism *and* its arithmetic can explain at least half the drop; otherwise fix forward with hourly monitoring until DAU returns within 0.5% of forecast.
+
+### Failure drills for the diagnosis itself
+
+Measurement artefact misread as behaviour: a bot-filter or deduplication change removes counted users while server requests, ad impressions, and push delivery stay flat. Detection: divergence between DAU and independent signals beyond, say, 1 point. Mitigation: restate the metric, annotate every dashboard, and explicitly cancel any product rollback already queued — teams must hear "counting broke" as clearly as the original alarm.
+
+Global average hides the segment: DAU falls evenly in aggregate reporting while one country or one low-end Android cohort accounts for nearly all of it. Detection: contribution analysis showing the top segment explaining more than 50% of the drop. Mitigation: segment-level anomaly alerts by country, platform, and version so the next one-country drop pages before the global number moves; assign the fix to that segment's owner, not a global task force.
+
+Seasonality false comfort: the team attributes the drop to holidays or exams because last week was higher, while a login bug compounds churn daily. Detection: drop exceeding the year-ago same-week pattern and forecast interval by more than 1 point after metric verification. Mitigation: require forecast and year-ago comparisons in the incident doc before "wait" is an accepted decision, with a named owner and a re-check time.
+
+### 30-60-90 days
+
+Days 1–30 (Incident PM, Data, Eng on-call): in the first incident, verify logging against requests and impressions within hours, publish the decomposition with component shares, and maintain one hourly incident doc. Gate: ranked hypotheses with arithmetic plausibility, not a brainstorm list; escalation if unexplained after verification and slicing.
+
+Days 31–60 (Data, Platform Eng): build DAU decomposition dashboards (retained, resurrected, new), launch markers on every metric graph, and segment anomaly alerts. Gate: a replayed historical drop is localised to its segment by alerts alone, without manual slicing.
+
+Days 61–90 (PM, Release Eng, Notifications team): add canary analysis by app version before full rollout, push deliverability monitoring across FCM and APNs with provider-change alerts, and a rollback playbook encoding the half-the-drop rule. Gate: game-day exercise where a simulated 4% drop is diagnosed to segment and mechanism within one working day.
+
+### Sources
+
+- [Firebase documentation — Cloud Messaging](https://firebase.google.com/docs/cloud-messaging)
+- [Apple Developer documentation — User Notifications](https://developer.apple.com/documentation/usernotifications)
+
 ## Scoring rubric
 
 Strong answers verify measurement first, decompose DAU, slice to a segment, align onset with events, and quantify impact with a decision rule. Weak answers brainstorm feature ideas.

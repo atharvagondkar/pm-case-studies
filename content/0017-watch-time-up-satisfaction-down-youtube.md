@@ -84,6 +84,29 @@ Multi-objective ranking models, satisfaction prediction from sparse surveys plus
 
 **Q: Shorts versus long-form?** Segment everything; Shorts loops can inflate minutes while hollowing satisfaction fastest.
 
+## Deep dive — sensitivity, failure drills and operating plan
+
+### Pricing the trade: minutes given back versus users retained
+
+The case frames rebalancing as costing $2\%$ of a hypothetical 1B hours/day — 20M hours daily — against a possible $1$-point 90-day retention lift among 2B monthly users, or 20M retained users. Sensitivity analysis should ask how wrong those inputs can be before the recommendation flips. Suppose the watch-time cost is worse: 4% rather than 2%, i.e. 40M hours/day, and suppose ad yield is a hypothetical \$15 per 1,000 hours, so foregone revenue is about \$600k/day or roughly \$219M annualised. Suppose simultaneously the retention gain is only 0.3 points, retaining 6M users; if each retained monthly user is worth a hypothetical \$12/year in ad and subscription margin, that is \$72M/year — the trade now loses on narrow financials, though satisfaction and regulatory risk may still justify it. Reverse the variants: watch-time cost 1% (10M hours, about \$55M/year at the same yield) and retention gain 1.5 points (30M users, \$360M/year) and the decision is overwhelming.
+
+$$ \text{Net value} \approx \Delta\text{retention} \times \text{users} \times \text{value/user} - \Delta\text{hours} \times \text{ad yield} $$
+
+Break-even retention gain at the case's 2% cost: foregone revenue is $20\text{M hours} \times \$15/1000 = \$300\text{k/day} \approx \$110\text{M/year}$; at \$12 per retained user-year, the rebalance must retain about 9.1M users, i.e. roughly 0.46 points of the 2B base. So the flip threshold is a retention lift below about half a point under these hypothetical yields — precisely what the proposed 90-day, 1% holdout is designed to measure. A second sensitivity cuts the other way: if satisfaction decline concentrates in new users (poor onboarding recommendations) rather than heavy users, a global rebalance sacrifices minutes from satisfied cohorts unnecessarily; segment-level satisfaction elasticity should decide scope. Likewise, if hides rose 18% from a tiny base, absolute regret may be small; always convert percentage moves to per-1,000-view rates before acting.
+
+### Failure drills
+
+First, the satisfaction predictor becomes the new thing to game: creators optimise for survey-pleasing thumbnails and titles while content stays thin, and predicted satisfaction rises as real satisfaction flatlines. Detection: divergence between predicted satisfaction and sampled survey results, plus completion and share rates failing to follow. Mitigation: retrain on fresh survey labels, cap any single signal's weight, and keep human-rated recommendation sampling as ground truth. Second, diversity and stopping cues annoy satisfied long-form viewers — lecture and live-event audiences see irrelevant insertions — and their satisfaction falls. Detection: satisfaction and completion segmented by session intent and length; alert if sessions over 60 minutes with high completion show satisfaction down more than 2 points. Rollback: apply stopping cues only to autoplay chains, not user-selected queues. Third, teen protections are circumvented or misapplied: age misclassification leaves some teens unprotected while adults get restricted defaults and complain. Detection: teen late-night session share, age-signal audit samples, and adult false-restriction complaint rate. Mitigation: layered age signals, transparent controls, and appeal paths, reviewed with Policy rather than tuned silently by ranking.
+
+### 30-60-90 day operating plan
+
+Days 0–30 (PM owns objective audit; Data owns satisfaction measurement): decompose watch time and regret signals by surface, cohort, and session length; freeze a satisfaction-impact statement template for ranking launches. Gate: segment story explains at least the majority of the 4-point satisfaction fall, or the audit explicitly says it cannot yet. Days 31–60 (Ranking lead owns multi-objective model; Design owns controls and stopping cues): launch the satisfaction-weighted ranker to a 1% long-term holdout, strengthen "not interested" responsiveness. Gate: holdout instrumentation reports retention, satisfaction, hides per 1,000 views, and revenue together weekly; no launch ships with predicted satisfaction decline beyond the pre-set threshold. Days 61–90 (PM with Creator team and Policy): interim holdout read at 90 days, creator communication with median-creator impact, teen guardrail review. Gate: decision against the roughly 0.5-point retention break-even stated in advance — scale, iterate, or revert — with the evidence published internally either way.
+
+### Sources
+
+- [How YouTube Works](https://www.youtube.com/howyoutubeworks/)
+- [YouTube Help](https://support.google.com/youtube/)
+
 ## Scoring rubric
 
 Strong answers decompose watch time, find regret signals, audit ranking objectives, and propose holdout-proven rebalancing. Weak answers celebrate minutes or propose content bans.

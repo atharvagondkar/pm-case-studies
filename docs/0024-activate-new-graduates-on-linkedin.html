@@ -4,6 +4,9 @@
 <title>Activate new graduates on LinkedIn · PM Case Studies</title>
 <meta name="description" content="Product management case studies with detailed model solutions, alternates, follow-ups, traps and rubrics. Company numbers are hypothetical teaching data.">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
 </head><body data-prefix="">
 <header class="topbar">
@@ -77,7 +80,7 @@
 </ul></details></nav>
 <div class="side-foot"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
 </aside>
-<main><article><h1 id="activate-new-graduates-on-linkedin">Activate new graduates on LinkedIn</h1>
+<main><div id="progress"></div><nav class="crumbs"><a href="index.html">Home</a> &rsaquo; PM Cases &rsaquo; <span>Activate new graduates on LinkedIn</span></nav><div class='page-meta'>PM Cases · 1,709 words · ~9 min read</div><article><h1 id="activate-new-graduates-on-linkedin">Activate new graduates on LinkedIn</h1>
 <blockquote>All figures below are hypothetical teaching numbers, not internal data.</blockquote>
 <h2 id="prompt-objective-constraints">Prompt, objective, constraints</h2>
 <p>Activate new graduates on LinkedIn. Objective: turn signups with thin profiles and no network into users who complete a credible profile, connect with relevant people, and take a first career action (apply, message, follow companies) within 30 days. Constraints: graduates have little experience to list, fear judgement from peers, and face spam/scam job posts; employers value verified skills over inflated profiles. Success: 30-day activated graduates and their 6-month retention as they enter work.</p>
@@ -100,7 +103,38 @@
 <p><strong>Trust and safety operations.</strong> Fresher-targeted scams need dedicated detection: fee demands, off-platform payment requests, unrealistic salaries, and impersonated brands, with fast takedown and warnings to applicants who engaged. Verify employers hiring entry-level roles more strictly, and label verified campus drives. Report scam prevalence per thousand applications as a guardrail on every growth experiment. A single college where students lose money to fake jobs will warn the next three batches; protecting first impressions is cheaper than rebuilding campus trust.</p>
 <p><strong>Employer supply building.</strong> Partner with companies running fresher programmes, startups hiring interns, and placement cells to post verified entry-level roles with stipend/salary ranges and response-time commitments. Employers who ghost applicants damage the platform, so response rate becomes part of employer quality ranking for student-facing roles. Showcase hiring outcomes to the next cohort — named companies, real roles — because proof that graduates get hired here is the strongest activation message available.</p>
 <h2 id="diagram">Diagram</h2>
-<pre><code>[New graduate] -&gt; profile without experience (skills, projects, campus)
+<figure class="diagram"><svg viewBox="0 0 860 424" role="img" aria-label="Diagram" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-arrowhead"/></marker></defs>
+<rect class="dg-node" x="14" y="19" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="44" text-anchor="middle">[New graduate]</text>
+<line class="dg-arrow" x1="406" y1="39" x2="454" y2="39" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="14" width="388" height="50" rx="10"/>
+<text class="dg-text" x="652" y="35" text-anchor="middle">profile without experience (skills, projects,</text>
+<text class="dg-text" x="652" y="52" text-anchor="middle">campus)</text>
+<line class="dg-arrow" x1="430" y1="68" x2="430" y2="102" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="108" width="388" height="40" rx="10"/>
+<text class="dg-text" x="208" y="132" text-anchor="middle">[Network seeding: classmates, alumni, mentors]</text>
+<line class="dg-arrow" x1="406" y1="128" x2="454" y2="128" marker-end="url(#ah)"/>
+<rect class="dg-node" x="458" y="108" width="388" height="40" rx="10"/>
+<text class="dg-text" x="652" y="132" text-anchor="middle">first connections</text>
+<line class="dg-arrow" x1="430" y1="152" x2="430" y2="186" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="192" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="216" text-anchor="middle">[First career action: apply / message / event] within 30 days</text>
+<line class="dg-arrow" x1="430" y1="236" x2="430" y2="270" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="276" width="240" height="50" rx="10"/>
+<text class="dg-text" x="134" y="297" text-anchor="middle">[Campus partnerships + employer</text>
+<text class="dg-text" x="134" y="314" text-anchor="middle">supply]</text>
+<line class="dg-arrow" x1="258" y1="301" x2="306" y2="301" marker-end="url(#ah)"/>
+<rect class="dg-node" x="310" y="281" width="240" height="40" rx="10"/>
+<text class="dg-text" x="430" y="306" text-anchor="middle">activation 22%</text>
+<line class="dg-arrow" x1="554" y1="301" x2="602" y2="301" marker-end="url(#ah)"/>
+<rect class="dg-node" x="606" y="281" width="240" height="40" rx="10"/>
+<text class="dg-text" x="726" y="306" text-anchor="middle">32%</text>
+<line class="dg-arrow" x1="430" y1="330" x2="430" y2="364" marker-end="url(#ah)"/>
+<rect class="dg-node" x="14" y="370" width="832" height="40" rx="10"/>
+<text class="dg-text" x="430" y="394" text-anchor="middle">[Trust/safety: verified employers, anti-spam]</text>
+</svg>
+<details class="diagram-src"><summary>Text version</summary><pre><code>[New graduate] -&gt; profile without experience (skills, projects, campus)
       |
       v
 [Network seeding: classmates, alumni, mentors] -&gt; first connections
@@ -112,7 +146,7 @@
 [Campus partnerships + employer supply] -&gt; activation 22% -&gt; 32%
       |
       v
-[Trust/safety: verified employers, anti-spam]</code></pre>
+[Trust/safety: verified employers, anti-spam]</code></pre></details></figure>
 <h2 id="alternate-solutions">Alternate solutions</h2>
 <ul>
 <li><strong>Separate student app:</strong> wins tailored experience; loses network effects — alumni and employers are on LinkedIn, and graduates must migrate later.</li>
@@ -133,12 +167,35 @@
 <p><strong>Q: Employers reluctant to hire freshers via LinkedIn?</strong> Verified skills, project evidence, and campus partnerships de-risk fresher hiring; showcase successful cohorts.</p>
 <p><strong>Q: Non-metro, regional-language graduates?</strong> Vernacular onboarding, local employer supply, and skill assessments that do not punish English fluency where irrelevant.</p>
 <p><strong>Q: Retention after first job?</strong> Transition moments: first-job celebration, new-colleague connections, skill growth paths — activation is the start, not the end.</p>
+<h2 id="deep-dive-sensitivity-failure-drills-and-operating-plan">Deep dive — sensitivity, failure drills and operating plan</h2>
+<h3 id="pricing-the-activation-lift-honestly">Pricing the activation lift honestly</h3>
+<p>The case values an activated graduate at a hypothetical $6 in near-term annual revenue and lifts 30-day activation from \(22\%\) to \(32\%\) on 2M signups: \(0.10 \times 2\text{M} = 200{,}000\) extra activated users, worth $1.2M a year before lifetime effects. Two assumptions carry that number. Activation lift first: a \(+5\)-point outcome (27%) activates 100,000 extra graduates worth $600k; a \(+15\)-point outcome (37%) activates 300,000 worth $1.8M. Value per graduate second: at $3 a year — plausible if fresher ad targeting and early Premium conversion disappoint — the base lift is worth only $600k; at $12, reflecting faster recruiter-product monetisation once they are employed, it is $2.4M. The pair that should worry you is \(+5\) points at $3: $300k a year, which would not fund a serious campus-partnerships team.</p>
+<p>Suppose onboarding, alumni seeding and scam screening cost a hypothetical $720k a year to run for this cohort. Break-even activation lift is:</p>
+<div class="math-display">\[\Delta a^{*} = \frac{720{,}000}{2\text{M} \times 6} = 6\ \text{percentage points}\]</div>
+<p>So the programme must reach at least \(28\%\) activation at $6 value — or \(34\%\) if value is really $3 — before it beats spending the same money on generic member acquisition. Below that threshold the recommendation flips: keep the cheap profile builder and safety screening, but cut campus workshops and employer-supply partnerships, because their fixed costs are what the lift fails to cover. Note the asymmetry: lifetime value argues for patience, yet the 6-month retention read, not the 30-day activation headline, is what validates the $6 assumption.</p>
+<h3 id="failure-drills">Failure drills</h3>
+<ul>
+<li><strong>Scam jobs poison a campus.</strong> A fake employer charging "training fees" extracts money from freshers at one college; placement cells warn the next batches. Detection: scam reports above 2 per 1,000 entry-level applications, or any verified fee-demand report from a partner campus. Response: immediate employer takedown, proactive warning to every applicant who engaged, and a pause on that college's acquisition campaign until Trust &amp; Safety clears the employer list — growth spend into a distrusted campus is wasted.</li>
+<li><strong>Applications into a void.</strong> Activation rises, but entry-level supply is thin in arts/commerce fields, so graduates apply, hear nothing, and churn feeling rejected. Detection: application-to-response rate below 10% within 14 days for a field/college-tier cell. Mitigation: throttle job prompts in that cell, substitute alumni conversations and skill courses, and redirect employer partnerships to fields with real fresher demand before re-opening prompts.</li>
+<li><strong>Alumni seeding becomes spam.</strong> One-tap connects flood recent alumni, who start ignoring or reporting requests, destroying the highest-response channel. Detection: alumni connection-acceptance rate falling below 25% or spam complaints above 1% of invitations. Rollback: cap invitations per graduate per week, require the personalised note, and rank suggestions by shared course/project rather than college alone.</li>
+</ul>
+<h3 id="30-60-90-from-graduation-season">30-60-90 from graduation season</h3>
+<ul>
+<li><strong>Days 0–30.</strong> PM and Design ship the project-to-skills profile builder with peer-visibility controls; Data defines activation cohorts by college tier and field. Gate: profile completion among new graduates up 10 points versus control, with zero fabricated-content complaints upheld.</li>
+<li><strong>Days 31–60.</strong> Eng lead launches alumni/classmate seeding with invitation caps; Trust &amp; Safety Ops staffs fresher-scam review with a 24-hour takedown SLA; Partnerships signs placement cells and fresher employers. Gate: 30-day activation at or above 28% (the break-even line) and scam reports under 2 per 1,000 applications.</li>
+<li><strong>Days 61–90.</strong> PM reads 6-month-retention proxies (profile views, responses, second application) and employer response rates; Legal reviews recruiter outreach rules for students. Gate: application-to-response at least 15% in target fields; cells below 10% lose paid acquisition until supply is fixed.</li>
+</ul>
+<h3 id="sources">Sources</h3>
+<ul>
+<li><a href="https://www.linkedin.com/">LinkedIn official site</a> — the platform whose graduate activation is being designed.</li>
+<li><a href="https://about.linkedin.com/">About LinkedIn</a> — company background on its member and employer ecosystem.</li>
+</ul>
 <h2 id="scoring-rubric">Scoring rubric</h2>
 <p>Strong answers manufacture early wins, seed alumni network, ensure real entry-level job supply, and fight scams. Weak answers propose profile-completion gamification alone.</p>
 <h2 id="60-90-second-closing">60–90 second closing</h2>
 <p>"New graduates arrive with thin profiles, no network, and fear of judgement — activation means early wins, not a percentage bar. I would translate projects and coursework into verified skills, seed connections from classmates and alumni who actually respond, and drive a first career action through transparent, scam-screened entry-level jobs. Hypothetically, lifting 30-day activation from 22% to 32% on 2M graduate signups activates 200,000 more future professionals. The precondition is real fresher job supply through employer and campus partnerships. Measure activated graduates retained at six months, and protect first impressions from scam posts at all costs."</p></article><nav class='pager'><a href='0023-retain-hotstar-users-after-ipl-season.html'>&larr; Retain Hotstar users after IPL season</a><a class='next' href='0025-increase-blinkit-order-frequency-without-discounts.html'>Increase Blinkit order frequency without discounts &rarr;</a></nav>
 <footer>Study notes. Hypothetical numbers are labelled; reported vs practice-style questions are tagged. Not affiliated with any employer.</footer></main>
-<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
+<aside id="toc"><div class="toc-title">On this page</div><a class='toc-2' href='#prompt-objective-constraints'>Prompt, objective, constraints</a><a class='toc-2' href='#clarifying-questions'>Clarifying questions</a><a class='toc-2' href='#structure'>Structure</a><a class='toc-2' href='#model-solution'>Model solution</a><a class='toc-2' href='#diagram'>Diagram</a><a class='toc-2' href='#alternate-solutions'>Alternate solutions</a><a class='toc-2' href='#scaling-and-deployment'>Scaling and deployment</a><a class='toc-2' href='#traps'>Traps</a><a class='toc-2' href='#interview-follow-ups'>Interview follow-ups</a><a class='toc-2' href='#deep-dive-sensitivity-failure-drills-and-operating-plan'>Deep dive — sensitivity, failure drills and operating plan</a><a class='toc-3' href='#pricing-the-activation-lift-honestly'>Pricing the activation lift honestly</a><a class='toc-3' href='#failure-drills'>Failure drills</a><a class='toc-3' href='#30-60-90-from-graduation-season'>30-60-90 from graduation season</a><a class='toc-3' href='#sources'>Sources</a><a class='toc-2' href='#scoring-rubric'>Scoring rubric</a><a class='toc-2' href='#60-90-second-closing'>60–90 second closing</a></aside>
 </div>
 <div id="searchOverlay" hidden><div class="search-box">
 <input id="searchInput" type="text" placeholder="Search every page..." autocomplete="off">

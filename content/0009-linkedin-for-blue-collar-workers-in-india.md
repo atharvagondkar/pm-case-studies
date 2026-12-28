@@ -79,6 +79,39 @@ Vernacular voice interfaces, low-bandwidth design (works on 2G/3G, app under 15M
 
 **Q: Moat versus job portals?** Portable verified reputation and wage records that follow the worker across employers and cities.
 
+## Deep dive — sensitivity, failure drills and operating plan
+
+### Placement rate and retained hires carry the model
+
+Base case: 300,000 registered workers across 3 cities and 5 trades, 25% monthly active seekers (75,000), 8% placed monthly gives $75{,}000 \times 0.08 = 6{,}000$ placements, and at ₹2,500 average employer fee, revenue is ₹1.5 crore a month. Alternative one: placement rate is 4%, because wage expectations and commute distance mismatch more than expected. Placements halve to 3,000 and revenue to ₹75 lakh, while trust-operations costs — city support in local languages, employer verification, dispute handling — barely fall. Alternative two: placement holds but the fee clears at ₹1,500, the low end of the band, because households and small shops dominate early demand: revenue is $6{,}000 \times 1{,}500 = ₹90$ lakh. Alternative three: only 15% of registered workers are active seekers in a month (45,000), since many register through an ITI drive before they are actually job-hunting; at 8% placement that is 3,600 placements and ₹90 lakh.
+
+Suppose city operations, verification, and support cost a hypothetical ₹60 lakh a month at this scale. Break-even placements at ₹2,500 are $6{,}000{,}000 / 2{,}500 = 2{,}400$, a placement rate of:
+
+$$\frac{2{,}400}{75{,}000} = 3.2\% \text{ of active seekers}$$
+
+At a ₹1,500 fee the required rate rises to about 5.3%. So the model flips on matching quality, not registrations: below roughly 3–5% monthly placement of active seekers, depending on fee mix, employer-pays revenue cannot fund the trust layer that makes the product different from a WhatsApp group. Retention is the second flip. With a 30-day replacement guarantee, an employer effectively pays $2{,}500 / 0.70 \approx ₹3{,}571$ per hire retained at 90 days if retention is 70%, but $2{,}500 / 0.50 = ₹5{,}000$ at 50% retention — at which point contractor channels look cheap again and rehire collapses. Worker acquisition must also stay under about ₹150: acquiring 300,000 workers at that cap costs ₹4.5 crore before a rupee of revenue, which is why ITI, NSDC-centre, union, and collective partnerships are not a channel preference but a solvency requirement.
+
+### Failure drills
+
+Fake-employer fraud: listings harvest workers with advance-fee demands or send them across the city to nonexistent jobs, burning bus fare and trust. Detection: worker reports per 1,000 applications, advance-fee keyword flags, and interview no-show-by-employer rate; any verified advance-fee case triggers same-day takedown. Mitigation: verified employer identity before posting, wage-range sanity checks, no-fee rule stated in the worker's language on every job card, and human review before a flagged employer can post again.
+
+Wage and joining disputes: the wage paid differs from the wage shown, or attendance-verified joining is contested. Detection: dispute rate above 2% of placements, segmented by trade and employer type. Mitigation: wage, hours, and location locked into the offer record both sides confirm, in-language grievance support, and employer ratings visible to workers; roll back an employer's bulk-hiring privileges after repeat disputes.
+
+Women workers' safety failure: a placement involves unsafe commute timing or an unverified household employer. Detection: safety reports and early exits among women workers tracked as a first-class metric, not buried in overall retention. Mitigation: verified employers, women-preferred filters, safe-commute distance defaults, escalation support in-language, and immediate placement pause for any employer with a credible safety complaint pending review.
+
+### 30-60-90 days
+
+Days 1–30 (PM, City Ops, Legal): launch in 3 cities and 5 trades only; sign ITI/collective partnerships; define consent-based Aadhaar verification through authorised partners with data minimisation explained in Hindi and regional languages. Gate: employer verification and no-fee enforcement live before worker acquisition spend.
+
+Days 31–60 (Eng lead, Design, Data): ship phone-OTP vernacular profiles, wage/distance/rating job cards, one-tap or missed-call apply, and 48-hour employer response ranking. Gate: active-seeker share at least 20% of registered workers and placement rate trending above the 3.2% break-even.
+
+Days 61–90 (Ops, PM, Finance): read 90-day retention on early cohorts, publish placement and wage data by trade and city, and test replacement-guarantee pricing by trade. Gate: retention at or above 70% and worker acquisition cost under ₹150; expand trades only where density already produces matches.
+
+### Sources
+
+- [National Skill Development Corporation](https://www.nsdcindia.org/)
+- [Unique Identification Authority of India](https://uidai.gov.in/)
+
 ## Scoring rubric
 
 Strong answers are phone-first, vernacular, wage-transparent, employer-pays, and measured on retained placements. Weak answers translate LinkedIn's UI into Hindi.

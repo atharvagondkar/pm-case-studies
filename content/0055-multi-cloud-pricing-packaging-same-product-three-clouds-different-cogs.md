@@ -111,6 +111,29 @@ At 10x customers, commitment management per cloud becomes a treasury function: r
 
 **Marketplace fees differ by cloud — pass through?** No: treat as channel cost in segment margin; customer sees one price. Revisit if fee gap exceeds 2 points sustained.
 
+## Deep dive — sensitivity, failure drills and operating plan
+
+The blended $72\%$ margin target depends less on cloud choice than on two mixes: usage tiers and the customer-cloud share. Start with the latter. With SaaS revenue of \$10,000 and COGS of \$3,328 after the Azure commitment, and customer-cloud licence revenue of \$8,000 against roughly \$800 COGS, let $m$ be the customer-cloud share. Margin reaches $72\%$ when COGS equals $28\%$ of revenue:
+
+$$3{,}328 - 2{,}528m = 0.28 \times (10{,}000 - 2{,}000m) \;\Rightarrow\; m \approx 26.8\%$$
+
+**Break-even: at least about 27% of customers must be on customer-cloud licences for the blend to hit 72% at current prices; below that share, either list price rises or the target is missed.** The assumed $30\%$ mix clears it narrowly. Now stress cloud COGS. If Azure GPU prices rise $40\%$ before the commitment lands, Azure inference goes from \$1,700 to \$2,380, COGS reaches \$4,430, and margin at \$10,000 falls to $55.7\%$ — below the $60\%$ floor for any segment, which would force routing SaaS inference elsewhere or accelerating the reservation. In the other direction, a $20\%$ committed-use saving on GCP compute plus GPU ($\$1{,}250 + \$1{,}300 = \$2{,}550$) cuts GCP COGS to about \$2,890 and lifts its margin to $71.1\%$, making GCP the natural home for SaaS inference where residency allows. Heavy users remain the tail risk: at 300k units they pay \$18,500 against roughly \$6,200 AWS COGS, a $66\%$ margin; reaching $72\%$ on that tier alone would need revenue of $\$6{,}200 / 0.28 \approx \$22{,}143$, i.e. overage near \$0.068 per unit instead of \$0.05.
+
+### Failure drills
+
+Drill one: customers game the 100k included units by splitting workloads across tenants or batching inference into one account. Detection: tenants clustering just under 100k units with shared billing entities, or unit consumption per active user diverging by more than $30\%$ between similar customers. Mitigation: fair-use terms per legal entity and anomaly review before invoicing, not after. Drill two: metering disputes — customers' own counts differ from ours and enterprise invoices stall. Detection: metering-related invoice queries above $2\%$ of enterprise accounts in a month. Response: publish unit definitions, expose near-real-time usage dashboards, and credit disputed overage while the meter is audited; trust in the meter is the pricing model. Drill three: egress overage, capped in the design, becomes the new tail as data-heavy tenants export results at scale, especially on Azure at \$260 baseline. Detection: any customer egress cost above $10\%$ of their revenue. Mitigation: cost-plus egress overage enforced, private-connectivity options offered, and export batching defaults changed.
+
+### 30-60-90
+
+**Days 0–30 (PM, Finance, Data):** margin reporting by customer, cloud and usage tier automated; parity-clause inventory across enterprise contracts. Gate: every enterprise customer has a computed margin, no spreadsheet estimates. **Days 31–60 (PM, Sales lead, Legal):** metered pricing packaged with usage dashboard and annual index clause capped at $\pm 5\%$; Azure GPU commitment negotiated. Gate: Azure representative COGS at or below \$3,325 and no segment below $60\%$ margin. **Days 61–90 (Eng lead, PM, Finance):** inference routing to cheapest GPU cloud where residency allows, egress caps enforced, customer-cloud licence motion pushed toward the $27\%$ mix threshold. Gate: blended margin trending to $72\%$ on signed mix, with heavy-tier margin at or above $65\%$.
+
+Marketplace fees, treated elsewhere as a channel cost, belong in this sensitivity set as well. If one cloud's marketplace fee is two points higher than another's, that is \$200 a month on a \$10,000 customer — nearly half the \$450 COGS spread between AWS and Azure. Segment margin reporting that ignores fees will misrank clouds and could steer SaaS inference routing or co-sell effort toward the apparently cheaper cloud that is actually dearer once the transaction route is priced in.
+
+### Sources
+
+- [AWS Cost Explorer — official AWS cost and usage analysis tool](https://aws.amazon.com/aws-cost-management/aws-cost-explorer)
+- [Azure Cost Management — official Microsoft cost management product page](https://azure.microsoft.com/en-us/products/cost-management)
+
 ## Rubric
 
 COGS exhibit by cloud 30 · usage-variance insight and metering design 35 · commitment/internal fixes vs surcharges 20 · alternates 15.
